@@ -1,5 +1,5 @@
 """Mix audio episode serial (musik per suasana + SFX) langsung dari episodeN.json, tanpa render frame.
-Pemakaian: python3 scripts/mix-audio-serial.py src/serial/episode1.json out/audio.wav [--tanpa-musik]
+Pemakaian: python3 scripts/mix-audio-serial.py src/serial/episode1.json out/audio.wav [--tanpa-musik] [--tanpa-suara]
 Aturan volume & fade sama dengan src/serial/Serial.tsx.
 """
 import json
@@ -34,6 +34,20 @@ def main():
     total = sum(panjang)
     buf = np.zeros(int(total / fps * SR) + SR)
 
+    # Suara dialog (VoxCPM2) dimulai 0,2 detik setelah adegan mulai
+    suara = np.zeros_like(buf)
+    for i, a in enumerate(ep["adegan"]):
+        if a.get("suara") and "--tanpa-suara" not in sys.argv:
+            x = baca(f"public/{a['suara']}")
+            s = int((awal[i] / fps + 0.2) * SR)
+            suara[s:s + len(x)] += x[: len(suara) - s]
+    # Ducking: musik diturunkan saat ada dialog
+    k = SR // 4  # rata-rata bergerak 0,25 detik (pakai cumsum supaya cepat)
+    c = np.cumsum(np.concatenate([np.zeros(k), (np.abs(suara) > 0.01).astype(float), np.zeros(k)]))
+    aktif = (c[2 * k:] - c[:-2 * k])[: len(suara)] / (2 * k)
+    redam = 1 - 0.55 * np.clip(aktif * 4, 0, 1)
+    musik = np.zeros_like(buf)
+
     if pakai_musik:
         potong = []
         for i, a in enumerate(ep["adegan"]):
@@ -53,7 +67,7 @@ def main():
             env[:fade] = np.linspace(0, 1, fade)
             env[-fade:] = np.linspace(1, 0, fade)
             s = int(dari / fps * SR)
-            buf[s:s + n] += x * env * VOLUME_MUSIK.get(jenis, 0.15)
+            musik[s:s + n] += x * env * VOLUME_MUSIK.get(jenis, 0.15)
 
     for i, a in enumerate(ep["adegan"]):
         for e in a["sfx"]:
@@ -61,6 +75,7 @@ def main():
             s = int((awal[i] + round(e["detik"] * fps)) / fps * SR)
             buf[s:s + len(x)] += x[: len(buf) - s] * VOLUME.get(e["jenis"], 0.4)
 
+    buf += musik * redam + suara * 0.9
     buf = buf[: int(total / fps * SR)]
     puncak = np.max(np.abs(buf))
     if puncak > 0:  # samakan puncak ke 0.95 supaya cukup keras di HP
