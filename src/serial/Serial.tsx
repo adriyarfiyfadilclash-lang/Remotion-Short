@@ -355,7 +355,7 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
         ))}
       {ep.adegan.map((a, i) =>
         a.suara ? (
-          <Sequence key={`v${a.id}`} from={awal[i] + 6} durationInFrames={panjang[i]} layout="none">
+          <Sequence key={`v${a.id}`} from={awal[i] + 3} durationInFrames={panjang[i] - 3} layout="none">
             <Audio src={staticFile(a.suara)} volume={0.9} />
           </Sequence>
         ) : null,

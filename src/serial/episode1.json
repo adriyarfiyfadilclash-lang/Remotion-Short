@@ -94,7 +94,8 @@
           "jenis": "erang"
         }
       ],
-      "judul": "Aku bangun...\ndan SEMUA ORANG\njadi *ZOMBIE*"
+      "judul": "Aku bangun...\ndan SEMUA ORANG\njadi *ZOMBIE*",
+      "suara": "suara/episode1-elevenlabs/hook.wav"
     },
     {
       "id": "tidur",
@@ -154,7 +155,7 @@
           "jenis": "meong"
         }
       ],
-      "suara": "suara/episode1/tidur.wav"
+      "suara": "suara/episode1-elevenlabs/tidur.wav"
     },
     {
       "id": "bangun",
@@ -271,7 +272,7 @@
           "jenis": "meong"
         }
       ],
-      "suara": "suara/episode1/jendela.wav"
+      "suara": "suara/episode1-elevenlabs/jendela.wav"
     },
     {
       "id": "jalan-kosong",
@@ -981,7 +982,7 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1/masuk-toko.wav"
+      "suara": "suara/episode1-elevenlabs/masuk-toko.wav"
     },
     {
       "id": "sembunyi",
@@ -1187,7 +1188,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1/lampu-mati.wav"
+      "suara": "suara/episode1-elevenlabs/lampu-mati.wav"
     },
     {
       "id": "mochi-bicara",
@@ -1671,7 +1672,7 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1/atap.wav"
+      "suara": "suara/episode1-elevenlabs/atap.wav"
     },
     {
       "id": "seluruh-kota",
@@ -1840,7 +1841,7 @@
           "jenis": "gerombolan"
         }
       ],
-      "suara": "suara/episode1/seluruh-kota.wav"
+      "suara": "suara/episode1-elevenlabs/seluruh-kota.wav"
     },
     {
       "id": "nara",
@@ -2074,7 +2075,8 @@
         }
       ],
       "akhir": true,
-      "tanya": "Nara itu *manusia* atau *bukan?*\nTulis tebakanmu di komentar!"
+      "tanya": "Nara itu *manusia* atau *bukan?*\nTulis tebakanmu di komentar!",
+      "suara": "suara/episode1-elevenlabs/bersambung.wav"
     }
   ]
 }
