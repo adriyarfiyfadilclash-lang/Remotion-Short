@@ -153,7 +153,8 @@
           "detik": 1.2,
           "jenis": "meong"
         }
-      ]
+      ],
+      "suara": "suara/episode1/tidur.wav"
     },
     {
       "id": "bangun",
@@ -208,7 +209,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1/bangun.wav"
     },
     {
       "id": "jendela",
@@ -268,7 +270,8 @@
           "detik": 0.6,
           "jenis": "meong"
         }
-      ]
+      ],
+      "suara": "suara/episode1/jendela.wav"
     },
     {
       "id": "jalan-kosong",
@@ -329,7 +332,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1/jalan-kosong.wav"
     },
     {
       "id": "mobil",
@@ -384,7 +388,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1/mobil.wav"
     },
     {
       "id": "pak-rt",
@@ -456,7 +461,8 @@
           "detik": 1.8,
           "jenis": "hit"
         }
-      ]
+      ],
+      "suara": "suara/episode1/pak-rt.wav"
     },
     {
       "id": "pak-rt-dekat",
@@ -500,7 +506,8 @@
           "detik": 0,
           "jenis": "erang2"
         }
-      ]
+      ],
+      "suara": "suara/episode1/pak-rt-dekat.wav"
     },
     {
       "id": "gerombolan",
@@ -750,7 +757,8 @@
           "detik": 1.5,
           "jenis": "erang2"
         }
-      ]
+      ],
+      "suara": "suara/episode1/lari.wav"
     },
     {
       "id": "buntu",
@@ -853,7 +861,8 @@
           "detik": 1,
           "jenis": "erang3"
         }
-      ]
+      ],
+      "suara": "suara/episode1/buntu.wav"
     },
     {
       "id": "mochi-tunjuk",
@@ -910,7 +919,8 @@
           "detik": 0.2,
           "jenis": "meong2"
         }
-      ]
+      ],
+      "suara": "suara/episode1/mochi-tunjuk.wav"
     },
     {
       "id": "masuk-toko",
@@ -970,7 +980,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1/masuk-toko.wav"
     },
     {
       "id": "sembunyi",
@@ -1025,7 +1036,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1/sembunyi.wav"
     },
     {
       "id": "gedor",
@@ -1174,7 +1186,8 @@
           "jenis": "hit"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1/lampu-mati.wav"
     },
     {
       "id": "mochi-bicara",
@@ -1234,7 +1247,8 @@
           "jenis": "zap"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1/mochi-bicara.wav"
     },
     {
       "id": "reaksi",
@@ -1281,7 +1295,8 @@
           "jenis": "hit"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1/reaksi.wav"
     },
     {
       "id": "mochi-jelaskan",
@@ -1337,7 +1352,8 @@
           "jenis": "zap"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1/mochi-jelaskan.wav"
     },
     {
       "id": "raka-jari",
@@ -1378,7 +1394,8 @@
       "pembicara": "RAKA",
       "teks": "Jadi... luka kecil ini...?",
       "sfx": [],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1/raka-jari.wav"
     },
     {
       "id": "pintu-pecah",
@@ -1569,7 +1586,8 @@
           "jenis": "erang"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1/kabur.wav"
     },
     {
       "id": "atap",
@@ -1651,7 +1669,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1/atap.wav"
     },
     {
       "id": "seluruh-kota",
@@ -1819,7 +1838,8 @@
           "detik": 2,
           "jenis": "gerombolan"
         }
-      ]
+      ],
+      "suara": "suara/episode1/seluruh-kota.wav"
     },
     {
       "id": "nara",
@@ -1865,7 +1885,8 @@
           "detik": 0,
           "jenis": "ding"
         }
-      ]
+      ],
+      "suara": "suara/episode1/nara.wav"
     },
     {
       "id": "raka-senang",
@@ -1911,7 +1932,8 @@
           "detik": 0,
           "jenis": "pop"
         }
-      ]
+      ],
+      "suara": "suara/episode1/raka-senang.wav"
     },
     {
       "id": "mochi-curiga",
@@ -1962,7 +1984,8 @@
           "detik": 2.4,
           "jenis": "zap"
         }
-      ]
+      ],
+      "suara": "suara/episode1/mochi-curiga.wav"
     },
     {
       "id": "bersambung",

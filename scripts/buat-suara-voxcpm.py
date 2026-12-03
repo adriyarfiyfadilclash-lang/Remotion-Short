@@ -88,7 +88,8 @@ def main():
         torch.manual_seed(42)  # hasil bisa diulang (versi voxcpm ini tidak punya argumen seed)
         w = model.generate(text=teks, cfg_value=2.0, inference_timesteps=args.langkah, **kw)
         print(f"  {len(w) / sr:.1f} detik audio dalam {time.time() - t:.0f} detik", flush=True)
-        return potong_hening(ke_44k(w, sr))
+        x = potong_hening(ke_44k(w, sr))
+        return x / (np.max(np.abs(x)) or 1) * 0.9  # samakan volume antar tokoh
 
     # Daftar baris dialog
     baris = []
