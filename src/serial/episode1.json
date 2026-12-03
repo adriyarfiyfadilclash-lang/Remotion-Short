@@ -401,7 +401,8 @@
       "suara": "suara/episode1-elevenlabs/mobil.wav",
       "narasi": {
         "teks": "Kuncinya masih nyantol... seperti ditinggal *buru-buru.*",
-        "detik": 3.2
+        "detik": 3.1,
+        "suara": "suara/episode1-elevenlabs/narasi-mobil.wav"
       }
     },
     {
@@ -478,7 +479,8 @@
       "suara": "suara/episode1-elevenlabs/pak-rt.wav",
       "narasi": {
         "teks": "Itu bukan Pak RT yang *kukenal.*",
-        "detik": 3.8
+        "detik": 3.8,
+        "suara": "suara/episode1-elevenlabs/narasi-pak-rt.wav"
       }
     },
     {
@@ -780,7 +782,8 @@
       "suara": "suara/episode1-elevenlabs/lari.wav",
       "narasi": {
         "teks": "Kami lari... tanpa tahu *mau ke mana.*",
-        "detik": 4.4
+        "detik": 4.4,
+        "suara": "suara/episode1-elevenlabs/narasi-lari.wav"
       }
     },
     {
@@ -888,7 +891,8 @@
       "suara": "suara/episode1-elevenlabs/buntu.wav",
       "narasi": {
         "teks": "Jalan keluar... *tertutup semua.*",
-        "detik": 2.0
+        "detik": 2.0,
+        "suara": "suara/episode1-elevenlabs/narasi-buntu.wav"
       }
     },
     {
@@ -950,7 +954,8 @@
       "suara": "suara/episode1-elevenlabs/mochi-tunjuk.wav",
       "narasi": {
         "teks": "Tapi Mochi seperti *tahu jalannya.*",
-        "detik": 1.0
+        "detik": 1.0,
+        "suara": "suara/episode1-elevenlabs/narasi-mochi-tunjuk.wav"
       }
     },
     {
@@ -1071,7 +1076,8 @@
       "suara": "suara/episode1-elevenlabs/sembunyi.wav",
       "narasi": {
         "teks": "Pertanyaan itu bikin aku *merinding.*",
-        "detik": 3.2
+        "detik": 3.2,
+        "suara": "suara/episode1-elevenlabs/narasi-sembunyi.wav"
       }
     },
     {
@@ -1288,7 +1294,8 @@
       "suara": "suara/episode1-elevenlabs/mochi-bicara.wav",
       "narasi": {
         "teks": "Suara itu... datang dari *kucingku sendiri.*",
-        "detik": 4.3
+        "detik": 4.3,
+        "suara": "suara/episode1-elevenlabs/narasi-mochi-bicara.wav"
       }
     },
     {
@@ -1439,7 +1446,8 @@
       "suara": "suara/episode1-elevenlabs/raka-jari.wav",
       "narasi": {
         "teks": "Gigitan itu... ternyata yang *menyelamatkanku.*",
-        "detik": 2.5
+        "detik": 2.5,
+        "suara": "suara/episode1-elevenlabs/narasi-raka-jari.wav"
       }
     },
     {
@@ -1543,7 +1551,8 @@
       "suara": "suara/episode1-elevenlabs/pintu-pecah.wav",
       "narasi": {
         "teks": "Mereka *berhasil masuk!*",
-        "detik": 1.3
+        "detik": 1.3,
+        "suara": "suara/episode1-elevenlabs/narasi-pintu-pecah.wav"
       }
     },
     {
@@ -1640,7 +1649,8 @@
       "suara": "suara/episode1-elevenlabs/kabur.wav",
       "narasi": {
         "teks": "Kami naik ke atap *secepat mungkin.*",
-        "detik": 2.5
+        "detik": 2.5,
+        "suara": "suara/episode1-elevenlabs/narasi-kabur.wav"
       }
     },
     {
@@ -1896,7 +1906,8 @@
       "suara": "suara/episode1-elevenlabs/seluruh-kota.wav",
       "narasi": {
         "teks": "Dan kami... mungkin yang *terakhir.*",
-        "detik": 2.8
+        "detik": 2.8,
+        "suara": "suara/episode1-elevenlabs/narasi-seluruh-kota.wav"
       }
     },
     {
@@ -1947,7 +1958,8 @@
       "suara": "suara/episode1-elevenlabs/nara.wav",
       "narasi": {
         "teks": "Suara anak perempuan... dari atap *sebelah!*",
-        "detik": 3.4
+        "detik": 3.4,
+        "suara": "suara/episode1-elevenlabs/narasi-nara.wav"
       }
     },
     {
