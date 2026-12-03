@@ -211,7 +211,7 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1/bangun.wav"
+      "suara": "suara/episode1-elevenlabs/bangun.wav"
     },
     {
       "id": "jendela",
@@ -334,7 +334,7 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1/jalan-kosong.wav"
+      "suara": "suara/episode1-elevenlabs/jalan-kosong.wav"
     },
     {
       "id": "mobil",
@@ -390,7 +390,7 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1/mobil.wav"
+      "suara": "suara/episode1-elevenlabs/mobil.wav"
     },
     {
       "id": "pak-rt",
@@ -463,7 +463,7 @@
           "jenis": "hit"
         }
       ],
-      "suara": "suara/episode1/pak-rt.wav"
+      "suara": "suara/episode1-elevenlabs/pak-rt.wav"
     },
     {
       "id": "pak-rt-dekat",
@@ -644,7 +644,9 @@
           "detik": 2.5,
           "jenis": "hit"
         }
-      ]
+      ],
+      "suara": "suara/episode1-elevenlabs/gerombolan.wav",
+      "suaraDetik": 2.7
     },
     {
       "id": "lari",
@@ -759,7 +761,7 @@
           "jenis": "erang2"
         }
       ],
-      "suara": "suara/episode1/lari.wav"
+      "suara": "suara/episode1-elevenlabs/lari.wav"
     },
     {
       "id": "buntu",
@@ -863,7 +865,7 @@
           "jenis": "erang3"
         }
       ],
-      "suara": "suara/episode1/buntu.wav"
+      "suara": "suara/episode1-elevenlabs/buntu.wav"
     },
     {
       "id": "mochi-tunjuk",
@@ -1038,7 +1040,7 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1/sembunyi.wav"
+      "suara": "suara/episode1-elevenlabs/sembunyi.wav"
     },
     {
       "id": "gedor",
@@ -1132,7 +1134,9 @@
           "detik": 1,
           "jenis": "erang3"
         }
-      ]
+      ],
+      "suara": "suara/episode1-elevenlabs/gedor.wav",
+      "suaraDetik": 3.0
     },
     {
       "id": "lampu-mati",

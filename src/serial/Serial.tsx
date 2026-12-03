@@ -45,7 +45,8 @@ export type Adegan = {
   pembicara?: string;
   teks?: string;
   akhir?: boolean;
-  suara?: string; // file dialog VoxCPM2 di folder public/
+  suara?: string; // file dialog (VoxCPM2/ElevenLabs) di folder public/
+  suaraDetik?: number; // detik mulai suara dalam adegan (bawaan 0,1)
   tanya?: string; // pertanyaan di layar "Bersambung" untuk memancing komentar
   sfx: { detik: number; jenis: string }[];
 };
@@ -355,7 +356,7 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
         ))}
       {ep.adegan.map((a, i) =>
         a.suara ? (
-          <Sequence key={`v${a.id}`} from={awal[i] + 3} durationInFrames={panjang[i] - 3} layout="none">
+          <Sequence key={`v${a.id}`} from={awal[i] + Math.round((a.suaraDetik ?? 0.1) * ep.fps)} durationInFrames={panjang[i] - Math.round((a.suaraDetik ?? 0.1) * ep.fps)} layout="none">
             <Audio src={staticFile(a.suara)} volume={0.9} />
           </Sequence>
         ) : null,

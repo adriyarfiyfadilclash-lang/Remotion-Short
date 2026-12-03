@@ -34,12 +34,12 @@ def main():
     total = sum(panjang)
     buf = np.zeros(int(total / fps * SR) + SR)
 
-    # Suara dialog dimulai 0,1 detik setelah adegan mulai
+    # Suara dialog dimulai 0,1 detik setelah adegan mulai (atau sesuai "suaraDetik")
     suara = np.zeros_like(buf)
     for i, a in enumerate(ep["adegan"]):
         if a.get("suara") and "--tanpa-suara" not in sys.argv:
             x = baca(f"public/{a['suara']}")
-            s = int((awal[i] / fps + 0.1) * SR)
+            s = int((awal[i] / fps + a.get("suaraDetik", 0.1)) * SR)
             suara[s:s + len(x)] += x[: len(suara) - s]
     # Ducking: musik diturunkan saat ada dialog
     k = SR // 4  # rata-rata bergerak 0,25 detik (pakai cumsum supaya cepat)
