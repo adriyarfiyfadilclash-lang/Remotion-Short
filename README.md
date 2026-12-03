@@ -16,7 +16,9 @@
 ## Serial: KOTA ZOMBIE (animasi karakter blok)
 
 - Karakter blok **orisinal** (Raka, Nara, kucing Mochi, para zombie). Tidak memakai nama, logo, atau aset Roblox.
-- Ukuran 1080×1920, 30 fps, durasi ±54 detik, diakhiri cliffhanger "Bersambung... Part 2"
+- Ukuran 1080×1920, 30 fps, durasi 2:17 (28 adegan), diakhiri cliffhanger "Bersambung... Part 2"
+- Musik latar orisinal per suasana (`santai`, `misteri`, `tegang`, `kejar`, `diam`) dibuat oleh `scripts/buat-musik-serial.py`; atur lewat field `"musik"` tiap adegan
+- `scripts/mix-audio-serial.py` membuat audio episode langsung dari JSON (versi dengan/tanpa musik) tanpa render ulang video
 - Cerita Part 1 ada di `src/serial/episode1.json`: latar, gerakan kamera, posisi & aksi tokoh, dialog, efek suara
 - Tokoh baru ditambahkan di `TOKOH` pada `src/serial/Karakter.tsx`
 - Komposisi: `Serial-Part1` (video) dan `Poster-Part1` (thumbnail)
@@ -28,7 +30,12 @@
 Pilihan yang bisa dipakai per tokoh:
 - `aksi`: `diam`, `jalan`, `lari`, `zombie`, `panik`, `regang`, `napas`, `colek`, `tidur`
 - `ekspresi`: `senang`, `kaget`, `takut`, `marah`, `datar`, `zombie`, `sakti`, `tidur`
-- `latar`: `kamar`, `jalan`, `toko`; `waktu`: `pagi`, `mendung`, `malam`
+- `aksi` tambahan: `lambai`, `lihatTangan`
+- `latar`: `kamar`, `jalan`, `toko`, `atap`; `waktu`: `pagi`, `mendung`, `malam`; `"gelap": true` mematikan lampu toko
+- `tanya`: pertanyaan di layar Bersambung untuk memancing komentar
 
 ### Render dari HP
 Tab **Actions** → **Render Video** → **Run workflow** → pilih `Serial-Part1` → unduh **video** (berisi video + poster) di **Artifacts**
+
+### Musik tren TikTok
+Lagu viral berhak cipta tidak dimasukkan ke dalam video. Tambahkan langsung di aplikasi TikTok (berlisensi), lalu kecilkan volumenya ±10–20% supaya dialog dan efek suara tetap terdengar. Pakai versi video **tanpa musik** jika memakai lagu TikTok.

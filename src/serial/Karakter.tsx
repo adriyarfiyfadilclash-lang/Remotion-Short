@@ -23,6 +23,8 @@ export const TOKOH: Record<string, Gaya> = {
   zombie1: { kulit: "#86c46f", baju: "#5a7d9a", celana: "#4a3b2a", sepatu: "#2a2a2a", rambut: "#2f3b22", sobek: true },
   zombie2: { kulit: "#7dbb83", baju: "#b5483f", celana: "#3a3f55", sepatu: "#2a2a2a", sobek: true },
   zombie3: { kulit: "#93c96b", baju: "#d9c36a", celana: "#2d4d3a", sepatu: "#2a2a2a", rambut: "#5b4632", sobek: true },
+  zombie4: { kulit: "#8fcf7a", baju: "#3f8f6b", celana: "#5a4a3a", sepatu: "#2a2a2a", rambut: "#7a5230", kuncir: true, sobek: true },
+  zombie5: { kulit: "#7fb870", baju: "#e07a2f", celana: "#2f2f4f", sepatu: "#2a2a2a", topi: "#7a1f1f", sobek: true },
   pakrt: { kulit: "#86c46f", baju: "#e8e2d0", celana: "#3b3b3b", sepatu: "#2a2a2a", topi: "#222222", sobek: true },
 };
 
@@ -204,6 +206,7 @@ export type Pose = {
   kepalaPutar?: number; // radian
   kepalaAngguk?: number; // radian
   lompat?: number; // tinggi lompatan
+  lambai?: number; // >0: tangan kanan diangkat dan melambai (nilai = fase)
 };
 
 const Kotak: React.FC<{
@@ -233,7 +236,8 @@ export const OrangBlok: React.FC<{
 
   // Sudut lengan: ayunan biasa, ke depan (zombie) atau ke atas (panik)
   const lenganKiri = -s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
-  const lenganKanan = s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
+  const lambai = pose.lambai !== undefined;
+  const lenganKanan = lambai ? -2.9 : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
 
   return (
     <group position={[0, bob, 0]}>
@@ -261,7 +265,7 @@ export const OrangBlok: React.FC<{
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
       </group>
-      <group position={[0.86, 2.36, 0]} rotation={[lenganKanan, 0, atas * 0.75]}>
+      <group position={[0.86, 2.36, 0]} rotation={[lenganKanan, 0, lambai ? 0.3 + Math.sin(pose.lambai ?? 0) * 0.45 : atas * 0.75]}>
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
       </group>

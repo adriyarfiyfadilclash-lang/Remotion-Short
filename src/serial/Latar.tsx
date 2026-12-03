@@ -134,10 +134,10 @@ export const Jalan: React.FC<{ waktu: Waktu }> = ({ waktu }) => {
 };
 
 // ---------- Toko gelap tempat sembunyi ----------
-export const Toko: React.FC = () => {
+export const Toko: React.FC<{ gelap?: boolean }> = ({ gelap = false }) => {
   const f = useCurrentFrame();
-  // Lampu berkedip sesekali
-  const kedip = f % 47 < 3 || f % 113 < 2 ? 0.15 : 1;
+  // Lampu berkedip sesekali, atau mati total saat "gelap"
+  const kedip = gelap ? 0 : f % 47 < 3 || f % 113 < 2 ? 0.15 : 1;
   return (
     <group>
       <Lantai w="#3a3f4a" u={30} />
@@ -166,3 +166,28 @@ export const Toko: React.FC = () => {
     </group>
   );
 };
+
+// ---------- Atap rumah (malam) di atas jalan kota ----------
+const Platform: React.FC<{ x: number; z: number }> = ({ x, z }) => (
+  <group position={[x, 0, z]}>
+    <K u={[6.4, 0.5, 7.4]} p={[0, 7.75, 0]} w="#6d6f78" />
+    <K u={[6.4, 0.6, 0.3]} p={[0, 8.3, 3.55]} w="#8a8c95" />
+    <K u={[6.4, 0.6, 0.3]} p={[0, 8.3, -3.55]} w="#8a8c95" />
+    <K u={[0.3, 0.6, 7.4]} p={[x > 0 ? -3.05 : 3.05, 8.3, 0]} w="#8a8c95" />
+    <K u={[1.2, 1.2, 1.2]} p={[x > 0 ? 1.8 : -1.8, 8.6, -2.2]} w="#b0b3bb" />
+    <K u={[0.15, 1.6, 0.15]} p={[x > 0 ? 2.2 : -2.2, 8.8, 2.4]} w="#444" />
+  </group>
+);
+
+export const Atap: React.FC = () => (
+  <group>
+    <Jalan waktu="malam" />
+    <Platform x={-10} z={2} />
+    <Platform x={10} z={-2} />
+    {/* Bulan */}
+    <mesh position={[18, 30, -70]}>
+      <boxGeometry args={[6, 6, 1]} />
+      <meshBasicMaterial color="#fff6d8" />
+    </mesh>
+  </group>
+);

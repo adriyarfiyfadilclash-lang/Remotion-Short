@@ -16,7 +16,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/LilitaOne";
 import { Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
-import { Jalan, Kamar, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
+import { Atap, Jalan, Kamar, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
 
 const { fontFamily: FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -35,7 +35,9 @@ export type Aktor = {
 export type Adegan = {
   id: string;
   detik: number;
-  latar: "kamar" | "jalan" | "toko";
+  latar: "kamar" | "jalan" | "toko" | "atap";
+  gelap?: boolean; // lampu toko mati
+  musik?: "santai" | "misteri" | "tegang" | "kejar" | "diam";
   waktu: Waktu;
   kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number };
   aktor: Aktor[];
@@ -43,6 +45,7 @@ export type Adegan = {
   pembicara?: string;
   teks?: string;
   akhir?: boolean;
+  tanya?: string; // pertanyaan di layar "Bersambung" untuk memancing komentar
   sfx: { detik: number; jenis: string }[];
 };
 export type Episode = {
@@ -107,6 +110,12 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number }> = ({ a, dur
   } else if (a.aksi === "colek") {
     pose.kepalaAngguk = Math.sin(f * 0.5) * 0.25;
     pose.lompat = Math.max(0, Math.sin(f * 0.25)) * 0.15;
+  } else if (a.aksi === "lambai") {
+    pose.lambai = f * 0.35;
+    pose.lompat = Math.max(0, Math.sin(f * 0.35)) * 0.1;
+  } else if (a.aksi === "lihatTangan") {
+    pose.lenganDepan = 0.75;
+    pose.kepalaAngguk = 0.45;
   } else if (a.aksi === "diam") {
     pose.lompat = Math.sin(f * 0.1) * 0.015;
   }
@@ -137,7 +146,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
   fps,
 }) => {
   const s = SUASANA_WAKTU[a.waktu];
-  const dalam = a.latar !== "jalan";
+  const dalam = a.latar === "kamar" || a.latar === "toko";
   return (
     <ThreeCanvas
       width={lebar}
@@ -148,14 +157,17 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
     >
       <color attach="background" args={[dalam ? (a.latar === "toko" ? "#1b2030" : "#cfe3f0") : s.langit]} />
       {!dalam && <fog attach="fog" args={[s.kabut, 22, 75]} />}
-      <ambientLight intensity={a.latar === "toko" ? 0.35 : dalam ? 0.85 : s.ambient} />
+      <ambientLight intensity={a.latar === "toko" ? (a.gelap ? 0.1 : 0.35) : dalam ? 0.85 : s.ambient} />
       <hemisphereLight args={[s.langit, "#556b2f", a.latar === "toko" ? 0.25 : 0.45]} />
-      <directionalLight position={[6, 12, 8]} intensity={a.latar === "toko" ? 0.5 : s.matahari} color={s.warnaMatahari} />
+      <directionalLight position={[6, 12, 8]} intensity={a.latar === "toko" ? (a.gelap ? 0.12 : 0.5) : s.matahari} color={s.warnaMatahari} />
       <directionalLight position={[-6, 4, -4]} intensity={0.35} color="#bcd4ff" />
       <Kamera k={a.kamera} durasi={durasi} />
       {a.latar === "kamar" && <Kamar />}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
-      {a.latar === "toko" && <Toko />}
+      {a.latar === "toko" && <Toko gelap={a.gelap} />}
+      {a.latar === "atap" && <Atap />}
+      {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
+      {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
       {a.aktor.map((ak, i) => (
         <TokohAnim key={i} a={ak} durasi={durasi} fps={fps} />
       ))}
@@ -186,7 +198,7 @@ const Sorot: React.FC<{ teks: string; warna?: string }> = ({ teks, warna = "#ffd
   </>
 );
 
-const WARNA_PEMBICARA: Record<string, string> = { RAKA: "#ff7a1a", MOCHI: "#3fd9ff", "PAK RT": "#7fd36b" };
+const WARNA_PEMBICARA: Record<string, string> = { RAKA: "#ff7a1a", MOCHI: "#3fd9ff", "PAK RT": "#7fd36b", NARA: "#c9a2ff" };
 
 const Subjudul: React.FC<{ pembicara?: string; teks: string; durasi: number }> = ({ pembicara, teks, durasi }) => {
   const f = useCurrentFrame();
@@ -262,7 +274,7 @@ const Lencana: React.FC<{ judul: string; part: number }> = ({ judul, part }) => 
   </div>
 );
 
-const Bersambung: React.FC<{ part: number }> = ({ part }) => {
+const Bersambung: React.FC<{ part: number; tanya?: string }> = ({ part, tanya }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p1 = spring({ frame: f, fps, config: { damping: 10 } });
@@ -276,7 +288,7 @@ const Bersambung: React.FC<{ part: number }> = ({ part }) => {
         <Sorot teks={`*PART ${part + 1}* BESOK!`} warna="#7fff5b" />
       </div>
       <div style={{ ...GARIS, fontSize: 54, marginTop: 60, maxWidth: 900, transform: `scale(${p3})`, WebkitTextStroke: "10px #111" }}>
-        <Sorot teks={"Mochi itu sebenarnya *siapa?*\nTulis tebakanmu di komentar!"} />
+        <Sorot teks={tanya ?? "Apa yang terjadi selanjutnya?\nTulis tebakanmu di *komentar!*"} />
       </div>
       <div
         style={{
@@ -298,25 +310,48 @@ const Bersambung: React.FC<{ part: number }> = ({ part }) => {
 };
 
 // ---------- Suara ----------
-const VOLUME: Record<string, number> = { hit: 0.55, whoosh: 0.35, pop: 0.4, ding: 0.4, tick: 0.3, riser: 0.4, zap: 0.4, gelembung: 0.35 };
+const VOLUME: Record<string, number> = {
+  hit: 0.55, whoosh: 0.35, pop: 0.4, ding: 0.4, tick: 0.3, riser: 0.4, zap: 0.4, gelembung: 0.35,
+  erang: 0.5, meong: 0.45, pecah: 0.6, gedor: 0.6,
+};
+const VOLUME_MUSIK: Record<string, number> = { santai: 0.16, misteri: 0.2, tegang: 0.18, kejar: 0.17 };
+
+// Gabungkan adegan berurutan yang suasana musiknya sama menjadi satu potongan lagu
+const potonganMusik = (ep: Episode, awal: number[], panjang: number[]) => {
+  const hasil: { jenis: string; dari: number; durasi: number }[] = [];
+  ep.adegan.forEach((a, i) => {
+    const jenis = a.musik ?? "tegang";
+    const akhir = hasil[hasil.length - 1];
+    if (akhir && akhir.jenis === jenis) akhir.durasi += panjang[i];
+    else hasil.push({ jenis, dari: awal[i], durasi: panjang[i] });
+  });
+  return hasil.filter((p) => p.jenis !== "diam");
+};
 
 // ---------- Episode lengkap ----------
-export const SerialEpisode: React.FC<{ ep: Episode }> = ({ ep }) => {
+export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, musik = true }) => {
   const panjang = ep.adegan.map((a) => Math.round(a.detik * ep.fps));
   const awal = panjang.map((_, i) => panjang.slice(0, i).reduce((x, y) => x + y, 0));
-  const total = panjang.reduce((x, y) => x + y, 0);
-  return (
+    return (
     <AbsoluteFill style={{ background: "#000" }}>
       {ep.adegan.map((a, i) => (
         <Sequence key={a.id} from={awal[i]} durationInFrames={panjang[i]}>
           <AdeganLengkap a={a} durasi={panjang[i]} ep={ep} />
         </Sequence>
       ))}
-      <Audio
-        src={staticFile("musik/latar.wav")}
-        loop
-        volume={(f) => 0.12 * interpolate(f, [0, 20, total - 45, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-      />
+      {musik &&
+        potonganMusik(ep, awal, panjang).map((p, i) => (
+          <Sequence key={`m${i}`} from={p.dari} durationInFrames={p.durasi} layout="none">
+            <Audio
+              src={staticFile(`musik/serial-${p.jenis}.wav`)}
+              loop
+              volume={(f) =>
+                (VOLUME_MUSIK[p.jenis] ?? 0.15) *
+                interpolate(f, [0, 12, p.durasi - 12, p.durasi], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+              }
+            />
+          </Sequence>
+        ))}
       {ep.adegan.map((a, i) =>
         a.sfx.map((s, j) => (
           <Sequence key={`${a.id}-${j}`} from={awal[i] + Math.round(s.detik * ep.fps)} durationInFrames={Math.round(2.5 * ep.fps)} layout="none">
@@ -340,7 +375,7 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode }> = ({ a
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
       {a.judul && <JudulHook teks={a.judul} />}
       {a.teks && <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={durasi} />}
-      {a.akhir && <Bersambung part={ep.part} />}
+      {a.akhir && <Bersambung part={ep.part} tanya={a.tanya} />}
       <AbsoluteFill style={{ background: "#ffffff", opacity: kilat }} />
     </AbsoluteFill>
   );
