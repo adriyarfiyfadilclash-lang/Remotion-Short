@@ -7,7 +7,7 @@
     "start": "remotion studio",
     "cek": "node scripts/cek-durasi.mjs",
     "render": "remotion render Video1 out/video.mp4",
-    "render:serial": "remotion render Serial-Part1 out/kota-zombie-part1.mp4 --gl=swangle",
+    "render:serial": "remotion render Serial-Part1 out/kota-zombie-part1.mp4 --gl=swangle --concurrency=1",
     "poster": "remotion still Poster-Part1 out/poster.png --gl=swangle",
     "typecheck": "tsc --noEmit"
   },

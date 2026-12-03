@@ -23,7 +23,7 @@ jobs:
         if: inputs.komposisi == 'Video1'
         run: npm run cek
       - name: Render video (3D memakai renderer perangkat lunak)
-        run: npx remotion render ${{ inputs.komposisi }} out/video.mp4 --gl=swangle --timeout=120000
+        run: npx remotion render ${{ inputs.komposisi }} out/video.mp4 --gl=swangle --concurrency=1 --timeout=120000
       - name: Render poster/thumbnail serial
         if: startsWith(inputs.komposisi, 'Serial-')
         run: npx remotion still Poster-Part1 out/poster.png --gl=swangle
