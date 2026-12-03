@@ -507,7 +507,7 @@
           "jenis": "erang2"
         }
       ],
-      "suara": "suara/episode1/pak-rt-dekat.wav"
+      "suara": "suara/episode1-elevenlabs/pak-rt-dekat.wav"
     },
     {
       "id": "gerombolan",
@@ -920,7 +920,7 @@
           "jenis": "meong2"
         }
       ],
-      "suara": "suara/episode1/mochi-tunjuk.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-tunjuk.wav"
     },
     {
       "id": "masuk-toko",
@@ -1248,7 +1248,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1/mochi-bicara.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-bicara.wav"
     },
     {
       "id": "reaksi",
@@ -1296,7 +1296,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1/reaksi.wav"
+      "suara": "suara/episode1-elevenlabs/reaksi.wav"
     },
     {
       "id": "mochi-jelaskan",
@@ -1353,7 +1353,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1/mochi-jelaskan.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-jelaskan.wav"
     },
     {
       "id": "raka-jari",
@@ -1395,7 +1395,7 @@
       "teks": "Jadi... luka kecil ini...?",
       "sfx": [],
       "gelap": true,
-      "suara": "suara/episode1/raka-jari.wav"
+      "suara": "suara/episode1-elevenlabs/raka-jari.wav"
     },
     {
       "id": "pintu-pecah",
@@ -1494,7 +1494,8 @@
           "jenis": "gerombolan"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1-elevenlabs/pintu-pecah.wav"
     },
     {
       "id": "kabur",
@@ -1587,7 +1588,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1/kabur.wav"
+      "suara": "suara/episode1-elevenlabs/kabur.wav"
     },
     {
       "id": "atap",
@@ -1886,7 +1887,7 @@
           "jenis": "ding"
         }
       ],
-      "suara": "suara/episode1/nara.wav"
+      "suara": "suara/episode1-elevenlabs/nara.wav"
     },
     {
       "id": "raka-senang",
@@ -1933,7 +1934,7 @@
           "jenis": "pop"
         }
       ],
-      "suara": "suara/episode1/raka-senang.wav"
+      "suara": "suara/episode1-elevenlabs/raka-senang.wav"
     },
     {
       "id": "mochi-curiga",
@@ -1985,7 +1986,7 @@
           "jenis": "zap"
         }
       ],
-      "suara": "suara/episode1/mochi-curiga.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-curiga.wav"
     },
     {
       "id": "bersambung",
