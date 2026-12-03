@@ -151,6 +151,49 @@ Bagian ini memudahkan kalau mau membuat semua baris satu tokoh sekaligus, lalu m
 
 ---
 
+## Narasi tambahan (pembawa cerita di sela dialog)
+
+Supaya video tidak sunyi, **Janu** (narator, sudut pandang Raka yang sedang bercerita) bicara lagi **setelah** dialog karakter di 14 adegan. Suara karakter tetap ada; narasi masuk sesudahnya dan teks di layar ikut berganti.
+
+Tips: jangan pakai tag `[pause]` di sini dan jangan terlalu lambat. Waktunya pendek, jadi patuhi kolom **Maks**. Generate dengan urutan seperti tabel ini (nomor 1–14) supaya tidak tertukar.
+
+| No | Adegan | Waktu | Teks untuk ElevenLabs (Janu) | Maks |
+|---|---|---|---|---|
+| 1 | bangun | 0:12 | `[worried, softly] Biasanya jam segini, Ibu sudah masak.` | 2,6 dtk |
+| 2 | jalan-kosong | 0:22 | `[uneasy] Jalanan sepi. Nggak ada motor... nggak ada siapa-siapa.` | 3,9 dtk |
+| 3 | mobil | 0:29 | `[suspicious] Kuncinya masih nyantol... seperti ditinggal buru-buru.` | 3,2 dtk |
+| 4 | pak-rt | 0:36 | `[ominous, low] Itu bukan Pak RT yang kukenal.` | 3,1 dtk |
+| 5 | lari | 0:53 | `[out of breath] Kami lari... tanpa tahu mau ke mana.` | 3,0 dtk |
+| 6 | buntu | 0:58 | `[desperate] Jalan keluar... tertutup semua.` | 2,9 dtk |
+| 7 | mochi-tunjuk | 1:02 | `[hopeful] Tapi Mochi seperti tahu jalannya.` | 2,9 dtk |
+| 8 | sembunyi | 1:13 | `[whispers] Pertanyaan itu bikin aku merinding.` | 2,7 dtk |
+| 9 | mochi-bicara | 1:29 | `[amazed, whispering] Suara itu... datang dari kucingku sendiri.` | 3,1 dtk |
+| 10 | raka-jari | 1:44 | `[realizing, softly] Gigitan itu... ternyata yang menyelamatkanku.` | 3,4 dtk |
+| 11 | pintu-pecah | 1:49 | `[panicked] Mereka berhasil masuk!` | 2,6 dtk |
+| 12 | kabur | 1:54 | `[urgent] Kami naik ke atap secepat mungkin.` | 2,9 dtk |
+| 13 | seluruh-kota | 2:07 | `[sad, quietly] Dan kami... mungkin yang terakhir.` | 3,1 dtk |
+| 14 | nara | 2:13 | `[surprised] Suara anak perempuan... dari atap sebelah!` | 3,0 dtk |
+
+**Siap salin (Janu, urut 1–14):**
+```
+[worried, softly] Biasanya jam segini, Ibu sudah masak.
+[uneasy] Jalanan sepi. Nggak ada motor... nggak ada siapa-siapa.
+[suspicious] Kuncinya masih nyantol... seperti ditinggal buru-buru.
+[ominous, low] Itu bukan Pak RT yang kukenal.
+[out of breath] Kami lari... tanpa tahu mau ke mana.
+[desperate] Jalan keluar... tertutup semua.
+[hopeful] Tapi Mochi seperti tahu jalannya.
+[whispers] Pertanyaan itu bikin aku merinding.
+[amazed, whispering] Suara itu... datang dari kucingku sendiri.
+[realizing, softly] Gigitan itu... ternyata yang menyelamatkanku.
+[panicked] Mereka berhasil masuk!
+[urgent] Kami naik ke atap secepat mungkin.
+[sad, quietly] Dan kami... mungkin yang terakhir.
+[surprised] Suara anak perempuan... dari atap sebelah!
+```
+
+Di JSON, tiap baris ini ada di field `narasi` adegannya: `{"teks": ..., "detik": <mulai>, "suara": "suara/episode1-elevenlabs/narasi-<adegan>.wav"}`.
+
 ## Memasang hasil ElevenLabs ke video
 
 1. Simpan setiap baris dengan nama adegannya, misalnya `bangun.wav` atau `lari.wav`. Format MP3 juga bisa, tapi ubah dulu ke WAV 44,1 kHz mono.

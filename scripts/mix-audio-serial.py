@@ -41,6 +41,11 @@ def main():
             x = baca(f"public/{a['suara']}")
             s = int((awal[i] / fps + a.get("suaraDetik", 0.1)) * SR)
             suara[s:s + len(x)] += x[: len(suara) - s]
+        n = a.get("narasi") or {}
+        if n.get("suara") and "--tanpa-suara" not in sys.argv:
+            x = baca(f"public/{n['suara']}")
+            s = int((awal[i] / fps + n["detik"]) * SR)
+            suara[s:s + len(x)] += x[: len(suara) - s]
     # Ducking: musik diturunkan saat ada dialog
     k = SR // 4  # rata-rata bergerak 0,25 detik (pakai cumsum supaya cepat)
     c = np.cumsum(np.concatenate([np.zeros(k), (np.abs(suara) > 0.01).astype(float), np.zeros(k)]))

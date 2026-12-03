@@ -159,7 +159,7 @@
     },
     {
       "id": "bangun",
-      "detik": 5,
+      "detik": 7,
       "latar": "kamar",
       "waktu": "pagi",
       "musik": "santai",
@@ -211,7 +211,11 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/bangun.wav"
+      "suara": "suara/episode1-elevenlabs/bangun.wav",
+      "narasi": {
+        "teks": "Biasanya jam segini, Ibu sudah *masak.*",
+        "detik": 4.3
+      }
     },
     {
       "id": "jendela",
@@ -334,11 +338,15 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/jalan-kosong.wav"
+      "suara": "suara/episode1-elevenlabs/jalan-kosong.wav",
+      "narasi": {
+        "teks": "Jalanan sepi. Nggak ada motor... nggak ada *siapa-siapa.*",
+        "detik": 2.0
+      }
     },
     {
       "id": "mobil",
-      "detik": 5,
+      "detik": 6.5,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "misteri",
@@ -390,11 +398,15 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/mobil.wav"
+      "suara": "suara/episode1-elevenlabs/mobil.wav",
+      "narasi": {
+        "teks": "Kuncinya masih nyantol... seperti ditinggal *buru-buru.*",
+        "detik": 3.2
+      }
     },
     {
       "id": "pak-rt",
-      "detik": 5,
+      "detik": 7,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "tegang",
@@ -463,7 +475,11 @@
           "jenis": "hit"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/pak-rt.wav"
+      "suara": "suara/episode1-elevenlabs/pak-rt.wav",
+      "narasi": {
+        "teks": "Itu bukan Pak RT yang *kukenal.*",
+        "detik": 3.8
+      }
     },
     {
       "id": "pak-rt-dekat",
@@ -650,7 +666,7 @@
     },
     {
       "id": "lari",
-      "detik": 6,
+      "detik": 7.5,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "kejar",
@@ -761,7 +777,11 @@
           "jenis": "erang2"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/lari.wav"
+      "suara": "suara/episode1-elevenlabs/lari.wav",
+      "narasi": {
+        "teks": "Kami lari... tanpa tahu *mau ke mana.*",
+        "detik": 4.4
+      }
     },
     {
       "id": "buntu",
@@ -865,7 +885,11 @@
           "jenis": "erang3"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/buntu.wav"
+      "suara": "suara/episode1-elevenlabs/buntu.wav",
+      "narasi": {
+        "teks": "Jalan keluar... *tertutup semua.*",
+        "detik": 2.0
+      }
     },
     {
       "id": "mochi-tunjuk",
@@ -923,7 +947,11 @@
           "jenis": "meong2"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/mochi-tunjuk.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-tunjuk.wav",
+      "narasi": {
+        "teks": "Tapi Mochi seperti *tahu jalannya.*",
+        "detik": 1.0
+      }
     },
     {
       "id": "masuk-toko",
@@ -1040,7 +1068,11 @@
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/sembunyi.wav"
+      "suara": "suara/episode1-elevenlabs/sembunyi.wav",
+      "narasi": {
+        "teks": "Pertanyaan itu bikin aku *merinding.*",
+        "detik": 3.2
+      }
     },
     {
       "id": "gedor",
@@ -1196,7 +1228,7 @@
     },
     {
       "id": "mochi-bicara",
-      "detik": 6,
+      "detik": 7.5,
       "latar": "toko",
       "waktu": "malam",
       "musik": "misteri",
@@ -1253,7 +1285,11 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1-elevenlabs/mochi-bicara.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-bicara.wav",
+      "narasi": {
+        "teks": "Suara itu... datang dari *kucingku sendiri.*",
+        "detik": 4.3
+      }
     },
     {
       "id": "reaksi",
@@ -1362,7 +1398,7 @@
     },
     {
       "id": "raka-jari",
-      "detik": 4,
+      "detik": 6,
       "latar": "toko",
       "waktu": "malam",
       "musik": "misteri",
@@ -1400,7 +1436,11 @@
       "teks": "Jadi... luka kecil ini...?",
       "sfx": [],
       "gelap": true,
-      "suara": "suara/episode1-elevenlabs/raka-jari.wav"
+      "suara": "suara/episode1-elevenlabs/raka-jari.wav",
+      "narasi": {
+        "teks": "Gigitan itu... ternyata yang *menyelamatkanku.*",
+        "detik": 2.5
+      }
     },
     {
       "id": "pintu-pecah",
@@ -1500,11 +1540,15 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1-elevenlabs/pintu-pecah.wav"
+      "suara": "suara/episode1-elevenlabs/pintu-pecah.wav",
+      "narasi": {
+        "teks": "Mereka *berhasil masuk!*",
+        "detik": 1.3
+      }
     },
     {
       "id": "kabur",
-      "detik": 5,
+      "detik": 5.5,
       "latar": "toko",
       "waktu": "malam",
       "musik": "kejar",
@@ -1593,7 +1637,11 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1-elevenlabs/kabur.wav"
+      "suara": "suara/episode1-elevenlabs/kabur.wav",
+      "narasi": {
+        "teks": "Kami naik ke atap *secepat mungkin.*",
+        "detik": 2.5
+      }
     },
     {
       "id": "atap",
@@ -1845,11 +1893,15 @@
           "jenis": "gerombolan"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/seluruh-kota.wav"
+      "suara": "suara/episode1-elevenlabs/seluruh-kota.wav",
+      "narasi": {
+        "teks": "Dan kami... mungkin yang *terakhir.*",
+        "detik": 2.8
+      }
     },
     {
       "id": "nara",
-      "detik": 5,
+      "detik": 6.5,
       "latar": "atap",
       "waktu": "malam",
       "musik": "misteri",
@@ -1892,7 +1944,11 @@
           "jenis": "ding"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/nara.wav"
+      "suara": "suara/episode1-elevenlabs/nara.wav",
+      "narasi": {
+        "teks": "Suara anak perempuan... dari atap *sebelah!*",
+        "detik": 3.4
+      }
     },
     {
       "id": "raka-senang",

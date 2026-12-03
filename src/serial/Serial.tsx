@@ -47,6 +47,8 @@ export type Adegan = {
   akhir?: boolean;
   suara?: string; // file dialog (VoxCPM2/ElevenLabs) di folder public/
   suaraDetik?: number; // detik mulai suara dalam adegan (bawaan 0,1)
+  // Narasi pembawa cerita setelah dialog karakter: teks & suaranya muncul mulai detik ke-`detik`
+  narasi?: { teks: string; detik: number; suara?: string };
   tanya?: string; // pertanyaan di layar "Bersambung" untuk memancing komentar
   sfx: { detik: number; jenis: string }[];
 };
@@ -81,7 +83,7 @@ const Kamera: React.FC<{ k: Adegan["kamera"]; durasi: number }> = ({ k, durasi }
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
 
-const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number }> = ({ a, durasi, fps }) => {
+const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; batasBicara?: number }> = ({ a, durasi, fps, batasBicara }) => {
   const f = useCurrentFrame();
   const mulai = (a.tunda ?? 0) * fps;
   const t = interpolate(f, [mulai, durasi], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -123,7 +125,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number }> = ({ a, dur
   }
 
   // Mulut membuka-menutup saat bicara (berhenti 12 frame sebelum adegan habis)
-  const mulutBuka = !!a.bicara && f < durasi - 12 && Math.floor(f / 4) % 2 === 0;
+  const mulutBuka = !!a.bicara && f < (batasBicara ?? durasi) - 12 && Math.floor(f / 4) % 2 === 0;
   const rebah = a.aksi === "tidur";
 
   return (
@@ -171,7 +173,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
       {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
       {a.aktor.map((ak, i) => (
-        <TokohAnim key={i} a={ak} durasi={durasi} fps={fps} />
+        <TokohAnim key={i} a={ak} durasi={durasi} fps={fps} batasBicara={a.narasi ? Math.round(a.narasi.detik * fps) + 6 : undefined} />
       ))}
     </ThreeCanvas>
   );
@@ -362,6 +364,13 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
         ) : null,
       )}
       {ep.adegan.map((a, i) =>
+        a.narasi?.suara ? (
+          <Sequence key={`n${a.id}`} from={awal[i] + Math.round(a.narasi.detik * ep.fps)} durationInFrames={panjang[i] - Math.round(a.narasi.detik * ep.fps)} layout="none">
+            <Audio src={staticFile(a.narasi.suara)} volume={0.9} />
+          </Sequence>
+        ) : null,
+      )}
+      {ep.adegan.map((a, i) =>
         a.sfx.map((s, j) => (
           <Sequence key={`${a.id}-${j}`} from={awal[i] + Math.round(s.detik * ep.fps)} durationInFrames={Math.round(3.5 * ep.fps)} layout="none">
             <Audio src={staticFile(`sfx/${s.jenis}.wav`)} volume={VOLUME[s.jenis] ?? 0.4} />
@@ -383,7 +392,19 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode }> = ({ a
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
       {a.judul && <JudulHook teks={a.judul} />}
-      {a.teks && <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={durasi} />}
+      {a.teks && !a.narasi && <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={durasi} />}
+      {a.narasi && (
+        <>
+          {a.teks && (
+            <Sequence durationInFrames={Math.round(a.narasi.detik * ep.fps)} layout="none">
+              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(a.narasi.detik * ep.fps)} />
+            </Sequence>
+          )}
+          <Sequence from={Math.round(a.narasi.detik * ep.fps)} layout="none">
+            <Subjudul teks={a.narasi.teks} durasi={durasi - Math.round(a.narasi.detik * ep.fps)} />
+          </Sequence>
+        </>
+      )}
       {a.akhir && <Bersambung part={ep.part} tanya={a.tanya} />}
       <AbsoluteFill style={{ background: "#ffffff", opacity: kilat }} />
     </AbsoluteFill>
