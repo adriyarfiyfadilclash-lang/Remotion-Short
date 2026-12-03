@@ -498,7 +498,7 @@
       "sfx": [
         {
           "detik": 0,
-          "jenis": "erang"
+          "jenis": "erang2"
         }
       ]
     },
@@ -630,7 +630,7 @@
         },
         {
           "detik": 0.8,
-          "jenis": "erang"
+          "jenis": "gerombolan"
         },
         {
           "detik": 2.5,
@@ -745,6 +745,10 @@
         {
           "detik": 3,
           "jenis": "whoosh"
+        },
+        {
+          "detik": 1.5,
+          "jenis": "erang2"
         }
       ]
     },
@@ -847,7 +851,7 @@
         },
         {
           "detik": 1,
-          "jenis": "erang"
+          "jenis": "erang3"
         }
       ]
     },
@@ -904,7 +908,7 @@
       "sfx": [
         {
           "detik": 0.2,
-          "jenis": "meong"
+          "jenis": "meong2"
         }
       ]
     },
@@ -1113,7 +1117,7 @@
         },
         {
           "detik": 1,
-          "jenis": "erang"
+          "jenis": "erang3"
         }
       ]
     },
@@ -1470,7 +1474,7 @@
         },
         {
           "detik": 0.5,
-          "jenis": "erang"
+          "jenis": "gerombolan"
         }
       ],
       "gelap": true
@@ -1559,6 +1563,10 @@
         {
           "detik": 0,
           "jenis": "whoosh"
+        },
+        {
+          "detik": 1.0,
+          "jenis": "erang"
         }
       ],
       "gelap": true
@@ -1809,7 +1817,7 @@
         },
         {
           "detik": 2,
-          "jenis": "erang"
+          "jenis": "gerombolan"
         }
       ]
     },

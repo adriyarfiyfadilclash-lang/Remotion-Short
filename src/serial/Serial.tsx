@@ -312,7 +312,7 @@ const Bersambung: React.FC<{ part: number; tanya?: string }> = ({ part, tanya })
 // ---------- Suara ----------
 const VOLUME: Record<string, number> = {
   hit: 0.55, whoosh: 0.35, pop: 0.4, ding: 0.4, tick: 0.3, riser: 0.4, zap: 0.4, gelembung: 0.35,
-  erang: 0.5, meong: 0.45, pecah: 0.6, gedor: 0.6,
+  erang: 0.4, erang2: 0.4, erang3: 0.4, gerombolan: 0.45, meong: 0.45, meong2: 0.45, pecah: 0.6, gedor: 0.6,
 };
 const VOLUME_MUSIK: Record<string, number> = { santai: 0.16, misteri: 0.2, tegang: 0.18, kejar: 0.17 };
 
@@ -354,7 +354,7 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
         ))}
       {ep.adegan.map((a, i) =>
         a.sfx.map((s, j) => (
-          <Sequence key={`${a.id}-${j}`} from={awal[i] + Math.round(s.detik * ep.fps)} durationInFrames={Math.round(2.5 * ep.fps)} layout="none">
+          <Sequence key={`${a.id}-${j}`} from={awal[i] + Math.round(s.detik * ep.fps)} durationInFrames={Math.round(3.5 * ep.fps)} layout="none">
             <Audio src={staticFile(`sfx/${s.jenis}.wav`)} volume={VOLUME[s.jenis] ?? 0.4} />
           </Sequence>
         )),

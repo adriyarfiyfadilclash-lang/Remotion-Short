@@ -205,8 +205,9 @@ def gedor():
 if __name__ == "__main__":
     for nama, f in [("santai", santai), ("misteri", misteri), ("tegang", tegang), ("kejar", kejar)]:
         simpan(f"musik/serial-{nama}.wav", f(), 0.8)
-    simpan("sfx/erang.wav", erang())
-    simpan("sfx/meong.wav", meong())
-    simpan("sfx/pecah.wav", pecah())
-    simpan("sfx/gedor.wav", gedor())
+    # Versi sintetis (cadangan). SFX utama erang/meong/pecah/gedor memakai rekaman CC0, lihat public/sfx/SUMBER-CC0.md
+    simpan("sfx/sintetis/erang.wav", erang())
+    simpan("sfx/sintetis/meong.wav", meong())
+    simpan("sfx/sintetis/pecah.wav", pecah())
+    simpan("sfx/sintetis/gedor.wav", gedor())
     print("Selesai: musik & SFX serial dibuat di public/")
