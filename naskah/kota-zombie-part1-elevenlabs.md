@@ -15,10 +15,26 @@ Tips supaya lebih hidup:
 - Buat 2–3 versi tiap baris (*generations*), lalu pilih yang emosinya paling pas.
 - Stability rendah (**Creative**) membuat suara lebih ekspresif, sedangkan **Natural** membuatnya lebih stabil.
 
-## Casting voice
+## Casting voice (nama voice ElevenLabs, Voice Library bahasa Indonesia)
 
-| Tokoh | Karakter suara | Stability | Catatan |
-|---|---|---|---|
+Nama dan label voice diambil dari daftar pihak ketiga ([json2video](https://json2video.com/ai-voices/elevenlabs/languages/indonesian/)), jadi dengarkan dulu preview-nya di Voice Library ElevenLabs.
+
+| Tokoh | Voice utama | Cadangan | Label di Voice Library | Stability |
+|---|---|---|---|---|
+| **RAKA** | **Dakocan** | Senandika, Rafiq | Male, Young: "Expressive, Cheerful and Clear" | Creative |
+| **NARATOR** | **Janu** | Fikri, Bagas | Male, Young: "Calm Narrator" | Natural |
+| **MOCHI** | **Eyang** | Cageur, Mizan | Male, Old: "Deep, Calm and Mysterious" | Natural |
+| **PAK RT** | **Bowo** | Abi, Bambang | Male, Old: "Intimidating and Hoarse" | Creative |
+| **NARA** | **Cahaya** | Zulfa, Kira | Female, Young: "Youthful, Clear and Engaging" | Creative |
+
+Kalau voice di atas tidak ketemu, buat lewat **Voice Design** dengan deskripsi ini:
+- Raka: "Indonesian teenage boy, 14 years old, energetic and expressive, slightly high-pitched, natural Indonesian accent"
+- Narator: "Indonesian young man in his twenties, calm, low and mysterious storytelling voice, natural Indonesian accent"
+- Mochi: "Mysterious ancient magical creature, deep calm voice, slow and wise, slightly whispery, natural Indonesian accent"
+- Pak RT: "Old Indonesian man turned into a zombie, very hoarse, raspy and croaking, slow and creepy"
+- Nara: "Indonesian teenage girl, 14 years old, bright, loud and cheerful voice, natural Indonesian accent"
+
+---|---|---|---|
 | **RAKA** | Anak laki-laki 13–14 tahun, enerjik, gampang panik | Creative | Pilih voice remaja dari Voice Library, atau buat lewat *Voice Design*: "Indonesian teenage boy, 14 years old, energetic, expressive" |
 | **NARATOR** | Raka dewasa yang mengenang kejadian ini, tenang dan misterius | Natural | Bisa memakai voice Raka dengan stability lebih tinggi, atau voice lain yang sedikit lebih berat |
 | **MOCHI** | Kucing ajaib, suaranya dalam, pelan, bijak, agak berbisik | Natural | *Voice Design*: "mysterious ancient creature, deep calm voice, slow, slightly whispery" |
