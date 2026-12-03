@@ -63,8 +63,8 @@ def main():
 
     buf = buf[: int(total / fps * SR)]
     puncak = np.max(np.abs(buf))
-    if puncak > 0.98:
-        buf *= 0.98 / puncak
+    if puncak > 0:  # samakan puncak ke 0.95 supaya cukup keras di HP
+        buf *= 0.95 / puncak
     with wave.open(keluar, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
