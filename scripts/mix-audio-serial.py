@@ -45,7 +45,7 @@ def main():
     k = SR // 4  # rata-rata bergerak 0,25 detik (pakai cumsum supaya cepat)
     c = np.cumsum(np.concatenate([np.zeros(k), (np.abs(suara) > 0.01).astype(float), np.zeros(k)]))
     aktif = (c[2 * k:] - c[:-2 * k])[: len(suara)] / (2 * k)
-    redam = 1 - 0.55 * np.clip(aktif * 4, 0, 1)
+    redam = 1 - 0.75 * np.clip(aktif * 4, 0, 1)
     musik = np.zeros_like(buf)
 
     if pakai_musik:
@@ -75,11 +75,13 @@ def main():
             s = int((awal[i] + round(e["detik"] * fps)) / fps * SR)
             buf[s:s + len(x)] += x[: len(buf) - s] * VOLUME.get(e["jenis"], 0.4)
 
-    buf += musik * redam + suara * 0.9
+    buf = buf * (1 - 0.4 * np.clip(aktif * 4, 0, 1))  # SFX juga sedikit diturunkan saat ada dialog
+    buf += musik * redam + suara * 1.8
     buf = buf[: int(total / fps * SR)]
     puncak = np.max(np.abs(buf))
-    if puncak > 0:  # samakan puncak ke 0.95 supaya cukup keras di HP
-        buf *= 0.95 / puncak
+    if puncak > 0:  # samakan puncak ke 0.95, lalu limiter lembut supaya tetap keras tanpa pecah
+        buf *= 1.3 / puncak
+        buf = np.tanh(buf) * 0.95 / np.tanh(1.3)
     with wave.open(keluar, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
