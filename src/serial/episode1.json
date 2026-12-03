@@ -214,7 +214,8 @@
       "suara": "suara/episode1-elevenlabs/bangun.wav",
       "narasi": {
         "teks": "Biasanya jam segini, Ibu sudah *masak.*",
-        "detik": 4.3
+        "detik": 4.15,
+        "suara": "suara/episode1-elevenlabs/narasi-bangun.wav"
       }
     },
     {
@@ -341,7 +342,8 @@
       "suara": "suara/episode1-elevenlabs/jalan-kosong.wav",
       "narasi": {
         "teks": "Jalanan sepi. Nggak ada motor... nggak ada *siapa-siapa.*",
-        "detik": 2.0
+        "detik": 2.0,
+        "suara": "suara/episode1-elevenlabs/narasi-jalan-kosong.wav"
       }
     },
     {
