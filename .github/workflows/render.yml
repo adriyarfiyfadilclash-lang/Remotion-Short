@@ -1,6 +1,14 @@
 name: Render Video
 on:
   workflow_dispatch:
+    inputs:
+      komposisi:
+        description: "Video yang dirender"
+        type: choice
+        default: Serial-Part1
+        options:
+          - Serial-Part1
+          - Video1
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -11,11 +19,16 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run cek
+      - name: Cek durasi (khusus Video1)
+        if: inputs.komposisi == 'Video1'
+        run: npm run cek
       - name: Render video (3D memakai renderer perangkat lunak)
-        run: npx remotion render Video1 out/video.mp4 --gl=swangle --timeout=120000
+        run: npx remotion render ${{ inputs.komposisi }} out/video.mp4 --gl=swangle --timeout=120000
+      - name: Render poster/thumbnail serial
+        if: startsWith(inputs.komposisi, 'Serial-')
+        run: npx remotion still Poster-Part1 out/poster.png --gl=swangle
       - uses: actions/upload-artifact@v4
         with:
           name: video
-          path: out/video.mp4
+          path: out/
           compression-level: 0

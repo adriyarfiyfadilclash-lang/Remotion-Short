@@ -1,0 +1,168 @@
+// Set 3D blok untuk serial: kamar, jalan kota, toko gelap. Semua dibuat dari kotak sederhana.
+import React from "react";
+import { useCurrentFrame } from "remotion";
+
+export type Waktu = "pagi" | "mendung" | "malam";
+
+export const SUASANA_WAKTU: Record<Waktu, { langit: string; kabut: string; ambient: number; matahari: number; warnaMatahari: string }> = {
+  pagi: { langit: "#9fd6ff", kabut: "#cfe9ff", ambient: 0.75, matahari: 1.6, warnaMatahari: "#fff2d6" },
+  mendung: { langit: "#9aa7ad", kabut: "#a9b4b8", ambient: 0.6, matahari: 1.0, warnaMatahari: "#e6eef0" },
+  malam: { langit: "#121a33", kabut: "#141c36", ambient: 0.32, matahari: 0.45, warnaMatahari: "#9db4ff" },
+};
+
+const K: React.FC<{ u: [number, number, number]; p: [number, number, number]; w: string; r?: [number, number, number]; nyala?: string }> = ({
+  u,
+  p,
+  w,
+  r = [0, 0, 0],
+  nyala,
+}) => (
+  <mesh position={p} rotation={r}>
+    <boxGeometry args={u} />
+    {nyala ? <meshBasicMaterial color={nyala} /> : <meshLambertMaterial color={w} />}
+  </mesh>
+);
+
+const Lantai: React.FC<{ w: string; u?: number }> = ({ w, u = 200 }) => (
+  <mesh rotation={[-Math.PI / 2, 0, 0]}>
+    <planeGeometry args={[u, u]} />
+    <meshLambertMaterial color={w} />
+  </mesh>
+);
+
+// ---------- Kamar Raka ----------
+export const Kamar: React.FC = () => (
+  <group>
+    <Lantai w="#b9875a" u={30} />
+    {/* Papan lantai */}
+    {Array.from({ length: 8 }).map((_, i) => (
+      <K key={i} u={[30, 0.01, 0.05]} p={[0, 0.01, -4 + i * 1.6]} w="#9c6f47" />
+    ))}
+    <K u={[30, 12, 0.3]} p={[0, 6, -4.2]} w="#bfe0d0" />
+    <K u={[0.3, 12, 30]} p={[-7, 6, 0]} w="#a9d1c0" />
+    {/* Jendela */}
+    <K u={[3.4, 2.6, 0.1]} p={[2.6, 4.4, -4.0]} w="#ffffff" />
+    <K u={[3.0, 2.2, 0.12]} p={[2.6, 4.4, -3.98]} w="#ffffff" nyala="#ffe9b0" />
+    <K u={[0.12, 2.2, 0.16]} p={[2.6, 4.4, -3.95]} w="#ffffff" />
+    {/* Poster */}
+    <K u={[1.4, 1.9, 0.08]} p={[-3.4, 4.6, -4.0]} w="#ff5d8f" />
+    <K u={[0.9, 0.9, 0.1]} p={[-3.4, 4.8, -3.98]} w="#ffd23f" />
+    {/* Kasur */}
+    <K u={[3.2, 0.7, 5]} p={[-4.2, 0.35, -1.2]} w="#6b4a2b" />
+    <K u={[3.0, 0.4, 4.8]} p={[-4.2, 0.9, -1.2]} w="#ffffff" />
+    <K u={[3.02, 0.45, 3.2]} p={[-4.2, 1.0, -0.4]} w="#3d7bff" />
+    <K u={[1.6, 0.4, 0.9]} p={[-4.2, 1.25, -3.0]} w="#f5f5f5" />
+    <K u={[3.2, 2.2, 0.3]} p={[-4.2, 1.1, -3.8]} w="#6b4a2b" />
+    {/* Meja & lampu */}
+    <K u={[2.2, 0.2, 1.2]} p={[4.6, 1.8, -3.2]} w="#8a5a33" />
+    <K u={[0.2, 1.8, 0.2]} p={[3.7, 0.9, -3.6]} w="#8a5a33" />
+    <K u={[0.2, 1.8, 0.2]} p={[5.5, 0.9, -3.6]} w="#8a5a33" />
+    <K u={[0.15, 0.9, 0.15]} p={[5.1, 2.35, -3.4]} w="#333333" />
+    <K u={[0.6, 0.4, 0.6]} p={[5.1, 2.9, -3.4]} w="#ffd23f" nyala="#ffe27a" />
+    {/* Karpet */}
+    <K u={[4, 0.03, 3]} p={[0.8, 0.02, 0.6]} w="#ff9f45" />
+  </group>
+);
+
+// ---------- Jalan kota ----------
+const WARNA_RUMAH = ["#f28b82", "#fbbc04", "#a7d08c", "#8ab4f8", "#d7aefb", "#fdcfe8", "#e6c9a8", "#9fe0d4"];
+const WARNA_ATAP = ["#8c2f39", "#3b5b92", "#4f6d3a", "#6b3e75", "#7a4b2a"];
+
+const Rumah: React.FC<{ x: number; z: number; i: number; malam: boolean }> = ({ x, z, i, malam }) => {
+  const tinggi = 4 + (i % 3) * 1.6;
+  const dinding = WARNA_RUMAH[i % WARNA_RUMAH.length];
+  const atap = WARNA_ATAP[i % WARNA_ATAP.length];
+  const arah = x > 0 ? -1 : 1; // muka rumah menghadap jalan
+  const jendela = malam && i % 2 === 0 ? "#ffd36b" : undefined;
+  return (
+    <group position={[x, 0, z]}>
+      <K u={[5, tinggi, 6]} p={[0, tinggi / 2, 0]} w={dinding} />
+      <K u={[5.6, 0.8, 6.6]} p={[0, tinggi + 0.4, 0]} w={atap} />
+      <K u={[4.2, 0.8, 5.6]} p={[0, tinggi + 1.2, 0]} w={atap} />
+      <K u={[0.1, 2.2, 1.2]} p={[2.52 * arah, 1.1, 0]} w="#5b3a22" />
+      <K u={[0.1, 1.2, 1.2]} p={[2.52 * arah, tinggi - 1.6, -1.6]} w="#bde3ff" nyala={jendela} />
+      <K u={[0.1, 1.2, 1.2]} p={[2.52 * arah, tinggi - 1.6, 1.6]} w="#bde3ff" nyala={jendela} />
+    </group>
+  );
+};
+
+const Pohon: React.FC<{ x: number; z: number }> = ({ x, z }) => (
+  <group position={[x, 0, z]}>
+    <K u={[0.5, 2.2, 0.5]} p={[0, 1.1, 0]} w="#7a4f2a" />
+    <K u={[2, 1.6, 2]} p={[0, 2.9, 0]} w="#4caf50" />
+    <K u={[1.3, 1, 1.3]} p={[0, 4.0, 0]} w="#5cc461" />
+  </group>
+);
+
+const Tiang: React.FC<{ x: number; z: number; malam: boolean }> = ({ x, z, malam }) => (
+  <group position={[x, 0, z]}>
+    <K u={[0.2, 5, 0.2]} p={[0, 2.5, 0]} w="#3a3a3a" />
+    <K u={[1.2, 0.15, 0.2]} p={[x > 0 ? -0.5 : 0.5, 5, 0]} w="#3a3a3a" />
+    <K u={[0.5, 0.25, 0.4]} p={[x > 0 ? -1 : 1, 4.85, 0]} w="#fff3b0" nyala={malam ? "#fff3b0" : "#dddddd"} />
+  </group>
+);
+
+export const Jalan: React.FC<{ waktu: Waktu }> = ({ waktu }) => {
+  const malam = waktu === "malam";
+  const zs = Array.from({ length: 14 }).map((_, i) => 14 - i * 8);
+  return (
+    <group>
+      <Lantai w={malam ? "#2d4a2f" : "#6cbf5b"} />
+      <K u={[7, 0.04, 200]} p={[0, 0.02, 0]} w="#4a4d55" />
+      {zs.map((z) => (
+        <K key={`m${z}`} u={[0.25, 0.05, 2.4]} p={[0, 0.05, z]} w="#f2f2f2" />
+      ))}
+      <K u={[2.4, 0.25, 200]} p={[-4.7, 0.12, 0]} w="#b8b2a7" />
+      <K u={[2.4, 0.25, 200]} p={[4.7, 0.12, 0]} w="#b8b2a7" />
+      {zs.map((z, i) => (
+        <React.Fragment key={z}>
+          <Rumah x={-10} z={z} i={i} malam={malam} />
+          <Rumah x={10} z={z - 4} i={i + 3} malam={malam} />
+          {i % 2 === 0 ? <Pohon x={-6.3} z={z - 4} /> : <Tiang x={-6} z={z - 4} malam={malam} />}
+          {i % 2 === 1 ? <Pohon x={6.3} z={z} /> : <Tiang x={6} z={z} malam={malam} />}
+        </React.Fragment>
+      ))}
+      {/* Mobil ditinggal di tengah jalan */}
+      <group position={[1.8, 0, -18]} rotation={[0, 0.5, 0]}>
+        <K u={[2, 1, 4]} p={[0, 0.8, 0]} w="#e53935" />
+        <K u={[1.8, 0.8, 2]} p={[0, 1.7, -0.2]} w="#bde3ff" />
+        <K u={[2.1, 0.5, 0.5]} p={[0, 0.35, 1.2]} w="#222" />
+        <K u={[2.1, 0.5, 0.5]} p={[0, 0.35, -1.2]} w="#222" />
+      </group>
+    </group>
+  );
+};
+
+// ---------- Toko gelap tempat sembunyi ----------
+export const Toko: React.FC = () => {
+  const f = useCurrentFrame();
+  // Lampu berkedip sesekali
+  const kedip = f % 47 < 3 || f % 113 < 2 ? 0.15 : 1;
+  return (
+    <group>
+      <Lantai w="#3a3f4a" u={30} />
+      <K u={[30, 10, 0.3]} p={[0, 5, -6]} w="#4b5262" />
+      <K u={[0.3, 10, 30]} p={[-6.5, 5, 0]} w="#424858" />
+      <K u={[0.3, 10, 30]} p={[6.5, 5, 0]} w="#424858" />
+      {[-4, 4].map((x) =>
+        [0, 1, 2].map((t) => (
+          <React.Fragment key={`${x}${t}`}>
+            <K u={[1.6, 0.15, 7]} p={[x, 0.8 + t * 1.3, -1]} w="#8a8f99" />
+            {Array.from({ length: 6 }).map((_, n) => (
+              <K
+                key={n}
+                u={[0.6, 0.7, 0.8]}
+                p={[x, 1.25 + t * 1.3, -4 + n * 1.15]}
+                w={["#ff6b6b", "#ffd93d", "#6bcB77", "#4d96ff", "#c77dff", "#ff9f45"][(n + t) % 6]}
+              />
+            ))}
+          </React.Fragment>
+        )),
+      )}
+      {/* Pintu kaca yang terang dari luar */}
+      <K u={[3, 4.5, 0.1]} p={[0, 2.25, -5.8]} w="#c9e6ff" nyala="#a9c8e8" />
+      <K u={[2, 0.2, 0.6]} p={[0, 7, -1]} w="#ffffff" nyala={kedip > 0.5 ? "#fff6d0" : "#555555"} />
+      <pointLight position={[0, 6.5, -1]} intensity={30 * kedip} distance={16} color="#fff2c4" />
+    </group>
+  );
+};

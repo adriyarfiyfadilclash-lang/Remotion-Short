@@ -1,18 +1,35 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { Video } from "./Video";
 import data from "./data.json";
+import episode1 from "./serial/episode1.json";
+import { Episode, SerialEpisode, durasiEpisode } from "./serial/Serial";
+import { PosterSerial } from "./serial/Poster";
 
 const FPS = data.fps;
 const total = data.adegan.reduce((a, s) => a + Math.round(s.detik * FPS), 0);
+const ep1 = episode1 as Episode;
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="Video1"
-    component={Video}
-    width={data.lebar}
-    height={data.tinggi}
-    fps={FPS}
-    durationInFrames={total}
-  />
+  <>
+    <Composition
+      id="Video1"
+      component={Video}
+      width={data.lebar}
+      height={data.tinggi}
+      fps={FPS}
+      durationInFrames={total}
+    />
+    {/* Serial animasi blok: Kota Zombie */}
+    <Composition
+      id="Serial-Part1"
+      component={SerialEpisode}
+      defaultProps={{ ep: ep1 }}
+      width={ep1.lebar}
+      height={ep1.tinggi}
+      fps={ep1.fps}
+      durationInFrames={durasiEpisode(ep1)}
+    />
+    <Still id="Poster-Part1" component={PosterSerial} defaultProps={{ ep: ep1 }} width={ep1.lebar} height={ep1.tinggi} />
+  </>
 );
