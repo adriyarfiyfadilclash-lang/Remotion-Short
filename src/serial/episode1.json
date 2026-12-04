@@ -1957,7 +1957,7 @@
           "jenis": "ding"
         }
       ],
-      "suara": "suara/episode1-elevenlabs/nara.wav",
+      "suara": "suara/episode1/nara-mila.wav",
       "narasi": {
         "teks": "Suara anak perempuan... dari atap *sebelah!*",
         "detik": 3.4,

@@ -179,11 +179,57 @@ const Platform: React.FC<{ x: number; z: number }> = ({ x, z }) => (
   </group>
 );
 
-export const Atap: React.FC = () => (
+// Tandon air di atap (tempat Dodi bersembunyi)
+const Tandon: React.FC<{ x: number; z: number; buka?: boolean }> = ({ x, z, buka = false }) => (
+  <group position={[x, 8, z]}>
+    {[-0.7, 0.7].map((dx) =>
+      [-0.7, 0.7].map((dz) => <K key={`${dx}${dz}`} u={[0.2, 1.4, 0.2]} p={[dx, 0.7, dz]} w="#555a63" />),
+    )}
+    <K u={[2, 1.9, 2]} p={[0, 2.35, 0]} w="#2f6fb3" />
+    <K u={[2.1, 0.15, 2.1]} p={[0, 1.45, 0]} w="#24578d" />
+    <K u={[0.9, 0.12, 0.9]} p={buka ? [0.5, 3.45, -0.3] : [0, 3.36, 0]} r={buka ? [0, 0, -0.6] : [0, 0, 0]} w="#24578d" />
+  </group>
+);
+
+// Rumah sakit kota di kejauhan (tujuan Part 2 & 3)
+const RumahSakit: React.FC = () => (
+  <group position={[-6, 0, -62]}>
+    <K u={[22, 18, 8]} p={[0, 9, 0]} w="#dfe6ee" />
+    <K u={[8, 8, 8]} p={[0, 22, 0]} w="#cfd8e2" />
+    {[0, 1, 2, 3].map((b) =>
+      [-8, -4, 0, 4, 8].map((k) => <K key={`${b}${k}`} u={[1.8, 1.6, 0.1]} p={[k, 3 + b * 3.6, 4.05]} w="#3b4a66" nyala={(b + k) % 3 === 0 ? "#ffe9a8" : undefined} />),
+    )}
+    <K u={[1.4, 4.2, 0.2]} p={[0, 22, 4.1]} w="#e53935" nyala="#ff4d4d" />
+    <K u={[4.2, 1.4, 0.2]} p={[0, 22, 4.1]} w="#e53935" nyala="#ff4d4d" />
+  </group>
+);
+
+export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean; papan?: boolean; mataMerah?: [number, number, number] }> = ({
+  tandon = false,
+  tandonBuka = false,
+  papan = false,
+  mataMerah,
+}) => (
   <group>
     <Jalan waktu="malam" />
     <Platform x={-10} z={2} />
     <Platform x={10} z={-2} />
+    <RumahSakit />
+    {tandon && <Tandon x={8.2} z={-4.4} buka={tandonBuka} />}
+    {papan && (
+      <>
+        {/* Atap ketiga di belakang atap Nara, disambung papan kayu sempit */}
+        <Platform x={10} z={-16} />
+        <K u={[0.9, 0.12, 6.8]} p={[10, 8.06, -9.1]} w="#9b6a3c" />
+      </>
+    )}
+    {mataMerah && (
+      <group position={mataMerah}>
+        <K u={[0.28, 0.14, 0.05]} p={[-0.3, 0, 0]} w="#ff1a1a" nyala="#ff1a1a" />
+        <K u={[0.28, 0.14, 0.05]} p={[0.3, 0, 0]} w="#ff1a1a" nyala="#ff1a1a" />
+        <pointLight intensity={8} distance={6} color="#ff2a2a" />
+      </group>
+    )}
     {/* Bulan */}
     <mesh position={[18, 30, -70]}>
       <boxGeometry args={[6, 6, 1]} />

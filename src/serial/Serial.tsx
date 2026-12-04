@@ -15,7 +15,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/LilitaOne";
-import { Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
+import { BurungHantuBlok, Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
 import { Atap, Jalan, Kamar, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
 
 const { fontFamily: FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
@@ -37,6 +37,11 @@ export type Adegan = {
   detik: number;
   latar: "kamar" | "jalan" | "toko" | "atap";
   gelap?: boolean; // lampu toko mati
+  // Tambahan latar atap (Part 2)
+  tandon?: boolean;
+  tandonBuka?: boolean;
+  papan?: boolean;
+  mataMerah?: V3;
   musik?: "santai" | "misteri" | "tegang" | "kejar" | "diam";
   waktu: Waktu;
   kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number };
@@ -120,6 +125,19 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; batasBicara?:
   } else if (a.aksi === "lihatTangan") {
     pose.lenganDepan = 0.75;
     pose.kepalaAngguk = 0.45;
+  } else if (a.aksi === "lompatJauh") {
+    // Lompatan melengkung dari titik "dari" ke "ke"
+    pose.lompat = Math.sin(Math.PI * t) * 2.6;
+    pose.tanganAtas = 0.6;
+  } else if (a.aksi === "terbang") {
+    pose.fase = f * 0.25;
+    pose.lompat = 0.4 + Math.sin(Math.PI * t) * 1.5;
+  } else if (a.aksi === "tergelincir") {
+    // Tubuh merosot lalu ditarik naik
+    pose.lompat = interpolate(f, [0, 10, 40, 70], [0, -1.4, -1.4, 0], { extrapolateRight: "clamp" });
+    pose.tanganAtas = 0.9;
+  } else if (a.aksi === "tunjuk") {
+    pose.tunjuk = true;
   } else if (a.aksi === "diam") {
     pose.lompat = Math.sin(f * 0.1) * 0.015;
   }
@@ -133,6 +151,8 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; batasBicara?:
       <group position={rebah ? [0, -2.6, 0] : [0, 0, 0]}>
         {a.tokoh === "mochi" ? (
           <KucingBlok ekspresi={a.ekspresi} mulutBuka={mulutBuka} pose={pose} />
+        ) : a.tokoh === "kelabu" ? (
+          <BurungHantuBlok ekspresi={a.ekspresi} mulutBuka={mulutBuka} pose={pose} terbang={a.aksi === "terbang"} />
         ) : (
           <OrangBlok gaya={TOKOH[a.tokoh] ?? TOKOH.raka} ekspresi={a.ekspresi} mulutBuka={mulutBuka} pose={pose} />
         )}
@@ -169,7 +189,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {a.latar === "kamar" && <Kamar />}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
-      {a.latar === "atap" && <Atap />}
+      {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} papan={a.papan} mataMerah={a.mataMerah} />}
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
       {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
       {a.aktor.map((ak, i) => (
@@ -202,7 +222,15 @@ const Sorot: React.FC<{ teks: string; warna?: string }> = ({ teks, warna = "#ffd
   </>
 );
 
-const WARNA_PEMBICARA: Record<string, string> = { RAKA: "#ff7a1a", MOCHI: "#3fd9ff", "PAK RT": "#7fd36b", NARA: "#c9a2ff" };
+const WARNA_PEMBICARA: Record<string, string> = {
+  RAKA: "#ff7a1a",
+  MOCHI: "#3fd9ff",
+  "PAK RT": "#7fd36b",
+  NARA: "#c9a2ff",
+  KELABU: "#ffd23f",
+  DODI: "#5be37a",
+  WALRMAN: "#ff5c8a",
+};
 
 const Subjudul: React.FC<{ pembicara?: string; teks: string; durasi: number }> = ({ pembicara, teks, durasi }) => {
   const f = useCurrentFrame();

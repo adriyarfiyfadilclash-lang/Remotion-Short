@@ -13,19 +13,20 @@ Saat menyeberang antaratap, Raka menangkap tangan Dodi… dan tangan itu **dingi
 
 **Cliffhanger:** Siapa yang mengikuti mereka? Dan kenapa tangan Dodi dingin?
 
-## Pembagian suara
+## Pembagian suara (semua suara tiruan sendiri, VoxCPM2)
 
-| Tokoh | Suara | Dibuat di | Keterangan |
-|---|---|---|---|
-| **WALRMAN** (pembawa acara) | Walrman | VoxCPM2 (saya buat) | Pembuka, rekap, penutup |
-| **RAKA** | **Liam** – Clear, Youthful and Steady | ElevenLabs (kamu) | Sama dengan Part 1 |
-| **NARATOR** | **Janu** – Calm Narrator | ElevenLabs (kamu) | Sama dengan Part 1 |
-| **MOCHI** | **Eyang** | ElevenLabs (kamu) | Sama dengan Part 1 |
-| **NARA** | Mila | VoxCPM2 (saya buat) | Tokoh utama baru |
-| **KELABU** (burung hantu penjaga Nara) | Keling | VoxCPM2 (saya buat) | Tokoh baru, bijak dan misterius |
-| **DODI** (anak yang selamat) | Virman | VoxCPM2 (saya buat) | Tokoh baru, lucu dan gaul, tapi mencurigakan |
+| Tokoh | Suara | Keterangan |
+|---|---|---|
+| **WALRMAN** (pembawa acara) | Walrman | Pembuka, rekap, penutup |
+| **RAKA** | Rian | Santai dan akrab, cocok untuk remaja |
+| **NARATOR** (Raka dewasa bercerita) | Birly | Gaya orang bercerita |
+| **MOCHI** | Yono | Kalem dan bijak |
+| **NARA** | Mila | Ekspresif (baris Nara di Part 1 juga diganti suara Mila) |
+| **KELABU** (burung hantu penjaga Nara) | Keling | Mantap dan misterius |
+| **DODI** (anak yang selamat) | Virman | Gaul dan lucu, tapi mencurigakan |
 
-> Catatan: di Part 1, Nara hanya bicara satu baris dengan suara ElevenLabs. Supaya konsisten, baris itu bisa saya ganti dengan suara Mila. Cukup mix ulang, tanpa render ulang.
+Rina disimpan untuk Part 3. Semua baris ada di `naskah/part2-baris.json` dan dibuat dengan:
+`python scripts/suara-batch.py naskah/part2-baris.json --keluar public/suara/episode2 --model ./VoxCPM2`
 
 ## Naskah per adegan
 
@@ -89,66 +90,6 @@ Kolom **Maks** = batas panjang suara supaya muat di adegannya.
 | 27 | 2:04 | bersambung | Layar "BERSAMBUNG – PART 3" | WALRMAN | Siapa yang mengikuti mereka? Dan kenapa tangan Dodi dingin? Tulis tebakanmu di komentar! | 6,7 dtk |
 
 ---
-
-## Siap salin untuk ElevenLabs (dibuat kamu)
-
-Generate **satu baris per file**, urut sesuai nomor. Jangan pakai `[pause]`.
-
-### RAKA – voice **Liam** (Eleven v3)
-```
-[nervous, shocked] Hah?! Lompat... dari sini?!
-```
-```
-[curious, cautious] Kamu... kenapa nggak berubah jadi zombie?
-```
-```
-[shocked, shouting] KALIAN SALING KENAL?!
-```
-```
-[worried, realizing] Rumah sakit... Ibu kerja di sana!
-```
-```
-[panicked, shouting] DODI! Pegang tanganku!
-```
-
-### NARATOR – voice **Janu** (Eleven v3)
-```
-[amazed, breathless] Aku nggak pernah lompat setinggi ini... seumur hidupku.
-```
-```
-[mysterious, quietly] Tujuh penjaga... lalu ke mana lima lainnya?
-```
-```
-[relieved, surprised] Ternyata... kami bukan satu-satunya yang selamat.
-```
-```
-[tense, whispering] Kami menyeberang satu per satu... jangan lihat ke bawah.
-```
-```
-[ominous, slowly] Tapi waktu aku pegang tangannya... tangannya dingin sekali.
-```
-
-### MOCHI – voice **Eyang** (Eleven v3)
-```
-[whispers, serious] Hati-hati, Raka. Jangan terlalu percaya.
-```
-```
-[calm, nostalgic] Kelabu... sudah lama, ya.
-```
-```
-[suspicious, whispering] Dia nggak punya penjaga... tapi kenapa dia nggak berubah?
-```
-
-**Total yang perlu kamu buat: 13 file** (Raka 5, Janu 5, Mochi 3).
-
-## Dibuat dengan VoxCPM2 (saya buat)
-
-| Suara | Baris |
-|---|---|
-| Walrman | pembuka, rekap, bersambung |
-| Mila (Nara) | nara-panggil, nara-santai, penjaga, bekas-gigitan, rumah-sakit |
-| Keling (Kelabu) | kelabu-muncul, tujuh-penjaga, zombie-berkumpul, mata-merah |
-| Virman (Dodi) | suara-tandon, dodi-lapar, tangan-dingin (bagian Dodi) |
 
 ## Kebutuhan visual baru
 

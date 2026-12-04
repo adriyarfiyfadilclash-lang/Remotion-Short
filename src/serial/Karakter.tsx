@@ -26,6 +26,8 @@ export const TOKOH: Record<string, Gaya> = {
   zombie4: { kulit: "#8fcf7a", baju: "#3f8f6b", celana: "#5a4a3a", sepatu: "#2a2a2a", rambut: "#7a5230", kuncir: true, sobek: true },
   zombie5: { kulit: "#7fb870", baju: "#e07a2f", celana: "#2f2f4f", sepatu: "#2a2a2a", topi: "#7a1f1f", sobek: true },
   pakrt: { kulit: "#86c46f", baju: "#e8e2d0", celana: "#3b3b3b", sepatu: "#2a2a2a", topi: "#222222", sobek: true },
+  // Part 2
+  dodi: { kulit: "#e8b48a", baju: "#3fae4f", celana: "#4a4a5a", sepatu: "#c0392b", rambut: "#5a3a1e" },
 };
 
 // ---------- Tekstur wajah ----------
@@ -207,6 +209,7 @@ export type Pose = {
   kepalaAngguk?: number; // radian
   lompat?: number; // tinggi lompatan
   lambai?: number; // >0: tangan kanan diangkat dan melambai (nilai = fase)
+  tunjuk?: boolean; // tangan kanan lurus menunjuk ke depan
 };
 
 const Kotak: React.FC<{
@@ -237,7 +240,7 @@ export const OrangBlok: React.FC<{
   // Sudut lengan: ayunan biasa, ke depan (zombie) atau ke atas (panik)
   const lenganKiri = -s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
   const lambai = pose.lambai !== undefined;
-  const lenganKanan = lambai ? -2.9 : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
+  const lenganKanan = lambai ? -2.9 : pose.tunjuk ? -1.55 : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
 
   return (
     <group position={[0, bob, 0]}>
@@ -338,6 +341,104 @@ export const KucingBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose
         </mesh>
         <Kotak ukuran={[0.2, 0.24, 0.12]} warna={belang} posisi={[-0.24, 0.5, 0]} rotasi={[0, 0, 0.2]} />
         <Kotak ukuran={[0.2, 0.24, 0.12]} warna={belang} posisi={[0.24, 0.5, 0]} rotasi={[0, 0, -0.2]} />
+      </group>
+    </group>
+  );
+};
+
+// ---------- Burung hantu blok (Kelabu, penjaga Nara) ----------
+const wajahBurung = (e: Ekspresi, mulutBuka: boolean): CanvasTexture => {
+  const key = `burung|${e}|${mulutBuka}`;
+  const ada = cache.get(key);
+  if (ada) return ada;
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#8d8f98";
+  g.fillRect(0, 0, 128, 128);
+  // Piringan wajah yang lebih terang
+  g.fillStyle = "#c9c6bd";
+  g.fillRect(10, 22, 50, 56);
+  g.fillRect(68, 22, 50, 56);
+  const sakti = e === "sakti";
+  for (const x of [35, 93]) {
+    g.fillStyle = sakti ? "#ffe14d" : "#f2c230";
+    if (sakti) {
+      g.shadowColor = "#ffe14d";
+      g.shadowBlur = 18;
+    }
+    g.beginPath();
+    g.arc(x, 50, 21, 0, Math.PI * 2);
+    g.fill();
+    g.shadowBlur = 0;
+    g.fillStyle = "#111";
+    g.beginPath();
+    g.arc(x, 50, e === "kaget" ? 7 : 11, 0, Math.PI * 2);
+    g.fill();
+    // Alis tegas
+    g.fillStyle = "#4b4d55";
+    g.fillRect(x - 22, e === "marah" || sakti ? 24 : 20, 44, 7);
+  }
+  // Paruh
+  g.fillStyle = "#e89b2c";
+  g.beginPath();
+  g.moveTo(54, 72);
+  g.lineTo(74, 72);
+  g.lineTo(64, mulutBuka ? 100 : 92);
+  g.closePath();
+  g.fill();
+  if (mulutBuka) {
+    g.fillStyle = "#3a1d0c";
+    g.fillRect(58, 80, 12, 6);
+  }
+  const tex = new CanvasTexture(c);
+  tex.magFilter = NearestFilter;
+  tex.colorSpace = SRGBColorSpace;
+  cache.set(key, tex);
+  return tex;
+};
+
+export const BurungHantuBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose: Pose; terbang?: boolean }> = ({
+  ekspresi,
+  mulutBuka,
+  pose,
+  terbang = false,
+}) => {
+  const bulu = "#8d8f98";
+  const perut = "#d8d2c4";
+  const tex = useMemo(() => wajahBurung(ekspresi, mulutBuka), [ekspresi, mulutBuka]);
+  // Sayap: mengepak saat terbang, sedikit bergerak saat diam
+  const kepak = terbang ? Math.sin(pose.fase * 3) * 1.1 : Math.sin(pose.fase) * 0.06;
+  const bob = (pose.lompat ?? 0) + (terbang ? Math.sin(pose.fase * 3) * 0.12 : 0);
+  return (
+    <group position={[0, bob, 0]}>
+      {/* Kaki */}
+      <Kotak ukuran={[0.14, 0.2, 0.22]} warna="#e89b2c" posisi={[-0.16, 0.1, 0.06]} />
+      <Kotak ukuran={[0.14, 0.2, 0.22]} warna="#e89b2c" posisi={[0.16, 0.1, 0.06]} />
+      {/* Badan */}
+      <Kotak ukuran={[0.8, 0.85, 0.66]} warna={bulu} posisi={[0, 0.62, 0]} />
+      <Kotak ukuran={[0.56, 0.6, 0.05]} warna={perut} posisi={[0, 0.56, 0.34]} />
+      {/* Sayap (engsel di bahu) */}
+      <group position={[-0.42, 0.95, 0]} rotation={[0, 0, -0.1 - kepak]}>
+        <Kotak ukuran={[0.14, 0.75, 0.55]} warna="#6f717a" posisi={[0, -0.33, 0]} />
+      </group>
+      <group position={[0.42, 0.95, 0]} rotation={[0, 0, 0.1 + kepak]}>
+        <Kotak ukuran={[0.14, 0.75, 0.55]} warna="#6f717a" posisi={[0, -0.33, 0]} />
+      </group>
+      {/* Kepala dengan jambul telinga */}
+      <group position={[0, 1.05, 0]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, 0]}>
+        <mesh position={[0, 0.38, 0.02]}>
+          <boxGeometry args={[0.9, 0.72, 0.68]} />
+          <meshLambertMaterial attach="material-0" color={bulu} />
+          <meshLambertMaterial attach="material-1" color={bulu} />
+          <meshLambertMaterial attach="material-2" color={bulu} />
+          <meshLambertMaterial attach="material-3" color={bulu} />
+          <meshLambertMaterial attach="material-4" map={tex} />
+          <meshLambertMaterial attach="material-5" color={bulu} />
+        </mesh>
+        <Kotak ukuran={[0.16, 0.26, 0.14]} warna="#6f717a" posisi={[-0.34, 0.86, 0]} rotasi={[0, 0, 0.35]} />
+        <Kotak ukuran={[0.16, 0.26, 0.14]} warna="#6f717a" posisi={[0.34, 0.86, 0]} rotasi={[0, 0, -0.35]} />
       </group>
     </group>
   );

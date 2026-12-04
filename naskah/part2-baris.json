@@ -1,0 +1,142 @@
+[
+ {
+  "id": "pembuka",
+  "suara": "walrman",
+  "teks": "Halo semuanya, saya Walrman! Ini dia... Kota Zombie, Part 2!"
+ },
+ {
+  "id": "rekap",
+  "suara": "walrman",
+  "teks": "Sebelumnya, seluruh kota berubah jadi zombie. Kucing Raka ternyata bisa bicara. Lalu muncul gadis misterius... Nara."
+ },
+ {
+  "id": "nara-panggil",
+  "suara": "mila",
+  "teks": "Hei! Lompat ke sini, cepat!"
+ },
+ {
+  "id": "raka-ragu",
+  "suara": "rian",
+  "teks": "Hah?! Lompat... dari sini?!"
+ },
+ {
+  "id": "lompat",
+  "suara": "birly",
+  "teks": "Aku nggak pernah lompat setinggi ini, seumur hidupku."
+ },
+ {
+  "id": "mendarat",
+  "suara": "yono",
+  "teks": "Hati-hati, Raka. Jangan terlalu percaya."
+ },
+ {
+  "id": "nara-santai",
+  "suara": "mila",
+  "teks": "Tenang... aku nggak gigit, kok."
+ },
+ {
+  "id": "raka-tanya",
+  "suara": "rian",
+  "teks": "Kamu... kenapa nggak berubah jadi zombie?"
+ },
+ {
+  "id": "penjaga",
+  "suara": "mila",
+  "teks": "Karena aku juga punya... penjaga."
+ },
+ {
+  "id": "kelabu-muncul",
+  "suara": "keling",
+  "teks": "Kucingmu benar, Nak. Kami bukan hewan biasa."
+ },
+ {
+  "id": "saling-kenal",
+  "suara": "yono",
+  "teks": "Kelabu... sudah lama, ya."
+ },
+ {
+  "id": "raka-kaget",
+  "suara": "rian",
+  "teks": "Kalian saling kenal?!"
+ },
+ {
+  "id": "tujuh-penjaga",
+  "suara": "keling",
+  "teks": "Dulu ada tujuh penjaga di kota ini. Sekarang, tinggal kami berdua."
+ },
+ {
+  "id": "narasi-tujuh",
+  "suara": "birly",
+  "teks": "Tujuh penjaga... lalu ke mana lima lainnya?"
+ },
+ {
+  "id": "bekas-gigitan",
+  "suara": "mila",
+  "teks": "Lihat. Aku juga digigit, sama kayak kamu."
+ },
+ {
+  "id": "suara-tandon",
+  "suara": "virman",
+  "teks": "Woi! Ada orang?! Tolongin aku dong!"
+ },
+ {
+  "id": "dodi-muncul",
+  "suara": "birly",
+  "teks": "Ternyata, kami bukan satu-satunya yang selamat."
+ },
+ {
+  "id": "dodi-lapar",
+  "suara": "virman",
+  "teks": "Aku ngumpet di tandon dari kemarin. Lapar banget, sumpah!"
+ },
+ {
+  "id": "mochi-curiga",
+  "suara": "yono",
+  "teks": "Dia nggak punya penjaga... tapi kenapa dia nggak berubah?"
+ },
+ {
+  "id": "zombie-berkumpul",
+  "suara": "keling",
+  "teks": "Mereka mencium bau kita. Kita harus pergi sebelum tengah malam."
+ },
+ {
+  "id": "rumah-sakit",
+  "suara": "mila",
+  "teks": "Ada tempat aman. Rumah sakit kota, di seberang jembatan."
+ },
+ {
+  "id": "ibu",
+  "suara": "rian",
+  "teks": "Rumah sakit... Ibu kerja di sana!"
+ },
+ {
+  "id": "menyeberang",
+  "suara": "birly",
+  "teks": "Kami menyeberang satu per satu. Jangan lihat ke bawah."
+ },
+ {
+  "id": "dodi-tergelincir",
+  "suara": "rian",
+  "teks": "Dodi! Pegang tanganku!"
+ },
+ {
+  "id": "tangan-dingin",
+  "suara": "virman",
+  "teks": "Makasih, bro! Utang nyawa nih."
+ },
+ {
+  "id": "tangan-dingin-narasi",
+  "suara": "birly",
+  "teks": "Tapi waktu aku pegang tangannya... tangannya dingin sekali."
+ },
+ {
+  "id": "mata-merah",
+  "suara": "keling",
+  "teks": "Diam. Ada yang mengikuti kita."
+ },
+ {
+  "id": "bersambung",
+  "suara": "walrman",
+  "teks": "Siapa yang mengikuti mereka? Dan kenapa tangan Dodi dingin? Tulis tebakanmu di komentar!"
+ }
+]
