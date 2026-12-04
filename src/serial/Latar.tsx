@@ -245,11 +245,33 @@ const RumahSakit: React.FC = () => (
   </group>
 );
 
-export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; tandonGoyang?: number[]; papan?: boolean; mataMerah?: [number, number, number] }> = ({
+// Papan kayu sempit: selalu sedikit bergoyang (roll di sumbu panjangnya), lebih kuat setiap ada hentakan
+const PapanGoyang: React.FC<{ goyang?: number[] }> = ({ goyang = [] }) => {
+  const f = useCurrentFrame();
+  let rz = Math.sin(f * 0.09) * 0.012 + Math.sin(f * 0.23 + 1) * 0.006;
+  let dy = 0;
+  for (const h of goyang) {
+    const t = f - h * 30;
+    if (t < 0 || t > 45) continue;
+    const k = Math.exp(-t / 10);
+    rz += Math.sin(t * 0.8) * 0.05 * k;
+    dy -= Math.abs(Math.sin(t * 0.8)) * 0.05 * k;
+  }
+  return (
+    <group position={[10, 8.06 + dy, -9.1]} rotation={[0, 0, rz]}>
+      <K u={[0.9, 0.12, 6.8]} p={[0, 0, 0]} w="#9b6a3c" />
+      <K u={[0.92, 0.02, 0.1]} p={[0, 0.07, -2.2]} w="#6e4726" />
+      <K u={[0.92, 0.02, 0.1]} p={[0, 0.07, 1.6]} w="#6e4726" />
+    </group>
+  );
+};
+
+export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; tandonGoyang?: number[]; papan?: boolean; papanGoyang?: number[]; mataMerah?: [number, number, number] }> = ({
   tandon = false,
   tandonBuka = false,
   tandonGoyang,
   papan = false,
+  papanGoyang,
   mataMerah,
 }) => (
   <group>
@@ -262,7 +284,7 @@ export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; t
       <>
         {/* Atap ketiga di belakang atap Nara, disambung papan kayu sempit */}
         <Platform x={10} z={-16} celahDepan />
-        <K u={[0.9, 0.12, 6.8]} p={[10, 8.06, -9.1]} w="#9b6a3c" />
+        <PapanGoyang goyang={papanGoyang} />
       </>
     )}
     {mataMerah && (

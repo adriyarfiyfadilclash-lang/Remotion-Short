@@ -307,7 +307,8 @@ export const OrangBlok: React.FC<{
   mulut: number;
   pose: Pose;
   pegang?: string;
-}> = ({ gaya, ekspresi, mulut, pose, pegang }) => {
+  mataNyala?: number; // 0..1: mata menyala merah (cahaya sendiri, tidak terpengaruh gelapnya malam)
+}> = ({ gaya, ekspresi, mulut, pose, pegang, mataNyala = 0 }) => {
   const kedip = !!pose.kedip;
   const tex = useMemo(() => wajah(gaya.kulit, ekspresi, mulut, false, kedip), [gaya.kulit, ekspresi, mulut, kedip]);
   const s = Math.sin(pose.fase) * pose.ayun;
@@ -379,6 +380,20 @@ export const OrangBlok: React.FC<{
           <meshLambertMaterial attach="material-4" map={tex} />
           <meshLambertMaterial attach="material-5" color={gaya.kulit} />
         </mesh>
+        {mataNyala > 0 &&
+          [-0.17, 0.17].map((mx) => (
+            <group key={mx}>
+              <mesh position={[mx, 0.58, 0.505]}>
+                <planeGeometry args={[0.15, 0.17]} />
+                <meshBasicMaterial color="#ff2a1a" transparent opacity={mataNyala} toneMapped={false} />
+              </mesh>
+              {/* Pendar halus di sekitar mata */}
+              <mesh position={[mx, 0.58, 0.51]}>
+                <planeGeometry args={[0.36, 0.3]} />
+                <meshBasicMaterial color="#ff0000" transparent opacity={mataNyala * 0.1} depthWrite={false} toneMapped={false} />
+              </mesh>
+            </group>
+          ))}
         {gaya.rambut && (
           <>
             <Kotak ukuran={[1.06, 0.28, 1.06]} warna={gaya.rambut} posisi={[0, 1.08, -0.01]} />
