@@ -228,5 +228,15 @@
   "lolos": true,
   "suara": "walrman",
   "teks": "Dua wajah yang sama. Dan hanya satu yang bisa jadi Dodi."
+ },
+ "cliffhanger": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8871272802352905,
+  "nilai": 0.9548509120941162,
+  "transkrip": "Raka yang bersamamu itu bukan aku.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Raka... yang bersamamu itu bukan aku."
  }
 }
