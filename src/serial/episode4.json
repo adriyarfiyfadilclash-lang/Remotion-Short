@@ -2551,6 +2551,437 @@
           }
         ]
       }
+    },
+    {
+      "id": "dodi-berkorban",
+      "detik": 5.7,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "santai",
+      "kamera": {
+        "dari": [
+          16.9,
+          8.6,
+          -37.5
+        ],
+        "ke": [
+          16.85,
+          8.4,
+          -36.9
+        ],
+        "lihat": [
+          15.6,
+          1.6,
+          -26.0
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "dodi",
+          "dari": [
+            15.1,
+            -26.2
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": -148,
+          "ke": [
+            16.3,
+            -26.4
+          ],
+          "tunda": 0.3,
+          "selesai": 1.2,
+          "bicara": true,
+          "hadapAwal": 0
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            14.9,
+            -28.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "takut",
+          "y": 0,
+          "hadap": 0,
+          "putarKe": {
+            "detik": 0.9,
+            "hadap": 32
+          },
+          "ganti": {
+            "detik": 2.2,
+            "ekspresi": "datar"
+          }
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            15.9,
+            -30.6
+          ],
+          "aksi": "jalan",
+          "ekspresi": "takut",
+          "y": 0,
+          "hadap": 31,
+          "ke": [
+            13.9,
+            -30.4
+          ],
+          "tunda": 0.5,
+          "selesai": 1.4,
+          "hadapAwal": 0
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            16.2,
+            -21.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "takut",
+          "y": 0,
+          "hadap": 0,
+          "putarKe": {
+            "detik": 0.6,
+            "hadap": 179
+          },
+          "ganti": {
+            "detik": 3.64,
+            "ekspresi": "curiga"
+          }
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            16.9,
+            -29.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 1.2,
+          "hadap": 180,
+          "paling": 170,
+          "kepalaTetap": true,
+          "ganti": {
+            "detik": -3,
+            "ekspresi": "sakti",
+            "aksi": "putarKepala"
+          },
+          "putarKe": {
+            "detik": 0.15,
+            "hadap": 350
+          },
+          "tampil": [
+            0,
+            0.75
+          ]
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            16.9,
+            -29.0
+          ],
+          "aksi": "terbang",
+          "ekspresi": "sakti",
+          "y": 1.2,
+          "hadap": 0,
+          "yKe": 1.2,
+          "ke": [
+            16.9,
+            -19.5
+          ],
+          "lewat": [
+            16.7,
+            -24.6
+          ],
+          "tunda": 0.75,
+          "selesai": 1.55,
+          "hadapAwal": 350,
+          "tampil": [
+            0.75,
+            99
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0.45,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 0.79,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 0.65,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 0.99,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.5,
+          "jenis": "kepak"
+        }
+      ],
+      "teks": "Kalau ada apa-apa, aku yang lari duluan. Biar kalian *selamat.*",
+      "pembicara": "DODI",
+      "suaraDetik": 1.6,
+      "papan": true,
+      "gang": true,
+      "shot": [
+        {
+          "detik": 1.35,
+          "kamera": {
+            "dari": [
+              17.2,
+              3.88,
+              -32.84
+            ],
+            "ke": [
+              17.16,
+              3.88,
+              -32.51
+            ],
+            "lihat": [
+              16.3,
+              2.38,
+              -26.4
+            ]
+          }
+        },
+        {
+          "detik": 3.64,
+          "kamera": {
+            "dari": [
+              16.25,
+              1.76,
+              -24.6
+            ],
+            "ke": [
+              16.25,
+              1.76,
+              -24.42
+            ],
+            "lihat": [
+              16.2,
+              0.6,
+              -21.6
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/dodi-berkorban.wav",
+      "mulut": "000000003558866449755117665105974100220048974577445213224775210000000000000000069741485797333466344310"
+    },
+    {
+      "id": "raka-bersama",
+      "detik": 8.1,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "santai",
+      "kamera": {
+        "dari": [
+          13.72,
+          4.48,
+          -21.9
+        ],
+        "ke": [
+          13.78,
+          4.48,
+          -22.24
+        ],
+        "lihat": [
+          14.9,
+          1.78,
+          -28.6
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            14.9,
+            -28.6
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 90,
+          "ke": [
+            15.0,
+            -26.4
+          ],
+          "tunda": 2.15,
+          "selesai": 3.0,
+          "bicara": true,
+          "hadapAwal": 32,
+          "ganti": {
+            "detik": 3.05,
+            "ekspresi": "senang",
+            "aksi": "tepuk"
+          }
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            16.3,
+            -26.4
+          ],
+          "aksi": "diam",
+          "ekspresi": "sedih",
+          "y": 0,
+          "hadap": -148,
+          "ganti": {
+            "detik": 4.53,
+            "ekspresi": "senang"
+          },
+          "putarKe": [
+            {
+              "detik": 2.55,
+              "hadap": -90
+            },
+            {
+              "detik": 3.93,
+              "hadap": -125
+            }
+          ],
+          "ganti2": {
+            "detik": 5.63,
+            "ekspresi": "sedih",
+            "aksi": "paling"
+          },
+          "paling": 0
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            13.9,
+            -30.4
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 31
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            16.2,
+            -21.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
+          "y": 0,
+          "hadap": 179
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            16.9,
+            -19.5
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 1.2,
+          "hadap": 0
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 2.3,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 2.65,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 3.5,
+          "jenis": "tepuk"
+        },
+        {
+          "detik": 3.9,
+          "jenis": "tepuk"
+        }
+      ],
+      "teks": "Kita nggak akan ninggalin siapa pun. Kita *pergi bersama.*",
+      "pembicara": "RAKA",
+      "suaraDetik": 0.7,
+      "papan": true,
+      "gang": true,
+      "shot": [
+        {
+          "detik": 2.15,
+          "kamera": {
+            "dari": [
+              15.65,
+              5.0,
+              -34.6
+            ],
+            "ke": [
+              15.65,
+              4.95,
+              -34.2
+            ],
+            "lihat": [
+              15.65,
+              2.0,
+              -26.4
+            ]
+          }
+        },
+        {
+          "detik": 4.43,
+          "kamera": {
+            "dari": [
+              17.08,
+              3.88,
+              -31.95
+            ],
+            "ke": [
+              17.04,
+              3.88,
+              -31.67
+            ],
+            "lihat": [
+              16.3,
+              2.38,
+              -26.4
+            ]
+          }
+        },
+        {
+          "detik": 5.8,
+          "kamera": {
+            "dari": [
+              16.25,
+              1.76,
+              -24.6
+            ],
+            "ke": [
+              16.25,
+              1.76,
+              -24.42
+            ],
+            "lihat": [
+              16.2,
+              0.6,
+              -21.6
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/raka-bersama.wav",
+      "mulut": "00000000004841597545545312855454468766554216862036410056432100000000000000395239941054445974543213664444420000",
+      "narasi": {
+        "teks": "Mungkin... *Mochi memang salah lihat.*",
+        "detik": 4.7,
+        "suara": "suara/episode4/narasi-raka-bersama.wav"
+      }
     }
   ]
 }

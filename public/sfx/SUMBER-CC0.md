@@ -8,3 +8,4 @@
 
 File lain di folder ini dibuat sendiri oleh `scripts/buat-sfx.py`. File di atas sudah dipotong, digabung, dan dinormalkan.
 - tetes.wav: disintesis sendiri (numpy, scripts di riwayat commit Part 4 adegan 5), orisinal, bebas pakai.
+- tepuk.wav: disintesis sendiri (derau tersaring + nada rendah), orisinal, bebas pakai.

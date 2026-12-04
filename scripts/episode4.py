@@ -642,6 +642,142 @@ adegan("ada-yang-ikut", 6, {"dari": [16.6, 7.0, -37.4], "ke": [16.55, 6.8, -36.8
              {"detik": BALIK + 0.35, "kamera": lebar5},
              {"detik": "n+2.6", "kamera": dekat(akt5_k[4], akt5_k, jarak=(4.5, 5.5), naik=(0.4, 1.0, 1.6), maks_sisi=60, dorong=0.06, x_rentang=GANG_X, lihat_naik=0.6)}])
 
+
+# ================= ADEGAN 6 — DODI BERKORBAN =================
+# Posisi = akhir adegan 5: semua menghadap utara (gang), Kelabu di tong dengan kepala menoleh ke belakang.
+# Penataan: Dodi maju menyerong mendekati Raka (±1,8 unit, diagonal melintang gang) dan Nara bergeser ke sisi barat,
+# supaya di gang selebar ±4 unit wajah Dodi dan Raka sama-sama bisa diambil 3/4 tanpa saling menutupi.
+P6 = dict(P5)
+# Penataan ulang (gang lebar ±4 unit): sumbu dialog Dodi–Raka searah gang (utara–selatan) supaya wajah masing-masing
+# bisa diambil 3/4 dari ujung gang melewati bahu lawan bicara, tanpa tertutup. Kelabu pindah dari tong (yang berada
+# di jalur kamera selatan) ke tong utara: ia tetap mengawasi arah gang tempat titik merah tadi muncul.
+D6 = (16.3, -26.4)                       # Dodi maju ke sisi timur, di depan Raka
+NARA6 = (13.9, -30.4)                    # Nara menepi ke sisi barat, di belakang Raka (keluar dari jalur pandang ujung selatan)
+SD6 = 1.6
+d_db = durasi_suara("dodi-berkorban")
+TONG_U = (16.9, -19.5)                   # tong utara (dekat Mochi)
+BALIK6, TERBANG6 = 0.15, (0.75, 1.55)
+kel6a = aktor("kelabu", TONG, "diam", "sakti", 180, y=1.2, paling=170, kepalaTetap=True,
+              ganti={"detik": -3, "ekspresi": "sakti", "aksi": "putarKepala"},
+              putarKe={"detik": BALIK6, "hadap": 350}, tampil=[0, TERBANG6[0]])
+kel6b = aktor("kelabu", TONG, "terbang", "sakti", 0, y=1.2, yKe=1.2, ke=list(TONG_U), lewat=[16.7, -24.6],
+              tunda=TERBANG6[0], selesai=TERBANG6[1], hadapAwal=350, tampil=[TERBANG6[0], 99])
+def kel6_diam(**kw):
+    return aktor("kelabu", TONG_U, "diam", "sakti", 0, y=1.2, **kw)
+D_KE_R = arah(D6, P6["raka"]); R_KE_D = arah(P6["raka"], D6)
+dodi6 = aktor("dodi", P6["dodi"], "jalan", "datar", D_KE_R, y=0, ke=list(D6), tunda=0.3, selesai=1.2, bicara=True, hadapAwal=0)
+raka6 = aktor("raka", P6["raka"], "diam", "takut", 0, y=0, putarKe={"detik": 0.9, "hadap": R_KE_D})
+raka6["ganti"] = {"detik": SD6 + 0.6, "ekspresi": "datar"}
+N_KE_D = arah(P6["nara"], D6)
+N_KE_D = arah(NARA6, D6)
+nara6 = aktor("nara", P6["nara"], "jalan", "takut", N_KE_D, y=0, ke=list(NARA6), tunda=0.5, selesai=1.4, hadapAwal=0)
+M_KE_D = arah(P6["mochi"], D6)
+mochi6 = aktor("mochi", P6["mochi"], "diam", "takut", 0, y=0, putarKe={"detik": 0.6, "hadap": M_KE_D})
+mochi6["ganti"] = {"detik": round(SD6 + d_db * 0.6, 2), "ekspresi": "curiga"}
+akt = [dodi6, raka6, nara6, mochi6, kel6a, kel6b]
+dodi6_k = dodi6 | {"dari": list(D6), "aksi": "diam"}
+raka6_k = raka6 | {"hadap": R_KE_D}
+nara6_k = nara6 | {"dari": list(NARA6), "aksi": "diam"}
+mochi6_k = mochi6 | {"hadap": M_KE_D}
+kel6_k = kel6_diam()
+akt6_k = [dodi6_k, raka6_k, nara6_k, mochi6_k, kel6_k]
+
+def tunggal(a, sudut_dunia, r, naik=0.6, turun=0.9, dorong=0.05):
+    """Medium shot 3/4: kamera di arah `sudut_dunia` dari tokoh, menatap dada (wajah di sepertiga atas, di atas subtitle)."""
+    from kamera import UKURAN, UKURAN_ORANG
+    lw, h = UKURAN.get(a["tokoh"], UKURAN_ORANG)
+    off = sudut_dunia - a["hadap"]
+    return keliling(a, off, r, naik, dorong=dorong, lihat_y=round(a.get("y", Y) + h * 0.8 - turun, 2))
+
+def cari_tunggal(a, semua, sudut_list, r_list, naik_list=(0.6, 1.2, 1.8), **kw):
+    """Medium shot 3/4 pertama (sudut x jarak x tinggi) yang kameranya di dalam gang dan wajah `a` tidak terhalang."""
+    lain = [o for o in semua if o is not a]
+    for sd, r, nk in ((sd, r, nk) for nk in naik_list for sd in sudut_list for r in r_list):
+            k = tunggal(a, sd, r, naik=nk, turun=0.9 + nk - 0.6, **kw)
+            if not GANG_X[0] <= k["dari"][0] <= GANG_X[1]:
+                continue
+            if not _terhalang(k, a, lain, True) and not _terhalang(k | {"dari": k["ke"]}, a, lain, True):
+                return k
+    return cek(a["tokoh"], tunggal(a, sudut_list[0], r_list[0], **kw), a, semua)
+
+def cek(nama, k, a, semua):
+    if _terhalang(k, a, [o for o in semua if o is not a], True) or _terhalang(k | {"dari": k["ke"]}, a, [o for o in semua if o is not a], True):
+        lain = [o for o in semua if o is not a]
+        sebab = [o["tokoh"] for o in lain if _terhalang(k, a, [o], True) or _terhalang(k | {"dari": k["ke"]}, a, [o], True)]
+        print("PERINGATAN: shot terhalang untuk", nama, "di adegan ke-", len(A) + 1, "oleh", sebab or "latar/benda", k["dari"])
+    return k
+
+# Dodi dari ujung selatan gang (sisi timur), melewati bahu kiri Raka: wajah 3/4
+DODI6_CAM = cari_tunggal(dodi6_k, akt6_k, [172, 174, 176, 170, 168, 178], [6.0, 6.5, 5.5, 7.0])
+# Raka dari arah utara (sisi barat), melewati bahu Dodi: wajah 3/4
+RAKA6_CAM = cari_tunggal(raka6_k, akt6_k, [-10, -12, -14, -8, -16, -6, -18], [5.8, 6.3, 5.3, 6.8])
+# Lebar pembuka: tinggi dari selatan-timur, Kelabu pindah ke tong utara, Dodi maju ke depan Raka
+LEBAR6 = {"dari": [16.9, 8.6, -37.5], "ke": [16.85, 8.4, -36.9], "lihat": [15.6, 1.6, -26.0]}
+muka_mochi6 = dekat(mochi6_k, akt6_k, jarak=(3.0, 3.5, 4.0), naik=(0.4, 1.0, 1.6), maks_sisi=80, dorong=0.06, x_rentang=GANG_X,
+                    lihat_naik=0.6)
+adegan("dodi-berkorban", 4, LEBAR6, akt,
+       teks="Kalau ada apa-apa, aku yang lari duluan. Biar kalian *selamat.*", pembicara="DODI", suaraDetik=SD6,
+       papan=True, gang=True, musik="santai", ekor=0.5, sfx=langkah([dodi6, nara6]) + kepak(kel6b, TERBANG6[0], TERBANG6[1], 0.25),
+       # Lebar: Kelabu pindah tong, Dodi maju -> Dodi bicara 3/4 -> reaction: Mochi menatap Dodi
+       shot=[{"detik": SD6 - 0.25, "kamera": DODI6_CAM},
+             {"detik": round(SD6 + d_db * 0.6, 2), "kamera": muka_mochi6}])
+
+# 6b. Raka menjawab sambil menatap Dodi, lalu pada "Kita pergi bersama" maju setengah langkah dan menepuk bahu Dodi.
+#     Dodi tersenyum kecil lalu menunduk lelah. Mochi memperhatikan dengan ragu. Narasi: "Mungkin... Mochi memang salah lihat."
+SD6b = 0.7
+d_rb = durasi_suara("raka-bersama")
+TEPUK = round(SD6b + 2.35, 2)           # pada "Kita pergi bersama" (jeda ucapan di file suara)
+# Raka maju ke SAMPING Dodi (sisi barat, sejajar): sumbu keduanya melintang gang, jadi tepukan terlihat dari ujung selatan
+RAKA_TEPUK = (round(D6[0] - 1.3, 2), D6[1])
+SENYUM = round(SD6b + d_rb + 0.15, 2)
+MENUNDUK = round(SENYUM + 1.1, 2)
+raka6b = aktor("raka", P6["raka"], "jalan", "datar", 90, y=0, ke=list(RAKA_TEPUK), tunda=round(TEPUK - 0.9, 2),
+               selesai=round(TEPUK - 0.05, 2), bicara=True, hadapAwal=R_KE_D,
+               ganti={"detik": TEPUK, "ekspresi": "senang", "aksi": "tepuk"})
+dodi6b = aktor("dodi", D6, "diam", "sedih", D_KE_R, y=0, ganti={"detik": SENYUM, "ekspresi": "senang"},
+               putarKe=[{"detik": round(TEPUK - 0.5, 2), "hadap": -90},              # menoleh ke Raka yang datang
+                        {"detik": round(SENYUM - 0.6, 2), "hadap": -125}])           # berpaling sedikit, tersenyum kecil
+dodi6b["ganti2"] = {"detik": MENUNDUK, "ekspresi": "sedih", "aksi": "paling"}
+dodi6b["paling"] = 0
+nara6b = aktor("nara", NARA6, "diam", "datar", N_KE_D, y=0)
+mochi6b = aktor("mochi", P6["mochi"], "diam", "curiga", M_KE_D, y=0)
+akt = [raka6b, dodi6b, nara6b, mochi6b, kel6_diam()]
+raka6b_k = raka6b | {"aksi": "diam"}          # saat bicara (sebelum melangkah)
+akt6b_k = [raka6b_k, dodi6b] + akt[2:]
+akt6b_k2 = [raka6b | {"dari": list(RAKA_TEPUK), "aksi": "diam"}, dodi6b | {"hadap": -125}] + akt[2:]
+RAKA6B_CAM = cari_tunggal(raka6b_k, akt6b_k, [-10, -12, -14, -8, -16, -6, -18], [5.8, 6.3, 5.3, 6.8])
+# Senyum lalu menunduk: lebih rapat dari sudut yang sama, Raka (yang kini di depan Dodi) berada di luar bingkai
+DODI6B_CAM = cari_tunggal(akt6b_k2[1], akt6b_k2, [176, 178, 174, 180, 172, 170], [5.2, 5.6, 4.8, 6.0])
+# Tepukan: over-the-shoulder lebih lebar dari ujung selatan: wajah Dodi 3/4, Raka maju & tangannya di bahu Dodi
+_tp = [akt6b_k2[0] | {"hadap": 90}, akt6b_k2[1] | {"hadap": -90}] + akt6b_k2[2:]
+TEPUK6_CAM = None
+for _x in (round((RAKA_TEPUK[0] + D6[0]) / 2, 2), 15.9, 16.3, 16.7, 17.0, 17.2, 15.5):
+    for _z in (-34.6, -35.4, -33.8, -36.5, -32.8):
+        for _y in (5.0, 5.8, 4.4, 6.6, 3.8):
+            _k = {"dari": [_x, _y, _z], "ke": [_x, _y - 0.05, _z + 0.4], "lihat": [round((RAKA_TEPUK[0] + D6[0]) / 2, 2), 2.0, D6[1]]}
+            if all(not _terhalang(_k, t, [o for o in _tp if o is not t]) and not _terhalang(_k | {"dari": _k["ke"]}, t, [o for o in _tp if o is not t])
+                   for t in _tp[:2]):
+                TEPUK6_CAM = _k
+                break
+        if TEPUK6_CAM: break
+    if TEPUK6_CAM: break
+if TEPUK6_CAM is None:
+    _k = {"dari": [15.9, 5.0, -34.6], "ke": [15.9, 4.95, -34.2], "lihat": [15.62, 2.0, -26.4]}
+    for t in _tp[:2]:
+        print(t["tokoh"], [o["tokoh"] for o in _tp if o is not t and _terhalang(_k, t, [o])])
+    print("PERINGATAN: shot tepukan terhalang di adegan ke-", len(A) + 1)
+    TEPUK6_CAM = {"dari": [15.9, 5.0, -34.6], "ke": [15.9, 4.95, -34.2], "lihat": [15.62, 2.0, -26.4]}
+NARASI.update({"raka-bersama": "Mungkin... *Mochi memang salah lihat.*"})
+adegan("raka-bersama", 6, RAKA6B_CAM, akt,
+       teks="Kita nggak akan ninggalin siapa pun. Kita *pergi bersama.*", pembicara="RAKA", suaraDetik=SD6b,
+       papan=True, gang=True, musik="santai", ekor=1.0,
+       sfx=langkah([raka6b], 0.35) + [{"detik": round(TEPUK + 0.45, 2), "jenis": "tepuk"}, {"detik": round(TEPUK + 0.85, 2), "jenis": "tepuk"}],
+       # Raka bicara 3/4 -> lebar saat maju & menepuk bahu -> Dodi tersenyum lalu menunduk -> Mochi ragu (narasi)
+       shot=[{"detik": round(TEPUK - 0.9, 2), "kamera": TEPUK6_CAM},
+             {"detik": round(SENYUM - 0.1, 2), "kamera": DODI6B_CAM},
+             {"detik": "n+1.1", "kamera": dekat(mochi6b, akt6b_k2, jarak=(3.0, 3.5, 4.0), naik=(0.4, 1.0, 1.6), maks_sisi=80, dorong=0.06,
+                                                x_rentang=GANG_X, lihat_naik=0.6)}])
+
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:
     f.write(json.dumps(ep, ensure_ascii=False, indent=2) + "\n")

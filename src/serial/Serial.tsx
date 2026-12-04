@@ -41,6 +41,7 @@ export type Aktor = {
   pegang?: string; // benda di tangan kanan (mis. "roti")
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
   mataMerah?: [number, number];
+  kepalaTetap?: boolean; // putarKepala + putarKe: arah kepala di dunia tetap saat badan berbalik
   putarKe?: { detik: number; hadap: number } | { detik: number; hadap: number }[]; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini (boleh beberapa kali)
   diangkut?: boolean; // bertengger di tokoh yang berjalan (mis. Kelabu di bahu Nara): ikut jalurnya, tanpa gerak kaki
   tampil?: [number, number]; // detik [mulai, selesai] tokoh tampil (satu tokoh bisa dipecah jadi beberapa tahap gerak)
@@ -139,7 +140,7 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
 
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
-const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong", "putarKepala"];
+const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong", "putarKepala", "tepuk"];
 
 // Angka acak tetap per tokoh supaya gerakan tiap tokoh tidak seragam
 const benih = (a: Aktor) => {
@@ -226,6 +227,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   while (beda > Math.PI) beda -= 2 * Math.PI;
   while (beda < -Math.PI) beda += 2 * Math.PI;
   let hadap = ikutArah ? sudutGerak + beda * Easing.inOut(Easing.quad)(sesudah) : sudutHadap;
+  const hadapSebelumPutar = hadap;
   for (const pk of Array.isArray(a.putarKe) ? a.putarKe : a.putarKe ? [a.putarKe] : []) {
     // Berbalik pelan (±0,5 detik, slow in/out) ke arah baru
     let db = (pk.hadap * Math.PI) / 180 - hadap;
@@ -393,10 +395,19 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     const p = Easing.inOut(Easing.quad)(interpolate(Math.max(0, fReaksi), [0, 18], [0, 1], { extrapolateRight: "clamp" }));
     pose.kepalaAngguk = 0.3 * p;
     pose.kepalaPutar = (((a.paling ?? -40) * Math.PI) / 180) * p;
+  } else if (a.aksi === "tepuk") {
+    // Menepuk bahu: tangan kanan terangkat ke depan setinggi bahu (antisipasi kecil), dua tepukan pelan, lalu turun
+    const r = Math.max(0, fReaksi);
+    const angkat = Easing.inOut(Easing.quad)(interpolate(r, [0, 10, 44, 56], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    const tepuk = interpolate(r, [12, 36], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    pose.gerakTangan = angkat * (1.0 + 0.07 * Math.sin(tepuk * Math.PI * 4)); // tangan setinggi bahu lawan (bukan kepala)
+    pose.condong = 0.05 * angkat;
   } else if (a.aksi === "putarKepala") {
     // Burung hantu: kepala berputar pelan (±1,3 detik) tanpa badan ikut berputar, lalu bertahan
     const p = Easing.inOut(Easing.sin)(interpolate(Math.max(0, fReaksi), [0, 40], [0, 1], { extrapolateRight: "clamp" }));
     pose.kepalaPutar = (((a.paling ?? 160) * Math.PI) / 180) * p;
+    // `kepalaTetap`: badan berputar mengikuti arah kepala (putarKe) sementara kepala tetap menatap arah yang sama
+    if (a.kepalaTetap) pose.kepalaPutar -= hadap - hadapSebelumPutar;
   } else if (a.aksi === "tunjuk") {
     pose.tunjuk = true;
     pose.condong = 0.06;
@@ -767,7 +778,7 @@ const Bersambung: React.FC<{ part: number; tanya?: string }> = ({ part, tanya })
 const VOLUME: Record<string, number> = {
   hit: 0.55, whoosh: 0.35, pop: 0.4, ding: 0.4, tick: 0.3, riser: 0.4, zap: 0.4, gelembung: 0.35,
   erang: 0.4, erang2: 0.4, erang3: 0.4, gerombolan: 0.45, meong: 0.45, meong2: 0.45, pecah: 0.6, gedor: 0.6,
-  langkah: 0.22, langkah2: 0.22, kepak: 0.3, tetes: 0.3,
+  langkah: 0.22, langkah2: 0.22, kepak: 0.3, tetes: 0.3, tepuk: 0.35,
 };
 const VOLUME_MUSIK: Record<string, number> = { santai: 0.16, misteri: 0.2, tegang: 0.18, kejar: 0.17 };
 
