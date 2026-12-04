@@ -33,13 +33,13 @@
         {
           "tokoh": "raka",
           "dari": [
-            8.6,
-            -0.6
+            8.4,
+            0.2
           ],
           "aksi": "diam",
           "ekspresi": "kaget",
           "y": 8,
-          "hadap": -174,
+          "hadap": -178,
           "bicara": false,
           "ganti": {
             "detik": 4.7,
@@ -49,13 +49,13 @@
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 169,
+          "hadap": 153,
           "bicara": false,
           "ganti": {
             "detik": 1.9,
@@ -65,13 +65,13 @@
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "kaget",
           "y": 8,
-          "hadap": -137,
+          "hadap": -130,
           "bicara": false,
           "ganti": {
             "detik": 1.9,
@@ -167,19 +167,19 @@
           "detik": 1.8,
           "kamera": {
             "dari": [
-              18.1,
-              14.21,
-              12.02
+              18.63,
+              14.5,
+              13.43
             ],
             "ke": [
-              17.68,
-              14.01,
-              11.3
+              18.18,
+              14.28,
+              12.66
             ],
             "lihat": [
-              9.8,
-              7.7,
-              -2.35
+              9.75,
+              7.62,
+              -1.95
             ]
           }
         },
@@ -219,27 +219,27 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          10.24,
+          2.61,
           12.03,
-          8.44
+          -2.69
         ],
         "ke": [
-          10.3,
+          3.08,
           11.96,
-          7.96
+          -2.61
         ],
         "lihat": [
-          11.4,
+          12.0,
           9.64,
-          -1.0
+          -1.2
         ]
       },
       "aktor": [
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
@@ -256,25 +256,25 @@
         {
           "tokoh": "raka",
           "dari": [
-            8.6,
-            -0.6
+            8.4,
+            0.2
           ],
           "aksi": "diam",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": -174,
+          "hadap": -178,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 169,
+          "hadap": 153,
           "bicara": false
         },
         {
@@ -325,19 +325,19 @@
           "detik": 3.1,
           "kamera": {
             "dari": [
-              22.15,
-              13.63,
-              4.43
+              22.7,
+              13.7,
+              4.48
             ],
             "ke": [
-              21.41,
-              13.42,
-              4.0
+              21.95,
+              13.49,
+              4.04
             ],
             "lihat": [
-              9.8,
-              8.26,
-              -2.7
+              10.1,
+              8.19,
+              -2.8
             ]
           }
         },
@@ -378,18 +378,18 @@
       "musik": "santai",
       "kamera": {
         "dari": [
-          16.69,
-          12.72,
-          -0.62
+          11.68,
+          13.04,
+          4.2
         ],
         "ke": [
-          16.35,
-          12.7,
-          -0.77
+          11.54,
+          13.02,
+          3.86
         ],
         "lihat": [
           8.2,
-          11.45,
+          11.42,
           -4.4
         ]
       },
@@ -397,25 +397,25 @@
         {
           "tokoh": "raka",
           "dari": [
-            8.6,
-            -0.6
+            8.4,
+            0.2
           ],
           "aksi": "diam",
           "ekspresi": "kaget",
           "y": 8,
-          "hadap": -174,
+          "hadap": -178,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 169,
+          "hadap": 153,
           "bicara": false
         },
         {
@@ -439,10 +439,10 @@
           "aksi": "jalan",
           "ekspresi": "kaget",
           "y": 8,
-          "hadap": -137,
+          "hadap": -130,
           "ke": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "tunda": 0.25,
           "selesai": 1.5
@@ -456,7 +456,7 @@
           "aksi": "panik",
           "ekspresi": "kaget",
           "y": 7.0,
-          "hadap": 6,
+          "hadap": 2,
           "yKe": 9.6,
           "tunda": 0.15,
           "selesai": 0.7,
@@ -499,19 +499,19 @@
           "detik": 2.6,
           "kamera": {
             "dari": [
-              18.08,
-              15.12,
-              15.58
+              18.06,
+              15.05,
+              15.72
             ],
             "ke": [
-              17.58,
-              14.86,
-              14.5
+              17.56,
+              14.8,
+              14.65
             ],
             "lihat": [
-              9.65,
-              8.35,
-              -2.5
+              9.75,
+              8.46,
+              -2.1
             ]
           }
         }
@@ -532,35 +532,35 @@
       "musik": "santai",
       "kamera": {
         "dari": [
-          21.96,
-          12.88,
-          1.59
+          2.1,
+          12.06,
+          -7.94
         ],
         "ke": [
-          21.32,
-          12.74,
-          1.43
+          2.44,
+          11.99,
+          -7.54
         ],
         "lihat": [
-          9.15,
-          8.56,
-          -1.6
+          8.85,
+          9.36,
+          0.1
         ]
       },
       "aktor": [
         {
           "tokoh": "raka",
           "dari": [
-            8.6,
-            -0.6
+            8.4,
+            0.2
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 156,
+          "hadap": 163,
           "ke": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "tunda": 5.26,
           "selesai": 6.16,
@@ -579,11 +579,11 @@
           "aksi": "lompatJauh",
           "ekspresi": "senang",
           "y": 9.6,
-          "hadap": -29,
+          "hadap": -30,
           "yKe": 8,
           "ke": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "selesai": 1.5,
           "ganti": {
@@ -598,20 +598,20 @@
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 109,
+          "hadap": 96,
           "bicara": false
         },
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
@@ -628,7 +628,7 @@
           "aksi": "diam",
           "ekspresi": "sakti",
           "y": 9.2,
-          "hadap": -39,
+          "hadap": -43,
           "bicara": false
         }
       ],
@@ -660,19 +660,19 @@
           "detik": 5.5,
           "kamera": {
             "dari": [
-              2.46,
-              11.84,
-              0.93
+              2.56,
+              11.8,
+              1.16
             ],
             "ke": [
-              2.82,
-              11.8,
-              0.75
+              2.94,
+              11.76,
+              0.96
             ],
             "lihat": [
-              9.7,
-              10.09,
-              -2.6
+              10.2,
+              9.93,
+              -2.9
             ]
           }
         }
@@ -693,63 +693,63 @@
       "musik": "santai",
       "kamera": {
         "dari": [
-          19.58,
-          13.8,
-          -2.25
+          2.13,
+          12.39,
+          3.41
         ],
         "ke": [
-          18.99,
-          13.61,
-          -2.28
+          2.61,
+          12.29,
+          3.03
         ],
         "lihat": [
-          9.7,
-          9.44,
-          -2.6
+          10.2,
+          9.39,
+          -2.9
         ]
       },
       "aktor": [
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "diam",
           "ekspresi": "sedih",
           "y": 8,
-          "hadap": -14,
+          "hadap": -22,
           "bicara": true
         },
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "sedih",
           "y": 8,
-          "hadap": 156,
+          "hadap": 163,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 109,
+          "hadap": 96,
           "bicara": false
         },
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
@@ -766,7 +766,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -53,
+          "hadap": -51,
           "bicara": false
         }
       ],
@@ -786,32 +786,32 @@
       "musik": "santai",
       "kamera": {
         "dari": [
-          0.01,
-          12.4,
-          6.14
+          1.54,
+          12.34,
+          -2.48
         ],
         "ke": [
-          0.64,
-          12.26,
-          5.67
+          2.17,
+          12.23,
+          -2.41
         ],
         "lihat": [
-          10.55,
-          8.56,
-          -1.8
+          12.0,
+          9.31,
+          -1.2
         ]
       },
       "aktor": [
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "tunjuk",
           "ekspresi": "senang",
           "y": 8,
-          "hadap": -108,
+          "hadap": -102,
           "bicara": true,
           "pegang": "roti",
           "pegangDetik": [
@@ -827,8 +827,8 @@
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "diam",
           "ekspresi": "senang",
@@ -849,25 +849,25 @@
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 90,
+          "hadap": 114,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 76,
+          "hadap": 73,
           "bicara": false
         },
         {
@@ -879,7 +879,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -7,
+          "hadap": 4,
           "bicara": false
         }
       ],
@@ -898,19 +898,19 @@
           "detik": 3.0,
           "kamera": {
             "dari": [
-              18.83,
+              19.33,
               14.76,
-              -2.28
+              -3.22
             ],
             "ke": [
-              18.28,
+              18.78,
               14.51,
-              -2.3
+              -3.2
             ],
             "lihat": [
-              9.7,
+              10.2,
               9.55,
-              -2.6
+              -2.9
             ]
           }
         }
@@ -931,39 +931,39 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          18.66,
-          16.2,
-          -3.38
+          18.77,
+          15.64,
+          -2.9
         ],
         "ke": [
-          18.12,
-          15.87,
-          -3.34
+          18.26,
+          15.34,
+          -2.9
         ],
         "lihat": [
-          9.7,
-          9.33,
-          -2.6
+          10.2,
+          9.53,
+          -2.9
         ]
       },
       "aktor": [
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 144,
+          "hadap": 167,
           "bicara": true
         },
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "lihatTangan",
           "ekspresi": "datar",
@@ -975,25 +975,25 @@
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 55,
+          "hadap": 38,
           "bicara": false
         },
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -90,
+          "hadap": -66,
           "bicara": false
         },
         {
@@ -1005,7 +1005,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -41,
+          "hadap": -31,
           "bicara": false
         }
       ],
@@ -1020,19 +1020,19 @@
           "detik": 2.1,
           "kamera": {
             "dari": [
-              8.2,
-              13.1,
-              2.4
+              2.56,
+              12.09,
+              -6.28
             ],
             "ke": [
-              8.3,
-              12.9,
-              2.0
+              2.9,
+              12.02,
+              -5.97
             ],
             "lihat": [
-              9.7,
-              10.6,
-              -2.6
+              9.3,
+              9.73,
+              0.0
             ]
           }
         }
@@ -1048,27 +1048,27 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          18.04,
-          12.98,
-          -2.31
+          19.03,
+          12.36,
+          -3.67
         ],
         "ke": [
-          17.62,
-          12.87,
-          -2.32
+          18.59,
+          12.28,
+          -3.63
         ],
         "lihat": [
-          9.7,
-          9.92,
-          -2.6
+          10.2,
+          9.78,
+          -2.9
         ]
       },
       "aktor": [
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "diam",
           "ekspresi": "senang",
@@ -1088,32 +1088,32 @@
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 156,
+          "hadap": 163,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 109,
+          "hadap": 96,
           "bicara": false
         },
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
@@ -1130,7 +1130,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -53,
+          "hadap": -51,
           "bicara": false
         }
       ],
@@ -1149,19 +1149,19 @@
           "detik": 4.0,
           "kamera": {
             "dari": [
-              18.66,
-              16.2,
-              -3.38
+              18.77,
+              15.64,
+              -2.9
             ],
             "ke": [
-              18.12,
-              15.87,
-              -3.34
+              18.26,
+              15.34,
+              -2.9
             ],
             "lihat": [
-              9.7,
-              9.33,
-              -2.6
+              10.2,
+              9.53,
+              -2.9
             ]
           }
         }
@@ -1182,19 +1182,19 @@
       "musik": "tegang",
       "kamera": {
         "dari": [
-          18.75,
-          13.99,
-          7.61
+          6.6,
+          12.0,
+          4.4
         ],
         "ke": [
-          17.93,
-          13.68,
-          6.89
+          6.7,
+          11.8,
+          3.8
         ],
         "lihat": [
-          8.45,
-          8.3,
-          -1.35
+          8.2,
+          8.9,
+          -2.7
         ],
         "guncang": 0.04
       },
@@ -1202,32 +1202,32 @@
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 109,
+          "hadap": 96,
           "bicara": true
         },
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -125,
+          "hadap": -142,
           "bicara": false
         },
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "diam",
           "ekspresi": "senang",
@@ -1239,13 +1239,13 @@
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -104,
+          "hadap": -107,
           "bicara": false
         },
         {
@@ -1257,7 +1257,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -61,
+          "hadap": -70,
           "bicara": false
         }
       ],
@@ -1281,19 +1281,19 @@
           "detik": 4.1,
           "kamera": {
             "dari": [
-              17.57,
-              11.55,
-              -2.19
+              11.86,
+              11.56,
+              4.91
             ],
             "ke": [
-              17.1,
+              11.76,
               11.52,
-              -2.21
+              4.44
             ],
             "lihat": [
-              9.7,
-              10.17,
-              -2.6
+              10.2,
+              10.16,
+              -2.9
             ]
           }
         }
@@ -1314,68 +1314,68 @@
       "musik": "tegang",
       "kamera": {
         "dari": [
-          16.21,
-          14.86,
-          -12.22
+          9.56,
+          14.99,
+          1.96
         ],
         "ke": [
-          15.91,
-          14.64,
-          -11.7
+          9.65,
+          14.8,
+          1.71
         ],
         "lihat": [
-          10.2,
-          9.03,
-          -1.8
+          11.8,
+          9.16,
+          -4.2
         ]
       },
       "aktor": [
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 139,
+          "hadap": 149,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 119,
+          "hadap": 110,
           "bicara": false
         },
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 173,
+          "hadap": -176,
           "bicara": false
         },
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "diam",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 127,
+          "hadap": 129,
           "bicara": false
         },
         {
@@ -1387,7 +1387,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -42,
+          "hadap": -40,
           "bicara": true
         },
         {
@@ -1467,18 +1467,18 @@
           "detik": 4.0,
           "kamera": {
             "dari": [
-              28.82,
-              19.92,
-              10.03
+              28.6,
+              19.67,
+              9.82
             ],
             "ke": [
-              27.61,
-              19.11,
-              9.33
+              27.4,
+              18.88,
+              9.13
             ],
             "lihat": [
-              8.5,
-              4.58,
+              8.65,
+              4.66,
               -1.7
             ],
             "guncang": 0.15
@@ -1501,27 +1501,27 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          15,
-          16,
-          9
+          17.76,
+          12.03,
+          -9.74
         ],
         "ke": [
-          14.6,
-          16.2,
-          8.2
+          17.47,
+          11.96,
+          -9.31
         ],
         "lihat": [
-          4,
-          9.6,
-          -16
+          12.0,
+          9.42,
+          -1.2
         ]
       },
       "aktor": [
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
@@ -1532,8 +1532,8 @@
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
+            7.3,
+            -2.6
           ],
           "aksi": "diam",
           "ekspresi": "datar",
@@ -1544,8 +1544,8 @@
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "tunjuk",
           "ekspresi": "datar",
@@ -1556,8 +1556,8 @@
         {
           "tokoh": "dodi",
           "dari": [
-            9.7,
-            -2.6
+            10.2,
+            -2.9
           ],
           "aksi": "diam",
           "ekspresi": "datar",
@@ -1621,68 +1621,68 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          11.35,
-          14.34,
-          -9.2
+          2.48,
+          11.8,
+          -5.33
         ],
         "ke": [
-          11.02,
-          13.86,
-          -8.05
+          3.44,
+          11.68,
+          -4.58
         ],
         "lihat": [
-          9.0,
-          9.81,
-          -1.0
+          9.3,
+          9.93,
+          0.0
         ]
       },
       "aktor": [
         {
           "tokoh": "raka",
           "dari": [
-            9.0,
-            -1.0
+            9.3,
+            0.0
           ],
           "aksi": "diam",
           "ekspresi": "sedih",
           "y": 8,
-          "hadap": 144,
+          "hadap": 167,
           "bicara": true
         },
         {
           "tokoh": "nara",
           "dari": [
-            11.4,
-            -1.0
+            12.0,
+            -1.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -90,
+          "hadap": -66,
           "bicara": false
         },
         {
           "tokoh": "mochi",
           "dari": [
-            7.7,
-            -1.9
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 55,
-          "bicara": false
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            9.7,
+            7.3,
             -2.6
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -24,
+          "hadap": 38,
+          "bicara": false
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.2,
+            -2.9
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -17,
           "bicara": false
         },
         {
@@ -1694,7 +1694,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 9.2,
-          "hadap": -41,
+          "hadap": -31,
           "bicara": false
         }
       ],
@@ -1757,7 +1757,7 @@
           "y": 8,
           "ke": [
             10,
-            -15.0
+            -15.6
           ],
           "selesai": 4.6,
           "seimbang": true
@@ -1791,7 +1791,7 @@
           "y": 8,
           "ke": [
             10,
-            -13.2
+            -13.6
           ],
           "tunda": 1.6,
           "selesai": 6.0
@@ -2120,23 +2120,23 @@
           "detik": 6.2,
           "kamera": {
             "dari": [
-              19.0,
-              13.4,
-              0.8
+              17.5,
+              13.6,
+              -17.5
             ],
             "ke": [
-              19.0,
-              13.0,
-              -5.8
+              17.0,
+              13.2,
+              -15.5
             ],
             "lihat": [
               10,
-              9.8,
-              -0.6
+              9.0,
+              -1.2
             ],
             "lihatKe": [
               10,
-              9.8,
+              9.0,
               -7.6
             ]
           }
@@ -2209,24 +2209,24 @@
         {
           "tokoh": "nara",
           "dari": [
-            8.6,
-            -15.8
+            10,
+            -15.6
           ],
           "aksi": "diam",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 12
+          "hadap": 0
         },
         {
           "tokoh": "mochi",
           "dari": [
-            11.2,
-            -15.6
+            10,
+            -13.6
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -10
+          "hadap": 0
         },
         {
           "tokoh": "kelabu",
@@ -2341,25 +2341,25 @@
     },
     {
       "id": "pegang-tangan",
-      "detik": 6,
+      "detik": 8.6,
       "latar": "atap",
       "waktu": "malam",
       "musik": "diam",
       "kamera": {
         "dari": [
-          14.6,
-          9.700000000000001,
-          -8.9
+          22.47,
+          11.05,
+          -9.33
         ],
         "ke": [
-          14.0,
-          9.8,
-          -9.0
+          21.97,
+          11.01,
+          -9.33
         ],
         "lihat": [
-          10,
-          9.9,
-          -9.3
+          10.0,
+          8.92,
+          -9.33
         ]
       },
       "aktor": [
@@ -2372,7 +2372,19 @@
           "aksi": "raih",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 180
+          "hadap": -115,
+          "ke": [
+            10.5,
+            -14.0
+          ],
+          "hadapAwal": 180,
+          "tunda": 5.4,
+          "selesai": 8.2,
+          "ganti2": {
+            "detik": 5.4,
+            "ekspresi": "datar",
+            "aksi": "jalan"
+          }
         },
         {
           "tokoh": "raka",
@@ -2383,33 +2395,68 @@
           "aksi": "raih",
           "ekspresi": "kaget",
           "y": 8,
-          "hadap": 0,
+          "hadap": 65,
+          "ke": [
+            8.8,
+            -14.8
+          ],
+          "hadapAwal": 0,
+          "tunda": 5.0,
+          "selesai": 7.4,
           "ganti": {
             "detik": 1.4,
             "ekspresi": "takut"
+          },
+          "ganti2": {
+            "detik": 5.0,
+            "ekspresi": "takut",
+            "aksi": "jalan"
           }
         },
         {
           "tokoh": "nara",
           "dari": [
-            8.6,
-            -15.8
+            10,
+            -15.6
           ],
-          "aksi": "diam",
+          "aksi": "jalan",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 12
+          "hadap": 17,
+          "ke": [
+            8.6,
+            -16.6
+          ],
+          "tunda": 4.8,
+          "selesai": 5.9
         },
         {
           "tokoh": "mochi",
           "dari": [
-            11.2,
-            -15.6
+            10,
+            -13.6
           ],
-          "aksi": "diam",
+          "aksi": "jalan",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": -10
+          "hadap": -58,
+          "ke": [
+            11.6,
+            -13.0
+          ],
+          "tunda": 4.6,
+          "selesai": 5.8
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -16
         }
       ],
       "sfx": [
@@ -2441,22 +2488,47 @@
           }
         },
         {
-          "detik": 3.8,
+          "detik": 3.6,
           "kamera": {
             "dari": [
-              14.1,
-              11.28,
-              -15.35
+              17.35,
+              11.49,
+              -23.42
             ],
             "ke": [
-              13.89,
-              11.27,
-              -14.99
+              16.99,
+              11.47,
+              -22.8
             ],
             "lihat": [
-              10.0,
-              10.16,
-              -8.25
+              10.25,
+              9.42,
+              -11.12
+            ]
+          }
+        },
+        {
+          "detik": 4.7,
+          "kamera": {
+            "dari": [
+              21.0,
+              14.0,
+              -8.0
+            ],
+            "ke": [
+              21.0,
+              14.0,
+              -12.0
+            ],
+            "lihat": [
+              10,
+              9.0,
+              -9.8
+            ],
+            "lihatKe": [
+              10,
+              9.0,
+              -13.8
             ]
           }
         }
@@ -2470,66 +2542,66 @@
       "musik": "diam",
       "kamera": {
         "dari": [
-          9.94,
+          9.54,
           11.78,
-          -5.38
+          -6.38
         ],
         "ke": [
-          9.9,
+          9.5,
           11.74,
-          -5.8
+          -6.8
         ],
         "lihat": [
-          9.2,
+          8.8,
           9.98,
-          -13.8
+          -14.8
         ]
       },
       "aktor": [
         {
           "tokoh": "raka",
           "dari": [
-            9.2,
-            -13.8
+            8.8,
+            -14.8
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 80,
+          "hadap": 65,
           "bicara": true
         },
         {
           "tokoh": "dodi",
           "dari": [
-            10.9,
-            -13.5
+            10.5,
+            -14.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -100
+          "hadap": -115
         },
         {
           "tokoh": "nara",
           "dari": [
             8.6,
-            -15.8
+            -16.6
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 45
+          "hadap": 36
         },
         {
           "tokoh": "mochi",
           "dari": [
-            11.2,
-            -15.6
+            11.6,
+            -13.0
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": -8
+          "hadap": -132
         },
         {
           "tokoh": "kelabu",
@@ -2540,7 +2612,7 @@
           "aksi": "diam",
           "ekspresi": "sakti",
           "y": 9.2,
-          "hadap": -11
+          "hadap": -17
         }
       ],
       "sfx": [],
@@ -2553,19 +2625,19 @@
           "detik": 3.2,
           "kamera": {
             "dari": [
-              9.51,
+              7.04,
               11.28,
-              -5.63
+              -6.57
             ],
             "ke": [
-              9.61,
+              7.28,
               11.26,
-              -6.18
+              -7.09
             ],
             "lihat": [
-              10.9,
-              10.19,
-              -13.5
+              10.5,
+              10.16,
+              -14.0
             ]
           }
         }
@@ -2581,32 +2653,32 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          14.63,
-          12.44,
-          -1.06
+          10.5,
+          12.03,
+          -22.81
         ],
         "ke": [
-          14.17,
-          12.2,
-          -2.32
+          10.5,
+          11.96,
+          -22.28
         ],
         "lihat": [
-          10.05,
-          8.52,
-          -13.65
+          10.5,
+          9.82,
+          -14.0
         ]
       },
       "aktor": [
         {
           "tokoh": "dodi",
           "dari": [
-            10.9,
-            -13.5
+            10.5,
+            -14.0
           ],
           "aksi": "diam",
           "ekspresi": "senang",
           "y": 8,
-          "hadap": -100,
+          "hadap": -115,
           "bicara": true,
           "ganti": {
             "detik": 0.15,
@@ -2622,35 +2694,35 @@
         {
           "tokoh": "raka",
           "dari": [
-            9.2,
-            -13.8
+            8.8,
+            -14.8
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": 80
+          "hadap": 65
         },
         {
           "tokoh": "nara",
           "dari": [
             8.6,
-            -15.8
+            -16.6
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 45
+          "hadap": 36
         },
         {
           "tokoh": "mochi",
           "dari": [
-            11.2,
-            -15.6
+            11.6,
+            -13.0
           ],
           "aksi": "diam",
           "ekspresi": "curiga",
           "y": 8,
-          "hadap": -8
+          "hadap": -132
         },
         {
           "tokoh": "kelabu",
@@ -2661,7 +2733,7 @@
           "aksi": "diam",
           "ekspresi": "sakti",
           "y": 9.2,
-          "hadap": -11
+          "hadap": -17
         }
       ],
       "sfx": [
@@ -2678,19 +2750,19 @@
           "detik": 2.6,
           "kamera": {
             "dari": [
-              9.2,
-              17.11,
-              -6.67
+              8.8,
+              12.34,
+              -5.44
             ],
             "ke": [
-              9.2,
-              16.73,
-              -7.09
+              8.8,
+              12.24,
+              -6.01
             ],
             "lihat": [
-              9.2,
-              9.44,
-              -13.8
+              8.8,
+              9.64,
+              -14.8
             ]
           }
         }
@@ -2735,16 +2807,16 @@
         {
           "tokoh": "nara",
           "dari": [
-            9.0,
-            -13.0
+            8.6,
+            -16.6
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -162,
+          "hadap": -161,
           "ke": [
-            9.0,
-            -17.0
+            8.6,
+            -19.0
           ],
           "tunda": 0.2,
           "selesai": 4.6
@@ -2752,16 +2824,16 @@
         {
           "tokoh": "raka",
           "dari": [
-            10.8,
-            -13.2
+            8.8,
+            -14.8
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -160,
+          "hadap": -161,
           "ke": [
-            10.8,
-            -17.0
+            9.4,
+            -18.2
           ],
           "tunda": 0.55,
           "selesai": 4.949999999999999
@@ -2769,16 +2841,16 @@
         {
           "tokoh": "dodi",
           "dari": [
-            9.9,
-            -12.0
+            10.5,
+            -14.0
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -161,
+          "hadap": -160,
           "ke": [
-            9.9,
-            -15.3
+            10.6,
+            -17.0
           ],
           "tunda": 0.8999999999999999,
           "selesai": 5.3
@@ -2786,16 +2858,16 @@
         {
           "tokoh": "mochi",
           "dari": [
-            10.0,
-            -10.6
+            11.6,
+            -13.0
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -178,
+          "hadap": -163,
           "ke": [
-            10.0,
-            -12.9
+            11.2,
+            -15.0
           ],
           "tunda": 1.2499999999999998,
           "selesai": 5.6499999999999995
@@ -3057,32 +3129,32 @@
       "musik": "diam",
       "kamera": {
         "dari": [
-          4.47,
-          9.97,
-          -16.42
+          5.1,
+          9.95,
+          -17.08
         ],
         "ke": [
-          4.75,
-          9.91,
-          -16.28
+          5.4,
+          9.9,
+          -17.0
         ],
         "lihat": [
-          10.0,
-          8.13,
-          -13.6
+          11.0,
+          8.15,
+          -15.5
         ]
       },
       "aktor": [
         {
           "tokoh": "dodi",
           "dari": [
-            9.9,
-            -15.3
+            10.6,
+            -17.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 3,
+          "hadap": 15,
           "mataMerah": [
             2.6,
             3.4
@@ -3091,16 +3163,16 @@
         {
           "tokoh": "mochi",
           "dari": [
-            10.0,
-            -12.9
+            11.2,
+            -15.0
           ],
           "aksi": "jalan",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -177,
+          "hadap": -165,
           "ke": [
-            10.0,
-            -13.6
+            11.0,
+            -15.5
           ],
           "selesai": 1.0,
           "bicara": true,
@@ -3116,24 +3188,24 @@
         {
           "tokoh": "raka",
           "dari": [
-            10.8,
-            -17.0
+            9.4,
+            -18.2
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -160
+          "hadap": -161
         },
         {
           "tokoh": "nara",
           "dari": [
-            9.0,
-            -17.0
+            8.6,
+            -19.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -162
+          "hadap": -161
         },
         {
           "tokoh": "kelabu",
@@ -3162,19 +3234,19 @@
           "detik": 2.2,
           "kamera": {
             "dari": [
-              10.28,
-              12.12,
-              -8.08
+              10.6,
+              10.1,
+              -9.87
             ],
             "ke": [
-              10.26,
-              12.06,
-              -8.51
+              10.6,
+              10.16,
+              -10.3
             ],
             "lihat": [
-              9.9,
-              10.27,
-              -15.3
+              10.6,
+              10.49,
+              -17.0
             ]
           }
         },
@@ -3182,19 +3254,19 @@
           "detik": 3.6,
           "kamera": {
             "dari": [
-              14.92,
+              15.01,
               9.75,
-              -17.44
+              -20.28
             ],
             "ke": [
-              14.52,
+              14.69,
               9.68,
-              -17.13
+              -19.9
             ],
             "lihat": [
-              10.0,
+              11.0,
               8.14,
-              -13.6
+              -15.5
             ]
           }
         },
@@ -3202,19 +3274,19 @@
           "detik": 6.2,
           "kamera": {
             "dari": [
-              20.29,
-              13.87,
-              -3.91
+              22.99,
+              14.09,
+              -7.86
             ],
             "ke": [
-              19.87,
-              13.72,
-              -4.35
+              22.47,
+              13.93,
+              -8.23
             ],
             "lihat": [
-              9.9,
-              8.14,
-              -15.05
+              9.8,
+              7.88,
+              -17.1
             ]
           }
         }
@@ -3254,18 +3326,29 @@
         {
           "tokoh": "nara",
           "dari": [
-            9.0,
-            -17.0
+            8.6,
+            -19.0
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -162
+          "hadap": -161
         },
         {
           "tokoh": "raka",
           "dari": [
-            10.8,
+            9.4,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -161
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.6,
             -17.0
           ],
           "aksi": "diam",
@@ -3274,26 +3357,15 @@
           "hadap": -160
         },
         {
-          "tokoh": "dodi",
-          "dari": [
-            9.9,
-            -15.3
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -161
-        },
-        {
           "tokoh": "mochi",
           "dari": [
-            10.0,
-            -13.6
+            11.0,
+            -15.5
           ],
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": -162
+          "hadap": -160
         }
       ],
       "sfx": [

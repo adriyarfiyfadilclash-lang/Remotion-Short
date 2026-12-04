@@ -39,7 +39,8 @@ export type Aktor = {
   seimbang?: boolean; // berjalan di papan sempit: tangan terentang menjaga keseimbangan
   pegang?: string; // benda di tangan kanan (mis. "roti")
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
-  mataMerah?: [number, number]; // detik [mulai, selesai] mata menyala merah sesaat
+  mataMerah?: [number, number];
+  hadapAwal?: number; // arah hadap (derajat) sebelum `tunda` // detik [mulai, selesai] mata menyala merah sesaat
 };
 export type Adegan = {
   id: string;
@@ -171,7 +172,9 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   // Setelah sampai, tokoh menoleh pelan ke arah `hadap` (kalau ada); selama bergerak menghadap arah gerak
   const ikutArah = bergerak && ["jalan", "lari", "zombie", "lompatJauh", "terbang"].includes(a.aksi);
   const sudutGerak = bergerak ? Math.atan2(dx, dz) : 0;
-  const sudutHadap = a.hadap === undefined ? sudutGerak : (a.hadap * Math.PI) / 180;
+  // `hadapAwal`: arah hadap sebelum mulai berjalan (mis. masih saling berpegangan tangan)
+  const sudutHadap =
+    a.hadapAwal !== undefined && f < mulai ? (a.hadapAwal * Math.PI) / 180 : a.hadap === undefined ? sudutGerak : (a.hadap * Math.PI) / 180;
   const sesudah = ikutArah && a.selesai !== undefined ? interpolate(f, [akhir, akhir + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   let beda = sudutHadap - sudutGerak;
   while (beda > Math.PI) beda -= 2 * Math.PI;
@@ -218,10 +221,11 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     pose.kepalaPutar = Math.sin(f * 0.05 + a.dari[0]) * 0.25;
     pose.kepalaMiring = Math.sin(f * 0.04 + acak) * 0.18;
   } else if (a.aksi === "panik") {
-    pose.tanganAtas = 0.85 + Math.sin(f * 0.9) * 0.1;
-    pose.lompat = Math.abs(Math.sin(f * 0.45)) * 0.12;
-    pose.condong = -0.12;
-    pose.kepalaPutar = Math.sin(f * 0.2 + acak) * 0.15;
+    // Panik: tangan terangkat, badan mundur; gerak lambat & lebar (bukan gemetar cepat)
+    pose.tanganAtas = 0.8 + Math.sin(f * 0.16) * 0.06;
+    pose.lompat = Math.max(0, Math.sin(f * 0.16)) * 0.04;
+    pose.condong = -0.1;
+    pose.kepalaPutar = Math.sin(f * 0.06 + acak) * 0.12;
   } else if (a.aksi === "regang") {
     pose.tanganAtas = interpolate(f, [0, 15, 55, 75], [0, 1, 1, 0], { extrapolateRight: "clamp" });
     pose.kepalaAngguk = -0.15 * (pose.tanganAtas ?? 0);
@@ -231,8 +235,8 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     pose.condong = 0.14 + Math.sin(f * 0.35) * 0.04;
     pose.kepalaPutar = Math.sin(f * 0.06) * 0.5;
   } else if (a.aksi === "colek") {
-    pose.kepalaAngguk = Math.sin(f * 0.5) * 0.25;
-    pose.lompat = Math.max(0, Math.sin(f * 0.25)) * 0.15;
+    pose.kepalaAngguk = Math.sin(f * 0.15) * 0.1;
+    pose.lompat = Math.max(0, Math.sin(f * 0.15)) * 0.05;
   } else if (a.aksi === "lambai") {
     pose.lambai = f * 0.35;
     pose.lompat = Math.max(0, Math.sin(f * 0.35)) * 0.1;
@@ -274,11 +278,11 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     // Kehilangan keseimbangan: badan oleng kiri-kanan makin besar, tangan mengayun menjaga keseimbangan
     const r = Math.max(0, fReaksi);
     const k = Math.min(1, r / 30);
-    pose.miring = Math.sin(r * 0.42) * (0.08 + 0.14 * k);
+    pose.miring = Math.sin(r * 0.3) * (0.08 + 0.12 * k);
     pose.bukaTangan = 0.8;
-    pose.tanganAtas = 0.25 + Math.max(0, Math.sin(r * 0.42)) * 0.35;
-    pose.gerakTangan = Math.max(0, Math.sin(r * 0.42 + 1.2)) * 0.5;
-    pose.gerakKiri = Math.max(0, Math.sin(r * 0.42 - 1.2)) * 0.5;
+    pose.tanganAtas = 0.25 + Math.max(0, Math.sin(r * 0.3)) * 0.3;
+    pose.gerakTangan = Math.max(0, Math.sin(r * 0.3 + 1.2)) * 0.4;
+    pose.gerakKiri = Math.max(0, Math.sin(r * 0.3 - 1.2)) * 0.4;
     pose.condong = -0.05 + Math.sin(r * 0.21) * 0.08;
     pose.kepalaPutar = Math.sin(r * 0.3) * 0.15;
   } else if (a.aksi === "tergelincir") {
@@ -348,9 +352,8 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
       // Tegang & defensif, sedikit gemetar
       pose.condong = (pose.condong ?? 0) + 0.1;
       pose.tegang = Math.max(pose.tegang ?? 0, 0.55);
-      pose.miring = (pose.miring ?? 0) + Math.sin(f * 1.7 + acak) * 0.012;
       pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + 0.06;
-      pose.kepalaPutar = (pose.kepalaPutar ?? 0) + Math.sin(f * 0.09 + acak) * 0.12; // waspada melihat sekitar
+      pose.kepalaPutar = (pose.kepalaPutar ?? 0) + Math.sin(f * 0.035 + acak) * 0.1; // waspada melihat sekitar (pelan)
     } else if (ekspresi === "curiga") {
       pose.kepalaMiring = (pose.kepalaMiring ?? 0) + 0.22;
       pose.condong = (pose.condong ?? 0) + 0.12;
@@ -361,7 +364,6 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     } else if (ekspresi === "senang") {
       pose.bukaTangan = Math.max(pose.bukaTangan ?? 0, 0.2);
       pose.condong = (pose.condong ?? 0) - 0.03;
-      pose.lompat = (pose.lompat ?? 0) + Math.abs(Math.sin(f * 0.12 + acak)) * 0.03;
     } else if (ekspresi === "sedih") {
       // Kepala tertunduk, bahu turun
       pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + 0.24;
@@ -378,34 +380,45 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   }
 
   // ---- Gestur saat bicara, berbeda per tokoh ----
+  // Pakai keras-lembut suara yang DIHALUSKAN (rata-rata ±8 frame) supaya tangan tidak melonjak tiap frame
   if (sedangBicara && DIAM.includes(a.aksi)) {
-    const e = Math.max(level, 0.25);
+    let e = 0.5;
+    if (suara.amplop) {
+      let jml = 0;
+      let n = 0;
+      for (let q = idx - 8; q <= idx + 8; q++) {
+        if (q >= 0 && q < suara.amplop.length) {
+          jml += Number(suara.amplop[q]) / 9;
+          n++;
+        }
+      }
+      e = Math.max(0.25, n ? jml / n : 0.25);
+    }
     const gaya = a.tokoh;
     if (gaya === "raka") {
-      pose.gerakTangan = 0.3 + e * 0.45 + Math.sin(f * 0.23) * 0.2;
-      pose.gerakKiri = Math.max(0, Math.sin(f * 0.17 + 1)) * 0.35 * e;
-      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.35) * 0.08 * e;
+      pose.gerakTangan = 0.25 + e * 0.35 + Math.sin(f * 0.08) * 0.1;
+      pose.gerakKiri = Math.max(0, Math.sin(f * 0.06 + 1)) * 0.25 * e;
+      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.11) * 0.05 * e;
       pose.condong = (pose.condong ?? 0) + 0.04;
     } else if (gaya === "nara") {
-      pose.gerakTangan = 0.2 + Math.max(0, Math.sin(f * 0.13)) * 0.45;
-      pose.kepalaMiring = (pose.kepalaMiring ?? 0) + Math.sin(f * 0.05 + 0.5) * 0.12;
-      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.27) * 0.05 * e;
+      pose.gerakTangan = 0.2 + Math.max(0, Math.sin(f * 0.07)) * 0.3 * e;
+      pose.kepalaMiring = (pose.kepalaMiring ?? 0) + Math.sin(f * 0.04 + 0.5) * 0.1;
+      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.1) * 0.04 * e;
     } else if (gaya === "dodi") {
-      pose.bukaTangan = Math.max(pose.bukaTangan ?? 0, 0.3 + Math.sin(f * 0.2) * 0.3);
-      pose.gerakTangan = 0.3 + Math.sin(f * 0.26) * 0.35;
-      pose.gerakKiri = 0.3 + Math.sin(f * 0.26 + Math.PI) * 0.35;
-      pose.lompat = (pose.lompat ?? 0) + Math.abs(Math.sin(f * 0.26)) * 0.05;
+      pose.bukaTangan = Math.max(pose.bukaTangan ?? 0, 0.2 + e * 0.2 + Math.sin(f * 0.07) * 0.08);
+      pose.gerakTangan = 0.2 + e * 0.25 + Math.sin(f * 0.08) * 0.1;
+      pose.gerakKiri = 0.15 + e * 0.2 + Math.sin(f * 0.07 + 2) * 0.08;
     } else if (gaya === "mochi") {
-      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.3) * 0.1 * e;
-      pose.kepalaMiring = (pose.kepalaMiring ?? 0) + Math.sin(f * 0.07) * 0.15;
-      pose.ekorFase = f * 0.3 + acak;
+      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.11) * 0.06 * e;
+      pose.kepalaMiring = (pose.kepalaMiring ?? 0) + Math.sin(f * 0.05) * 0.12;
+      pose.ekorFase = f * 0.15 + acak;
     } else if (gaya === "kelabu") {
-      pose.sayap = 0.15 + Math.max(0, Math.sin(f * 0.14)) * 0.35 * e;
-      pose.kepalaMiring = (pose.kepalaMiring ?? 0) + Math.sin(f * 0.045) * 0.2;
-      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.3) * 0.05 * e;
+      pose.sayap = 0.15 + Math.max(0, Math.sin(f * 0.08)) * 0.3 * e;
+      pose.kepalaMiring = (pose.kepalaMiring ?? 0) + Math.sin(f * 0.04) * 0.15;
+      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.11) * 0.04 * e;
     } else {
-      pose.gerakTangan = 0.35 + Math.sin(f * 0.21) * 0.3;
-      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.32) * 0.07;
+      pose.gerakTangan = 0.3 + Math.sin(f * 0.08) * 0.2;
+      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.11) * 0.05;
     }
   }
 

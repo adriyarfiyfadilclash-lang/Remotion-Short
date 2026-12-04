@@ -66,22 +66,33 @@ export const Kamar: React.FC = () => (
 
 // ---------- Jalan kota ----------
 const WARNA_RUMAH = ["#f28b82", "#fbbc04", "#a7d08c", "#8ab4f8", "#d7aefb", "#fdcfe8", "#e6c9a8", "#9fe0d4"];
+const WARNA_RUMAH_MALAM = ["#f28b82", "#fbbc04", "#8ab4f8", "#d7aefb", "#fdcfe8", "#e6c9a8", "#c9b8a8"];
 const WARNA_ATAP = ["#8c2f39", "#3b5b92", "#4f6d3a", "#6b3e75", "#7a4b2a"];
 
-const Rumah: React.FC<{ x: number; z: number; i: number; malam: boolean }> = ({ x, z, i, malam }) => {
-  const tinggi = 4 + (i % 3) * 1.6;
-  const dinding = WARNA_RUMAH[i % WARNA_RUMAH.length];
+const Rumah: React.FC<{ x: number; z: number; i: number; malam: boolean; maks?: number }> = ({ x, z, i, malam, maks = 99 }) => {
+  const tinggi = Math.min(maks, 4 + (i % 3) * 1.6);
+  // Malam: hindari dinding hijau (dengan dua jendela menyala terlihat seperti wajah zombie raksasa)
+  const PALET = malam ? WARNA_RUMAH_MALAM : WARNA_RUMAH;
+  const dinding = PALET[i % PALET.length];
   const atap = WARNA_ATAP[i % WARNA_ATAP.length];
   const arah = x > 0 ? -1 : 1; // muka rumah menghadap jalan
-  const jendela = malam && i % 2 === 0 ? "#ffd36b" : undefined;
+  // Jendela kecil 2 baris x 4 kolom, menyala acak (tidak simetris) supaya tidak membentuk "mata"
+  const jendela: React.ReactNode[] = [];
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 4; c++) {
+      const nyala = malam && (i * 7 + r * 3 + c * 5) % 5 === 0;
+      jendela.push(
+        <K key={`${r}${c}`} u={[0.1, 0.7, 0.6]} p={[2.52 * arah, tinggi - 1.2 - r * 1.3, -2.1 + c * 1.4]} w={malam ? "#2b3550" : "#bde3ff"} nyala={nyala ? "#e8c46a" : undefined} />,
+      );
+    }
+  }
   return (
     <group position={[x, 0, z]}>
       <K u={[5, tinggi, 6]} p={[0, tinggi / 2, 0]} w={dinding} />
       <K u={[5.6, 0.8, 6.6]} p={[0, tinggi + 0.4, 0]} w={atap} />
       <K u={[4.2, 0.8, 5.6]} p={[0, tinggi + 1.2, 0]} w={atap} />
-      <K u={[0.1, 2.2, 1.2]} p={[2.52 * arah, 1.1, 0]} w="#5b3a22" />
-      <K u={[0.1, 1.2, 1.2]} p={[2.52 * arah, tinggi - 1.6, -1.6]} w="#bde3ff" nyala={jendela} />
-      <K u={[0.1, 1.2, 1.2]} p={[2.52 * arah, tinggi - 1.6, 1.6]} w="#bde3ff" nyala={jendela} />
+      <K u={[0.1, 2.2, 1.2]} p={[2.52 * arah, 1.1, 0.7]} w="#5b3a22" />
+      {tinggi > 3 && jendela}
     </group>
   );
 };
@@ -102,7 +113,7 @@ const Tiang: React.FC<{ x: number; z: number; malam: boolean }> = ({ x, z, malam
   </group>
 );
 
-export const Jalan: React.FC<{ waktu: Waktu }> = ({ waktu }) => {
+export const Jalan: React.FC<{ waktu: Waktu; maksRumah?: number }> = ({ waktu, maksRumah }) => {
   const malam = waktu === "malam";
   const zs = Array.from({ length: 14 }).map((_, i) => 14 - i * 8);
   return (
@@ -116,8 +127,8 @@ export const Jalan: React.FC<{ waktu: Waktu }> = ({ waktu }) => {
       <K u={[2.4, 0.25, 200]} p={[4.7, 0.12, 0]} w="#b8b2a7" />
       {zs.map((z, i) => (
         <React.Fragment key={z}>
-          <Rumah x={-10} z={z} i={i} malam={malam} />
-          <Rumah x={10} z={z - 4} i={i + 3} malam={malam} />
+          <Rumah x={-10} z={z} i={i} malam={malam} maks={maksRumah} />
+          <Rumah x={10} z={z - 4} i={i + 3} malam={malam} maks={maksRumah} />
           {i % 2 === 0 ? <Pohon x={-6.3} z={z - 4} /> : <Tiang x={-6} z={z - 4} malam={malam} />}
           {i % 2 === 1 ? <Pohon x={6.3} z={z} /> : <Tiang x={6} z={z} malam={malam} />}
         </React.Fragment>
@@ -275,7 +286,7 @@ export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; t
   mataMerah,
 }) => (
   <group>
-    <Jalan waktu="malam" />
+    <Jalan waktu="malam" maksRumah={5.4} />
     <Platform x={-10} z={2} />
     <Platform x={10} z={-2} celahBelakang={papan} />
     <RumahSakit />
