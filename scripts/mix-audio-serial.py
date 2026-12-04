@@ -11,7 +11,9 @@ import numpy as np
 SR = 44100
 VOLUME = {"hit": 0.55, "whoosh": 0.35, "pop": 0.4, "ding": 0.4, "tick": 0.3, "riser": 0.4, "zap": 0.4,
           "gelembung": 0.35, "erang": 0.4, "erang2": 0.4, "erang3": 0.4, "gerombolan": 0.45,
-          "meong": 0.45, "meong2": 0.45, "pecah": 0.6, "gedor": 0.6}
+          "meong": 0.45, "meong2": 0.45, "pecah": 0.6, "gedor": 0.6,
+          "langkah": 0.22, "langkah2": 0.22, "kepak": 0.3}
+VOLUME_AMBIEN = 0.1
 VOLUME_MUSIK = {"santai": 0.16, "misteri": 0.2, "tegang": 0.18, "kejar": 0.17}
 
 
@@ -79,6 +81,12 @@ def main():
             x = baca(f"public/sfx/{e['jenis']}.wav")[: int(3.5 * SR)]
             s = int((awal[i] + round(e["detik"] * fps)) / fps * SR)
             buf[s:s + len(x)] += x[: len(buf) - s] * VOLUME.get(e["jenis"], 0.4)
+
+    # Suasana lingkungan (mis. angin malam) sepanjang episode, pelan di bawah semua suara
+    if ep.get("ambien"):
+        amb = baca(f"public/sfx/{ep['ambien']}.wav")
+        n = int(total / fps * SR)
+        buf[:n] += np.tile(amb, n // len(amb) + 1)[:n] * VOLUME_AMBIEN
 
     buf = buf * (1 - 0.4 * np.clip(aktif * 4, 0, 1))  # SFX juga sedikit diturunkan saat ada dialog
     buf += musik * redam + suara * 1.8

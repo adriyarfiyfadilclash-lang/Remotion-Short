@@ -24,7 +24,7 @@ def _proyeksi(titik, cam, lihat):
     return (v @ r) / zc / (t * ASPEK), (v @ u) / zc / t, zc
 
 
-def bingkai(aktor_, sudut, miring=14, atas=0.6, bawah=-0.17, sisi=0.8, dorong=0.06, geser=0.0, tambah=()):
+def bingkai(aktor_, sudut, miring=14, atas=0.6, bawah=-0.17, sisi=0.8, dorong=0.06, geser=0.0, tambah=(), badan=1.0):
     """Kamera yang memuat semua aktor (utuh) di area layar [bawah..atas] x [-sisi..sisi].
 
     sudut  : arah kamera dilihat dari tokoh (derajat, 0 = dari arah +z)
@@ -32,6 +32,7 @@ def bingkai(aktor_, sudut, miring=14, atas=0.6, bawah=-0.17, sisi=0.8, dorong=0.
     dorong : kamera pelan mendekat sebesar bagian jarak ini
     geser  : kamera pelan bergeser menyamping (derajat) selama adegan
     tambah : titik tambahan (x, y, z) yang harus ikut terlihat
+    badan  : bagian tubuh dari atas kepala yang dibingkai (1 = utuh/wide-medium, 0.5 = medium close-up, 0.3 = close-up)
     """
     titik = []
     for a in aktor_:
@@ -42,7 +43,7 @@ def bingkai(aktor_, sudut, miring=14, atas=0.6, bawah=-0.17, sisi=0.8, dorong=0.
             for y0 in y0s:
                 for dx in (-lw, lw):
                     for dz in (-lw, lw):
-                        for yy in (y0 - 0.1, y0 + h + 0.15):
+                        for yy in (y0 - 0.1 + h * (1 - badan), y0 + h + 0.15):
                             titik.append((px + dx, yy, pz + dz))
     titik += list(tambah)
     T = np.array(titik, dtype=float)

@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { CanvasTexture, NearestFilter, SRGBColorSpace } from "three";
 
-export type Ekspresi = "senang" | "kaget" | "takut" | "marah" | "datar" | "zombie" | "sakti" | "tidur";
+export type Ekspresi = "senang" | "kaget" | "takut" | "marah" | "datar" | "zombie" | "sakti" | "tidur" | "curiga";
 
 export type Gaya = {
   kulit: string;
@@ -33,8 +33,10 @@ export const TOKOH: Record<string, Gaya> = {
 // ---------- Tekstur wajah ----------
 const cache = new Map<string, CanvasTexture>();
 
-const wajah = (kulit: string, e: Ekspresi, mulutBuka: boolean, kucing = false): CanvasTexture => {
-  const key = `${kulit}|${e}|${mulutBuka}|${kucing}`;
+// mulut: 0 = tertutup, 1 = setengah terbuka, 2 = terbuka lebar (mengikuti keras-lembut suara)
+const wajah = (kulit: string, e: Ekspresi, mulut: number, kucing = false, kedip = false): CanvasTexture => {
+  const mulutBuka = mulut > 0;
+  const key = `${kulit}|${e}|${mulut}|${kucing}|${kedip}`;
   const ada = cache.get(key);
   if (ada) return ada;
   const c = document.createElement("canvas");
@@ -47,6 +49,16 @@ const wajah = (kulit: string, e: Ekspresi, mulutBuka: boolean, kucing = false): 
 
   // Mata
   const mata = (x: number) => {
+    if (kedip && e !== "zombie" && e !== "tidur") {
+      // Kelopak tertutup sesaat (berkedip)
+      g.strokeStyle = e === "sakti" ? "#3ff3ff" : gelap;
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(x - 10, 55);
+      g.quadraticCurveTo(x, 61, x + 10, 55);
+      g.stroke();
+      return;
+    }
     if (e === "tidur") {
       g.strokeStyle = gelap;
       g.lineWidth = 6;
@@ -89,6 +101,17 @@ const wajah = (kulit: string, e: Ekspresi, mulutBuka: boolean, kucing = false): 
     g.fill();
     g.fillStyle = "#ffffff";
     g.fillRect(x - 1, 50, 3, 3);
+    if (e === "curiga") {
+      // Mata menyipit: kelopak atas turun menutup separuh mata
+      g.fillStyle = kucing ? "#e8e2d6" : kulit;
+      g.fillRect(x - 13, 38, 26, 15);
+      g.strokeStyle = gelap;
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(x - 11, 53);
+      g.lineTo(x + 11, 53);
+      g.stroke();
+    }
   };
   if (kucing) {
     mata(38);
@@ -113,6 +136,15 @@ const wajah = (kulit: string, e: Ekspresi, mulutBuka: boolean, kucing = false): 
     } else if (e === "kaget") {
       g.moveTo(x - 11, 28);
       g.quadraticCurveTo(x, 20, x + 11, 28);
+    } else if (e === "curiga") {
+      // Satu alis naik, satu turun
+      if (arah > 0) {
+        g.moveTo(x - 11, 37);
+        g.lineTo(x + 10, 39);
+      } else {
+        g.moveTo(x - 10, 30);
+        g.quadraticCurveTo(x, 24, x + 11, 29);
+      }
     } else if (e !== "zombie" && e !== "tidur") {
       g.moveTo(x - 10, 35);
       g.lineTo(x + 10, 35);
@@ -144,7 +176,7 @@ const wajah = (kulit: string, e: Ekspresi, mulutBuka: boolean, kucing = false): 
     if (mulutBuka) {
       g.fillStyle = "#5a1616";
       g.beginPath();
-      g.ellipse(64, 92, 7, 6, 0, 0, Math.PI * 2);
+      g.ellipse(64, 91, 7, mulut > 1 ? 7 : 3.5, 0, 0, Math.PI * 2);
       g.fill();
     }
     // Kumis
@@ -159,13 +191,18 @@ const wajah = (kulit: string, e: Ekspresi, mulutBuka: boolean, kucing = false): 
     });
   } else if (e === "kaget" || e === "takut" || mulutBuka) {
     g.beginPath();
-    const lebar = e === "kaget" ? 13 : mulutBuka ? 15 : 11;
-    const tinggi = e === "kaget" ? 16 : mulutBuka ? 10 : 8;
+    const lebar = mulutBuka ? (mulut > 1 ? 15 : 13) : e === "kaget" ? 13 : 11;
+    const tinggi = mulutBuka ? (mulut > 1 ? 12 : 5) : e === "kaget" ? 16 : 8;
     g.ellipse(64, 92, lebar, tinggi, 0, 0, Math.PI * 2);
     g.fill();
   } else if (e === "senang") {
     g.beginPath();
     g.arc(64, 82, 20, 0.15 * Math.PI, 0.85 * Math.PI);
+    g.stroke();
+  } else if (e === "curiga") {
+    g.beginPath();
+    g.moveTo(50, 95);
+    g.quadraticCurveTo(66, 92, 80, 88);
     g.stroke();
   } else if (e === "marah" || e === "sakti") {
     g.beginPath();
@@ -211,6 +248,22 @@ export type Pose = {
   lambai?: number; // >0: tangan kanan diangkat dan melambai (nilai = fase)
   tunjuk?: boolean; // tangan kanan lurus menunjuk ke depan
   gerakTangan?: number; // 0..1, tangan kanan terangkat sedikit ke depan (gestur saat bicara)
+  gerakKiri?: number; // 0..1, gestur tangan kiri
+  bukaTangan?: number; // 0..1, kedua lengan terbuka ke samping (terbuka/senang/menjelaskan)
+  tegang?: number; // 0..1, lengan merapat di depan badan (takut/defensif)
+  condong?: number; // radian, badan condong ke depan (+) / ke belakang (-)
+  miring?: number; // radian, berat badan bergeser ke samping
+  kepalaMiring?: number; // radian, kepala dimiringkan (curiga/mendengar)
+  squash?: number; // 1 = normal, <1 gepeng (ancang-ancang/mendarat), >1 memanjang (melayang)
+  ekorFase?: number; // fase kibasan ekor kucing
+  sayap?: number; // 0..1, sayap burung hantu diangkat (gestur)
+  kedip?: boolean;
+};
+
+// Skala squash & stretch dengan volume tetap
+const skala = (sq = 1): [number, number, number] => {
+  const w = 1 / Math.sqrt(sq);
+  return [w, sq, w];
 };
 
 const Kotak: React.FC<{
@@ -229,26 +282,29 @@ const Kotak: React.FC<{
 export const OrangBlok: React.FC<{
   gaya: Gaya;
   ekspresi: Ekspresi;
-  mulutBuka: boolean;
+  mulut: number;
   pose: Pose;
-}> = ({ gaya, ekspresi, mulutBuka, pose }) => {
-  const tex = useMemo(() => wajah(gaya.kulit, ekspresi, mulutBuka), [gaya.kulit, ekspresi, mulutBuka]);
+}> = ({ gaya, ekspresi, mulut, pose }) => {
+  const kedip = !!pose.kedip;
+  const tex = useMemo(() => wajah(gaya.kulit, ekspresi, mulut, false, kedip), [gaya.kulit, ekspresi, mulut, kedip]);
   const s = Math.sin(pose.fase) * pose.ayun;
   const depan = pose.lenganDepan ?? 0;
   const atas = pose.tanganAtas ?? 0;
   const bob = Math.abs(Math.cos(pose.fase)) * 0.08 * pose.ayun + (pose.lompat ?? 0);
 
   // Sudut lengan: ayunan biasa, ke depan (zombie) atau ke atas (panik)
-  const lenganKiri = -s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
+  const buka = pose.bukaTangan ?? 0;
+  const tegang = pose.tegang ?? 0;
+  const lenganKiri = -s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9 - tegang * 1.0 - (pose.gerakKiri ?? 0) * 1.0 - buka * 0.3;
   const lambai = pose.lambai !== undefined;
   const lenganKanan = lambai
     ? -2.9
     : pose.tunjuk
       ? -1.55
-      : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9 - (pose.gerakTangan ?? 0) * 1.1;
+      : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9 - (pose.gerakTangan ?? 0) * 1.1 - tegang * 1.0 - buka * 0.3;
 
   return (
-    <group position={[0, bob, 0]}>
+    <group position={[0, bob, 0]} scale={skala(pose.squash)}>
       {/* Kaki (engsel di pinggul) */}
       <group position={[-0.32, 1.2, 0]} rotation={[s * 0.8, 0, 0]}>
         <Kotak ukuran={[0.58, 1.05, 0.58]} warna={gaya.celana} posisi={[0, -0.52, 0]} />
@@ -259,6 +315,9 @@ export const OrangBlok: React.FC<{
         <Kotak ukuran={[0.6, 0.2, 0.68]} warna={gaya.sepatu} posisi={[0, -1.1, 0.04]} />
       </group>
 
+      {/* Tubuh atas berporos di pinggul: bisa condong & menggeser berat badan */}
+      <group position={[0, 1.2, 0]} rotation={[pose.condong ?? 0, 0, pose.miring ?? 0]}>
+      <group position={[0, -1.2, 0]}>
       {/* Badan */}
       <Kotak ukuran={[1.25, 1.25, 0.65]} warna={gaya.baju} posisi={[0, 1.82, 0]} />
       {gaya.sobek && (
@@ -269,17 +328,17 @@ export const OrangBlok: React.FC<{
       )}
 
       {/* Lengan (engsel di bahu) */}
-      <group position={[-0.86, 2.36, 0]} rotation={[lenganKiri, 0, -atas * 0.75]}>
+      <group position={[-0.86, 2.36, 0]} rotation={[lenganKiri, 0, -atas * 0.75 - buka * 0.6 + tegang * 0.35]}>
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
       </group>
-      <group position={[0.86, 2.36, 0]} rotation={[lenganKanan, 0, lambai ? 0.3 + Math.sin(pose.lambai ?? 0) * 0.45 : atas * 0.75]}>
+      <group position={[0.86, 2.36, 0]} rotation={[lenganKanan, 0, lambai ? 0.3 + Math.sin(pose.lambai ?? 0) * 0.45 : atas * 0.75 + buka * 0.6 - tegang * 0.35]}>
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
       </group>
 
       {/* Kepala */}
-      <group position={[0, 2.95, 0]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, 0]}>
+      <group position={[0, 2.95, 0]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, pose.kepalaMiring ?? 0]}>
         <mesh position={[0, 0.5, 0]}>
           <boxGeometry args={[1, 1, 1]} />
           {/* Urutan sisi kotak: +x, -x, +y, -y, +z (depan = wajah), -z */}
@@ -305,15 +364,20 @@ export const OrangBlok: React.FC<{
           </>
         )}
       </group>
+      </group>
+      </group>
     </group>
   );
 };
 
 // ---------- Kucing blok (Mochi) ----------
-export const KucingBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose: Pose }> = ({ ekspresi, mulutBuka, pose }) => {
+export const KucingBlok: React.FC<{ ekspresi: Ekspresi; mulut: number; pose: Pose }> = ({ ekspresi, mulut, pose }) => {
   const bulu = "#f3efe6";
   const belang = "#f0a24a";
-  const tex = useMemo(() => wajah(bulu, ekspresi, mulutBuka, true), [ekspresi, mulutBuka]);
+  const kedip = !!pose.kedip;
+  const tex = useMemo(() => wajah(bulu, ekspresi, mulut, true, kedip), [ekspresi, mulut, kedip]);
+  const tegang = pose.tegang ?? 0;
+  const ekor = pose.ekorFase ?? pose.fase * 0.7;
   const s = Math.sin(pose.fase) * pose.ayun;
   const bob = Math.abs(Math.cos(pose.fase)) * 0.06 * pose.ayun + (pose.lompat ?? 0);
   const kaki = (x: number, z: number, arah: number) => (
@@ -322,7 +386,7 @@ export const KucingBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose
     </group>
   );
   return (
-    <group position={[0, bob, 0]}>
+    <group position={[0, bob - tegang * 0.08, 0]} scale={skala(pose.squash)} rotation={[(pose.condong ?? 0) * 0.6, 0, (pose.miring ?? 0) * 0.5]}>
       {kaki(-0.22, 0.35, 1)}
       {kaki(0.22, 0.35, -1)}
       {kaki(-0.22, -0.35, -1)}
@@ -330,11 +394,11 @@ export const KucingBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose
       <Kotak ukuran={[0.62, 0.48, 1.05]} warna={bulu} posisi={[0, 0.66, 0]} />
       <Kotak ukuran={[0.64, 0.2, 0.4]} warna={belang} posisi={[0, 0.84, -0.15]} />
       {/* Ekor */}
-      <group position={[0, 0.8, -0.52]} rotation={[-0.9 + Math.sin(pose.fase * 0.7 + 1) * 0.25, 0, 0]}>
+      <group position={[0, 0.8, -0.52]} rotation={[-0.9 - tegang * 0.5 + Math.sin(ekor + 1) * 0.25, Math.sin(ekor * 0.6) * 0.3, 0]}>
         <Kotak ukuran={[0.14, 0.14, 0.7]} warna={belang} posisi={[0, 0, -0.33]} />
       </group>
       {/* Kepala */}
-      <group position={[0, 1.05, 0.55]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, 0]}>
+      <group position={[0, 1.05, 0.55]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, pose.kepalaMiring ?? 0]}>
         <mesh position={[0, 0.1, 0.05]}>
           <boxGeometry args={[0.72, 0.62, 0.6]} />
           <meshLambertMaterial attach="material-0" color={bulu} />
@@ -352,8 +416,9 @@ export const KucingBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose
 };
 
 // ---------- Burung hantu blok (Kelabu, penjaga Nara) ----------
-const wajahBurung = (e: Ekspresi, mulutBuka: boolean): CanvasTexture => {
-  const key = `burung|${e}|${mulutBuka}`;
+const wajahBurung = (e: Ekspresi, mulut: number, kedip = false): CanvasTexture => {
+  const mulutBuka = mulut > 0;
+  const key = `burung|${e}|${mulut}|${kedip}`;
   const ada = cache.get(key);
   if (ada) return ada;
   const c = document.createElement("canvas");
@@ -381,6 +446,19 @@ const wajahBurung = (e: Ekspresi, mulutBuka: boolean): CanvasTexture => {
     g.beginPath();
     g.arc(x, 50, e === "kaget" ? 7 : 11, 0, Math.PI * 2);
     g.fill();
+    if (kedip) {
+      // Kelopak abu-abu menutup mata sesaat
+      g.fillStyle = "#7d7f88";
+      g.beginPath();
+      g.arc(x, 50, 22, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "#3a3b40";
+      g.lineWidth = 4;
+      g.beginPath();
+      g.moveTo(x - 18, 52);
+      g.quadraticCurveTo(x, 60, x + 18, 52);
+      g.stroke();
+    }
     // Alis tegas
     g.fillStyle = "#4b4d55";
     g.fillRect(x - 22, e === "marah" || sakti ? 24 : 20, 44, 7);
@@ -390,7 +468,7 @@ const wajahBurung = (e: Ekspresi, mulutBuka: boolean): CanvasTexture => {
   g.beginPath();
   g.moveTo(54, 72);
   g.lineTo(74, 72);
-  g.lineTo(64, mulutBuka ? 100 : 92);
+  g.lineTo(64, mulut > 1 ? 100 : mulutBuka ? 96 : 92);
   g.closePath();
   g.fill();
   if (mulutBuka) {
@@ -404,20 +482,21 @@ const wajahBurung = (e: Ekspresi, mulutBuka: boolean): CanvasTexture => {
   return tex;
 };
 
-export const BurungHantuBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean; pose: Pose; terbang?: boolean }> = ({
+export const BurungHantuBlok: React.FC<{ ekspresi: Ekspresi; mulut: number; pose: Pose; terbang?: boolean }> = ({
   ekspresi,
-  mulutBuka,
+  mulut,
   pose,
   terbang = false,
 }) => {
   const bulu = "#8d8f98";
   const perut = "#d8d2c4";
-  const tex = useMemo(() => wajahBurung(ekspresi, mulutBuka), [ekspresi, mulutBuka]);
-  // Sayap: mengepak saat terbang, sedikit bergerak saat diam
-  const kepak = terbang ? Math.sin(pose.fase * 3) * 1.1 : Math.sin(pose.fase) * 0.06;
+  const kedip = !!pose.kedip;
+  const tex = useMemo(() => wajahBurung(ekspresi, mulut, kedip), [ekspresi, mulut, kedip]);
+  // Sayap: mengepak saat terbang, sedikit bergerak saat diam, terangkat saat memberi gestur
+  const kepak = terbang ? Math.sin(pose.fase * 3) * 1.1 : Math.sin(pose.fase) * 0.06 + (pose.sayap ?? 0) * 1.1;
   const bob = (pose.lompat ?? 0) + (terbang ? Math.sin(pose.fase * 3) * 0.12 : 0);
   return (
-    <group position={[0, bob, 0]}>
+    <group position={[0, bob, 0]} scale={skala(pose.squash)} rotation={[(pose.condong ?? 0) * 0.5, 0, 0]}>
       {/* Kaki */}
       <Kotak ukuran={[0.14, 0.2, 0.22]} warna="#e89b2c" posisi={[-0.16, 0.1, 0.06]} />
       <Kotak ukuran={[0.14, 0.2, 0.22]} warna="#e89b2c" posisi={[0.16, 0.1, 0.06]} />
@@ -432,7 +511,7 @@ export const BurungHantuBlok: React.FC<{ ekspresi: Ekspresi; mulutBuka: boolean;
         <Kotak ukuran={[0.14, 0.75, 0.55]} warna="#6f717a" posisi={[0, -0.33, 0]} />
       </group>
       {/* Kepala dengan jambul telinga */}
-      <group position={[0, 1.05, 0]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, 0]}>
+      <group position={[0, 1.05, 0]} rotation={[pose.kepalaAngguk ?? 0, pose.kepalaPutar ?? 0, pose.kepalaMiring ?? 0]}>
         <mesh position={[0, 0.38, 0.02]}>
           <boxGeometry args={[0.9, 0.72, 0.68]} />
           <meshLambertMaterial attach="material-0" color={bulu} />
