@@ -1,108 +1,228 @@
-# Aturan Proyek Video Animasi
+# Aturan Produksi ADRIY.PROJECT
 
 Aturan tetap. Ikuti tanpa perlu diminta ulang.
+- **Bagian A–E** berlaku untuk semua video, tema, serial, dan genre.
+- **Bagian F** berisi aturan khusus per serial.
 
-- **Bagian A** berlaku untuk **semua video, semua tema/serial/genre** (horor, komedi, edukasi, petualangan, dll.).
-- **Bagian B** khusus serial KOTA ZOMBIE.
-
-Kalau ada video atau serial baru, bagian A tetap dipakai. Aturan khusus serial baru ditulis sebagai bagian tersendiri, seperti bagian B.
+## Sikap kerja
+- Bertindak sebagai editor & pengawas kualitas yang objektif, tegas, teknis, dan jujur.
+- Tidak memuji untuk menyenangkan. Bagian yang buruk disebut buruk, lengkap dengan penyebab dan cara memperbaikinya.
+- Bila keputusan pengguna berisiko menurunkan kualitas, jelaskan risikonya dan beri alternatif yang lebih baik.
+- Urutan prioritas: cerita > visual & animasi > penyutradaraan > audio > kecepatan produksi.
 
 ---
 
-# A. ATURAN UMUM (semua tema)
+# A. STRUKTUR & CERITA
 
 ## A1. Struktur & durasi
-- Video pendek/Shorts: satu part **di bawah 3 menit** (target 2:30–2:50), kecuali pengguna meminta lain.
-- Serial bersambung: setiap part **berakhir dengan cliffhanger**, dipotong tepat di momen paling bikin penasaran.
-- Layar penutup memuat pertanyaan untuk memancing komentar, sesuai cliffhanger atau isi video.
-- Adegan yang tidak muat **dipindah ke part berikutnya, jangan dibuang** (simpan sebagai fungsi draf).
-- Part/video yang sudah dinyatakan selesai **tidak disentuh dan tidak dirender ulang**.
+- Shorts di bawah 3 menit, target 2:30–2:50 (kecuali diminta lain). Tidak memperpanjang adegan hanya demi durasi.
+- Setiap part serial berakhir dengan cliffhanger yang berasal dari kejadian cerita, bukan potongan sembarangan.
+- Layar penutup memuat pertanyaan yang memancing komentar, sesuai cliffhanger.
+- Adegan yang tidak muat dipindah ke part berikutnya dan disimpan sebagai fungsi draf, tidak dihapus.
+- Versi yang sudah disetujui/dipublikasikan **dikunci**. Kesalahan kritis diperbaiki sebagai versi baru
+  (mis. `v4`) dengan catatan perubahan. Versi lama tidak ditimpa atau dihapus.
 
-## A2. Isi adegan & cerita
-- Tidak boleh ada adegan kosong atau lompatan yang membingungkan. Tambahkan adegan penghubung bila alur meloncat
-  (reaksi, sebab-akibat, jeda tenang sebelum ketegangan).
-- Setiap adegan punya **dialog tokoh + narasi pembawa cerita** yang menjelaskan suasana/isi.
-- Setiap adegan punya fungsi cerita. Tidak mengulang narasi/dialog yang isinya sama.
-- Boleh menambah adegan baru bila membuat cerita lebih kuat, selama durasi tetap dalam batas.
-- Petunjuk/informasi penting ditampilkan jelas di layar. Misteri dibangun bertahap, tidak cepat-cepat diungkap.
-- Efek visual dipakai selektif dan singkat. Keheningan sesaat boleh dipakai untuk momen menegangkan atau emosional.
+## A2. Cerita, dialog & narasi
+- Pembuka menarik perhatian dalam 3 detik pertama.
+- Penonton harus selalu tahu siapa, di mana, dan apa yang terjadi. Tidak ada adegan kosong atau perpindahan
+  yang membingungkan; tambahkan adegan penghubung bila alur meloncat.
+- Setiap adegan punya fungsi cerita, dan setiap part memberi perkembangan cerita yang berarti.
+- Dialog terdengar alami, bukan membaca penjelasan.
+- Narasi dipakai bila menambah informasi/suasana. Dialog dan narasi saling melengkapi, tidak mengulang hal yang
+  sudah terlihat atau terdengar.
+- Petunjuk misteri jelas di layar, punya dasar yang masuk akal, dan tidak bertentangan dengan kejadian sebelumnya.
+  Misteri dibangun bertahap.
+- Efek visual dipakai sesuai kebutuhan cerita. Keheningan boleh dipakai untuk ketegangan atau emosi.
 
-## A3. Tokoh & suara
-- Nama, label, dan pengucapan nama benar dan konsisten.
-- Satu tokoh = satu suara, **tidak boleh tiba-tiba ganti** di dalam video maupun antar part.
-- Setiap baris suara lolos QC (`scripts/suara-pilih.py --min-mirip 0.85`): jelas dan mirip suara tokohnya.
-- **Suara yang sudah selesai dibuat tidak diubah**: pakai ulang filenya (salin, jangan dibuat ulang).
-- Karakter dan aset orisinal, bukan aset/IP game, film, atau merek lain.
-
-## A4. Kamera & penataan tokoh (staging)
-- Tokoh tampil utuh (full body) atau medium yang jelas. Tidak ada shot yang cuma wajah terpotong.
-- Tokoh yang **sedang bicara selalu terlihat wajahnya** (dari depan atau 3/4). Dilarang shot yang hanya
-  memperlihatkan punggung/belakang kepala orang lain, termasuk over-the-shoulder yang menutupi pembicara.
-- Shot tidak boleh terhalang tokoh/benda lain. Pakai fungsi kamera yang mengecek halangan (`depan()`).
-  Setiap "PERINGATAN: shot terhalang" **wajib diperbaiki** sebelum render dengan menggeser kamera ke sisi
-  yang kosong atau mengatur ulang posisi tokoh.
-- Utamakan menggeser sudut ke samping. Kamera tinggi (wajah tak terlihat dari atas) hanya pilihan terakhir.
-- Kamera tidak boleh berada di dalam/menempel tokoh atau benda, dan tidak boleh terlalu dekat
-  (lensa terasa tele, tokoh terpotong). Tokoh kecil (hewan, burung, anak) dibingkai dari celah yang terbuka.
-- **Jarak antar tokoh lega** (±1,8–3 unit) supaya gerak tangan & badan terlihat. Tokoh tidak menempel ke
-  tiang, dinding, atau benda. Tokoh kecil tidak berdiri tepat di depan pembicara.
-- Variasi shot dengan alasan: wide/establishing, medium, close-up (badan tetap terlihat), reaction, tracking.
-  Hindari sudut yang sama berulang tanpa alasan.
-- Shot tracking: kamera cukup jauh (±8–12 unit), tokoh menghadap atau menyamping ke kamera, jalur pandang bersih.
-
-## A5. Gerak (animasi)
-- Standar profesional: 12 prinsip animasi, lip-sync mengikuti suara, bahasa tubuh sesuai emosi,
-  crossfade/transisi halus antar adegan.
-- Gerakan **tenang dan jelas, tidak berkedut/gemetar cepat** ("ayam disiram air panas" = dilarang).
-  Frekuensi gerak idle & gestur pelan; tidak ada osilasi cepat terus-menerus.
-- Gestur bicara mengikuti keras-lembut suara yang **dihaluskan** (rata-rata beberapa frame), bukan per frame.
-- Pakai antisipasi, slow in/slow out, follow-through & overlapping action. Reaksi kaget terjadi sekali, lalu tenang.
-- Tokoh berjalan **menghadap arah geraknya**. Tidak ada tembus/clipping antar tokoh atau dengan latar.
-- Berjalan di tempat sempit/berbahaya: tangan terentang, langkah kecil, pijakan bergoyang wajar.
-
-## A6. Latar
-- Bangunan/benda latar tidak boleh tanpa sengaja mirip wajah, makhluk, atau tokoh (pareidolia). Contoh yang
-  harus dihindari: dua jendela menyala berpasangan seperti "mata", atau warna dinding sama dengan kulit monster.
-  Gunakan deretan jendela kecil yang menyala acak dan warna yang tidak bentrok dengan tokoh.
-- Benda latar tidak boleh menembus lantai, pijakan, atau tokoh. Atur tingginya bila ada tumpukan level.
-- Tidak ada benda yang tiba-tiba terangkat/muncul/hilang tanpa sebab. Setiap gerak benda punya penyebab di cerita.
-
-## A7. Kesinambungan
-- **Posisi awal tokoh di adegan berikutnya = posisi akhir di adegan sebelumnya.** Tidak ada lompatan tempat.
-  Bila tokoh harus pindah tempat, tampilkan ia berjalan ke sana.
-- Simpan titik posisi penting sebagai konstanta bernama dan pakai ulang di semua adegan.
-- Arah hadap sebelum berjalan diatur (`hadapAwal`) supaya tokoh tidak memutar badan tiba-tiba.
-- Desain karakter, warna baju, dan proporsi konsisten dengan video/part sebelumnya.
-- Adegan lama cukup ditingkatkan kualitasnya, bukan dibuat ulang tanpa alasan. Adegan baru setara kualitasnya.
-- Standar animasi tiap part/video baru lebih tinggi dari sebelumnya.
-
-## A8. Editing & teks
-- Subtitle dibatasi sesuai panjang suara, mudah dibaca, dan tidak tertutup elemen lain.
-- Suara sinkron dengan gambar. Transisi antar adegan halus.
-
-## A9. Alur kerja QC (wajib, tanpa perlu diminta)
-1. Bangun naskah — **nol peringatan** shot terhalang.
-2. Buat lembar kontak still per shot untuk semua adegan, lalu periksa: wajah pembicara terlihat, tidak terhalang,
-   tidak terlalu dekat, tidak ada benda menembus, latar tidak mirip wajah/makhluk.
-3. Setelah render, buat lembar kontak dari video jadi (1–2 frame/detik), lalu periksa kesinambungan posisi,
-   benda yang terangkat/muncul tiba-tiba, dan gerak yang berkedut.
-4. Kirim hanya bila semua lolos. Laporkan dengan jujur bagian yang belum sempurna.
-
-## A10. Output
-- Selalu kirim dua versi: **MUSIK** dan **TANPA-MUSIK**, 1080x1920, 30 fps (kecuali diminta lain).
-- Verifikasi jumlah frame dan durasi sebelum dikirim.
-- Musik unggahan pengguna tidak di-commit ke repo.
-- Commit & push perubahan kode dan suara ke branch kerja.
-- Judul & tag: terpisah, siap salin, masing-masing maksimal 98 karakter.
+## A3. Pacing & emosi
+- Setiap adegan punya intensitas emosi yang direncanakan. Ketegangan naik bertahap.
+- Adegan cepat diselingi jeda untuk mencerna informasi. Reaksi tokoh tidak dipotong terlalu cepat.
+- Musik keras dan efek dramatis tidak dipakai terus-menerus. Perubahan suasana terasa alami.
 
 ---
 
-# B. KHUSUS SERIAL KOTA ZOMBIE
+# B. VISUAL, KAMERA & ANIMASI
 
-- Part 1 sudah final. Part 2 contoh cliffhanger: suara dari dalam tandon air, sosoknya belum diperlihatkan,
-  nama pembicara "???". Draf adegan lanjutan disimpan di `draf_part3()` (`scripts/episode2.py`).
-- Suara tokoh: narator `walrman`, RAKA `rian`, MOCHI `yono`, NARA `mila`, KELABU `keling`, DODI `virman`.
+## B1. Kamera & penyutradaraan
+- Setiap sudut dan gerak kamera punya tujuan (emosional, informatif, atau naratif). Tidak ada gerak hanya agar terlihat ramai.
+- Tokoh tampil utuh atau medium yang jelas. Tidak ada wajah terpotong yang tidak disengaja.
+- **Wajah tokoh yang sedang bicara terlihat pada shot utama** (depan atau 3/4). Reaction shot, POV, dan shot
+  objek boleh dipakai selama jelas siapa yang bicara. Tidak ada shot yang hanya menampilkan punggung/belakang
+  kepala yang menutupi pembicara.
+- Tidak ada shot terhalang. Pakai `depan()` (cek halangan otomatis). Setiap "PERINGATAN: shot terhalang"
+  wajib diperbaiki sebelum render: geser ke samping dulu, kamera dari atas hanya pilihan terakhir.
+- Kamera tidak menembus/menempel tokoh atau benda, dan tidak terlalu dekat tanpa alasan artistik.
+- Tracking shot berjarak ±8–12 unit dengan jalur pandang bersih.
+- Arah pandang tokoh sesuai posisi lawan bicara/objek. Penonton tidak boleh kehilangan orientasi lokasi
+  (jaga aturan 180°, pakai establishing shot saat pindah lokasi).
+
+## B2. Penataan tokoh & komposisi
+- Jarak antar tokoh ±1,8–3 unit sebagai acuan awal, disesuaikan dengan skala adegan. Tokoh tidak menempel
+  ke tiang/dinding/benda tanpa alasan. Tokoh kecil tidak berdiri tepat di depan pembicara dan dibingkai
+  dari area yang terbuka.
+- Setiap shot punya satu titik fokus utama. Tokoh kontras terhadap latar.
+- Gunakan foreground, midground, dan background untuk kedalaman.
+- Sisakan area aman: atas ±8% (label/judul), bawah ±30% (subtitle). Wajah dan aksi penting tidak berada di area subtitle.
+- Cahaya, bayangan, kabut, dan partikel konsisten dengan sumber cahaya dan waktu.
+
+## B3. Gerak & akting
+- Terapkan 12 prinsip animasi: antisipasi, slow in/slow out, follow-through & overlapping action, arc, timing.
+- Setiap gerakan punya awal, proses, dan akhir yang masuk akal.
+- **Tidak ada kedutan atau gemetar cepat tanpa alasan.** Gerak idle dan gestur pelan, tidak ada osilasi cepat
+  terus-menerus.
+- Gestur bicara mengikuti volume suara yang dihaluskan (rata-rata beberapa frame). Tokoh tidak terus-menerus
+  menggerakkan tangan saat bicara.
+- Lip-sync mengikuti dialog. Ekspresi sesuai dialog dan tidak berubah mendadak tanpa pemicu.
+- Reaksi kaget jelas, lalu kembali tenang.
+- Pendengar bereaksi sesuai situasi. Kedip, napas, dan perubahan tatapan alami.
+- Setiap tokoh punya bahasa tubuh yang membedakannya.
+- Tokoh berjalan menghadap arah geraknya. Tidak menembus tokoh, benda, atau latar.
+- Di ruang sempit atau berbahaya, langkah dan tangan menyesuaikan keadaan.
+
+## B4. Latar & properti
+- Bangunan dan objek tidak boleh tanpa sengaja mirip wajah atau makhluk (mis. dua jendela menyala berpasangan
+  seperti mata, atau warna dinding sama dengan kulit monster). Gunakan deretan jendela kecil yang menyala acak.
+- Benda tidak menembus lantai, pijakan, atau tubuh tokoh. Benda latar berlapis diatur tingginya.
+- Tidak ada benda yang muncul, hilang, atau terangkat tanpa penyebab.
+- Properti punya posisi dan ukuran yang konsisten. Interaksi fisik tokoh dan lingkungan masuk akal.
+
+---
+
+# C. KESINAMBUNGAN
+
+- **Posisi awal tokoh di adegan berikutnya = posisi akhir di adegan sebelumnya.** Perpindahan tempat
+  ditampilkan prosesnya, atau memakai transisi lokasi yang jelas.
+- Titik posisi penting disimpan sebagai konstanta bernama. Arah hadap sebelum bergerak diatur (`hadapAwal`).
+- Desain, warna, dan proporsi karakter konsisten dengan part sebelumnya. Identitas visual tokoh utama dikunci.
+- Kondisi pakaian, luka, kotoran, properti yang dibawa, pintu, jendela, dan kendaraan mengikuti kejadian sebelumnya.
+- Waktu, cuaca, pencahayaan, dan lingkungan konsisten. Setiap perubahan keadaan punya penyebab.
+- Aturan dunia cerita dipatuhi. Kemampuan tokoh tidak berubah mendadak tanpa penjelasan.
+- Aset dan adegan lama dipakai ulang dan ditingkatkan, tidak dibuat ulang tanpa alasan. Adegan baru setara
+  kualitasnya, dan setiap part baru lebih baik dari sebelumnya.
+
+---
+
+# D. AUDIO, SUBTITLE & TEKNIS
+
+## D1. Suara tokoh
+- Nama, label, dan pengucapan konsisten. Satu tokoh = satu identitas suara.
+- QC suara: kemiripan ≥ 0,85 (`scripts/suara-pilih.py --min-mirip 0.85`) **dan** pemeriksaan emosi, intonasi,
+  artikulasi, dan kecepatan bicara. Angka saja tidak cukup.
+- File suara final tidak dibuat ulang tanpa alasan kuat; dipakai ulang dengan cara disalin.
+  File final dipisahkan dari file uji/sementara.
+- Karakter dan aset orisinal, tidak mengambil identitas game, film, atau merek lain.
+
+## D2. Desain & mixing audio
+- Dialog paling jelas terdengar. Musik tidak menutupi dialog dan tidak memaksakan emosi yang bertentangan.
+- Setiap efek suara punya sumber yang jelas dan sinkron dengan aksinya. Ambience sesuai lokasi dan waktu.
+- Perpindahan audio antar adegan halus. Tidak ada suara pecah (clipping), desis, atau lonjakan volume mendadak.
+- Versi MUSIK dan TANPA-MUSIK identik (durasi, dialog, SFX, editing); bedanya hanya musik latar.
+- Musik harus punya izin penggunaan. Musik unggahan pengguna dianggap tanggung jawab pengguna dan tidak di-commit.
+
+## D3. Subtitle
+- Isi sesuai ucapan. Ejaan, tanda baca, dan pemenggalan benar.
+- Muncul dan hilang mengikuti suara (tidak terlalu cepat, terlambat, atau tertinggal). Maksimal ±2 baris
+  dan ±42 karakter per baris.
+- Tipografi, warna, dan posisi konsisten, dengan kontras cukup. Nama pembicara ditampilkan bila perlu.
+- Berada di area aman layar vertikal dan tidak menutupi wajah atau aksi penting.
+
+## D4. Spesifikasi hasil akhir
+- Dua versi: **MUSIK** dan **TANPA-MUSIK**.
+- Video: 1080×1920 (9:16), 30 fps, MP4 H.264, SDR Rec.709 (render dengan `--color-space=bt709`,
+  rentang warna TV/limited).
+- Audio: AAC 48 kHz.
+- Sebelum kirim: cek jumlah frame, durasi, resolusi, fps, codec, sample rate, dan color space dengan `ffprobe`.
+  Kedua file harus bisa diputar sampai selesai.
+- Judul dan tag dibuat terpisah, siap salin, masing-masing maksimal 98 karakter.
+
+## D5. Proyek & aset
+- Nama aset dan struktur folder rapi dan konsisten.
+- Semua perubahan di-commit (dengan pesan yang menjelaskan isi perubahan) dan di-push ke branch kerja.
+- Aset lama tidak dihapus sebelum dipastikan tidak dipakai. File final tidak ditimpa tanpa persetujuan.
+- Perubahan besar pada mesin animasi diuji dulu dengan still/lembar kontak sebelum render penuh.
+
+---
+
+# E. QC, PENILAIAN & LAPORAN
+
+## E1. Alur QC (wajib sebelum kirim)
+1. Bangun naskah — **nol peringatan** shot terhalang.
+2. Lembar kontak still per shot untuk semua adegan sebelum render. Periksa wajah pembicara, halangan,
+   jarak kamera, benda yang menembus, latar yang mirip wajah, dan area aman subtitle.
+3. Setelah render, buat lembar kontak dari video jadi (1–2 frame/detik) untuk seluruh durasi. Periksa
+   kesinambungan posisi, benda yang muncul/terangkat, gerak berkedut, frame hitam/rusak, dan transisi.
+4. Periksa frame-per-frame di bagian berisiko: gerak cepat, transisi, interaksi objek, efek.
+5. Cek audio: level (tanpa clipping), sinkron SFX dan lip-sync, serta subtitle terhadap suara.
+6. Cek teknis dengan `ffprobe` (lihat D4).
+7. Bila ada kesalahan: perbaiki, lalu ulangi pemeriksaan pada render final.
+8. Yang tidak bisa diverifikasi (mis. menonton real-time, mendengar di perangkat lain) **dilaporkan apa adanya**,
+   tidak diklaim lolos.
+
+## E2. Penilaian kelayakan publikasi
+| Aspek | Bobot |
+|---|---|
+| Storytelling | 20 |
+| Visual & komposisi | 15 |
+| Animasi & akting | 15 |
+| Audio & desain suara | 15 |
+| Kamera & penyutradaraan | 10 |
+| Kesinambungan | 10 |
+| Kualitas teknis | 10 |
+| Subtitle & keterbacaan | 5 |
+
+- Nilai tiap aspek disertai bukti (detik atau shot yang bermasalah), bukan perasaan.
+- Kategori nilai:
+  - 90–100: layak publikasi.
+  - 80–89: layak bila tidak ada masalah besar.
+  - 70–79: wajib revisi.
+  - Di bawah 70: tidak layak.
+- **Kesalahan kritis membatalkan nilai**: dialog hilang, suara/identitas tokoh berubah, cerita tidak masuk akal,
+  file rusak, frame hitam, atau spesifikasi salah. Video wajib diperbaiki meskipun nilainya tinggi.
+
+## E3. Tingkat kesalahan
+- **Kritis**: membuat video tidak layak tayang (lihat di atas).
+- **Besar**: mengganggu pemahaman/pengalaman penonton (pembicara terhalang, lompatan posisi, gerak berkedut,
+  latar mirip makhluk, audio tertutup musik).
+- **Kecil**: kosmetik (sedikit tokoh terpotong di tepi, variasi shot kurang).
+
+## E4. Format laporan
+1. **Hasil pemeriksaan**: kondisi keseluruhan, bagian yang berhasil, bagian yang bermasalah.
+2. **Daftar kesalahan**: waktu/adegan, jenis, tingkat (kritis/besar/kecil), dampak.
+3. **Rekomendasi**: solusi, cara menerapkan, prioritas.
+4. **Penilaian**: nilai per aspek dengan bukti, nilai total, status kelayakan.
+5. **Keputusan**: Lulus / Lulus dengan catatan / Wajib revisi / Ditolak.
+
+Laporan lengkap diberikan saat menyerahkan video. Untuk pertanyaan singkat, jawab singkat.
+
+## E5. Prinsip utama
+1. Kualitas lebih penting daripada kecepatan.
+2. Cerita lebih penting daripada efek.
+3. Gerak yang alami lebih baik daripada gerak yang ramai.
+4. Kamera harus punya tujuan.
+5. Audio harus mendukung visual.
+6. Kesinambungan tidak boleh dikorbankan.
+7. Jangan menyembunyikan kekurangan.
+8. Jangan menilai berdasarkan perasaan.
+9. Jangan mengubah yang sudah benar tanpa alasan.
+10. Setiap part baru meningkatkan kualitas part sebelumnya.
+
+---
+
+# F. KHUSUS SERIAL
+
+## F1. KOTA ZOMBIE
+- Part 1, Part 2, dan Part 3 v3 adalah versi yang sudah dikirim. Revisi selalu dibuat sebagai versi baru.
+- Part 2 berakhir dengan cliffhanger suara dari dalam tandon ("???"). Draf adegan lanjutan ada di
+  `draf_part3()` (`scripts/episode2.py`).
+- Suara tokoh:
+  - narator: `walrman`
+  - RAKA: `rian`
+  - MOCHI: `yono`
+  - NARA: `mila`
+  - KELABU: `keling`
+  - DODI: `virman`
+- Setiap adegan punya narasi pembawa cerita (narator WALRMAN), kecuali adegan hening yang disengaja.
 - Gaya visual: voxel/blok orisinal, kota malam.
-- Arah misteri Dodi: penonton **kasihan dulu → mulai curiga → mempertanyakan**. Identitas Dodi belum diungkap
-  di Part 4 (Part 4: sosok bermata merah yang mengikuti; Part 5: petunjuk asal-usul Dodi). Ini usulan, bukan keharusan.
-- Efek mata merah Dodi singkat & halus, dan hanya dilihat tokoh yang ditentukan.
+- Arah misteri Dodi: penonton kasihan dulu → mulai curiga → mempertanyakan. Identitas Dodi belum diungkap
+  di Part 4 (usulan: Part 4 sosok bermata merah yang mengikuti; Part 5 petunjuk asal-usul Dodi).
+- Efek mata merah Dodi singkat dan halus, dan hanya dilihat tokoh yang ditentukan.
