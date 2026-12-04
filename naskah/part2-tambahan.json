@@ -1,0 +1,13 @@
+[
+ {"id": "pak-rt", "suara": "rian", "teks": "Pak RT... maafin aku, Pak."},
+ {"id": "narasi-pak-rt", "suara": "walrman", "teks": "Di antara mereka, ada Pak RT. Dia terus menatap ke arahku."},
+ {"id": "mochi-pilih", "suara": "yono", "teks": "Setiap penjaga melindungi satu manusia. Dan aku memilihmu, Raka."},
+ {"id": "kenapa-aku", "suara": "rian", "teks": "Kenapa... aku?"},
+ {"id": "narasi-kenapa-aku", "suara": "walrman", "teks": "Mochi tidak menjawab. Dia hanya menatap langit malam."},
+ {"id": "istirahat", "suara": "mila", "teks": "Malam ini kita istirahat di sini dulu. Besok kita cari jalan keluar."},
+ {"id": "narasi-istirahat", "suara": "walrman", "teks": "Untuk pertama kalinya malam itu, semuanya terasa tenang."},
+ {"id": "bunyi-tandon", "suara": "rian", "teks": "Ssst... kalian dengar itu?"},
+ {"id": "narasi-bunyi-tandon", "suara": "walrman", "teks": "Bunyi itu datang dari tandon air di pojok atap."},
+ {"id": "narasi-suara-tandon", "suara": "walrman", "teks": "Ada seseorang... di dalam tandon air itu!"},
+ {"id": "bersambung", "suara": "walrman", "teks": "Siapa yang ada di dalam tandon air itu? Kawan, atau lawan? Tulis tebakanmu di komentar!"}
+]

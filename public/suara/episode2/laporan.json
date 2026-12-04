@@ -271,13 +271,13 @@
  },
  "bersambung": {
   "seed": 42,
-  "jelas": 1.0,
-  "mirip": 0.9550354480743408,
-  "nilai": 0.9820141792297363,
-  "transkrip": "Siapa yang mengikuti mereka dan kenapa tangan dodi dingin tulis tebakanmu di komentar?",
+  "jelas": 0.9820359281437125,
+  "mirip": 0.949461042881012,
+  "nilai": 0.9690059740386323,
+  "transkrip": "Siapa yang ada di dalam tandaan air itu, kawan atau lawan tulis tebakanmu di komentar.",
   "lolos": true,
   "suara": "walrman",
-  "teks": "Siapa yang mengikuti mereka? Dan kenapa tangan Dodi dingin? Tulis tebakanmu di komentar!"
+  "teks": "Siapa yang ada di dalam tandon air itu? Kawan, atau lawan? Tulis tebakanmu di komentar!"
  },
  "narasi-pembuka": {
   "seed": 42,
@@ -401,13 +401,13 @@
  },
  "narasi-suara-tandon": {
   "seed": 42,
-  "jelas": 0.9736842105263158,
-  "mirip": 0.9077054858207703,
-  "nilai": 0.9472927206440976,
-  "transkrip": "Suara itu datang dari dalam tendon air.",
+  "jelas": 1.0,
+  "mirip": 0.908004105091095,
+  "nilai": 0.963201642036438,
+  "transkrip": "ada seseorang di dalam tandon air itu.",
   "lolos": true,
   "suara": "walrman",
-  "teks": "Suara itu datang dari dalam tandon air!"
+  "teks": "Ada seseorang... di dalam tandon air itu!"
  },
  "narasi-dodi-lapar": {
   "seed": 42,
@@ -478,5 +478,95 @@
   "lolos": true,
   "suara": "walrman",
   "teks": "Di kegelapan, sepasang mata merah sedang menatap kami."
+ },
+ "pak-rt": {
+  "seed": 42,
+  "jelas": 0.9545454545454546,
+  "mirip": 0.8577476739883423,
+  "nilai": 0.9158263423226096,
+  "transkrip": "Pak Erte, maafin aku, Pak.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Pak RT... maafin aku, Pak."
+ },
+ "narasi-pak-rt": {
+  "seed": 42,
+  "jelas": 0.9444444444444444,
+  "mirip": 0.9260460734367371,
+  "nilai": 0.9370850960413615,
+  "transkrip": "di antara mereka, ada Pak RT, dia terus menatap ke atas.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Di antara mereka, ada Pak RT. Dia terus menatap ke arahku."
+ },
+ "mochi-pilih": {
+  "seed": 42,
+  "jelas": 0.9836065573770492,
+  "mirip": 0.9541184902191162,
+  "nilai": 0.971811330513876,
+  "transkrip": "Setiap penjaga melindungi satu manusia, dan aku memilih muraka.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Setiap penjaga melindungi satu manusia. Dan aku memilihmu, Raka."
+ },
+ "kenapa-aku": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8803456425666809,
+  "nilai": 0.9521382570266723,
+  "transkrip": "Kenapa aku?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kenapa... aku?"
+ },
+ "narasi-kenapa-aku": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9217701554298401,
+  "nilai": 0.9687080621719361,
+  "transkrip": "Mochi tidak menjawab, dia hanya menatap langit malam.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mochi tidak menjawab. Dia hanya menatap langit malam."
+ },
+ "istirahat": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9138355255126953,
+  "nilai": 0.9655342102050781,
+  "transkrip": "Malam ini kita istirahat di sini dulu, besok kita cari jalan keluar.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Malam ini kita istirahat di sini dulu. Besok kita cari jalan keluar."
+ },
+ "narasi-istirahat": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9419660568237305,
+  "nilai": 0.9767864227294922,
+  "transkrip": "Untuk pertama kalinya malam itu, semuanya terasa tenang.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Untuk pertama kalinya malam itu, semuanya terasa tenang."
+ },
+ "bunyi-tandon": {
+  "seed": 42,
+  "jelas": 0.9090909090909091,
+  "mirip": 0.9388197064399719,
+  "nilai": 0.9209824280305342,
+  "transkrip": "Aset, kalian dengar itu",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Ssst... kalian dengar itu?"
+ },
+ "narasi-bunyi-tandon": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8885365128517151,
+  "nilai": 0.955414605140686,
+  "transkrip": "Bunyi itu datang dari tandon air di pojok atap.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Bunyi itu datang dari tandon air di pojok atap."
  }
 }

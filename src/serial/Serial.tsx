@@ -44,6 +44,7 @@ export type Adegan = {
   // Tambahan latar atap (Part 2)
   tandon?: boolean;
   tandonBuka?: boolean;
+  tandonGoyang?: number[]; // detik-detik gedoran: tandon terguncang (ada yang menggedor dari dalam)
   papan?: boolean;
   mataMerah?: V3;
   musik?: "santai" | "misteri" | "tegang" | "kejar" | "diam";
@@ -119,7 +120,7 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
 
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
-const DIAM = ["diam", "napas", "colek"];
+const DIAM = ["diam", "napas", "colek", "lihatAtas"];
 
 // Angka acak tetap per tokoh supaya gerakan tiap tokoh tidak seragam
 const benih = (a: Aktor) => {
@@ -251,6 +252,14 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     pose.lompat = interpolate(f, [0, 10, 40, 70], [0, -1.4, -1.4, 0], { extrapolateRight: "clamp" });
     pose.tanganAtas = 0.9;
     pose.kepalaPutar = Math.sin(f * 0.6) * 0.12;
+  } else if (a.aksi === "lihatAtas") {
+    // Menengadah ke atas; zombie sekaligus menjulurkan tangan
+    pose.kepalaAngguk = -0.42;
+    pose.condong = -0.06;
+    if (a.ekspresi === "zombie") {
+      pose.lenganDepan = 1;
+      pose.tanganAtas = 0.35 + Math.sin(f * 0.12 + acak) * 0.08;
+    }
   } else if (a.aksi === "tunjuk") {
     pose.tunjuk = true;
     pose.condong = 0.06;
@@ -299,6 +308,11 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
       pose.bukaTangan = Math.max(pose.bukaTangan ?? 0, 0.2);
       pose.condong = (pose.condong ?? 0) - 0.03;
       pose.lompat = (pose.lompat ?? 0) + Math.abs(Math.sin(f * 0.12 + acak)) * 0.03;
+    } else if (ekspresi === "sedih") {
+      // Kepala tertunduk, bahu turun
+      pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + 0.24;
+      pose.condong = (pose.condong ?? 0) + 0.08;
+      pose.kepalaPutar = (pose.kepalaPutar ?? 0) * 0.4;
     } else if (ekspresi === "sakti") {
       pose.condong = (pose.condong ?? 0) - 0.06; // dada tegak, berwibawa
       pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) - 0.04;
@@ -410,7 +424,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {a.latar === "kamar" && <Kamar />}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
-      {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} papan={a.papan} mataMerah={a.mataMerah} />}
+      {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} tandonGoyang={a.tandonGoyang} papan={a.papan} mataMerah={a.mataMerah} />}
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
       {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
       {a.aktor.map((ak, i) => (
@@ -451,6 +465,7 @@ const WARNA_PEMBICARA: Record<string, string> = {
   KELABU: "#ffd23f",
   DODI: "#5be37a",
   WALRMAN: "#ff5c8a",
+  "???": "#9aa3b5",
 };
 
 const Subjudul: React.FC<{ pembicara?: string; teks: string; durasi: number }> = ({ pembicara, teks, durasi }) => {

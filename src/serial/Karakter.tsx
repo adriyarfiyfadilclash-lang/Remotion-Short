@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { CanvasTexture, NearestFilter, SRGBColorSpace } from "three";
 
-export type Ekspresi = "senang" | "kaget" | "takut" | "marah" | "datar" | "zombie" | "sakti" | "tidur" | "curiga";
+export type Ekspresi = "senang" | "kaget" | "takut" | "marah" | "datar" | "zombie" | "sakti" | "tidur" | "curiga" | "sedih";
 
 export type Gaya = {
   kulit: string;
@@ -101,6 +101,11 @@ const wajah = (kulit: string, e: Ekspresi, mulut: number, kucing = false, kedip 
     g.fill();
     g.fillStyle = "#ffffff";
     g.fillRect(x - 1, 50, 3, 3);
+    if (e === "sedih") {
+      // Mata sayu: kelopak atas turun sedikit
+      g.fillStyle = kucing ? "#e8e2d6" : kulit;
+      g.fillRect(x - 13, 38, 26, 10);
+    }
     if (e === "curiga") {
       // Mata menyipit: kelopak atas turun menutup separuh mata
       g.fillStyle = kucing ? "#e8e2d6" : kulit;
@@ -130,7 +135,7 @@ const wajah = (kulit: string, e: Ekspresi, mulut: number, kucing = false, kedip 
     if (e === "marah" || e === "sakti") {
       g.moveTo(x - 11 * arah, 30);
       g.lineTo(x + 9 * arah, 38);
-    } else if (e === "takut") {
+    } else if (e === "takut" || e === "sedih") {
       g.moveTo(x - 11 * arah, 38);
       g.lineTo(x + 9 * arah, 30);
     } else if (e === "kaget") {
@@ -198,6 +203,10 @@ const wajah = (kulit: string, e: Ekspresi, mulut: number, kucing = false, kedip 
   } else if (e === "senang") {
     g.beginPath();
     g.arc(64, 82, 20, 0.15 * Math.PI, 0.85 * Math.PI);
+    g.stroke();
+  } else if (e === "sedih") {
+    g.beginPath();
+    g.arc(64, 104, 16, 1.2 * Math.PI, 1.8 * Math.PI);
     g.stroke();
   } else if (e === "curiga") {
     g.beginPath();

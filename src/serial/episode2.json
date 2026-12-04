@@ -551,6 +551,126 @@
       }
     },
     {
+      "id": "pak-rt",
+      "detik": 8.0,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          0.74,
+          11.44,
+          5.22
+        ],
+        "ke": [
+          0.23,
+          11.4,
+          5.01
+        ],
+        "lihat": [
+          -7.8,
+          9.82,
+          1.6
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            -7.8,
+            1.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "sedih",
+          "y": 8,
+          "hadap": 82,
+          "bicara": true
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            -8.6,
+            0.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": 27
+        },
+        {
+          "tokoh": "pakrt",
+          "dari": [
+            -2.2,
+            2.4
+          ],
+          "aksi": "lihatAtas",
+          "ekspresi": "zombie",
+          "y": 0,
+          "hadap": -98
+        },
+        {
+          "tokoh": "zombie1",
+          "dari": [
+            -1.2,
+            4.4
+          ],
+          "aksi": "lihatAtas",
+          "ekspresi": "zombie",
+          "y": 0,
+          "hadap": -113
+        },
+        {
+          "tokoh": "zombie2",
+          "dari": [
+            -1.4,
+            0.2
+          ],
+          "aksi": "lihatAtas",
+          "ekspresi": "zombie",
+          "y": 0,
+          "hadap": -78
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0,
+          "jenis": "erang"
+        }
+      ],
+      "teks": "Pak RT... *maafin aku,* Pak.",
+      "pembicara": "RAKA",
+      "suaraDetik": 0.4,
+      "shot": [
+        {
+          "detik": 3.6,
+          "kamera": {
+            "dari": [
+              -5.8,
+              12.8,
+              4.6
+            ],
+            "ke": [
+              -5.5,
+              12.4,
+              4.2
+            ],
+            "lihat": [
+              -2.0,
+              0.8,
+              2.3
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode2/pak-rt.wav",
+      "mulut": "000000000000000000006756974200399731000000000000000013348851098424531099312741000000",
+      "narasi": {
+        "teks": "Di antara mereka, ada *Pak RT.* Dia terus *menatap ke arahku.*",
+        "detik": 3.6,
+        "suara": "suara/episode2/narasi-pak-rt.wav"
+      }
+    },
+    {
       "id": "lompat",
       "detik": 5,
       "latar": "atap",
@@ -1694,6 +1814,229 @@
       "suara": "suara/episode2/narasi-tujuh.wav"
     },
     {
+      "id": "mochi-pilih",
+      "detik": 6.1,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          2.63,
+          12.9,
+          10.91
+        ],
+        "ke": [
+          3.08,
+          12.68,
+          9.94
+        ],
+        "lihat": [
+          8.25,
+          8.51,
+          -1.15
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            8.6,
+            -0.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -145,
+          "bicara": false,
+          "ganti": {
+            "detik": 3.1,
+            "ekspresi": "kaget"
+          }
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            7.7,
+            -1.9
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 8,
+          "hadap": 35,
+          "bicara": true
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            11.4,
+            -1.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -104,
+          "bicara": false
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -4.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -61,
+          "bicara": false
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0,
+          "jenis": "zap"
+        }
+      ],
+      "teks": "Setiap penjaga melindungi satu manusia. Dan aku *memilihmu,* Raka.",
+      "pembicara": "MOCHI",
+      "suaraDetik": 0.3,
+      "shot": [
+        {
+          "detik": 3.1,
+          "kamera": {
+            "dari": [
+              2.79,
+              15.36,
+              -6.41
+            ],
+            "ke": [
+              3.08,
+              15.15,
+              -6.12
+            ],
+            "lihat": [
+              8.6,
+              9.83,
+              -0.6
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode2/mochi-pilih.wav",
+      "mulut": "0358520256852005799857997423888766765779967769986555652036599876676445444677643100000000000002597753103676310156898778887666877799765433665310145542100"
+    },
+    {
+      "id": "kenapa-aku",
+      "detik": 7.0,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          3.53,
+          17.05,
+          -6.64
+        ],
+        "ke": [
+          3.84,
+          16.68,
+          -6.27
+        ],
+        "lihat": [
+          8.6,
+          9.55,
+          -0.6
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            8.6,
+            -0.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -145,
+          "bicara": true
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            7.7,
+            -1.9
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 8,
+          "hadap": 35,
+          "bicara": false,
+          "ganti": {
+            "detik": 2.5999999999999996,
+            "ekspresi": "sakti",
+            "aksi": "lihatAtas"
+          }
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            11.4,
+            -1.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -82,
+          "bicara": false
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -4.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -42,
+          "bicara": false
+        }
+      ],
+      "sfx": [],
+      "teks": "Kenapa... *aku?*",
+      "pembicara": "RAKA",
+      "suaraDetik": 0.5,
+      "shot": [
+        {
+          "detik": 2.6,
+          "kamera": {
+            "dari": [
+              1.47,
+              9.13,
+              10.6
+            ],
+            "ke": [
+              2.01,
+              9.2,
+              9.66
+            ],
+            "lihat": [
+              8.25,
+              8.84,
+              -1.15
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode2/kenapa-aku.wav",
+      "mulut": "000000000000000000001558973104997420000000554200027653200",
+      "narasi": {
+        "teks": "Mochi tidak menjawab. Dia hanya *menatap langit malam.*",
+        "detik": 2.8,
+        "suara": "suara/episode2/narasi-kenapa-aku.wav"
+      }
+    },
+    {
       "id": "bekas-gigitan",
       "detik": 7.1,
       "latar": "atap",
@@ -1809,28 +2152,27 @@
       }
     },
     {
-      "id": "suara-tandon",
-      "detik": 5.8,
+      "id": "istirahat",
+      "detik": 9.1,
       "latar": "atap",
       "waktu": "malam",
-      "musik": "tegang",
+      "musik": "santai",
       "kamera": {
         "dari": [
-          18.23,
-          15.12,
-          15.58
+          4.61,
+          17.2,
+          -5.58
         ],
         "ke": [
-          17.73,
-          14.86,
-          14.5
+          5.01,
+          16.81,
+          -5.31
         ],
         "lihat": [
-          9.8,
-          8.37,
-          -2.5
-        ],
-        "guncang": 0.3
+          11.4,
+          9.41,
+          -1.0
+        ]
       },
       "aktor": [
         {
@@ -1840,10 +2182,14 @@
             -0.6
           ],
           "aksi": "diam",
-          "ekspresi": "kaget",
+          "ekspresi": "datar",
           "y": 8,
-          "hadap": -174,
-          "bicara": false
+          "hadap": 98,
+          "bicara": false,
+          "ganti": {
+            "detik": 5.0,
+            "ekspresi": "senang"
+          }
         },
         {
           "tokoh": "mochi",
@@ -1853,6 +2199,260 @@
           ],
           "aksi": "diam",
           "ekspresi": "datar",
+          "y": 8,
+          "hadap": 76,
+          "bicara": false
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            11.4,
+            -1.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "senang",
+          "y": 8,
+          "hadap": -94,
+          "bicara": true
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -4.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -7,
+          "bicara": false
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0,
+          "jenis": "ding"
+        }
+      ],
+      "teks": "Malam ini kita *istirahat* di sini dulu. Besok kita cari *jalan keluar.*",
+      "pembicara": "NARA",
+      "tandon": true,
+      "shot": [
+        {
+          "detik": 5.0,
+          "kamera": {
+            "dari": [
+              18.1,
+              14.21,
+              12.02
+            ],
+            "ke": [
+              16.39,
+              13.96,
+              11.79
+            ],
+            "lihat": [
+              9.8,
+              7.7,
+              -2.35
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode2/istirahat.wav",
+      "mulut": "167899995213555666521351396453100577664324620065212645654678767875200000000000178863217983101842773116655753257679754311677777765321000",
+      "narasi": {
+        "teks": "Untuk pertama kalinya malam itu, semuanya *terasa tenang.*",
+        "detik": 5.0,
+        "suara": "suara/episode2/narasi-istirahat.wav"
+      }
+    },
+    {
+      "id": "bunyi-tandon",
+      "detik": 7.3,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          1.32,
+          11.51,
+          -5.51
+        ],
+        "ke": [
+          1.61,
+          11.48,
+          -5.31
+        ],
+        "lihat": [
+          8.6,
+          9.96,
+          -0.6
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            8.6,
+            -0.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
+          "y": 8,
+          "hadap": -174,
+          "bicara": true
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            7.7,
+            -1.9
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
+          "y": 8,
+          "hadap": 169,
+          "bicara": false
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            11.4,
+            -1.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -137,
+          "bicara": false,
+          "ganti": {
+            "detik": 0.2,
+            "ekspresi": "kaget"
+          }
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -4.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 9.2,
+          "hadap": -42,
+          "bicara": false
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0.0,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 0.45,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 4.2,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 4.6,
+          "jenis": "gedor"
+        }
+      ],
+      "teks": "Ssst... kalian *dengar itu?*",
+      "pembicara": "RAKA",
+      "tandon": true,
+      "tandonGoyang": [
+        0.0,
+        0.45,
+        4.2,
+        4.6
+      ],
+      "suaraDetik": 0.9,
+      "transisi": "potong",
+      "shot": [
+        {
+          "detik": 4.1,
+          "kamera": {
+            "dari": [
+              6.0,
+              11.4,
+              3.6
+            ],
+            "ke": [
+              6.9,
+              10.8,
+              0.4
+            ],
+            "lihat": [
+              8.2,
+              10.0,
+              -4.4
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode2/bunyi-tandon.wav",
+      "mulut": "000000000000000000000266664210087410000000000000000007998997664986588544410276310000",
+      "narasi": {
+        "teks": "Bunyi itu datang dari *tandon air* di pojok atap.",
+        "detik": 4.1,
+        "suara": "suara/episode2/narasi-bunyi-tandon.wav"
+      }
+    },
+    {
+      "id": "suara-tandon",
+      "detik": 7.4,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "tegang",
+      "kamera": {
+        "dari": [
+          1.8,
+          11.6,
+          0.6
+        ],
+        "ke": [
+          3.2,
+          11.0,
+          -0.8
+        ],
+        "lihat": [
+          8.2,
+          10.0,
+          -4.4
+        ],
+        "guncang": 0.25
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            8.6,
+            -0.6
+          ],
+          "aksi": "panik",
+          "ekspresi": "kaget",
+          "y": 8,
+          "hadap": -174,
+          "bicara": false,
+          "ganti": {
+            "detik": 2.0,
+            "ekspresi": "takut",
+            "aksi": "diam"
+          }
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            7.7,
+            -1.9
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
           "y": 8,
           "hadap": 169,
           "bicara": false
@@ -1876,763 +2476,120 @@
             -4.2
           ],
           "aksi": "diam",
-          "ekspresi": "datar",
+          "ekspresi": "sakti",
           "y": 9.2,
           "hadap": -93,
           "bicara": false
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            8.2,
-            -4.4
-          ],
-          "aksi": "panik",
-          "ekspresi": "kaget",
-          "y": 9.6,
-          "hadap": 6,
-          "bicara": true
         }
       ],
       "sfx": [
         {
-          "detik": 0,
+          "detik": 0.0,
           "jenis": "gedor"
         },
         {
-          "detik": 0.4,
-          "jenis": "pop"
+          "detik": 0.3,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 0.6,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 1.1,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 6.25,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 2.9,
+          "jenis": "riser"
         }
       ],
       "teks": "WOI! Ada orang?! *Tolongin aku dong!*",
-      "pembicara": "DODI",
+      "pembicara": "???",
       "tandon": true,
-      "tandonBuka": true,
-      "transisi": "kilat",
+      "tandonGoyang": [
+        0.0,
+        0.3,
+        0.6,
+        1.1,
+        6.25
+      ],
+      "suaraDetik": 0.2,
       "shot": [
         {
-          "detik": 2.8,
+          "detik": 2.9,
           "kamera": {
             "dari": [
-              9.09,
-              12.2,
-              4.05
+              10.6,
+              12.19,
+              -14.68
             ],
             "ke": [
-              9.04,
-              12.21,
-              3.63
+              10.55,
+              12.1,
+              -14.01
+            ],
+            "lihat": [
+              9.65,
+              8.76,
+              -1.15
+            ]
+          }
+        },
+        {
+          "detik": 6.1,
+          "kamera": {
+            "dari": [
+              2.6,
+              11.2,
+              -0.6
+            ],
+            "ke": [
+              3.6,
+              10.9,
+              -1.6
             ],
             "lihat": [
               8.2,
-              11.7,
+              10.1,
               -4.4
-            ]
+            ],
+            "guncang": 0.35
           }
         }
       ],
       "suara": "suara/episode2/suara-tandon.wav",
-      "mulut": "0000000398544210000121788876310000000000000000056653575741294899521000",
       "narasi": {
-        "teks": "Suara itu datang dari *dalam tandon air!*",
-        "detik": 2.8,
+        "teks": "Ada seseorang... *di dalam tandon air itu!*",
+        "detik": 2.9,
         "suara": "suara/episode2/narasi-suara-tandon.wav"
       }
     },
     {
-      "id": "dodi-muncul",
-      "detik": 5,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "santai",
-      "kamera": {
-        "dari": [
-          16.56,
-          15.07,
-          16.07
-        ],
-        "ke": [
-          16.15,
-          14.82,
-          14.95
-        ],
-        "lihat": [
-          9.8,
-          8.41,
-          -2.5
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "raka",
-          "dari": [
-            8.6,
-            -0.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "kaget",
-          "y": 8,
-          "hadap": 151,
-          "bicara": false,
-          "ganti": {
-            "detik": 2.0,
-            "ekspresi": "senang"
-          }
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            7.7,
-            -1.9
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 109,
-          "bicara": false,
-          "ganti": {
-            "detik": 2.6,
-            "ekspresi": "curiga"
-          }
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            11.4,
-            -1.0
-          ],
-          "aksi": "diam",
-          "ekspresi": "kaget",
-          "y": 8,
-          "hadap": -133,
-          "bicara": false
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -4.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 9.2,
-          "hadap": -53,
-          "bicara": false
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            8.2,
-            -4.4
-          ],
-          "aksi": "lompatJauh",
-          "ekspresi": "senang",
-          "y": 9.6,
-          "hadap": -29,
-          "yKe": 8,
-          "ke": [
-            9.7,
-            -2.6
-          ],
-          "selesai": 1.8
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "gelembung"
-        },
-        {
-          "detik": 1.6,
-          "jenis": "pop"
-        }
-      ],
-      "teks": "Ternyata, kami *bukan satu-satunya* yang selamat.",
-      "pembicara": "",
-      "tandon": true,
-      "tandonBuka": true,
-      "suara": "suara/episode2/dodi-muncul.wav"
-    },
-    {
-      "id": "dodi-lapar",
-      "detik": 8.9,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "santai",
-      "kamera": {
-        "dari": [
-          -0.3,
-          11.99,
-          -2.25
-        ],
-        "ke": [
-          0.3,
-          11.91,
-          -2.27
-        ],
-        "lihat": [
-          9.7,
-          9.5,
-          -2.6
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "dodi",
-          "dari": [
-            9.7,
-            -2.6
-          ],
-          "aksi": "colek",
-          "ekspresi": "senang",
-          "y": 8,
-          "hadap": -18,
-          "bicara": true
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            8.6,
-            -0.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 151,
-          "bicara": false
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            7.7,
-            -1.9
-          ],
-          "aksi": "diam",
-          "ekspresi": "curiga",
-          "y": 8,
-          "hadap": 109,
-          "bicara": false
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            11.4,
-            -1.0
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -133,
-          "bicara": false
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -4.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 9.2,
-          "hadap": -53,
-          "bicara": false
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "pop"
-        }
-      ],
-      "teks": "Aku ngumpet di tandon dari kemarin. *Lapar banget,* sumpah!",
-      "pembicara": "DODI",
-      "tandon": true,
-      "tandonBuka": true,
-      "shot": [
-        {
-          "detik": 4.7,
-          "kamera": {
-            "dari": [
-              17.04,
-              13.21,
-              11.19
-            ],
-            "ke": [
-              16.59,
-              13.03,
-              10.42
-            ],
-            "lihat": [
-              9.65,
-              8.16,
-              -1.6
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/dodi-lapar.wav",
-      "mulut": "00000000021008644542038300331055432997426644115326543653200000000000000000000014521877398579410000000000000000000011663206952100",
-      "narasi": {
-        "teks": "Namanya Dodi. Anak *paling berisik* yang pernah kukenal.",
-        "detik": 4.7,
-        "suara": "suara/episode2/narasi-dodi-lapar.wav"
-      }
-    },
-    {
-      "id": "mochi-curiga",
-      "detik": 7.8,
+      "id": "bersambung",
+      "detik": 7.1,
       "latar": "atap",
       "waktu": "malam",
       "musik": "tegang",
       "kamera": {
         "dari": [
-          18.7,
-          15.69,
-          -8.2
+          3.5,
+          12.5,
+          6.5
         ],
         "ke": [
-          17.87,
-          15.24,
-          -7.64
-        ],
-        "lihat": [
-          8.25,
-          8.52,
-          -1.15
-        ],
-        "guncang": 0.04
-      },
-      "aktor": [
-        {
-          "tokoh": "mochi",
-          "dari": [
-            7.7,
-            -1.9
-          ],
-          "aksi": "diam",
-          "ekspresi": "curiga",
-          "y": 8,
-          "hadap": 109,
-          "bicara": true
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            8.6,
-            -0.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -145,
-          "bicara": false
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            9.7,
-            -2.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "senang",
-          "y": 8,
-          "hadap": 47,
-          "bicara": false
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            11.4,
-            -1.0
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -104,
-          "bicara": false
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -4.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 9.2,
-          "hadap": -61,
-          "bicara": false
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "riser"
-        },
-        {
-          "detik": 4.1,
-          "jenis": "zap"
-        }
-      ],
-      "teks": "Dia nggak punya penjaga... tapi kenapa dia *nggak berubah?*",
-      "pembicara": "MOCHI",
-      "tandon": true,
-      "suaraDetik": 0.4,
-      "shot": [
-        {
-          "detik": 4.1,
-          "kamera": {
-            "dari": [
-              17.57,
-              11.55,
-              -2.19
-            ],
-            "ke": [
-              17.1,
-              11.52,
-              -2.21
-            ],
-            "lihat": [
-              9.7,
-              10.17,
-              -2.6
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/mochi-curiga.wav",
-      "mulut": "02599976659962025798752056875886421379886520000000002974153126687752089854798665885224777765376521000",
-      "narasi": {
-        "teks": "Mochi terus menatap Dodi. *Ada yang aneh* dengannya.",
-        "detik": 4.1,
-        "suara": "suara/episode2/narasi-mochi-curiga.wav"
-      }
-    },
-    {
-      "id": "zombie-berkumpul",
-      "detik": 7.6,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "tegang",
-      "kamera": {
-        "dari": [
-          16.25,
-          15.03,
-          -12.42
-        ],
-        "ke": [
-          15.94,
-          14.81,
-          -11.88
-        ],
-        "lihat": [
-          10.0,
-          8.93,
-          -1.6
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "raka",
-          "dari": [
-            8.6,
-            -0.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "takut",
-          "y": 8,
-          "hadap": 138,
-          "bicara": false
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            7.7,
-            -1.9
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 119,
-          "bicara": false
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            11.4,
-            -1.0
-          ],
-          "aksi": "diam",
-          "ekspresi": "takut",
-          "y": 8,
-          "hadap": 173,
-          "bicara": false
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            9.7,
-            -2.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "takut",
-          "y": 8,
-          "hadap": 127,
-          "bicara": false
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -4.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 9.2,
-          "hadap": -42,
-          "bicara": true
-        },
-        {
-          "tokoh": "zombie1",
-          "dari": [
-            3,
-            -1
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            5.5,
-            -1.5
-          ]
-        },
-        {
-          "tokoh": "zombie2",
-          "dari": [
-            2,
-            -4
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            5.6,
-            -3.5
-          ]
-        },
-        {
-          "tokoh": "pakrt",
-          "dari": [
-            1,
-            -7
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            5.4,
-            -5.5
-          ]
-        },
-        {
-          "tokoh": "zombie3",
-          "dari": [
-            0,
-            2
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            5.5,
-            1
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "gerombolan"
-        },
-        {
-          "detik": 1.5,
-          "jenis": "erang2"
-        }
-      ],
-      "teks": "Mereka mencium bau kita. Kita harus pergi *sebelum tengah malam.*",
-      "pembicara": "KELABU",
-      "tandon": true,
-      "shot": [
-        {
-          "detik": 4.0,
-          "kamera": {
-            "dari": [
-              28.82,
-              19.92,
-              10.03
-            ],
-            "ke": [
-              27.61,
-              19.11,
-              9.33
-            ],
-            "lihat": [
-              8.5,
-              4.58,
-              -1.7
-            ],
-            "guncang": 0.15
-          }
-        }
-      ],
-      "suara": "suara/episode2/zombie-berkumpul.wav",
-      "mulut": "38887317799996446768878863217311542100000000000000000000063387887765310754357643557786764656667666766543210",
-      "narasi": {
-        "teks": "Dari bawah, para zombie mulai *memanjat dinding.*",
-        "detik": 4.0,
-        "suara": "suara/episode2/narasi-zombie-berkumpul.wav"
-      }
-    },
-    {
-      "id": "rumah-sakit",
-      "detik": 8.2,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "misteri",
-      "kamera": {
-        "dari": [
-          15,
-          16,
-          9
-        ],
-        "ke": [
-          14.6,
-          16.2,
-          8.2
-        ],
-        "lihat": [
-          4,
-          9.6,
-          -16
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "raka",
-          "dari": [
-            8.6,
-            -0.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -167,
-          "bicara": false
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            7.7,
-            -1.9
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -167,
-          "bicara": false
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            11.4,
-            -1.0
-          ],
-          "aksi": "tunjuk",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -164,
-          "bicara": true
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            9.7,
-            -2.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -165,
-          "bicara": false
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -4.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 9.2,
-          "hadap": -163,
-          "bicara": false
-        }
-      ],
-      "sfx": [],
-      "teks": "Ada tempat aman. *Rumah sakit kota,* di seberang jembatan.",
-      "pembicara": "NARA",
-      "tandon": true,
-      "shot": [
-        {
-          "detik": 4.8,
-          "kamera": {
-            "dari": [
-              12,
-              13.5,
-              -6
-            ],
-            "ke": [
-              10.5,
-              13.2,
-              -12
-            ],
-            "lihat": [
-              -6,
-              9,
-              -62
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/rumah-sakit.wav",
-      "mulut": "03676799316432473102344445555433100000000000004697677521146411541002897200155443200000000000003997322788979755654756676520043210000",
-      "narasi": {
-        "teks": "Jauh di sana, lampu rumah sakit *masih menyala.*",
-        "detik": 4.8,
-        "suara": "suara/episode2/narasi-rumah-sakit.wav"
-      }
-    },
-    {
-      "id": "ibu",
-      "detik": 6.7,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "misteri",
-      "kamera": {
-        "dari": [
-          1.03,
-          11.8,
-          -4.79
-        ],
-        "ke": [
-          2.09,
-          11.68,
-          -4.21
+          0.5,
+          14.5,
+          12
         ],
         "lihat": [
           8.6,
-          9.93,
-          -0.6
+          9.6,
+          -3.4
         ]
       },
       "aktor": [
@@ -2645,19 +2602,7 @@
           "aksi": "diam",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 141,
-          "bicara": true
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            11.4,
-            -1.0
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -82,
+          "hadap": -174,
           "bicara": false
         },
         {
@@ -2667,21 +2612,21 @@
             -1.9
           ],
           "aksi": "diam",
-          "ekspresi": "datar",
+          "ekspresi": "curiga",
           "y": 8,
-          "hadap": 35,
+          "hadap": 169,
           "bicara": false
         },
         {
-          "tokoh": "dodi",
+          "tokoh": "nara",
           "dari": [
-            9.7,
-            -2.6
+            11.4,
+            -1.0
           ],
           "aksi": "diam",
-          "ekspresi": "datar",
+          "ekspresi": "takut",
           "y": 8,
-          "hadap": -29,
+          "hadap": -137,
           "bicara": false
         },
         {
@@ -2691,889 +2636,10 @@
             -4.2
           ],
           "aksi": "diam",
-          "ekspresi": "datar",
+          "ekspresi": "sakti",
           "y": 9.2,
-          "hadap": -42,
+          "hadap": -93,
           "bicara": false
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "ding"
-        }
-      ],
-      "teks": "Rumah sakit... *Ibu kerja di sana!*",
-      "pembicara": "RAKA",
-      "suaraDetik": 0.3,
-      "suara": "suara/episode2/ibu.wav",
-      "mulut": "00000000000000000000001886698423962006310000000000000000000006865872147644996553136544431000",
-      "narasi": {
-        "teks": "Ibu... semoga Ibu *masih ada di sana.*",
-        "detik": 3.7,
-        "suara": "suara/episode2/narasi-ibu.wav"
-      }
-    },
-    {
-      "id": "menyeberang",
-      "detik": 6,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "tegang",
-      "kamera": {
-        "dari": [
-          25,
-          15.5,
-          -3
-        ],
-        "ke": [
-          25,
-          15.3,
-          -6
-        ],
-        "lihat": [
-          10,
-          9.2,
-          -7.5
-        ],
-        "lihatKe": [
-          10,
-          9.2,
-          -9.7
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "nara",
-          "dari": [
-            10,
-            -4.6
-          ],
-          "aksi": "jalan",
-          "ekspresi": "takut",
-          "y": 8,
-          "ke": [
-            10,
-            -15.0
-          ],
-          "selesai": 4.2
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            10,
-            -3.0
-          ],
-          "aksi": "jalan",
-          "ekspresi": "takut",
-          "y": 8,
-          "ke": [
-            10,
-            -13.4
-          ],
-          "tunda": 0.7,
-          "selesai": 4.9
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            10,
-            -1.6
-          ],
-          "aksi": "jalan",
-          "ekspresi": "datar",
-          "y": 8,
-          "ke": [
-            10,
-            -11.8
-          ],
-          "tunda": 1.4,
-          "selesai": 5.6
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            10,
-            -0.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "takut",
-          "y": 8,
-          "hadap": 180
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -4.2
-          ],
-          "aksi": "terbang",
-          "ekspresi": "sakti",
-          "y": 9.2,
-          "yKe": 9.2,
-          "ke": [
-            11.8,
-            -18.2
-          ],
-          "tunda": 0.5,
-          "selesai": 4.5
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "tick"
-        },
-        {
-          "detik": 0.15,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 0.49,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 0.83,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 1.17,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 1.51,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 1.85,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.19,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 2.53,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.87,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 3.21,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 3.55,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 3.89,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 0.85,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 1.19,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 1.53,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 1.87,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.21,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 2.55,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.89,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 3.23,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 3.57,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 3.91,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 4.25,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 4.59,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 1.55,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 1.79,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.03,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 2.27,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.51,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 2.75,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 2.99,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 3.23,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 3.47,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 3.71,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 3.95,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 4.19,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 4.43,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 4.67,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 4.91,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 5.15,
-          "jenis": "langkah2"
-        },
-        {
-          "detik": 5.39,
-          "jenis": "langkah"
-        },
-        {
-          "detik": 0.5,
-          "jenis": "kepak"
-        },
-        {
-          "detik": 0.85,
-          "jenis": "kepak"
-        },
-        {
-          "detik": 1.2,
-          "jenis": "kepak"
-        },
-        {
-          "detik": 1.55,
-          "jenis": "kepak"
-        }
-      ],
-      "teks": "Kami menyeberang satu per satu. *Jangan lihat ke bawah.*",
-      "pembicara": "",
-      "papan": true,
-      "shot": [
-        {
-          "detik": 2.3,
-          "kamera": {
-            "dari": [
-              24,
-              22,
-              -2
-            ],
-            "ke": [
-              23.2,
-              22.6,
-              -4.5
-            ],
-            "lihat": [
-              10,
-              2.5,
-              -10.5
-            ],
-            "lihatKe": [
-              10,
-              4,
-              -12.5
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/menyeberang.wav"
-    },
-    {
-      "id": "dodi-tergelincir",
-      "detik": 6.7,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "kejar",
-      "kamera": {
-        "dari": [
-          23.08,
-          9.39,
-          -9.4
-        ],
-        "ke": [
-          22.3,
-          9.43,
-          -9.4
-        ],
-        "lihat": [
-          10.0,
-          8.83,
-          -9.4
-        ],
-        "guncang": 0.3
-      },
-      "aktor": [
-        {
-          "tokoh": "dodi",
-          "dari": [
-            10,
-            -8.4
-          ],
-          "aksi": "tergelincir",
-          "ekspresi": "takut",
-          "y": 8,
-          "hadap": 180
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            10,
-            -10.4
-          ],
-          "aksi": "panik",
-          "ekspresi": "kaget",
-          "y": 8,
-          "hadap": 0,
-          "bicara": true
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            8.6,
-            -15.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "takut",
-          "y": 8,
-          "hadap": 12
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            11.2,
-            -15.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -10
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -18.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "sakti",
-          "y": 9.2,
-          "hadap": -11
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "pecah"
-        },
-        {
-          "detik": 0.2,
-          "jenis": "whoosh"
-        }
-      ],
-      "teks": "DODI! *Pegang tanganku!*",
-      "pembicara": "RAKA",
-      "papan": true,
-      "transisi": "kilat",
-      "shot": [
-        {
-          "detik": 1.4,
-          "kamera": {
-            "dari": [
-              17.42,
-              12.41,
-              -6.12
-            ],
-            "ke": [
-              16.97,
-              12.32,
-              -6.37
-            ],
-            "lihat": [
-              10.0,
-              9.87,
-              -10.4
-            ],
-            "guncang": 0.12
-          }
-        },
-        {
-          "detik": 3.1,
-          "kamera": {
-            "dari": [
-              22.72,
-              12.78,
-              -9.4
-            ],
-            "ke": [
-              21.95,
-              12.62,
-              -9.4
-            ],
-            "lihat": [
-              10.0,
-              8.7,
-              -9.4
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/dodi-tergelincir.wav",
-      "mulut": "0000000000000000000000799648975531000000000000000037538975207754754311654200000",
-      "narasi": {
-        "teks": "Papan itu bergoyang, dan Dodi *hampir jatuh!*",
-        "detik": 3.1,
-        "suara": "suara/episode2/narasi-dodi-tergelincir.wav"
-      }
-    },
-    {
-      "id": "tangan-dingin",
-      "detik": 7.2,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "misteri",
-      "kamera": {
-        "dari": [
-          14.63,
-          12.44,
-          -1.06
-        ],
-        "ke": [
-          14.17,
-          12.2,
-          -2.32
-        ],
-        "lihat": [
-          10.05,
-          8.52,
-          -13.65
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "dodi",
-          "dari": [
-            10.9,
-            -13.5
-          ],
-          "aksi": "diam",
-          "ekspresi": "senang",
-          "y": 8,
-          "hadap": -100,
-          "bicara": true
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            9.2,
-            -13.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "senang",
-          "y": 8,
-          "hadap": 80,
-          "ganti": {
-            "detik": 2.6,
-            "ekspresi": "takut",
-            "aksi": "lihatTangan"
-          }
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            8.6,
-            -15.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 45
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            11.2,
-            -15.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "curiga",
-          "y": 8,
-          "hadap": -8
-        },
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -18.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "sakti",
-          "y": 9.2,
-          "hadap": -11
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "pop"
-        }
-      ],
-      "teks": "Makasih, bro! *Utang nyawa* nih.",
-      "pembicara": "DODI",
-      "papan": true,
-      "shot": [
-        {
-          "detik": 2.6,
-          "kamera": {
-            "dari": [
-              11.96,
-              13.15,
-              -3.49
-            ],
-            "ke": [
-              11.8,
-              12.99,
-              -4.11
-            ],
-            "lihat": [
-              9.2,
-              9.26,
-              -13.8
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/tangan-dingin.wav",
-      "mulut": "000000004201544466325796200000000000000002109643587789953441000",
-      "narasi": {
-        "teks": "Tapi waktu aku pegang tangannya... tangannya *dingin sekali.*",
-        "detik": 2.9,
-        "suara": "suara/episode2/tangan-dingin-narasi.wav"
-      }
-    },
-    {
-      "id": "mata-merah",
-      "detik": 7.6,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "tegang",
-      "kamera": {
-        "dari": [
-          32.9,
-          19.9,
-          -8.26
-        ],
-        "ke": [
-          31.21,
-          19.12,
-          -8.71
-        ],
-        "lihat": [
-          4.75,
-          4.24,
-          -15.8
-        ],
-        "guncang": 0.1
-      },
-      "aktor": [
-        {
-          "tokoh": "kelabu",
-          "dari": [
-            11.8,
-            -18.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "sakti",
-          "y": 9.2,
-          "hadap": -90,
-          "bicara": true
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            9.2,
-            -13.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -90,
-          "ganti": {
-            "detik": 1.0,
-            "ekspresi": "takut"
-          }
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            10.9,
-            -13.5
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -90,
-          "ganti": {
-            "detik": 1.0,
-            "ekspresi": "datar"
-          }
-        },
-        {
-          "tokoh": "nara",
-          "dari": [
-            8.6,
-            -15.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -90,
-          "ganti": {
-            "detik": 1.0,
-            "ekspresi": "takut"
-          }
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            11.2,
-            -15.6
-          ],
-          "aksi": "diam",
-          "ekspresi": "curiga",
-          "y": 8,
-          "hadap": -90,
-          "ganti": {
-            "detik": 1.0,
-            "ekspresi": "takut"
-          }
-        }
-      ],
-      "sfx": [
-        {
-          "detik": 0,
-          "jenis": "riser"
-        },
-        {
-          "detik": 2.8,
-          "jenis": "erang3"
-        }
-      ],
-      "teks": "Awas... *ada yang mengikuti kita.*",
-      "pembicara": "KELABU",
-      "papan": true,
-      "mataMerah": [
-        -3,
-        1.6,
-        -15
-      ],
-      "suaraDetik": 0.6,
-      "shot": [
-        {
-          "detik": 2.8,
-          "kamera": {
-            "dari": [
-              -0.6,
-              2.4,
-              -10.4
-            ],
-            "ke": [
-              -1.6,
-              2.0,
-              -12.4
-            ],
-            "lihat": [
-              -3,
-              1.6,
-              -15
-            ]
-          }
-        },
-        {
-          "detik": 5.96,
-          "kamera": {
-            "dari": [
-              -2.87,
-              12.31,
-              -10.06
-            ],
-            "ke": [
-              -2.24,
-              12.24,
-              -10.29
-            ],
-            "lihat": [
-              9.75,
-              9.34,
-              -14.65
-            ]
-          }
-        }
-      ],
-      "suara": "suara/episode2/mata-merah.wav",
-      "mulut": "378886764432000000009759998899998741352273175105421000",
-      "narasi": {
-        "teks": "Di kegelapan, sepasang *mata merah* sedang menatap kami.",
-        "detik": 2.8,
-        "suara": "suara/episode2/narasi-mata-merah.wav"
-      }
-    },
-    {
-      "id": "bersambung",
-      "detik": 7,
-      "latar": "atap",
-      "waktu": "malam",
-      "musik": "tegang",
-      "kamera": {
-        "dari": [
-          0,
-          8,
-          18
-        ],
-        "ke": [
-          0,
-          11,
-          24
-        ],
-        "lihat": [
-          0,
-          3,
-          -10
-        ]
-      },
-      "aktor": [
-        {
-          "tokoh": "nara",
-          "dari": [
-            8.6,
-            -15.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -150
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            9.2,
-            -13.8
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -150
-        },
-        {
-          "tokoh": "dodi",
-          "dari": [
-            10.9,
-            -13.5
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": -150
-        },
-        {
-          "tokoh": "zombie1",
-          "dari": [
-            -1.5,
-            -4
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            -1.2,
-            -1
-          ]
-        },
-        {
-          "tokoh": "zombie2",
-          "dari": [
-            1.5,
-            -7
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            1.2,
-            -4
-          ]
-        },
-        {
-          "tokoh": "pakrt",
-          "dari": [
-            0,
-            -10
-          ],
-          "aksi": "zombie",
-          "ekspresi": "zombie",
-          "y": 0,
-          "ke": [
-            0,
-            -7
-          ]
         }
       ],
       "sfx": [
@@ -3582,18 +2648,36 @@
           "jenis": "hit"
         },
         {
-          "detik": 1.2,
-          "jenis": "ding"
+          "detik": 0.4,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 0.75,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 2.6,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 2.9,
+          "jenis": "gedor"
+        },
+        {
+          "detik": 5.0,
+          "jenis": "gedor"
         }
       ],
       "akhir": true,
-      "mataMerah": [
-        -3,
-        1.6,
-        -15
+      "tandon": true,
+      "tandonGoyang": [
+        0.4,
+        0.75,
+        2.6,
+        2.9,
+        5.0
       ],
-      "papan": true,
-      "tanya": "Siapa yang *mengikuti* mereka? Kenapa tangan Dodi *dingin?*\nTulis tebakanmu di *komentar!*",
+      "tanya": "Siapa yang ada di dalam *tandon air* itu?\nKawan... atau *lawan?*\nTulis tebakanmu di *komentar!*",
       "suara": "suara/episode2/bersambung.wav"
     }
   ]

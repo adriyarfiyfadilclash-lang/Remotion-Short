@@ -196,16 +196,38 @@ const Platform: React.FC<{ x: number; z: number; celahDepan?: boolean; celahBela
 );
 
 // Tandon air di atap (tempat Dodi bersembunyi)
-const Tandon: React.FC<{ x: number; z: number; buka?: boolean }> = ({ x, z, buka = false }) => (
-  <group position={[x, 8, z]}>
-    {[-0.7, 0.7].map((dx) =>
-      [-0.7, 0.7].map((dz) => <K key={`${dx}${dz}`} u={[0.2, 1.4, 0.2]} p={[dx, 0.7, dz]} w="#555a63" />),
-    )}
-    <K u={[2, 1.9, 2]} p={[0, 2.35, 0]} w="#2f6fb3" />
-    <K u={[2.1, 0.15, 2.1]} p={[0, 1.45, 0]} w="#24578d" />
-    <K u={[0.9, 0.12, 0.9]} p={buka ? [0.5, 3.45, -0.3] : [0, 3.36, 0]} r={buka ? [0, 0, -0.6] : [0, 0, 0]} w="#24578d" />
-  </group>
-);
+const Tandon: React.FC<{ x: number; z: number; buka?: boolean; goyang?: number[] }> = ({ x, z, buka = false, goyang = [] }) => {
+  const f = useCurrentFrame();
+  // Goyang: tiap gedoran dari dalam (detik di `goyang`) membuat tandon terguncang lalu mereda
+  let rz = 0;
+  let rx = 0;
+  let tutupY = 0;
+  for (const h of goyang) {
+    const t = f - h * 30;
+    if (t < 0 || t > 30) continue;
+    const k = Math.exp(-t / 6);
+    rz += Math.sin(t * 1.9) * 0.06 * k;
+    rx += Math.cos(t * 1.5) * 0.035 * k;
+    tutupY += 0.16 * k * Math.abs(Math.sin(t * 0.9 + 0.6));
+  }
+  return (
+    <group position={[x, 8, z]}>
+      {[-0.7, 0.7].map((dx) =>
+        [-0.7, 0.7].map((dz) => <K key={`${dx}${dz}`} u={[0.2, 1.4, 0.2]} p={[dx, 0.7, dz]} w="#555a63" />),
+      )}
+      <group position={[0, 1.4, 0]} rotation={[rx, 0, rz]}>
+        <K u={[2, 1.9, 2]} p={[0, 0.95, 0]} w="#2f6fb3" />
+        <K u={[2.1, 0.15, 2.1]} p={[0, 0.05, 0]} w="#24578d" />
+        <K
+          u={[0.9, 0.12, 0.9]}
+          p={buka ? [0.5, 2.05, -0.3] : [0, 1.96 + tutupY, 0]}
+          r={buka ? [0, 0, -0.6] : [0, 0, rz * 2]}
+          w="#24578d"
+        />
+      </group>
+    </group>
+  );
+};
 
 // Rumah sakit kota di kejauhan (tujuan Part 2 & 3)
 const RumahSakit: React.FC = () => (
@@ -220,9 +242,10 @@ const RumahSakit: React.FC = () => (
   </group>
 );
 
-export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean; papan?: boolean; mataMerah?: [number, number, number] }> = ({
+export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean; tandonGoyang?: number[]; papan?: boolean; mataMerah?: [number, number, number] }> = ({
   tandon = false,
   tandonBuka = false,
+  tandonGoyang,
   papan = false,
   mataMerah,
 }) => (
@@ -231,7 +254,7 @@ export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean; papan?: bo
     <Platform x={-10} z={2} />
     <Platform x={10} z={-2} celahBelakang={papan} />
     <RumahSakit />
-    {tandon && <Tandon x={8.2} z={-4.4} buka={tandonBuka} />}
+    {tandon && <Tandon x={8.2} z={-4.4} buka={tandonBuka} goyang={tandonGoyang} />}
     {papan && (
       <>
         {/* Atap ketiga di belakang atap Nara, disambung papan kayu sempit */}
