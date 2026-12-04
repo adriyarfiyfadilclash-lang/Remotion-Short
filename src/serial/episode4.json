@@ -781,6 +781,197 @@
         "detik": 2.4,
         "suara": "suara/episode4/narasi-pembuka-raka.wav"
       }
+    },
+    {
+      "id": "raka-membela",
+      "detik": 9.6,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          3.46,
+          10.68,
+          -15.56
+        ],
+        "ke": [
+          3.76,
+          10.68,
+          -15.69
+        ],
+        "lihat": [
+          9.4,
+          9.8,
+          -18.2
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            9.4,
+            -18.2
+          ],
+          "aksi": "jongkok",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -49,
+          "bicara": true,
+          "jongkokMaju": 0.0,
+          "putarKe": {
+            "detik": 3.6799999999999997,
+            "hadap": -91
+          },
+          "ganti": {
+            "detik": 4.18,
+            "ekspresi": "senang",
+            "aksi": "elus"
+          },
+          "ganti2": {
+            "detik": 5.88,
+            "ekspresi": "datar",
+            "aksi": "berdiri"
+          }
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            8.0,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
+          "y": 8,
+          "hadap": 81,
+          "putarKe": {
+            "detik": 0.3,
+            "hadap": 131
+          },
+          "paling": -41,
+          "ganti": {
+            "detik": 3.88,
+            "ekspresi": "curiga",
+            "aksi": "paling"
+          }
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.6,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "senang",
+          "y": 8,
+          "hadap": -80
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            7.3,
+            -19.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -163
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -158
+        }
+      ],
+      "sfx": [],
+      "teks": "Dia teman *sekelasku.* Aku *kenal* dia.",
+      "pembicara": "RAKA",
+      "suaraDetik": 0.8,
+      "papan": true,
+      "shot": [
+        {
+          "detik": 3.88,
+          "kamera": {
+            "dari": [
+              11.21,
+              9.76,
+              -13.17
+            ],
+            "ke": [
+              11.02,
+              9.76,
+              -13.4
+            ],
+            "lihat": [
+              8.415090269122524,
+              8.2,
+              -17.360832465944778
+            ]
+          }
+        },
+        {
+          "detik": 5.75,
+          "kamera": {
+            "dari": [
+              6.8,
+              9.5,
+              -16.3
+            ],
+            "ke": [
+              6.95,
+              9.5,
+              -16.3
+            ],
+            "lihat": [
+              10.6,
+              11.2,
+              -17.0
+            ]
+          }
+        },
+        {
+          "detik": 7.4,
+          "kamera": {
+            "dari": [
+              11.21,
+              9.76,
+              -13.17
+            ],
+            "ke": [
+              10.73,
+              9.76,
+              -13.75
+            ],
+            "lihat": [
+              8.415090269122524,
+              8.2,
+              -17.360832465944778
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/raka-membela.wav",
+      "mulut": "00000000017998327556876424202679862100065420000000000000066317621866999853689754200000",
+      "narasi": {
+        "teks": "Mochi tidak membantah lagi. Tapi matanya *tidak pernah lepas dari Dodi.*",
+        "detik": 4.0,
+        "suara": "suara/episode4/narasi-raka-membela.wav",
+        "halaman": [
+          {
+            "teks": "Mochi tidak membantah lagi.",
+            "detik": 4.0
+          },
+          {
+            "teks": "Tapi matanya *tidak pernah lepas dari Dodi.*",
+            "detik": 5.75
+          }
+        ]
+      }
     }
   ]
 }

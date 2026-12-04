@@ -392,6 +392,67 @@ adegan("pembuka-raka", 4, dekat(raka_b, akt, jarak=(4.5, 5.5), naik=(0.2, 0.8, 1
        shot=[{"detik": "n", "kamera": dekat(dodi_b, akt, jarak=(5.0, 6.0))},
              {"detik": "n+1.8", "kamera": keliling(mochi_b, -25, 5.8, 1.3, dorong=0.06, lihat_y=8.7)}])
 
+# ================= ADEGAN 2 — RAKA MEMBELA DODI =================
+NARASI.update({"raka-membela": "Mochi tidak membantah lagi. Tapi matanya *tidak pernah lepas dari Dodi.*"})
+NARASI_HAL.update({"raka-membela": [("Mochi tidak membantah lagi.", 0), ("Tapi matanya *tidak pernah lepas dari Dodi.*", 1.75)]})
+# Posisi = akhir adegan 1b. Mochi berbalik menghadap Raka yang berjongkok di depannya.
+MOCHI_KE_RAKA = arah(MOCHI_RAKA, P["raka"])
+KEPALA_MOCHI = (MOCHI_RAKA[0] + 0.55 * math.sin(math.radians(MOCHI_KE_RAKA)),
+                MOCHI_RAKA[1] + 0.55 * math.cos(math.radians(MOCHI_KE_RAKA)))
+
+
+def hadap_elus(pos, sasaran, samping=0.86):
+    """Arah hadap supaya tangan kanan (bahu di x lokal +0.86) jatuh tepat di atas `sasaran`."""
+    terbaik = None
+    for h in range(-180, 180):
+        r = math.radians(h)
+        # titik lokal (samping, maju) -> dunia; maju dipilih sebagai jarak sisa
+        lx = (sasaran[0] - pos[0]) * math.cos(r) - (sasaran[1] - pos[1]) * math.sin(r)
+        if terbaik is None or abs(lx - samping) < terbaik[0]:
+            maju = (sasaran[0] - pos[0]) * math.sin(r) + (sasaran[1] - pos[1]) * math.cos(r)
+            if maju > 0:
+                terbaik = (abs(lx - samping), h, maju)
+    return terbaik[1], round(terbaik[2], 2)
+
+
+RAKA_ELUS, JANGKAU = hadap_elus(P["raka"], KEPALA_MOCHI)
+JONGKOK_MAJU = round(max(0.0, JANGKAU - 1.0), 2)  # jangkauan tangan saat berjongkok ±1,0 dari pusat badan
+print("adegan 2: hadap Raka", RAKA_ELUS, "jangkau", JANGKAU, "maju", JONGKOK_MAJU)
+SD2 = 0.8  # Raka bicara setelah selesai berjongkok
+d_rm = durasi_suara("raka-membela")
+ELUS = round(SD2 + d_rm + 0.5, 2)          # selesai bicara -> jeda -> mengelus
+PALING = round(SD2 + d_rm + 0.2, 2)        # Mochi menunduk & memalingkan muka (ke arah Dodi)
+BERDIRI = round(ELUS + 1.7, 2)
+raka2 = aktor("raka", P["raka"], "jongkok", "datar", arah(P["raka"], MOCHI_RAKA), bicara=True, jongkokMaju=JONGKOK_MAJU,
+              putarKe={"detik": ELUS - 0.5, "hadap": RAKA_ELUS},
+              ganti={"detik": ELUS, "ekspresi": "senang", "aksi": "elus"})
+raka2["ganti2"] = {"detik": BERDIRI, "ekspresi": "datar", "aksi": "berdiri"}
+mochi2 = aktor("mochi", MOCHI_RAKA, "diam", "curiga", MOCHI_HADAP, putarKe={"detik": 0.3, "hadap": MOCHI_KE_RAKA},
+               paling=arah(MOCHI_RAKA, P["dodi"]) - MOCHI_KE_RAKA,
+               ganti={"detik": PALING, "ekspresi": "curiga", "aksi": "paling"})
+dodi2 = aktor("dodi", P["dodi"], "diam", "senang", -80)
+akt = [raka2, mochi2, dodi2, aktor("nara", NARA_TEPI, "diam", "datar", arah(NARA_TEPI, RS)), kelabu(arah(R3_KELABU, RS))]
+# untuk perhitungan kamera: Raka dalam posisi berjongkok (lebih rendah), Mochi sudah menghadap Raka
+raka2_k = raka2 | {"hadap": RAKA_ELUS}
+mochi2_k = mochi2 | {"hadap": MOCHI_KE_RAKA}
+akt_k = [raka2_k, mochi2_k] + akt[2:]
+# Shot 1: Raka berjongkok & bicara, kamera mencari sudut wajah Raka yang bersih (Mochi di bawah bingkai depan)
+dua_2 = dekat(raka2_k, akt_k, jarak=(5.5, 6.5), naik=(-0.6, 0.2), maks_sisi=70, dorong=0.05, lihat_naik=1.8)
+# Shot 2 & 4: wajah Mochi yang berpaling ke arah Dodi
+mochi2_p = mochi2 | {"hadap": arah(MOCHI_RAKA, P["dodi"])}
+akt_k2 = [mochi2_p if x is mochi2_k else x for x in akt_k]
+_m = dekat(mochi2_p, akt_k2, jarak=(4.0, 5.0, 6.0), naik=(0.4, 1.2, 2.0, 2.8), maks_sisi=85, dorong=0.06, lihat_naik=1.0)
+# sudut sama, titik lihat diturunkan & dipusatkan ke kepala Mochi: wajah di tengah, di atas area subtitle
+muka_mochi_2 = _m | {"lihat": [KEPALA_MOCHI[0], Y + 0.2, KEPALA_MOCHI[1]]}
+muka_mochi_2b = muka_mochi_2 | {"ke": [round(muka_mochi_2["dari"][q] + (muka_mochi_2["ke"][q] - muka_mochi_2["dari"][q]) * 2.5, 2) for q in range(3)]}
+print("adegan 2 kamera:", dua_2["dari"], muka_mochi_2["dari"])
+adegan("raka-membela", 6, dua_2, akt,
+       teks="Dia teman *sekelasku.* Aku *kenal* dia.", pembicara="RAKA", suaraDetik=SD2, papan=True, musik="misteri", ekor=1.2,
+       # Raka berjongkok & bicara -> Mochi memalingkan muka, tangan Raka mengelus -> sudut pandang Mochi ke Dodi -> Mochi
+       shot=[{"detik": PALING, "kamera": muka_mochi_2},
+             {"detik": "n+1.75", "kamera": pov(MOCHI_RAKA, P["dodi"], Y + 1.5, Y + 3.2, mundur=1.2, samping=0.7, dorong=0.15)},
+             {"detik": "n+3.4", "kamera": muka_mochi_2b}])
+
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:
     f.write(json.dumps(ep, ensure_ascii=False, indent=2) + "\n")

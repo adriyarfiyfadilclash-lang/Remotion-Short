@@ -58,7 +58,8 @@ ADEGAN 2 — RAKA MEMBELA DODI
 (Raka berjongkok di depan Mochi.)
 Raka: Dia teman sekelasku. Aku kenal dia.
 (Mochi menunduk dan memalingkan muka. Raka mengelus kepalanya, lalu berdiri.)
-Narator: Mochi tidak membantah lagi. Tapi dia juga tidak berhenti mengawasi.
+Narator: Mochi tidak membantah lagi. Tapi matanya tidak pernah lepas dari Dodi.
+(Diubah saat produksi: TTS selalu salah mengucapkan "mengawasi" di akhir kalimat.)
 
 ADEGAN 3 — TURUN DARI ATAP
 (Kelabu terbang ke depan untuk memeriksa keadaan, kemudian kembali.)

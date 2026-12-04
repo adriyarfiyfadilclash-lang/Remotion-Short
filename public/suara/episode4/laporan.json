@@ -41,13 +41,13 @@
  },
  "narasi-raka-membela": {
   "seed": 42,
-  "jelas": 0.9393939393939394,
-  "mirip": 0.8951045274734497,
-  "nilai": 0.9216781746257435,
-  "transkrip": "Mochi tidak membantah lagi, tapi dia juga tidak berhenti mengalirkan",
+  "jelas": 1.0,
+  "mirip": 0.9358254075050354,
+  "nilai": 0.9743301630020141,
+  "transkrip": "Mochi tidak membantah lagi, tapi matanya tidak pernah lepas dari Dodi.",
   "lolos": true,
   "suara": "walrman",
-  "teks": "Mochi tidak membantah lagi. Tapi dia juga tidak berhenti mengawasi."
+  "teks": "Mochi tidak membantah lagi. Tapi matanya tidak pernah lepas dari Dodi."
  },
  "turun-atap": {
   "seed": 42,
@@ -80,11 +80,11 @@
   "teks": "Yang di gang tadi... dia masih mengikuti kita."
  },
  "narasi-ada-yang-ikut": {
-  "seed": 42,
-  "jelas": 0.9516129032258065,
-  "mirip": 0.9027136564254761,
-  "nilai": 0.9320532045056743,
-  "transkrip": "Kami menunggu tidak ada apa-apa, justru itu yang membuat kutak.",
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.918204665184021,
+  "nilai": 0.9672818660736084,
+  "transkrip": "Kami menunggu, tidak ada apa-apa, justru itu yang membuatku takut.",
   "lolos": true,
   "suara": "walrman",
   "teks": "Kami menunggu. Tidak ada apa-apa. Justru itu yang membuatku takut."
@@ -120,21 +120,21 @@
   "teks": "Mungkin... Mochi memang salah lihat."
  },
  "zombie-lewat": {
-  "seed": 123,
+  "seed": 314,
   "jelas": 1.0,
-  "mirip": 0.6350264549255371,
-  "nilai": 0.8540105819702148,
-  "transkrip": "Sembunyi!",
+  "mirip": 0.6970783472061157,
+  "nilai": 0.8788313388824462,
+  "transkrip": "sembunyi",
   "lolos": false,
   "suara": "mila",
   "teks": "Sembunyi!"
  },
  "narasi-zombie-lewat": {
-  "seed": 42,
-  "jelas": 0.9724770642201835,
-  "mirip": 0.912480354309082,
-  "nilai": 0.9484783802557429,
-  "transkrip": "Belasan zombie lewat, cukup satu suara dan kami ketahui.",
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.9107649922370911,
+  "nilai": 0.9643059968948364,
+  "transkrip": "Belasan zombie lewat cukup satu suara dan kami ketahuan.",
   "lolos": true,
   "suara": "walrman",
   "teks": "Belasan zombie lewat. Cukup satu suara, dan kami ketahuan."

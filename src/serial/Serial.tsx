@@ -41,6 +41,9 @@ export type Aktor = {
   pegang?: string; // benda di tangan kanan (mis. "roti")
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
   mataMerah?: [number, number];
+  putarKe?: { detik: number; hadap: number }; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini
+  jongkokMaju?: number; // jarak badan maju saat berjongkok (langkah satu lutut ke depan)
+  paling?: number; // derajat kepala berpaling untuk aksi "paling" (+ = ke kiri tokoh)
   hadapAwal?: number; // arah hadap (derajat) sebelum `tunda` // detik [mulai, selesai] mata menyala merah sesaat
 };
 export type Adegan = {
@@ -131,7 +134,7 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
 
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
-const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih"];
+const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling"];
 
 // Angka acak tetap per tokoh supaya gerakan tiap tokoh tidak seragam
 const benih = (a: Aktor) => {
@@ -204,7 +207,14 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   let beda = sudutHadap - sudutGerak;
   while (beda > Math.PI) beda -= 2 * Math.PI;
   while (beda < -Math.PI) beda += 2 * Math.PI;
-  const hadap = ikutArah ? sudutGerak + beda * Easing.inOut(Easing.quad)(sesudah) : sudutHadap;
+  let hadap = ikutArah ? sudutGerak + beda * Easing.inOut(Easing.quad)(sesudah) : sudutHadap;
+  if (a.putarKe) {
+    // Berbalik pelan (±0,5 detik, slow in/out) ke arah baru
+    let db = (a.putarKe.hadap * Math.PI) / 180 - hadap;
+    while (db > Math.PI) db -= 2 * Math.PI;
+    while (db < -Math.PI) db += 2 * Math.PI;
+    hadap += db * Easing.inOut(Easing.quad)(interpolate(f, [a.putarKe.detik * fps, a.putarKe.detik * fps + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  }
 
   // Ekspresi bisa berganti di tengah adegan (reaksi)
   const ekspresiDasar: Ekspresi = g2 ? g2.ekspresi : a.ganti && f >= a.ganti.detik * fps ? a.ganti.ekspresi : a.ekspresi;
@@ -331,6 +341,21 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
       pose.lenganDepan = 1;
       pose.tanganAtas = 0.35 + Math.sin(f * 0.12 + acak) * 0.08;
     }
+  } else if (a.aksi === "jongkok" || a.aksi === "elus" || a.aksi === "berdiri") {
+    // Berjongkok pelan (slow in/out) -> mengelus (tangan naik-turun pelan) -> berdiri kembali pelan
+    const turun = Easing.inOut(Easing.quad)(interpolate(f, [mulai, mulai + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    const naik = Easing.inOut(Easing.quad)(interpolate(Math.max(0, fReaksi), [0, 18], [0, 1], { extrapolateRight: "clamp" }));
+    pose.jongkok = a.aksi === "jongkok" ? turun : a.aksi === "elus" ? 1 : 1 - naik;
+    pose.condong = 0.12 * pose.jongkok;
+    if (a.aksi === "elus") {
+      pose.elus = Math.max(0, fReaksi) * 0.2;
+      pose.kepalaAngguk = 0.2;
+    }
+  } else if (a.aksi === "paling") {
+    // Menunduk lalu memalingkan muka pelan (merajuk), bertahan
+    const p = Easing.inOut(Easing.quad)(interpolate(Math.max(0, fReaksi), [0, 18], [0, 1], { extrapolateRight: "clamp" }));
+    pose.kepalaAngguk = 0.3 * p;
+    pose.kepalaPutar = (((a.paling ?? -40) * Math.PI) / 180) * p;
   } else if (a.aksi === "tunjuk") {
     pose.tunjuk = true;
     pose.condong = 0.06;
@@ -458,7 +483,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   const terbang = a.aksi === "terbang" && sesudah < 1;
 
   return (
-    <group position={[x, yLantai, z]}>
+    <group position={[x + Math.sin(hadap) * (a.jongkokMaju ?? 0) * (pose.jongkok ?? 0), yLantai, z + Math.cos(hadap) * (a.jongkokMaju ?? 0) * (pose.jongkok ?? 0)]}>
       {/* Bayangan lembut di kaki supaya tokoh menapak (tidak terlihat melayang) */}
       {!rebah && !terbang && (
         <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1 / (1 + tinggiLompat * 0.35)}>

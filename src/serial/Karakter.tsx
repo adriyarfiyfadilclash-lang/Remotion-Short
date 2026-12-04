@@ -280,6 +280,8 @@ export type Pose = {
   ekorFase?: number; // fase kibasan ekor kucing
   sayap?: number; // 0..1, sayap burung hantu diangkat (gestur)
   kedip?: boolean;
+  jongkok?: number; // 0..1, berjongkok satu lutut (badan turun, kaki depan-belakang)
+  elus?: number; // fase mengelus: tangan kanan menjulur ke bawah-depan, naik-turun pelan
 };
 
 // Skala squash & stretch dengan volume tetap
@@ -314,7 +316,8 @@ export const OrangBlok: React.FC<{
   const s = Math.sin(pose.fase) * pose.ayun;
   const depan = pose.lenganDepan ?? 0;
   const atas = pose.tanganAtas ?? 0;
-  const bob = Math.abs(Math.cos(pose.fase)) * 0.08 * pose.ayun + (pose.lompat ?? 0);
+  const jongkok = pose.jongkok ?? 0;
+  const bob = Math.abs(Math.cos(pose.fase)) * 0.08 * pose.ayun + (pose.lompat ?? 0) - jongkok * 0.6;
 
   // Sudut lengan: ayunan biasa, ke depan (zombie) atau ke atas (panik)
   const buka = pose.bukaTangan ?? 0;
@@ -325,16 +328,18 @@ export const OrangBlok: React.FC<{
     ? -2.9
     : pose.tunjuk
       ? -1.55
-      : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9 - (pose.gerakTangan ?? 0) * 1.1 - tegang * 1.0 - buka * 0.3;
+      : pose.elus !== undefined
+        ? -1.25 + Math.sin(pose.elus) * 0.12
+        : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9 - (pose.gerakTangan ?? 0) * 1.1 - tegang * 1.0 - buka * 0.3;
 
   return (
     <group position={[0, bob, 0]} scale={skala(pose.squash)}>
       {/* Kaki (engsel di pinggul) */}
-      <group position={[-0.32, 1.2, 0]} rotation={[s * 0.8, 0, 0]}>
+      <group position={[-0.32, 1.2, 0]} rotation={[s * 0.8 - jongkok * 1.0, 0, 0]}>
         <Kotak ukuran={[0.58, 1.05, 0.58]} warna={gaya.celana} posisi={[0, -0.52, 0]} />
         <Kotak ukuran={[0.6, 0.2, 0.68]} warna={gaya.sepatu} posisi={[0, -1.1, 0.04]} />
       </group>
-      <group position={[0.32, 1.2, 0]} rotation={[-s * 0.8, 0, 0]}>
+      <group position={[0.32, 1.2, 0]} rotation={[-s * 0.8 + jongkok * 1.0, 0, 0]}>
         <Kotak ukuran={[0.58, 1.05, 0.58]} warna={gaya.celana} posisi={[0, -0.52, 0]} />
         <Kotak ukuran={[0.6, 0.2, 0.68]} warna={gaya.sepatu} posisi={[0, -1.1, 0.04]} />
       </group>
