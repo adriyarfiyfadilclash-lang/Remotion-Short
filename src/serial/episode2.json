@@ -911,7 +911,8 @@
         }
       ],
       "teks": "Dulu ada *tujuh penjaga* di kota ini. Sekarang... tinggal *kami berdua.*",
-      "pembicara": "KELABU"
+      "pembicara": "KELABU",
+      "suara": "suara/episode2/tujuh-penjaga.wav"
     },
     {
       "id": "narasi-tujuh",
@@ -990,7 +991,8 @@
         }
       ],
       "teks": "Tujuh penjaga... lalu ke mana *lima lainnya?*",
-      "pembicara": ""
+      "pembicara": "",
+      "suara": "suara/episode2/narasi-tujuh.wav"
     },
     {
       "id": "bekas-gigitan",
@@ -1036,7 +1038,8 @@
         }
       ],
       "teks": "Lihat. Aku juga digigit... *sama kayak kamu.*",
-      "pembicara": "NARA"
+      "pembicara": "NARA",
+      "suara": "suara/episode2/bekas-gigitan.wav"
     },
     {
       "id": "suara-tandon",
@@ -1089,7 +1092,8 @@
       "teks": "WOI! Ada orang?! *Tolongin aku dong!*",
       "pembicara": "DODI",
       "tandon": true,
-      "tandonBuka": true
+      "tandonBuka": true,
+      "suara": "suara/episode2/suara-tandon.wav"
     },
     {
       "id": "dodi-muncul",
@@ -1162,7 +1166,8 @@
       "teks": "Ternyata... kami *bukan satu-satunya* yang selamat.",
       "pembicara": "",
       "tandon": true,
-      "tandonBuka": true
+      "tandonBuka": true,
+      "suara": "suara/episode2/dodi-muncul.wav"
     },
     {
       "id": "dodi-lapar",
@@ -1210,7 +1215,8 @@
       "teks": "Aku ngumpet di tandon dari kemarin. *Lapar banget,* sumpah!",
       "pembicara": "DODI",
       "tandon": true,
-      "tandonBuka": true
+      "tandonBuka": true,
+      "suara": "suara/episode2/dodi-lapar.wav"
     },
     {
       "id": "mochi-curiga",
@@ -1262,7 +1268,8 @@
       ],
       "teks": "Dia nggak punya penjaga... tapi kenapa dia *nggak berubah?*",
       "pembicara": "MOCHI",
-      "tandon": true
+      "tandon": true,
+      "suara": "suara/episode2/mochi-curiga.wav"
     },
     {
       "id": "zombie-berkumpul",
@@ -1374,11 +1381,12 @@
       ],
       "teks": "Mereka mencium bau kita. Kita harus pergi *sebelum tengah malam.*",
       "pembicara": "KELABU",
-      "tandon": true
+      "tandon": true,
+      "suara": "suara/episode2/zombie-berkumpul.wav"
     },
     {
       "id": "rumah-sakit",
-      "detik": 5,
+      "detik": 5.1,
       "latar": "atap",
       "waktu": "malam",
       "musik": "misteri",
@@ -1416,7 +1424,8 @@
       "sfx": [],
       "teks": "Ada tempat aman. *Rumah sakit kota,* di seberang jembatan.",
       "pembicara": "NARA",
-      "tandon": true
+      "tandon": true,
+      "suara": "suara/episode2/rumah-sakit.wav"
     },
     {
       "id": "ibu",
@@ -1462,7 +1471,8 @@
         }
       ],
       "teks": "Rumah sakit... *Ibu kerja di sana!*",
-      "pembicara": "RAKA"
+      "pembicara": "RAKA",
+      "suara": "suara/episode2/ibu.wav"
     },
     {
       "id": "menyeberang",
@@ -1544,7 +1554,8 @@
       ],
       "teks": "Kami menyeberang satu per satu... *jangan lihat ke bawah.*",
       "pembicara": "",
-      "papan": true
+      "papan": true,
+      "suara": "suara/episode2/menyeberang.wav"
     },
     {
       "id": "dodi-tergelincir",
@@ -1607,11 +1618,12 @@
       ],
       "teks": "DODI! *Pegang tanganku!*",
       "pembicara": "RAKA",
-      "papan": true
+      "papan": true,
+      "suara": "suara/episode2/dodi-tergelincir.wav"
     },
     {
       "id": "tangan-dingin",
-      "detik": 6,
+      "detik": 6.5,
       "latar": "atap",
       "waktu": "malam",
       "musik": "misteri",
@@ -1654,7 +1666,13 @@
       ],
       "teks": "Makasih, bro! *Utang nyawa* nih.",
       "pembicara": "DODI",
-      "papan": true
+      "papan": true,
+      "suara": "suara/episode2/tangan-dingin.wav",
+      "narasi": {
+        "teks": "Tapi waktu aku pegang tangannya... tangannya *dingin sekali.*",
+        "detik": 2.3,
+        "suara": "suara/episode2/tangan-dingin-narasi.wav"
+      }
     },
     {
       "id": "mata-merah",
@@ -1711,7 +1729,8 @@
         -3,
         1.6,
         -15
-      ]
+      ],
+      "suara": "suara/episode2/mata-merah.wav"
     },
     {
       "id": "bersambung",
@@ -1811,7 +1830,8 @@
         -15
       ],
       "papan": true,
-      "tanya": "Siapa yang *mengikuti* mereka?\nTulis tebakanmu di *komentar!*"
+      "tanya": "Siapa yang *mengikuti* mereka?\nTulis tebakanmu di *komentar!*",
+      "suara": "suara/episode2/bersambung.wav"
     }
   ]
 }
