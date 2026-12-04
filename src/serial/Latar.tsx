@@ -196,7 +196,7 @@ const Platform: React.FC<{ x: number; z: number; celahDepan?: boolean; celahBela
 );
 
 // Tandon air di atap (tempat Dodi bersembunyi)
-const Tandon: React.FC<{ x: number; z: number; buka?: boolean; goyang?: number[] }> = ({ x, z, buka = false, goyang = [] }) => {
+const Tandon: React.FC<{ x: number; z: number; buka?: boolean | number; goyang?: number[] }> = ({ x, z, buka = false, goyang = [] }) => {
   const f = useCurrentFrame();
   // Goyang: tiap gedoran dari dalam (detik di `goyang`) membuat tandon terguncang lalu mereda
   let rz = 0;
@@ -210,6 +210,9 @@ const Tandon: React.FC<{ x: number; z: number; buka?: boolean; goyang?: number[]
     rx += Math.cos(t * 1.5) * 0.035 * k;
     tutupY += 0.16 * k * Math.abs(Math.sin(t * 0.9 + 0.6));
   }
+  // Tutup terbuka: langsung (true) atau perlahan mulai detik `buka` (bergeser sedikit, berhenti, lalu terangkat)
+  const pb = buka === true ? 1 : typeof buka === "number" ? Math.min(1, Math.max(0, (f - buka * 30) / 50)) : 0;
+  const pe = pb < 0.35 ? (pb / 0.35) * 0.15 : pb < 0.55 ? 0.15 : 0.15 + ((pb - 0.55) / 0.45) * 0.85;
   return (
     <group position={[x, 8, z]}>
       {[-0.7, 0.7].map((dx) =>
@@ -220,8 +223,8 @@ const Tandon: React.FC<{ x: number; z: number; buka?: boolean; goyang?: number[]
         <K u={[2.1, 0.15, 2.1]} p={[0, 0.05, 0]} w="#24578d" />
         <K
           u={[0.9, 0.12, 0.9]}
-          p={buka ? [0.5, 2.05, -0.3] : [0, 1.96 + tutupY, 0]}
-          r={buka ? [0, 0, -0.6] : [0, 0, rz * 2]}
+          p={[0.5 * pe, 1.96 + tutupY + 0.09 * pe, -0.3 * pe]}
+          r={[0, 0, rz * 2 - 0.6 * pe]}
           w="#24578d"
         />
       </group>
@@ -242,7 +245,7 @@ const RumahSakit: React.FC = () => (
   </group>
 );
 
-export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean; tandonGoyang?: number[]; papan?: boolean; mataMerah?: [number, number, number] }> = ({
+export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; tandonGoyang?: number[]; papan?: boolean; mataMerah?: [number, number, number] }> = ({
   tandon = false,
   tandonBuka = false,
   tandonGoyang,

@@ -31,6 +31,17 @@ Aturan tetap untuk setiap part. Ikuti tanpa perlu diminta ulang.
 - Standar animasi profesional: 12 prinsip animasi, variasi shot dengan alasan, lip-sync mengikuti suara,
   bahasa tubuh sesuai emosi, crossfade halus antar adegan.
 
+## Kesinambungan antar part
+- Desain karakter harus konsisten dengan part sebelumnya.
+- **Jangan mengubah suara dialog yang sudah selesai dibuat**: pakai ulang file suara lama (salin, jangan dibuat ulang).
+- Adegan lama cukup ditingkatkan kualitasnya, bukan dibuat ulang tanpa alasan.
+- Adegan baru harus punya kualitas visual & gerak yang sama dengan adegan lama.
+- Standar animasi tiap part baru lebih tinggi dari part sebelumnya.
+- Misteri dibangun bertahap lewat petunjuk; jangan cepat-cepat diungkap. Efek visual dipakai selektif,
+  keheningan sesaat boleh dipakai untuk momen menyeramkan.
+- Arah misteri Dodi: penonton **kasihan dulu → mulai curiga → mempertanyakan**. Identitas Dodi belum diungkap
+  di Part 4 (Part 4: sosok bermata merah yang mengikuti; Part 5: petunjuk asal-usul Dodi) — usulan, bukan keharusan.
+
 ## Output
 - Selalu kirim dua versi: **MUSIK** dan **TANPA-MUSIK**, 1080x1920, 30 fps.
 - Verifikasi jumlah frame dan durasi sebelum dikirim.

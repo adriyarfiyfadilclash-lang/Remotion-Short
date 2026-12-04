@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { CanvasTexture, NearestFilter, SRGBColorSpace } from "three";
 
-export type Ekspresi = "senang" | "kaget" | "takut" | "marah" | "datar" | "zombie" | "sakti" | "tidur" | "curiga" | "sedih";
+export type Ekspresi = "senang" | "kaget" | "takut" | "marah" | "datar" | "zombie" | "sakti" | "tidur" | "curiga" | "sedih" | "merah";
 
 export type Gaya = {
   kulit: string;
@@ -77,6 +77,19 @@ const wajah = (kulit: string, e: Ekspresi, mulut: number, kucing = false, kedip 
       g.shadowBlur = 0;
       g.fillStyle = "#ffffff";
       g.fillRect(x - 3, 47, 6, 6);
+      return;
+    }
+    if (e === "merah") {
+      // Mata menyala merah (bukan zombie: wajah tetap normal)
+      g.fillStyle = "#ff1f1f";
+      g.shadowColor = "#ff0000";
+      g.shadowBlur = 18;
+      g.beginPath();
+      g.ellipse(x, 54, 10, 12, 0, 0, Math.PI * 2);
+      g.fill();
+      g.shadowBlur = 0;
+      g.fillStyle = "#ffd0d0";
+      g.fillRect(x - 2, 50, 4, 4);
       return;
     }
     if (e === "zombie") {
@@ -293,7 +306,8 @@ export const OrangBlok: React.FC<{
   ekspresi: Ekspresi;
   mulut: number;
   pose: Pose;
-}> = ({ gaya, ekspresi, mulut, pose }) => {
+  pegang?: string;
+}> = ({ gaya, ekspresi, mulut, pose, pegang }) => {
   const kedip = !!pose.kedip;
   const tex = useMemo(() => wajah(gaya.kulit, ekspresi, mulut, false, kedip), [gaya.kulit, ekspresi, mulut, kedip]);
   const s = Math.sin(pose.fase) * pose.ayun;
@@ -344,6 +358,13 @@ export const OrangBlok: React.FC<{
       <group position={[0.86, 2.36, 0]} rotation={[lenganKanan, 0, lambai ? 0.3 + Math.sin(pose.lambai ?? 0) * 0.45 : atas * 0.75 + buka * 0.6 - tegang * 0.35]}>
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
+        {pegang === "roti" && (
+          <>
+            {/* Roti tawar utuh di genggaman */}
+            <Kotak ukuran={[0.34, 0.55, 0.5]} warna="#e9c48a" posisi={[0, -1.12, 0.22]} />
+            <Kotak ukuran={[0.36, 0.08, 0.52]} warna="#b5763a" posisi={[0, -0.85, 0.22]} />
+          </>
+        )}
       </group>
 
       {/* Kepala */}
