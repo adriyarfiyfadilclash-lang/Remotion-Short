@@ -338,5 +338,145 @@
   "lolos": true,
   "suara": "walrman",
   "teks": "Nara terdiam sebentar, lalu menatap ke langit."
+ },
+ "narasi-penjaga": {
+  "seed": 42,
+  "jelas": 0.9690721649484536,
+  "mirip": 0.9058489799499512,
+  "nilai": 0.9437828909490527,
+  "transkrip": "Sikor burung hantu besar turun dari langit malam.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Seekor burung hantu besar turun dari langit malam."
+ },
+ "narasi-kelabu-muncul": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9353373646736145,
+  "nilai": 0.9741349458694458,
+  "transkrip": "Burung hantu itu bisa bicara sama seperti mochi.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Burung hantu itu bisa bicara, sama seperti Mochi."
+ },
+ "narasi-saling-kenal": {
+  "seed": 42,
+  "jelas": 0.9900990099009901,
+  "mirip": 0.9281852841377258,
+  "nilai": 0.9653335195956844,
+  "transkrip": "Mochi dan kelabuh saling menatap, seperti teman lama.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mochi dan Kelabu saling menatap, seperti teman lama."
+ },
+ "narasi-raka-kaget": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.937076985836029,
+  "nilai": 0.9748307943344117,
+  "transkrip": "Ternyata mochi menyimpan banyak rahasia.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ternyata Mochi menyimpan banyak rahasia."
+ },
+ "narasi-tujuh-penjaga": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.930397093296051,
+  "nilai": 0.9721588373184205,
+  "transkrip": "Suara kelabu terdengar sedih saat menceritakannya.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Suara Kelabu terdengar sedih saat menceritakannya."
+ },
+ "narasi-bekas-gigitan": {
+  "seed": 42,
+  "jelas": 0.990990990990991,
+  "mirip": 0.9462470412254333,
+  "nilai": 0.9730934110847679,
+  "transkrip": "bekas gigitan di tangan narah sama persis dengan punyaku.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Bekas gigitan di tangan Nara, sama persis dengan punyaku."
+ },
+ "narasi-suara-tandon": {
+  "seed": 42,
+  "jelas": 0.9736842105263158,
+  "mirip": 0.9077054858207703,
+  "nilai": 0.9472927206440976,
+  "transkrip": "Suara itu datang dari dalam tendon air.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Suara itu datang dari dalam tandon air!"
+ },
+ "narasi-dodi-lapar": {
+  "seed": 42,
+  "jelas": 0.9811320754716981,
+  "mirip": 0.9213269948959351,
+  "nilai": 0.9572100432413929,
+  "transkrip": "Namanya Dodi, anak paling berisik yang pernah aku kenal.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Namanya Dodi. Anak paling berisik yang pernah kukenal."
+ },
+ "narasi-mochi-curiga": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9307067394256592,
+  "nilai": 0.9722826957702637,
+  "transkrip": "Mochi terus menatap Dodi. Ada yang aneh dengannya.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mochi terus menatap Dodi. Ada yang aneh dengannya."
+ },
+ "narasi-zombie-berkumpul": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9143766164779663,
+  "nilai": 0.9657506465911865,
+  "transkrip": "Dari bawah para zombie mulai memanjat dinding.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dari bawah, para zombie mulai memanjat dinding."
+ },
+ "narasi-rumah-sakit": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9257769584655762,
+  "nilai": 0.9703107833862304,
+  "transkrip": "Jauh di sana, lampu rumah sakit masih menyala.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Jauh di sana, lampu rumah sakit masih menyala."
+ },
+ "narasi-ibu": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8993884325027466,
+  "nilai": 0.9597553730010986,
+  "transkrip": "Ibu, semoga Ibu masih ada di sana.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ibu... semoga Ibu masih ada di sana."
+ },
+ "narasi-dodi-tergelincir": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8810391426086426,
+  "nilai": 0.952415657043457,
+  "transkrip": "Papan itu bergoyang dan Dodi hampir jatuh.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Papan itu bergoyang, dan Dodi hampir jatuh!"
+ },
+ "narasi-mata-merah": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9328362941741943,
+  "nilai": 0.9731345176696777,
+  "transkrip": "Di kegelapan, sepasang mata merah sedang menatap kami.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Di kegelapan, sepasang mata merah sedang menatap kami."
  }
 }

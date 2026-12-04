@@ -210,7 +210,7 @@ NARASI = {
     "dodi-tergelincir": "Papan itu bergoyang, dan Dodi *hampir jatuh!*",
     "mata-merah": "Di kegelapan, sepasang *mata merah* sedang menatap kami.",
 }
-JEDA_NARASI = 0.45
+JEDA_NARASI = 0.35
 
 
 def mulai_narasi(id_, suara_detik=0.1):
@@ -218,7 +218,7 @@ def mulai_narasi(id_, suara_detik=0.1):
     return round(suara_detik + durasi_suara(id_) + JEDA_NARASI, 1)
 
 
-def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musik="misteri", ekor=0.6, **kw):
+def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musik="misteri", ekor=0.45, **kw):
     """Shot dengan "detik" berupa teks "n+X" dimulai X detik setelah narasi mulai."""
     a = {"id": id_, "detik": detik, "latar": kw.pop("latar", "atap"), "waktu": kw.pop("waktu", "malam"), "musik": musik,
          "kamera": kamera, "aktor": aktor_, "sfx": sfx or []}
@@ -292,7 +292,7 @@ akt = [aktor("nara", NARA, "lambai", "senang", -95, bicara=True),
 adegan("nara-panggil", 4, {"dari": [-16.5, 15, 9.5], "ke": [-15.8, 14.6, 8.6], "lihat": [2, 9.2, -0.6]}, akt,
        teks="Hei! Lompat ke sini, *cepat!*", pembicara="NARA", sfx=[{"detik": 0, "jenis": "ding"}],
        # Narasi "jaraknya jauh": shot lebar memperlihatkan celah antara dua atap
-       shot=[{"detik": "n", "kamera": {"dari": [-2, 14, 19], "ke": [-1, 13.6, 17], "lihat": [0, 8.6, 0.5]}}])
+       shot=[{"detik": "n", "kamera": bingkai(akt, 5, miring=16, dorong=0.04)}])
 akt = [aktor("raka", R1_RAKA, "panik", "kaget", 95, bicara=True), aktor("mochi", R1_MOCHI, "diam", "datar", 70)] + ZOMBIE_JALAN
 adegan("raka-ragu", 4, bingkai(akt[:2], 125, miring=20, dorong=0.08) | {"guncang": 0.12}, akt,
        teks="Hah?! Lompat... *dari sini?!*", pembicara="RAKA", sfx=[{"detik": 0.3, "jenis": "erang"}], musik="tegang",
