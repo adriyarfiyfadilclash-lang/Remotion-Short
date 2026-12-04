@@ -250,11 +250,11 @@
   "teks": "Sebelumnya... Dodi hampir jatuh dari papan. Aku berhasil menangkap tangannya. Tapi tangannya... dingin sekali."
  },
  "narasi-lihat-merah": {
-  "seed": 42,
-  "jelas": 0.967741935483871,
-  "mirip": 0.917215883731842,
-  "nilai": 0.9475315147830594,
-  "transkrip": "Aku tidak melihatnya, tapi mochi melihat semua",
+  "seed": 99,
+  "jelas": 1.0,
+  "mirip": 0.8913455605506897,
+  "nilai": 0.9565382242202759,
+  "transkrip": "Aku tidak melihatnya, tapi mochi melihat semuanya.",
   "lolos": true,
   "suara": "walrman",
   "teks": "Aku tidak melihatnya. Tapi Mochi... melihat semuanya."

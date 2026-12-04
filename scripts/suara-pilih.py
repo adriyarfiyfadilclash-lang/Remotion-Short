@@ -20,7 +20,7 @@ import numpy as np
 import soundfile as sf
 
 REF_DIR = "public/suara/referensi"
-SEED = [42, 7, 123, 2024, 99]
+SEED = [42, 7, 123, 2024, 99, 314, 777, 1001, 55, 8888]  # dicoba berurutan sampai lolos
 
 
 def ke_sr(w, sr, tujuan):
@@ -32,6 +32,12 @@ def ke_sr(w, sr, tujuan):
 def potong_hening(x, ambang=0.01):
     i = np.where(np.abs(x) > ambang)[0]
     return x[max(0, i[0] - 800): i[-1] + 3000] if len(i) else x
+
+
+def ujung_terpotong(x, sr=44100):
+    """True bila suara berhenti mendadak (model TTS memotong suku kata terakhir): 20 ms terakhir masih keras."""
+    n = int(0.02 * sr)
+    return len(x) > n and np.sqrt(np.mean(x[-n:] ** 2)) > 0.02 * (np.max(np.abs(x)) or 1)
 
 
 def norm(t):
@@ -93,14 +99,22 @@ def main():
             jelas = difflib.SequenceMatcher(None, norm(trans), norm(b["teks"])).ratio()
             mirip = float(np.dot(enc.embed_utterance(preprocess_wav(x16, source_sr=16000)), emb_ref[nama]))
             nilai = 0.6 * jelas + 0.4 * mirip
-            lolos = jelas >= args.min_jelas and mirip >= args.min_mirip
-            print(f"{b['id']} [{nama}] seed {seed}: jelas {jelas:.2f} mirip {mirip:.2f} ({time.time() - t0:.0f} dtk) | {trans}",
+            # Kata terakhir harus utuh terdengar (model kadang memotong suku kata akhir, mis. "semuanya" -> "semua")
+            akhir = norm(b["teks"]).split()[-1]
+            potong = ujung_terpotong(x) or not norm(trans).replace(" ", "").endswith(akhir)
+            lolos = jelas >= args.min_jelas and mirip >= args.min_mirip and not potong
+            if potong:
+                nilai -= 0.5  # akhir kalimat hilang: jangan dipilih kecuali tak ada pilihan lain
+            print(f"{b['id']} [{nama}] seed {seed}: jelas {jelas:.2f} mirip {mirip:.2f}{' UJUNG-TERPOTONG' if potong else ''} ({time.time() - t0:.0f} dtk) | {trans}",
                   flush=True)
             if terbaik is None or nilai > terbaik["nilai"]:
                 terbaik = dict(x=x, seed=seed, jelas=jelas, mirip=mirip, nilai=nilai, transkrip=trans, lolos=lolos)
             if lolos:
                 break
-        sf.write(jalur, terbaik.pop("x"), 44100, subtype="PCM_16")
+        x = terbaik.pop("x")
+        k = int(0.015 * 44100)
+        x[-k:] *= np.linspace(1, 0, k)
+        sf.write(jalur, x, 44100, subtype="PCM_16")
         laporan[b["id"]] = terbaik | {"suara": nama, "teks": b["teks"]}
         json.dump(laporan, open(jalur_lap, "w"), ensure_ascii=False, indent=1)
         print(f"=> {b['id']}: seed {terbaik['seed']} {'LOLOS' if terbaik['lolos'] else 'TERBAIK (belum lolos)'}", flush=True)

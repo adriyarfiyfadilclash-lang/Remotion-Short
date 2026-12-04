@@ -5,10 +5,11 @@
   "tinggi": 1920,
   "fps": 30,
   "ambien": "angin",
+  "musikSilang": 0.8,
   "adegan": [
     {
       "id": "rekap",
-      "detik": 8.2,
+      "detik": 8.8,
       "latar": "atap",
       "waktu": "malam",
       "musik": "misteri",
@@ -213,7 +214,7 @@
     },
     {
       "id": "lihat-merah",
-      "detik": 8.7,
+      "detik": 9.1,
       "latar": "atap",
       "waktu": "malam",
       "musik": "diam",
@@ -316,6 +317,7 @@
       ],
       "papan": true,
       "suaraDetik": 3.6,
+      "keluarGelap": 0.6,
       "shot": [
         {
           "detik": 1.9,
@@ -378,7 +380,7 @@
           }
         },
         {
-          "detik": 5.75,
+          "detik": 6.05,
           "kamera": {
             "dari": [
               5.22,
@@ -409,14 +411,14 @@
           },
           {
             "teks": "Tapi Mochi... *melihat semuanya.*",
-            "detik": 5.7
+            "detik": 6.05
           }
         ]
       }
     },
     {
       "id": "pembuka",
-      "detik": 6.3,
+      "detik": 6.7,
       "latar": "atap",
       "waktu": "malam",
       "musik": "tegang",
@@ -611,7 +613,7 @@
       "pembicara": "MOCHI",
       "suaraDetik": 2.5,
       "papan": true,
-      "transisi": "potong",
+      "transisi": "gelap",
       "shot": [
         {
           "detik": 2.3,
@@ -639,7 +641,7 @@
     },
     {
       "id": "pembuka-raka",
-      "detik": 6.7,
+      "detik": 7.1,
       "latar": "atap",
       "waktu": "malam",
       "musik": "misteri",

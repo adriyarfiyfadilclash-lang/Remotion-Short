@@ -69,9 +69,18 @@ def main():
             lagu = baca(f"public/musik/serial-{jenis}.wav")
             n = int(dur / fps * SR)
             x = np.tile(lagu, n // len(lagu) + 1)[:n]
-            fade = int(12 / fps * SR)
+            # "musikSilang" (detik, opsional per episode): musik memudar pelan melewati batas adegan (ekor `silang`
+            # detik masuk ke adegan berikutnya), fade-in juga lebih lembut. Tanpa itu: fade 12 frame (perilaku lama).
+            silang = ep.get("musikSilang")
+            if silang:
+                ekor = int(silang * SR) if dari + dur < total else 0
+                n = min(n + ekor, len(musik) - int(dari / fps * SR))
+                x = np.tile(lagu, n // len(lagu) + 1)[:n]
+                fade_in, fade = int(silang * 0.6 * SR), min(2 * int(silang * SR), n)
+            else:
+                fade_in = fade = int(12 / fps * SR)
             env = np.ones(n)
-            env[:fade] = np.linspace(0, 1, fade)
+            env[:fade_in] = np.linspace(0, 1, fade_in)
             env[-fade:] = np.linspace(1, 0, fade)
             s = int(dari / fps * SR)
             musik[s:s + n] += x * env * VOLUME_MUSIK.get(jenis, 0.15)

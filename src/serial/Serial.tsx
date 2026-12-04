@@ -63,6 +63,7 @@ export type Adegan = {
   shot?: { detik: number; kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number } }[];
   mulut?: string; // amplop keras suara per frame (0-9) untuk gerak mulut
   transisi?: "kilat" | "gelap" | "potong"; // bawaan: crossfade halus dari adegan sebelumnya
+  keluarGelap?: number; // detik memudar ke hitam di akhir adegan (mis. keluar dari kilas balik), dipasangkan dengan transisi "gelap"
   aktor: Aktor[];
   judul?: string;
   judulSampai?: number; // detik judul pembuka berhenti tampil, boleh menumpuk narasi (bawaan: sampai narasi mulai)
@@ -747,7 +748,9 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
   const mulaiTeks = Math.max(0, Math.round(((a.suaraDetik ?? 0.1) - 0.1) * ep.fps));
   // Transisi hanya bila dibutuhkan: kilat untuk kejutan, gelap untuk pergantian waktu/tempat. Selain itu potong langsung.
   const kilat = a.transisi === "kilat" ? interpolate(f, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) : 0;
-  const gelap = a.transisi === "gelap" ? interpolate(f, [0, 10], [1, 0], { extrapolateRight: "clamp" }) : 0;
+  const gelapMasuk = a.transisi === "gelap" ? interpolate(f, [0, 10], [1, 0], { extrapolateRight: "clamp" }) : 0;
+  const gelapKeluar = a.keluarGelap ? interpolate(f, [durasi - Math.round(a.keluarGelap * ep.fps), durasi], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const gelap = Math.max(gelapMasuk, gelapKeluar);
   return (
     <AbsoluteFill style={{ opacity: muncul }}>
       <Adegan3D a={a} durasi={durasi} lebar={ep.lebar} tinggi={ep.tinggi} fps={ep.fps} />
