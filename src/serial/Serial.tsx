@@ -26,6 +26,7 @@ export type Aktor = {
   tokoh: string;
   dari: [number, number];
   ke?: [number, number];
+  lewat?: [number, number]; // titik antara: jalan dari -> lewat -> ke (mis. memutari tokoh lain)
   y?: number;
   yKe?: number; // tinggi akhir (mis. turun dari tandon)
   aksi: string;
@@ -64,6 +65,7 @@ export type Adegan = {
   transisi?: "kilat" | "gelap" | "potong"; // bawaan: crossfade halus dari adegan sebelumnya
   aktor: Aktor[];
   judul?: string;
+  judulSampai?: number; // detik judul pembuka berhenti tampil (bawaan: sampai narasi mulai)
   pembicara?: string;
   teks?: string;
   akhir?: boolean;
@@ -164,10 +166,32 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
         ? Easing.out(Easing.quad)(tLinier)
         : tLinier;
   const ke = a.ke ?? a.dari;
-  const x = a.dari[0] + (ke[0] - a.dari[0]) * t;
-  const z = a.dari[1] + (ke[1] - a.dari[1]) * t;
-  const dx = ke[0] - a.dari[0];
-  const dz = ke[1] - a.dari[1];
+  // Jalur: dari -> (lewat) -> ke, kecepatan rata sepanjang jalur
+  const p0 = a.dari;
+  const p1 = a.lewat ?? ke;
+  const L1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+  const L2 = a.lewat ? Math.hypot(ke[0] - p1[0], ke[1] - p1[1]) : 0;
+  const sJalur = (L1 + L2) * t;
+  const diSeg1 = !a.lewat || sJalur <= L1;
+  const u1 = L1 > 0 ? Math.min(1, sJalur / L1) : 1;
+  const u2 = L2 > 0 ? Math.max(0, (sJalur - L1) / L2) : 1;
+  const x = diSeg1 ? p0[0] + (p1[0] - p0[0]) * u1 : p1[0] + (ke[0] - p1[0]) * u2;
+  const z = diSeg1 ? p0[1] + (p1[1] - p0[1]) * u1 : p1[1] + (ke[1] - p1[1]) * u2;
+  let dx = ke[0] - a.dari[0];
+  let dz = ke[1] - a.dari[1];
+  if (a.lewat) {
+    // Arah hadap mengikuti ruas jalur, berbelok halus di sekitar titik `lewat`
+    const s1 = Math.atan2(p1[0] - p0[0], p1[1] - p0[1]);
+    const s2 = Math.atan2(ke[0] - p1[0], ke[1] - p1[1]);
+    let db = s2 - s1;
+    while (db > Math.PI) db -= 2 * Math.PI;
+    while (db < -Math.PI) db += 2 * Math.PI;
+    const w = interpolate(sJalur, [L1 - 0.5, L1 + 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const sud = s1 + db * Easing.inOut(Easing.quad)(w);
+    const panjang = L1 + L2;
+    dx = Math.sin(sud) * panjang;
+    dz = Math.cos(sud) * panjang;
+  }
   const bergerak = Math.abs(dx) + Math.abs(dz) > 0.01;
   // Setelah sampai, tokoh menoleh pelan ke arah `hadap` (kalau ada); selama bergerak menghadap arah gerak
   const ikutArah = bergerak && ["jalan", "lari", "zombie", "lompatJauh", "terbang"].includes(a.aksi);
@@ -719,6 +743,8 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
   const f = useCurrentFrame();
   const muncul = silang ? interpolate(f, [0, SILANG], [0, 1], { extrapolateRight: "clamp" }) : 1;
   const sisa = f >= durasi; // frame tambahan untuk crossfade: hanya gambar, tanpa teks
+  // Subtitle dialog muncul bersamaan dengan suaranya (bukan sejak awal adegan)
+  const mulaiTeks = Math.max(0, Math.round(((a.suaraDetik ?? 0.1) - 0.1) * ep.fps));
   // Transisi hanya bila dibutuhkan: kilat untuk kejutan, gelap untuk pergantian waktu/tempat. Selain itu potong langsung.
   const kilat = a.transisi === "kilat" ? interpolate(f, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) : 0;
   const gelap = a.transisi === "gelap" ? interpolate(f, [0, 10], [1, 0], { extrapolateRight: "clamp" }) : 0;
@@ -728,17 +754,17 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       {/* Vinyet agar teks lebih terbaca */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
-      {a.judul && !sisa && (!a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
+      {a.judul && !sisa && (!a.narasi || f < a.narasi.detik * ep.fps) && (a.judulSampai === undefined || f < a.judulSampai * ep.fps) && <JudulHook teks={a.judul} />}
       {a.teks && !a.narasi && !sisa && (
-        <Sequence durationInFrames={a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi} layout="none">
-          <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi} />
+        <Sequence from={mulaiTeks} durationInFrames={(a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi) - mulaiTeks} layout="none">
+          <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={(a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi) - mulaiTeks} />
         </Sequence>
       )}
       {a.narasi && (
         <>
           {a.teks && (
-            <Sequence durationInFrames={Math.round(a.narasi.detik * ep.fps)} layout="none">
-              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(a.narasi.detik * ep.fps)} />
+            <Sequence from={mulaiTeks} durationInFrames={Math.round(a.narasi.detik * ep.fps) - mulaiTeks} layout="none">
+              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(a.narasi.detik * ep.fps) - mulaiTeks} />
             </Sequence>
           )}
           <Sequence from={Math.round(a.narasi.detik * ep.fps)} durationInFrames={durasi - Math.round(a.narasi.detik * ep.fps)} layout="none">

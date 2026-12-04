@@ -1,0 +1,335 @@
+"""Membangun src/serial/episode4.json (KOTA ZOMBIE Part 4: "Yang Mengikuti dari Belakang").
+
+Naskah: naskah/kota-zombie-part4.md (FINAL v1). Dibangun adegan per adegan; tiap adegan diperiksa pengguna
+sebelum adegan berikutnya ditambahkan. Mesin, kamera, dan aturan penataan sama dengan Part 3 (scripts/episode3.py).
+Pemakaian: python3 scripts/episode4.py
+"""
+import json
+import math
+import os
+import wave
+
+import numpy as np
+
+from kamera import bingkai
+
+SUARA = "public/suara/episode4"
+Y = 8  # tinggi lantai atap
+
+
+def durasi_suara(id_):
+    p = f"{SUARA}/{id_}.wav"
+    if not os.path.exists(p):
+        return 0
+    with wave.open(p) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def arah(a, b):
+    """Sudut hadap (derajat) dari titik a ke titik b."""
+    return round(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])))
+
+
+def aktor(tokoh, pos, aksi="diam", ekspresi="datar", hadap=None, y=Y, **kw):
+    a = {"tokoh": tokoh, "dari": [pos[0], pos[1]], "aksi": aksi, "ekspresi": ekspresi, "y": y}
+    if hadap is not None:
+        a["hadap"] = hadap
+    a.update(kw)
+    return a
+
+
+# ---------- Posisi tetap ----------
+# Atap ketiga (platform x=10, z=-16) — posisi akhir Part 3 (adegan mata-dodi) = posisi awal Part 4
+R3_KELABU = (11.8, -18.2)
+AKHIR_P3 = {"nara": (8.6, -19.0), "raka": (9.4, -18.2), "dodi": (10.6, -17.0), "mochi": (11.0, -15.5)}
+RS = (-6, -62)  # rumah sakit (arah tujuan)
+# Adegan 1: Mochi memutari Dodi lalu berhenti di samping kaki Raka
+MOCHI_LEWAT, MOCHI_RAKA = (9.6, -16.2), (8.0, -17.0)
+# Nara maju ke tepi atap (memeriksa jalan turun) supaya rombongan tidak berdesakan
+NARA_TEPI = (7.3, -19.2)
+
+A = []
+
+def amplop(id_, fps=30):
+    """Keras-lembut suara per frame (digit 0-9) untuk menggerakkan mulut tokoh yang bicara."""
+    with wave.open(f"{SUARA}/{id_}.wav") as w:
+        sr = w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32767
+    n = sr // fps
+    rms = np.array([np.sqrt(np.mean(x[i:i + n] ** 2)) for i in range(0, len(x) - n + 1, n)])
+    rms = rms / (np.percentile(rms, 97) or 1)
+    # Buka cepat, tutup sedikit lebih lambat (lebih alami)
+    hasil, v = [], 0.0
+    for r in rms:
+        v = r if r > v else v * 0.35 + r * 0.65
+        hasil.append(v)
+    return "".join(str(int(min(9, max(0, round((q - 0.08) / 0.92 * 9))))) for q in hasil)
+
+
+def langkah(akt_, jeda=0.34):
+    """SFX langkah kaki untuk tokoh yang berjalan (selama tunda..selesai)."""
+    hasil = []
+    for a in akt_:
+        if a["aksi"] in ("jalan", "lari") and "ke" in a:
+            t, j = a.get("tunda", 0) + 0.15, 0
+            akhir = a.get("selesai", 99) - 0.1
+            while t < akhir:
+                hasil.append({"detik": round(t, 2), "jenis": "langkah" if j % 2 == 0 else "langkah2"})
+                t += jeda * (0.6 if a["aksi"] == "lari" else 1)
+                j += 1
+    return hasil
+
+
+def kepak(a, dari=0.0, sampai=None, jeda=0.3):
+    t, hasil = a.get("tunda", 0) + dari, []
+    sampai = sampai if sampai is not None else a.get("selesai", 3)
+    while t < sampai:
+        hasil.append({"detik": round(t, 2), "jenis": "kepak"})
+        t += jeda
+    return hasil
+
+
+# Benda yang bisa menghalangi kamera: (x, z, jari-jari, y bawah, y atas)
+HALANGAN = [(11.8, -4.2, 0.75, 7.5, 9.2), (-11.8, -0.2, 0.75, 7.5, 9.2), (11.8, -18.2, 0.75, 7.5, 9.2),
+            (8.2, -4.4, 1.15, 8.0, 11.5)]
+PLATFORM = [(-10, 2), (10, -2), (10, -16)]
+
+
+def _kotak_layar(cam, lihat, cx, cz, r, ya, yb):
+    from kamera import _proyeksi
+    T = np.array([(cx + dx, yy, cz + dz) for dx in (-r, r) for dz in (-r, r) for yy in (ya, yb)], float)
+    xs, ys, zc = _proyeksi(T, np.array(cam, float), np.array(lihat, float))
+    return xs.min(), xs.max(), ys.min(), ys.max(), zc.min()
+
+
+def _terhalang(k, target, semua, wajah=False):
+    """True bila tokoh target tertutup (di layar) oleh tokoh lain/benda yang lebih dekat ke kamera, atau gedung."""
+    from kamera import UKURAN, UKURAN_ORANG
+    lw, h = UKURAN.get(target["tokoh"], UKURAN_ORANG)
+    y0 = target.get("y", Y)
+    # Kotak tempat target berdiri tidak dihitung sebagai penghalang
+    benda = [(ox, oz, r, ya, yb) for ox, oz, r, ya, yb in HALANGAN
+             if (ox - target["dari"][0]) ** 2 + (oz - target["dari"][1]) ** 2 > 1.0]
+    for o in semua:
+        if o is target:
+            continue
+        ow, oh = UKURAN.get(o["tokoh"], UKURAN_ORANG)
+        for px, pz in {tuple(o["dari"]), tuple(o.get("ke", o["dari"]))}:
+            benda.append((px, pz, ow, o.get("y", Y), o.get("y", Y) + oh))
+    cam = k["dari"]
+    if any(abs(cam[0] - px) < 3.4 and abs(cam[2] - pz) < 3.9 and cam[1] < 8.2 for px, pz in PLATFORM):
+        return True
+    for ujung in {tuple(target["dari"]), tuple(target.get("ke", target["dari"]))}:
+        x0, x1, y0s, y1, zt = _kotak_layar(cam, k["lihat"], ujung[0], ujung[1], lw * 0.8, y0 + h * (0.62 if wajah else 0.3), y0 + h)
+        luas = (x1 - x0) * (y1 - y0s)
+        for ox, oz, r, ya, yb in benda:
+            a0, a1, b0, b1, zo = _kotak_layar(cam, k["lihat"], ox, oz, r, ya, yb)
+            if zo >= zt or zo <= 0.2:
+                if zo <= 0.2 and zo > -r:  # benda menempel di kamera
+                    return True
+                continue
+            irisan = max(0, min(x1, a1) - max(x0, a0)) * max(0, min(y1, b1) - max(y0s, b0))
+            if irisan > 0.12 * luas:
+                return True
+            # Benda besar di latar depan yang memenuhi layar bagian bawah/samping
+            if zo < 3 and max(0, min(1, a1) - max(-1, a0)) * max(0, min(1, b1) - max(-1, b0)) > 0.15:
+                return True
+    return False
+
+
+def depan(a, sisi=0, semua=(), miring=6, wajah=False, **kw):
+    """Kamera di depan tokoh `a` (sisi = geser sudut, derajat) untuk medium/close-up/reaction shot.
+    Sudut digeser otomatis bila pandangan tertutup tokoh lain, tandon/kotak, atau gedung."""
+    dasar = a.get("hadap", 0) + sisi
+    # Utamakan geser ke samping dulu; kamera tinggi (wajah jadi tak terlihat) hanya sebagai pilihan terakhir
+    for off, tm in [(o, t) for t in (0, 6) for o in (0, 15, -15, 30, -30, 45, -45, 60, -60, 80, -80)] + \
+                   [(o, t) for t in (12, 18) for o in (0, 20, -20, 40, -40, 60, -60)]:
+        if True:
+            k = bingkai([a], dasar + off, miring=miring + tm, **kw)
+            lantai = Y if a.get("y", Y) >= Y else a.get("y", 0)
+            if k["dari"][1] < lantai + 1.3 or k["ke"][1] < lantai + 1.3:
+                continue
+            if not _terhalang(k, a, semua, wajah) and not _terhalang(k | {"dari": k["ke"]}, a, semua, wajah):
+                return k
+    print("PERINGATAN: shot terhalang untuk", a["tokoh"], "di adegan ke-", len(A) + 1)
+    return bingkai([a], dasar, miring=miring + 16, **kw)
+
+
+def lebar(target, semua, sudut_list, **kw):
+    """Shot lebar/establishing: sudut pertama dari daftar yang membuat SEMUA tokoh target terlihat (tidak terhalang)."""
+    for sd in sudut_list:
+        k = bingkai(target, sd, **kw)
+        if all(not _terhalang(k, t, [o for o in semua if o is not t]) and
+               not _terhalang(k | {"dari": k["ke"]}, t, [o for o in semua if o is not t]) for t in target):
+            return k
+    print("PERINGATAN: shot lebar terhalang di adegan ke-", len(A) + 1)
+    return bingkai(target, sudut_list[0], **kw)
+
+
+def dekat(a, semua=(), jarak=(4.0, 5.0, 6.0), naik=(0.6, 1.4, 2.2), maks_sisi=75, dorong=0.1, lihat_naik=None):
+    """Close/medium shot di ruang sempit: kamera di lingkaran sekitar tokoh `a`, menatap wajahnya.
+    Dipilih sudut paling dekat ke depan wajah yang wajahnya tidak terhalang dan kameranya tidak menempel tokoh lain."""
+    from kamera import UKURAN, UKURAN_ORANG
+    lw, h = UKURAN.get(a["tokoh"], UKURAN_ORANG)
+    y0 = a.get("y", Y)
+    wajah_y = y0 + h * 0.8
+    ly = wajah_y if lihat_naik is None else y0 + lihat_naik
+    x0, z0 = a["dari"]
+    calon = []
+    for off in sorted(range(-maks_sisi, maks_sisi + 1, 5), key=abs):
+        for r in jarak:
+            for dy in naik:
+                sd = math.radians(a.get("hadap", 0) + off)
+                cx, cz = x0 + math.sin(sd) * r, z0 + math.cos(sd) * r
+                cy = wajah_y + dy
+                if any(math.hypot(cx - o["dari"][0], cz - o["dari"][1]) < 1.3 for o in semua if o is not a):
+                    continue
+                ux, uz = (x0 - cx) / r, (z0 - cz) / r
+                k = {"dari": [round(cx, 2), round(cy, 2), round(cz, 2)],
+                     "ke": [round(cx + ux * r * dorong, 2), round(cy, 2), round(cz + uz * r * dorong, 2)],
+                     "lihat": [x0, round(ly, 2), z0]}
+                if not _terhalang(k, a, semua, True) and not _terhalang(k | {"dari": k["ke"]}, a, semua, True):
+                    return k
+    print("PERINGATAN: shot terhalang untuk", a["tokoh"], "di adegan ke-", len(A) + 1)
+    return bingkai([a], a.get("hadap", 0), miring=20)
+
+
+def keliling(a, off, r, naik, dorong=0.1, lihat_y=None):
+    """Kamera eksplisit di sekitar tokoh: `off` derajat dari arah hadapnya, jarak r, setinggi wajah + naik."""
+    from kamera import UKURAN, UKURAN_ORANG
+    lw, h = UKURAN.get(a["tokoh"], UKURAN_ORANG)
+    wy = a.get("y", Y) + h * 0.8
+    sd = math.radians(a.get("hadap", 0) + off)
+    x0, z0 = a["dari"]
+    cx, cz = x0 + math.sin(sd) * r, z0 + math.cos(sd) * r
+    ux, uz = -math.sin(sd), -math.cos(sd)
+    return {"dari": [round(cx, 2), round(wy + naik, 2), round(cz, 2)],
+            "ke": [round(cx + ux * r * dorong, 2), round(wy + naik, 2), round(cz + uz * r * dorong, 2)],
+            "lihat": [x0, round(wy if lihat_y is None else lihat_y, 2), z0]}
+
+
+def pov(dari, ke, y_kam, y_lihat, mundur=1.0, samping=0.0, dorong=0.12):
+    """Kamera eksplisit dari dekat titik `dari` menatap titik `ke` (POV/over-the-shoulder/shot rendah).
+    mundur = jarak ke belakang dari `dari` (menjauhi `ke`), samping = geser tegak lurus (positif = kanan)."""
+    dx, dz = ke[0] - dari[0], ke[1] - dari[1]
+    n = math.hypot(dx, dz) or 1
+    ux, uz = dx / n, dz / n
+    px, pz = -uz, ux
+    cx, cz = dari[0] - ux * mundur + px * samping, dari[1] - uz * mundur + pz * samping
+    return {"dari": [round(cx, 2), y_kam, round(cz, 2)],
+            "ke": [round(cx + ux * dorong, 2), y_kam, round(cz + uz * dorong, 2)],
+            "lihat": [ke[0], y_lihat, ke[1]]}
+
+
+def cari(akt_, nama):
+    return next(x for x in akt_ if x["tokoh"] == nama)
+
+
+# Narasi pembawa cerita setelah dialog tiap adegan (suara: public/suara/episode4/narasi-<id>.wav)
+NARASI = {}  # diisi di bawah
+JEDA_NARASI = 0.35
+
+
+def mulai_narasi(id_, suara_detik=0.1):
+    """Detik mulai narasi pembawa cerita: sesudah dialog selesai + jeda singkat."""
+    return round(suara_detik + durasi_suara(id_) + JEDA_NARASI, 1)
+
+
+def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musik="misteri", ekor=0.45, **kw):
+    """Shot dengan "detik" berupa teks "n+X" dimulai X detik setelah narasi mulai."""
+    a = {"id": id_, "detik": detik, "latar": kw.pop("latar", "atap"), "waktu": kw.pop("waktu", "malam"), "musik": musik,
+         "kamera": kamera, "aktor": aktor_, "sfx": sfx or []}
+    if teks:
+        a["teks"] = teks
+        a["pembicara"] = pembicara or ""
+    sid = kw.pop("sid", id_)  # file suara dialog (bisa memakai ulang suara lama)
+    nid = kw.pop("nid", f"narasi-{id_}")  # file suara narasi
+    a.update(kw)
+    d = durasi_suara(sid)
+    if d:
+        a["suara"] = f"suara/episode4/{sid}.wav"
+        a["detik"] = max(detik, round(d + a.get("suaraDetik", 0.1) + 0.7, 1))
+        if any(x.get("bicara") for x in aktor_):
+            a["mulut"] = amplop(sid)
+    dn = durasi_suara(nid)
+    if id_ in NARASI and dn:
+        m = mulai_narasi(sid, a.get("suaraDetik", 0.1))
+        a["narasi"] = {"teks": NARASI[id_], "detik": m, "suara": f"suara/episode4/{nid}.wav"}
+        a["detik"] = round(m + dn + ekor, 1)
+    for sh in a.get("shot", []):
+        if isinstance(sh["detik"], str):
+            sh["detik"] = round(a["narasi"]["detik"] + float(sh["detik"][1:] or 0), 2) if "narasi" in a else None
+    a["shot"] = [sh for sh in a.get("shot", []) if sh["detik"] is not None and sh["detik"] < a["detik"] - 0.3]
+    if not a["shot"]:
+        a.pop("shot")
+    A.append(a)
+    return a
+
+
+def pilih(akt, *nama):
+    return [x for x in akt if x["tokoh"] in nama]
+
+
+
+
+def m_n(sid, sd=0.1):
+    """Detik mulai narasi bila dialognya memakai file suara `sid`."""
+    return round(sd + durasi_suara(sid) + JEDA_NARASI, 1)
+
+
+def hadapkan(akt_, target, kecuali=()):
+    for x in akt_:
+        if x["tokoh"] not in kecuali:
+            x["hadap"] = arah(x["dari"], target)
+
+
+NARASI.update({
+    "pembuka-raka": "Aku tidak mau percaya. *Tidak pada temanku sendiri.*",
+})
+
+# ================= ADEGAN 1 — PEMBUKA: ATAP KETIGA =================
+Y_KOTAK = 9.2
+P = dict(AKHIR_P3)
+kelabu = lambda h: aktor("kelabu", R3_KELABU, "diam", "sakti", h, y=Y_KOTAK)
+
+# 1a. Mochi berlari kecil memutari Dodi, berhenti di kaki Raka, menarik celananya, lalu berbisik.
+#     Nara melangkah ke tepi atap memeriksa jalan turun (motivasi adegan 3).
+LARI = (0.4, 2.2)
+# Mochi menatap Raka, sedikit 'dicurangi' ke arah kamera supaya wajahnya terbaca
+MOCHI_HADAP = arah(MOCHI_RAKA, AKHIR_P3["raka"]) - 50
+TARIK = 2.3
+mochi = aktor("mochi", P["mochi"], "lari", "takut", ke=list(MOCHI_RAKA), lewat=list(MOCHI_LEWAT),
+              tunda=LARI[0], selesai=LARI[1], hadap=MOCHI_HADAP, bicara=True,
+              ganti={"detik": TARIK, "ekspresi": "takut", "aksi": "colek"})
+nara = aktor("nara", P["nara"], "jalan", "datar", ke=list(NARA_TEPI), tunda=0.5, selesai=2.6, hadap=arah(NARA_TEPI, RS))
+raka = aktor("raka", P["raka"], "diam", "datar", arah(P["raka"], RS))
+raka["ganti"] = {"detik": TARIK + 0.2, "ekspresi": "kaget"}
+akt = [mochi, raka, aktor("dodi", P["dodi"], "diam", "datar", arah(P["dodi"], P["mochi"])), nara, kelabu(arah(R3_KELABU, RS))]
+mochi_akhir = mochi | {"dari": list(MOCHI_RAKA)}
+adegan("pembuka", 6,
+       # Tracking samping (±9 unit) mengikuti Mochi berlari melewati kaki Dodi menuju Raka
+       {"dari": [0.4, 11.8, -15.4], "ke": [0.7, 11.7, -16.4], "lihat": [11.0, 10.5, -15.5], "lihatKe": [8.0, 10.5, -17.0]},
+       akt, teks="Raka! Matanya *merah!* Aku lihat *sendiri!*", pembicara="MOCHI", suaraDetik=2.5,
+       judul="KOTA ZOMBIE\n*PART 4*", judulSampai=2.3, papan=True, musik="tegang", transisi="potong",
+       sfx=langkah([mochi], 0.2) + langkah([nara]) + [{"detik": TARIK, "jenis": "pop"}],
+       # Mochi bicara: 3/4 dari sisi kota (sisi garis aksi Mochi–Raka yang dipakai di seluruh adegan 1)
+       shot=[{"detik": 2.3, "kamera": keliling(mochi_akhir, -25, 5.8, 1.3, dorong=0.06, lihat_y=8.7)}])
+
+# 1b. Raka menunduk ke Mochi: "Kamu capek." Dodi menoleh, tersenyum kecil dan ramah. Mochi kembali curiga.
+mochi_b = aktor("mochi", MOCHI_RAKA, "diam", "takut", MOCHI_HADAP)
+raka_b = aktor("raka", P["raka"], "diam", "datar", arah(P["raka"], MOCHI_RAKA), bicara=True)
+dodi_b = aktor("dodi", P["dodi"], "diam", "datar", -80)
+akt = [raka_b, mochi_b, dodi_b, aktor("nara", NARA_TEPI, "diam", "datar", arah(NARA_TEPI, RS)), kelabu(arah(R3_KELABU, RS))]
+n1 = m_n("pembuka-raka")
+dodi_b["ganti"] = {"detik": n1 + 0.4, "ekspresi": "senang"}
+mochi_b["ganti"] = {"detik": n1 + 2.0, "ekspresi": "curiga"}
+adegan("pembuka-raka", 4, dekat(raka_b, akt, jarak=(4.5, 5.5), naik=(0.2, 0.8, 1.4)), akt,
+       teks="Kamu capek, *Mochi.*", pembicara="RAKA", papan=True, musik="misteri", ekor=0.8,
+       shot=[{"detik": "n", "kamera": dekat(dodi_b, akt, jarak=(5.0, 6.0))},
+             {"detik": "n+1.8", "kamera": keliling(mochi_b, -25, 5.8, 1.3, dorong=0.06, lihat_y=8.7)}])
+
+ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "adegan": A}
+with open("src/serial/episode4.json", "w") as f:
+    f.write(json.dumps(ep, ensure_ascii=False, indent=2) + "\n")
+total = sum(a["detik"] for a in A)
+print(f"{len(A)} adegan, {total:.1f} detik ({int(total // 60)}:{total % 60:04.1f})")

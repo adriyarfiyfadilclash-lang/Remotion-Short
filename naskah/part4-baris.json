@@ -1,0 +1,122 @@
+[
+ {
+  "id": "pembuka",
+  "suara": "yono",
+  "teks": "Raka! Matanya merah! Aku lihat sendiri!"
+ },
+ {
+  "id": "pembuka-raka",
+  "suara": "rian",
+  "teks": "Kamu capek, Mochi."
+ },
+ {
+  "id": "narasi-pembuka-raka",
+  "suara": "walrman",
+  "teks": "Aku tidak mau percaya. Tidak pada temanku sendiri."
+ },
+ {
+  "id": "raka-membela",
+  "suara": "rian",
+  "teks": "Dia teman sekelasku. Aku kenal dia."
+ },
+ {
+  "id": "narasi-raka-membela",
+  "suara": "walrman",
+  "teks": "Mochi tidak membantah lagi. Tapi dia juga tidak berhenti mengawasi."
+ },
+ {
+  "id": "turun-atap",
+  "suara": "keling",
+  "teks": "Jalan besar penuh zombie. Kita lewat gang."
+ },
+ {
+  "id": "narasi-turun-atap",
+  "suara": "walrman",
+  "teks": "Untuk pertama kalinya malam itu, kami meninggalkan atap."
+ },
+ {
+  "id": "ada-yang-ikut",
+  "suara": "keling",
+  "teks": "Yang di gang tadi... dia masih mengikuti kita."
+ },
+ {
+  "id": "narasi-ada-yang-ikut",
+  "suara": "walrman",
+  "teks": "Kami menunggu. Tidak ada apa-apa. Justru itu yang membuatku takut."
+ },
+ {
+  "id": "dodi-berkorban",
+  "suara": "virman",
+  "teks": "Kalau ada apa-apa, aku yang lari duluan. Biar kalian selamat."
+ },
+ {
+  "id": "raka-bersama",
+  "suara": "rian",
+  "teks": "Kita nggak akan ninggalin siapa pun. Kita pergi bersama."
+ },
+ {
+  "id": "narasi-raka-bersama",
+  "suara": "walrman",
+  "teks": "Mungkin... Mochi memang salah lihat."
+ },
+ {
+  "id": "zombie-lewat",
+  "suara": "mila",
+  "teks": "Sembunyi!"
+ },
+ {
+  "id": "narasi-zombie-lewat",
+  "suara": "walrman",
+  "teks": "Belasan zombie lewat. Cukup satu suara, dan kami ketahuan."
+ },
+ {
+  "id": "narasi-zombie-endus",
+  "suara": "walrman",
+  "teks": "Zombie itu ada tepat di depannya. Dan dia pergi begitu saja."
+ },
+ {
+  "id": "nara-mochi",
+  "suara": "mila",
+  "teks": "Kamu juga lihat, kan?"
+ },
+ {
+  "id": "narasi-nara-mochi",
+  "suara": "walrman",
+  "teks": "Sekarang, bukan cuma Mochi yang curiga."
+ },
+ {
+  "id": "narasi-lari-ke-jembatan",
+  "suara": "walrman",
+  "teks": "Jembatan itu satu-satunya jalan ke rumah sakit."
+ },
+ {
+  "id": "jembatan",
+  "suara": "rian",
+  "teks": "Sedikit lagi, Bu."
+ },
+ {
+  "id": "narasi-jembatan",
+  "suara": "walrman",
+  "teks": "Sedikit lagi. Itu yang terus kukatakan pada diriku sendiri."
+ },
+ {
+  "id": "sosok-muncul",
+  "suara": "rian",
+  "teks": "Siapa itu?"
+ },
+ {
+  "id": "narasi-sosok-muncul",
+  "suara": "walrman",
+  "teks": "Tapi... Dodi ada di sini. Bersama kami."
+ },
+ {
+  "id": "narasi-sosok-maju",
+  "suara": "walrman",
+  "teks": "Dua wajah yang sama. Dan hanya satu yang bisa jadi Dodi."
+ },
+ {
+  "id": "cliffhanger",
+  "suara": "virman",
+  "teks": "Raka... yang bersamamu itu bukan aku."
+ }
+]

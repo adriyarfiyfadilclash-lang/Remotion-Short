@@ -1,0 +1,232 @@
+{
+ "pembuka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.923649251461029,
+  "nilai": 0.9694597005844117,
+  "transkrip": "Raka, matanya merah, aku lihat sendiri.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Raka! Matanya merah! Aku lihat sendiri!"
+ },
+ "pembuka-raka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8850452899932861,
+  "nilai": 0.9540181159973145,
+  "transkrip": "kamu capek mochi",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kamu capek, Mochi."
+ },
+ "narasi-pembuka-raka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9380691647529602,
+  "nilai": 0.975227665901184,
+  "transkrip": "Aku tidak mau percaya, tidak pada temanku sendiri.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Aku tidak mau percaya. Tidak pada temanku sendiri."
+ },
+ "raka-membela": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9146366119384766,
+  "nilai": 0.9658546447753906,
+  "transkrip": "dia teman sekelasku, aku kenal dia.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dia teman sekelasku. Aku kenal dia."
+ },
+ "narasi-raka-membela": {
+  "seed": 42,
+  "jelas": 0.9393939393939394,
+  "mirip": 0.8951045274734497,
+  "nilai": 0.9216781746257435,
+  "transkrip": "Mochi tidak membantah lagi, tapi dia juga tidak berhenti mengalirkan",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mochi tidak membantah lagi. Tapi dia juga tidak berhenti mengawasi."
+ },
+ "turun-atap": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9383602738380432,
+  "nilai": 0.9753441095352173,
+  "transkrip": "Jalan Besar Penuh Zombie  Kita lewat gang",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Jalan besar penuh zombie. Kita lewat gang."
+ },
+ "narasi-turun-atap": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9180108308792114,
+  "nilai": 0.9672043323516846,
+  "transkrip": "Untuk pertama kalinya malam itu, kami meninggalkan atap.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Untuk pertama kalinya malam itu, kami meninggalkan atap."
+ },
+ "ada-yang-ikut": {
+  "seed": 42,
+  "jelas": 0.975609756097561,
+  "mirip": 0.9272134304046631,
+  "nilai": 0.9562512258204018,
+  "transkrip": "yang digang tadi, ia masih mengikuti kita.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Yang di gang tadi... dia masih mengikuti kita."
+ },
+ "narasi-ada-yang-ikut": {
+  "seed": 42,
+  "jelas": 0.9516129032258065,
+  "mirip": 0.9027136564254761,
+  "nilai": 0.9320532045056743,
+  "transkrip": "Kami menunggu tidak ada apa-apa, justru itu yang membuat kutak.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami menunggu. Tidak ada apa-apa. Justru itu yang membuatku takut."
+ },
+ "dodi-berkorban": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8704105615615845,
+  "nilai": 0.9481642246246338,
+  "transkrip": "Kalau ada apa-apa, aku yang lari duluan, biar kalian selamat.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Kalau ada apa-apa, aku yang lari duluan. Biar kalian selamat."
+ },
+ "raka-bersama": {
+  "seed": 42,
+  "jelas": 0.9902912621359223,
+  "mirip": 0.93599933385849,
+  "nilai": 0.9685744908249494,
+  "transkrip": "kita gak akan ninggalin siapapun, kita pergi bersama.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kita nggak akan ninggalin siapa pun. Kita pergi bersama."
+ },
+ "narasi-raka-bersama": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8658322691917419,
+  "nilai": 0.9463329076766968,
+  "transkrip": "Mungkin mochi memang salah lihat.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mungkin... Mochi memang salah lihat."
+ },
+ "zombie-lewat": {
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.6350264549255371,
+  "nilai": 0.8540105819702148,
+  "transkrip": "Sembunyi!",
+  "lolos": false,
+  "suara": "mila",
+  "teks": "Sembunyi!"
+ },
+ "narasi-zombie-lewat": {
+  "seed": 42,
+  "jelas": 0.9724770642201835,
+  "mirip": 0.912480354309082,
+  "nilai": 0.9484783802557429,
+  "transkrip": "Belasan zombie lewat, cukup satu suara dan kami ketahui.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Belasan zombie lewat. Cukup satu suara, dan kami ketahuan."
+ },
+ "narasi-zombie-endus": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9193390607833862,
+  "nilai": 0.9677356243133545,
+  "transkrip": "zombie itu ada tepat di depannya  dan dia pergi begitu saja",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Zombie itu ada tepat di depannya. Dan dia pergi begitu saja."
+ },
+ "nara-mochi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8353343605995178,
+  "nilai": 0.9341337442398071,
+  "transkrip": "Kamu juga lihat, kan?",
+  "lolos": false,
+  "suara": "mila",
+  "teks": "Kamu juga lihat, kan?"
+ },
+ "narasi-nara-mochi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9226143956184387,
+  "nilai": 0.9690457582473755,
+  "transkrip": "Sekarang bukan cuma mochi yang curiga.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Sekarang, bukan cuma Mochi yang curiga."
+ },
+ "narasi-lari-ke-jembatan": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9300392270088196,
+  "nilai": 0.9720156908035278,
+  "transkrip": "Jembatan itu satu-satunya jalan ke rumah sakit.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Jembatan itu satu-satunya jalan ke rumah sakit."
+ },
+ "jembatan": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.808333694934845,
+  "nilai": 0.9233334779739379,
+  "transkrip": "sedikit lagi Bu",
+  "lolos": false,
+  "suara": "rian",
+  "teks": "Sedikit lagi, Bu."
+ },
+ "narasi-jembatan": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9193038940429688,
+  "nilai": 0.9677215576171875,
+  "transkrip": "sedikit lagi itu yang terus kukatakan pada diriku sendiri",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Sedikit lagi. Itu yang terus kukatakan pada diriku sendiri."
+ },
+ "sosok-muncul": {
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.7962889075279236,
+  "nilai": 0.9185155630111694,
+  "transkrip": "siapa itu?",
+  "lolos": false,
+  "suara": "rian",
+  "teks": "Siapa itu?"
+ },
+ "narasi-sosok-muncul": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8967780470848083,
+  "nilai": 0.9587112188339233,
+  "transkrip": "Tapi, Dodi ada di sini, bersama kami.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Tapi... Dodi ada di sini. Bersama kami."
+ },
+ "narasi-sosok-maju": {
+  "seed": 42,
+  "jelas": 0.912621359223301,
+  "mirip": 0.9334441423416138,
+  "nilai": 0.9209504724706261,
+  "transkrip": "2 wajah yang sama, dan hanya 1 yang bisa jadi Dodi.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dua wajah yang sama. Dan hanya satu yang bisa jadi Dodi."
+ }
+}

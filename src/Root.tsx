@@ -5,6 +5,7 @@ import data from "./data.json";
 import episode1 from "./serial/episode1.json";
 import episode2 from "./serial/episode2.json";
 import episode3 from "./serial/episode3.json";
+import episode4 from "./serial/episode4.json";
 import { Episode, SerialEpisode, durasiEpisode } from "./serial/Serial";
 import { PosterSerial } from "./serial/Poster";
 
@@ -13,6 +14,7 @@ const total = data.adegan.reduce((a, s) => a + Math.round(s.detik * FPS), 0);
 const ep1 = episode1 as Episode;
 const ep2 = episode2 as unknown as Episode;
 const ep3 = episode3 as unknown as Episode;
+const ep4 = episode4 as unknown as Episode;
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -55,5 +57,14 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={durasiEpisode(ep3)}
     />
     <Still id="Poster-Part3" component={PosterSerial} defaultProps={{ ep: ep3 }} width={ep3.lebar} height={ep3.tinggi} />
+    <Composition
+      id="Serial-Part4"
+      component={SerialEpisode}
+      defaultProps={{ ep: ep4 }}
+      width={ep4.lebar}
+      height={ep4.tinggi}
+      fps={ep4.fps}
+      durationInFrames={durasiEpisode(ep4)}
+    />
   </>
 );

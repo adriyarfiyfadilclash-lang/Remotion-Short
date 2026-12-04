@@ -1,0 +1,378 @@
+{
+  "judulSerial": "KOTA ZOMBIE",
+  "part": 4,
+  "lebar": 1080,
+  "tinggi": 1920,
+  "fps": 30,
+  "ambien": "angin",
+  "adegan": [
+    {
+      "id": "pembuka",
+      "detik": 6.3,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "tegang",
+      "kamera": {
+        "dari": [
+          0.4,
+          11.8,
+          -15.4
+        ],
+        "ke": [
+          0.7,
+          11.7,
+          -16.4
+        ],
+        "lihat": [
+          11.0,
+          10.5,
+          -15.5
+        ],
+        "lihatKe": [
+          8.0,
+          10.5,
+          -17.0
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "mochi",
+          "dari": [
+            11.0,
+            -15.5
+          ],
+          "aksi": "lari",
+          "ekspresi": "takut",
+          "y": 8,
+          "hadap": 81,
+          "ke": [
+            8.0,
+            -17.0
+          ],
+          "lewat": [
+            9.6,
+            -16.2
+          ],
+          "tunda": 0.4,
+          "selesai": 2.2,
+          "bicara": true,
+          "ganti": {
+            "detik": 2.3,
+            "ekspresi": "takut",
+            "aksi": "colek"
+          }
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            9.4,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -161,
+          "ganti": {
+            "detik": 2.5,
+            "ekspresi": "kaget"
+          }
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.6,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": 15
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            8.6,
+            -19.0
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -163,
+          "ke": [
+            7.3,
+            -19.2
+          ],
+          "tunda": 0.5,
+          "selesai": 2.6
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -158
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0.55,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 0.67,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 0.79,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 0.91,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.03,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.15,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.27,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.39,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.51,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.63,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.75,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.87,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.99,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 0.65,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 0.99,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.33,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.67,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 2.01,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 2.35,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 2.3,
+          "jenis": "pop"
+        }
+      ],
+      "teks": "Raka! Matanya *merah!* Aku lihat *sendiri!*",
+      "pembicara": "MOCHI",
+      "suaraDetik": 2.5,
+      "judul": "KOTA ZOMBIE\n*PART 4*",
+      "judulSampai": 2.3,
+      "papan": true,
+      "transisi": "potong",
+      "shot": [
+        {
+          "detik": 2.3,
+          "kamera": {
+            "dari": [
+              12.81,
+              10.66,
+              -13.76
+            ],
+            "ke": [
+              12.52,
+              10.66,
+              -13.95
+            ],
+            "lihat": [
+              8.0,
+              8.7,
+              -17.0
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/pembuka.wav",
+      "mulut": "013677310488887531000002689731987668777888667876420000000005421355459887731467998998798753100"
+    },
+    {
+      "id": "pembuka-raka",
+      "detik": 6.7,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          5.76,
+          11.48,
+          -15.55
+        ],
+        "ke": [
+          6.12,
+          11.48,
+          -15.82
+        ],
+        "lihat": [
+          9.4,
+          11.28,
+          -18.2
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "raka",
+          "dari": [
+            9.4,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -49,
+          "bicara": true
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            8.0,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "takut",
+          "y": 8,
+          "hadap": 81,
+          "ganti": {
+            "detik": 4.4,
+            "ekspresi": "curiga"
+          }
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.6,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -80,
+          "ganti": {
+            "detik": 2.8,
+            "ekspresi": "senang"
+          }
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            7.3,
+            -19.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -163
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -158
+        }
+      ],
+      "sfx": [],
+      "teks": "Kamu capek, *Mochi.*",
+      "pembicara": "RAKA",
+      "papan": true,
+      "shot": [
+        {
+          "detik": 2.4,
+          "kamera": {
+            "dari": [
+              7.73,
+              11.88,
+              -12.9
+            ],
+            "ke": [
+              8.02,
+              11.88,
+              -13.31
+            ],
+            "lihat": [
+              10.6,
+              11.28,
+              -17.0
+            ]
+          }
+        },
+        {
+          "detik": 4.2,
+          "kamera": {
+            "dari": [
+              12.81,
+              10.66,
+              -13.76
+            ],
+            "ke": [
+              12.52,
+              10.66,
+              -13.95
+            ],
+            "lihat": [
+              8.0,
+              8.7,
+              -17.0
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/pembuka-raka.wav",
+      "mulut": "000000000000000000005976675229994107631145675201153100000",
+      "narasi": {
+        "teks": "Aku tidak mau percaya. *Tidak pada temanku sendiri.*",
+        "detik": 2.4,
+        "suara": "suara/episode4/narasi-pembuka-raka.wav"
+      }
+    }
+  ]
+}
