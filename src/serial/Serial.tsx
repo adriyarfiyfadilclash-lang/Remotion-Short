@@ -42,6 +42,7 @@ export type Aktor = {
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
   mataMerah?: [number, number];
   putarKe?: { detik: number; hadap: number } | { detik: number; hadap: number }[]; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini (boleh beberapa kali)
+  diangkut?: boolean; // bertengger di tokoh yang berjalan (mis. Kelabu di bahu Nara): ikut jalurnya, tanpa gerak kaki
   tampil?: [number, number]; // detik [mulai, selesai] tokoh tampil (satu tokoh bisa dipecah jadi beberapa tahap gerak)
   gendongDi?: number; // "digendong": tinggi di atas tokoh penggendong (dipakai skrip untuk menyelaraskan jalur)
   jongkokMaju?: number; // jarak badan maju saat berjongkok (langkah satu lutut ke depan)
@@ -62,6 +63,7 @@ export type Adegan = {
   papanGoyang?: number[]; // detik-detik papan terhentak (bergoyang lebih kuat)
   teksSampai?: number; // detik subtitle dialog/narasi tunggal berhenti tampil (bawaan: sampai akhir adegan)
   mataMerah?: V3;
+  mataMerahDetik?: [number, number]; // detik [nyala, padam] mata merah di latar (bawaan: menyala sepanjang adegan)
   musik?: "santai" | "misteri" | "tegang" | "kejar" | "diam";
   waktu: Waktu;
   kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number };
@@ -507,6 +509,12 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     }
   }
 
+  if (a.diangkut) {
+    pose.ayun = 0;
+    pose.condong = 0;
+    pose.miring = 0;
+    pose.lompat = 0;
+  }
   // Kedip mata: tiap tokoh punya irama sendiri (± 3-5 detik)
   const periode = 95 + Math.floor(Math.abs(acak * 37)) % 60;
   pose.kedip = (f + Math.floor(Math.abs(acak * 53))) % periode < 4;
@@ -521,7 +529,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   return (
     <group position={[x + Math.sin(hadap) * (a.jongkokMaju ?? 0) * (pose.jongkok ?? 0), yLantai, z + Math.cos(hadap) * (a.jongkokMaju ?? 0) * (pose.jongkok ?? 0)]}>
       {/* Bayangan lembut di kaki supaya tokoh menapak (tidak terlihat melayang) */}
-      {!rebah && !terbang && !(panjat && (a.aksi === "digendong" || (tDatar > 0.5 && tTurun < 1))) && (
+      {!rebah && !terbang && !a.diangkut && !(panjat && (a.aksi === "digendong" || (tDatar > 0.5 && tTurun < 1))) && (
         <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1 / (1 + tinggiLompat * 0.35)}>
           <circleGeometry args={[ukuranBayang, 20]} />
           <meshBasicMaterial color="#000000" transparent opacity={0.32 / (1 + tinggiLompat)} depthWrite={false} />
@@ -539,6 +547,24 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
           )}
         </group>
       </group>
+    </group>
+  );
+};
+
+// ---------- Dua titik merah di kegelapan: menyala pelan, bertahan, lalu padam (tanpa berkedip-kedip) ----------
+const MataBerkala: React.FC<{ p: V3; detik: [number, number]; fps: number }> = ({ p, detik, fps }) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [detik[0] * fps, detik[0] * fps + 6, detik[1] * fps - 8, detik[1] * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (k <= 0) return null;
+  return (
+    <group position={p}>
+      {[-0.3, 0.3].map((x) => (
+        <mesh key={x} position={[x, 0, 0]}>
+          <boxGeometry args={[0.28, 0.14, 0.12]} />
+          <meshBasicMaterial color="#ff1a1a" transparent opacity={k} toneMapped={false} />
+        </mesh>
+      ))}
+      <pointLight intensity={6 * k} distance={5} color="#ff2a2a" />
     </group>
   );
 };
@@ -579,7 +605,8 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
       {a.gang && <Gang />}
-      {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} tandonGoyang={a.tandonGoyang} papan={a.papan} papanGoyang={a.papanGoyang} mataMerah={a.mataMerah} />}
+      {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} tandonGoyang={a.tandonGoyang} papan={a.papan} papanGoyang={a.papanGoyang} mataMerah={a.mataMerahDetik ? undefined : a.mataMerah} />}
+      {a.mataMerah && a.mataMerahDetik && <MataBerkala p={a.mataMerah} detik={a.mataMerahDetik} fps={fps} />}
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
       {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
       {a.aktor.map((ak, i) => (

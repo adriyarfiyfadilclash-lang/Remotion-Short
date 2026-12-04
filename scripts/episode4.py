@@ -70,7 +70,7 @@ def langkah(akt_, jeda=0.34):
     """SFX langkah kaki untuk tokoh yang berjalan (selama tunda..selesai)."""
     hasil = []
     for a in akt_:
-        if a["aksi"] in ("jalan", "lari") and "ke" in a:
+        if a["aksi"] in ("jalan", "lari") and "ke" in a and not a.get("diangkut"):
             t, j = a.get("tunda", 0) + 0.15, 0
             akhir = a.get("selesai", 99) - 0.1
             while t < akhir:
@@ -551,6 +551,48 @@ adegan("turun-tangga", 6, {"dari": [16.5, 1.3, -24.2], "ke": [16.3, 1.4, -23.4],
              {"detik": R_TURUN[1] - 0.2, "kamera": {"dari": [16.6, 3.3, -6.6], "ke": [16.5, 3.2, -7.4], "lihat": [14.9, 1.9, -16.5]}},
              {"detik": R_JALAN[1] - 0.4, "kamera": pov(MOCHI_GANG, (TANGGA_X, TANGGA_Z), 2.1, 5.2, mundur=1.4, samping=-0.4, dorong=0.15)},
              {"detik": D_TURUN[1] - 0.9, "kamera": keliling(mochi_gd, 30, 5.5, 1.6, dorong=0.06, lihat_y=0.5)}])
+
+
+# ================= ADEGAN 4 — GANG: DUA TITIK MERAH (hening, tanpa dialog & narasi) =================
+# Kelabu melompat-terbang pendek dari tong sampah ke bahu kiri Nara, lalu rombongan berjalan pelan ke selatan.
+# Urutan: Nara (depan) - Raka - Dodi - Mochi (paling belakang, menjaga jarak dari Dodi).
+# Kamera mundur di depan rombongan, menatap ke belakang melewati mereka: di ujung gang (dekat tangga) dua titik
+# merah menyala ±1,2 detik lalu padam. Tidak ada yang menoleh.
+JALAN4 = 1.6                                   # rombongan mulai melangkah
+N4 = (NARA_GANG, (15.9, -30.6)); R4 = (RAKA_GANG, (14.9, -28.6))
+D4 = ((TANGGA_X, TANGGA_Z), (15.1, -26.2)); M4 = (MOCHI_GANG, (16.2, -21.6))  # sisi timur supaya terlihat di belakang rombongan
+S4 = 9.6                                       # selesai berjalan (di akhir adegan)
+MERAH4 = (5.4, 6.6)
+MATA4 = [16.3, 3.7, -12.6]                     # di kegelapan dekat kaki tangga, di belakang rombongan
+nara4 = aktor("nara", N4[0], "jalan", "datar", 180, y=0, ke=list(N4[1]), tunda=JALAN4, selesai=S4)
+raka4 = aktor("raka", R4[0], "jalan", "datar", 180, y=0, ke=list(R4[1]), tunda=JALAN4 + 0.3, selesai=S4, hadapAwal=180)
+dodi4 = aktor("dodi", D4[0], "jalan", "datar", 180, y=0, ke=list(D4[1]), tunda=JALAN4 + 0.1, selesai=S4, hadapAwal=-90)
+mochi4 = aktor("mochi", M4[0], "jalan", "curiga", 180, y=0, ke=list(M4[1]), tunda=JALAN4 + 0.9, selesai=S4,
+               hadapAwal=MOCHI_KE_TANGGA)
+KEL4 = ((14.7, -24.0), (14.7, -32.2))
+# Kelabu tidak bertengger di bahu (ukurannya ±setengah tinggi Nara: proporsi rusak); ia meluncur turun dari tong
+# lalu berjalan di tanah di depan Raka
+kel4a = aktor("kelabu", KELABU_GANG, "terbang", "sakti", 180, y=1.2, yKe=0, ke=list(KEL4[0]), tunda=0.3, selesai=1.3,
+              tampil=[0, JALAN4 + 0.2])
+kel4b = aktor("kelabu", KEL4[0], "jalan", "sakti", 180, y=0, ke=list(KEL4[1]), tunda=JALAN4 + 0.2, selesai=S4,
+              tampil=[JALAN4 + 0.2, 99])
+akt = [nara4, raka4, dodi4, mochi4, kel4a, kel4b]
+# Tracking: kamera ±9,5 unit di depan Raka, ikut mundur dengan kecepatan rombongan
+t_tr = 0.0
+def _pos(a, t):
+    u = min(1, max(0, (t - a["tunda"]) / (a["selesai"] - a["tunda"])))
+    return a["dari"][0] + (a["ke"][0] - a["dari"][0]) * u, a["dari"][1] + (a["ke"][1] - a["dari"][1]) * u
+rz0, rz1 = _pos(raka4, t_tr)[1], _pos(raka4, 10.0)[1]
+tracking4 = {"dari": [15.6, 6.2, round(rz0 - 12.5, 2)], "ke": [15.6, 6.0, round(rz1 - 12.5, 2)],
+             "lihat": [15.5, 2.6, round(rz0 + 6, 2)], "lihatKe": [15.5, 2.6, round(rz1 + 6, 2)]}
+T_MOCHI4 = MERAH4[1] + 0.8   # titik merah padam -> Mochi di barisan belakang, menatap punggung Dodi di depannya
+_m0, _m1 = _pos(mochi4, T_MOCHI4), _pos(mochi4, 10.0)
+mochi_tr = {"dari": [16.95, 2.0, round(_m0[1] - 3.9, 2)], "ke": [16.95, 2.0, round(_m1[1] - 3.9, 2)],
+            "lihat": [round(_m0[0] - 0.3, 2), 1.2, _m0[1]], "lihatKe": [round(_m1[0] - 0.3, 2), 1.2, _m1[1]]}
+adegan("gang", 10, tracking4, akt, papan=True, gang=True, musik="diam",
+       mataMerah=MATA4, mataMerahDetik=list(MERAH4), shot=[{"detik": T_MOCHI4, "kamera": mochi_tr}],
+       sfx=langkah([nara4, raka4, dodi4], 0.42) + kepak(kel4a, 0, 1.3, 0.3) + [{"detik": MERAH4[0] + 0.1, "jenis": "detak"}],
+       )
 
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:
