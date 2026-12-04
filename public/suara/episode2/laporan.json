@@ -218,5 +218,65 @@
   "lolos": true,
   "suara": "rian",
   "teks": "Rumah sakit... Ibu kerja di sana!"
+ },
+ "menyeberang": {
+  "seed": 42,
+  "jelas": 0.9902912621359223,
+  "mirip": 0.926547110080719,
+  "nilai": 0.964793601313841,
+  "transkrip": "Kami menyeberang satu persatu.  Jangan lihat ke bawah.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami menyeberang satu per satu. Jangan lihat ke bawah."
+ },
+ "dodi-tergelincir": {
+  "seed": 7,
+  "jelas": 0.975609756097561,
+  "mirip": 0.887047290802002,
+  "nilai": 0.9401847699793373,
+  "transkrip": "Dodi, pegang tangan ku",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dodi! Pegang tanganku!"
+ },
+ "tangan-dingin": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8599036931991577,
+  "nilai": 0.9439614772796631,
+  "transkrip": "Makasih bro, utang nyawa nih.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Makasih, bro! Utang nyawa nih."
+ },
+ "tangan-dingin-narasi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.93886399269104,
+  "nilai": 0.975545597076416,
+  "transkrip": "Tapi waktu aku pegang tangannya, tangannya dingin sekali.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Tapi waktu aku pegang tangannya... tangannya dingin sekali."
+ },
+ "mata-merah": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9085456132888794,
+  "nilai": 0.9634182453155518,
+  "transkrip": "Awas ada yang mengikuti kita.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Awas... ada yang mengikuti kita."
+ },
+ "bersambung": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9550354480743408,
+  "nilai": 0.9820141792297363,
+  "transkrip": "Siapa yang mengikuti mereka dan kenapa tangan dodi dingin tulis tebakanmu di komentar?",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Siapa yang mengikuti mereka? Dan kenapa tangan Dodi dingin? Tulis tebakanmu di komentar!"
  }
 }

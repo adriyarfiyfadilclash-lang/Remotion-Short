@@ -1,0 +1,122 @@
+{
+ "hook": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8770172595977783,
+  "nilai": 0.9508069038391114,
+  "transkrip": "Aku bangun dan semua orang jadi zombie.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Aku bangun... dan semua orang... jadi zombie."
+ },
+ "tidur": {
+  "seed": 42,
+  "jelas": 0.9714285714285714,
+  "mirip": 0.9081554412841797,
+  "nilai": 0.9461193193708147,
+  "transkrip": "Pagi itu, Mochi membangunkanku lebih awal dari biasa.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Pagi itu, Mochi membangunkanku lebih awal dari biasanya."
+ },
+ "bangun": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.892896294593811,
+  "nilai": 0.9571585178375244,
+  "transkrip": "Ibu, Ayah, kok rumah sepi banget?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Ibu? Ayah? Kok rumah sepi banget?"
+ },
+ "narasi-bangun": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8962826728820801,
+  "nilai": 0.9585130691528321,
+  "transkrip": "biasanya jam segini ibu sudah masak",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Biasanya jam segini, Ibu sudah masak."
+ },
+ "jendela": {
+  "seed": 42,
+  "jelas": 0.9122807017543859,
+  "mirip": 0.9419745206832886,
+  "nilai": 0.9241582293259469,
+  "transkrip": "Mochi terus menggaruk cendela, seperti mau kasih tausus.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mochi terus menggaruk jendela, seperti mau kasih tahu sesuatu."
+ },
+ "jalan-kosong": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8237732648849487,
+  "nilai": 0.9295093059539795,
+  "transkrip": "Halo, ada orang?",
+  "lolos": false,
+  "suara": "rian",
+  "teks": "Halo? Ada orang?"
+ },
+ "narasi-jalan-kosong": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9399981498718262,
+  "nilai": 0.9759992599487305,
+  "transkrip": "Jalanan sepi, gak ada motor, gak ada siapa-siapa.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Jalanan sepi. Nggak ada motor, nggak ada siapa-siapa."
+ },
+ "mobil": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8809481859207153,
+  "nilai": 0.9523792743682862,
+  "transkrip": "mobil pak budi, pintunya masih kebuka",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Mobil Pak Budi... pintunya masih kebuka."
+ },
+ "narasi-mobil": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9347995519638062,
+  "nilai": 0.9739198207855224,
+  "transkrip": "Kuncinya masih nyantol, seperti ditinggal buru-buru",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kuncinya masih nyantol, seperti ditinggal buru-buru."
+ },
+ "pak-rt": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8698667883872986,
+  "nilai": 0.9479467153549195,
+  "transkrip": "Pak RT kok mukanya hijau?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Pak RT? Kok mukanya hijau?"
+ },
+ "narasi-pak-rt": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9130229949951172,
+  "nilai": 0.9652091979980468,
+  "transkrip": "Itu bukan Pak RT yang kukenal.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Itu bukan Pak RT yang kukenal."
+ },
+ "pak-rt-dekat": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8310143947601318,
+  "nilai": 0.9324057579040528,
+  "transkrip": "Raka! Raka!",
+  "lolos": false,
+  "suara": "birly",
+  "teks": "Raka... Raka..."
+ }
+}
