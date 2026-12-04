@@ -133,6 +133,14 @@ Aturan tetap. Ikuti tanpa perlu diminta ulang.
 - Audio: AAC 48 kHz.
 - Sebelum kirim: cek jumlah frame, durasi, resolusi, fps, codec, sample rate, dan color space dengan `ffprobe`.
   Kedua file harus bisa diputar sampai selesai.
+- Spesifikasi ini berlaku mulai render berikutnya. Video yang sudah dikirim sebelum aturan ini
+  (s.d. KOTA ZOMBIE Part 3 v3: AAC 44,1 kHz, BT.470BG) tidak dirender ulang hanya karena hal ini.
+- Perintah standar:
+  - Render (per potongan): `npx remotion render <Komposisi> out.mp4 --frames=A-B --concurrency=1 --muted
+    --gl=swangle --color-space=bt709 --browser-executable=/opt/pw-browsers/chromium --timeout=120000`
+  - Gabung: `npx remotion ffmpeg -f concat -safe 0 -i l.txt -c copy bisu.mp4`
+  - Mux: `npx remotion ffmpeg -i bisu.mp4 -i audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -ar 48000 -shortest hasil.mp4`
+  - Cek: `npx remotion ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,sample_rate,color_space -show_entries format=duration hasil.mp4`
 - Judul dan tag dibuat terpisah, siap salin, masing-masing maksimal 98 karakter.
 
 ## D5. Proyek & aset
