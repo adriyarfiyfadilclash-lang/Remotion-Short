@@ -38,8 +38,7 @@
           ],
           "aksi": "panik",
           "ekspresi": "kaget",
-          "hadap": 0,
-          "bicara": false
+          "hadap": 0
         },
         {
           "tokoh": "zombie1",
@@ -52,8 +51,7 @@
             -5.5
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -66,8 +64,7 @@
             -7.5
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "pakrt",
@@ -80,8 +77,7 @@
             -10
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "sfx": [
@@ -99,11 +95,11 @@
         }
       ],
       "judul": "Aku bangun...\ndan SEMUA ORANG\njadi *ZOMBIE*",
-      "suara": "suara/episode1-kita/hook.wav"
+      "suara": "suara/episode1-elevenlabs/hook.wav"
     },
     {
       "id": "tidur",
-      "detik": 4.2,
+      "detik": 4,
       "latar": "kamar",
       "waktu": "pagi",
       "musik": "santai",
@@ -133,8 +129,7 @@
           ],
           "aksi": "tidur",
           "ekspresi": "tidur",
-          "y": 1.15,
-          "bicara": false
+          "y": 1.15
         },
         {
           "tokoh": "mochi",
@@ -145,12 +140,11 @@
           "aksi": "colek",
           "ekspresi": "datar",
           "y": 1.1,
-          "hadap": -90,
-          "bicara": false
+          "hadap": -90
         }
       ],
       "pembicara": "",
-      "teks": "Pagi itu, Mochi membangunkanku *lebih awal* dari biasanya.",
+      "teks": "Pagi itu, Mochi membangunkanku lebih awal dari biasanya.",
       "sfx": [
         {
           "detik": 0,
@@ -161,29 +155,29 @@
           "jenis": "meong"
         }
       ],
-      "suara": "suara/episode1-kita/tidur.wav"
+      "suara": "suara/episode1-elevenlabs/tidur.wav"
     },
     {
       "id": "bangun",
-      "detik": 7.2,
+      "detik": 7,
       "latar": "kamar",
       "waktu": "pagi",
       "musik": "santai",
       "kamera": {
         "dari": [
-          3.24,
-          4.4,
-          13.77
+          1.2,
+          3.6,
+          8
         ],
         "ke": [
-          3.13,
-          4.26,
-          12.98
+          0.8,
+          3.4,
+          6.6
         ],
         "lihat": [
-          1.4,
-          0.56,
-          0.7
+          0.6,
+          2.6,
+          0
         ]
       },
       "aktor": [
@@ -206,24 +200,23 @@
           ],
           "aksi": "diam",
           "ekspresi": "datar",
-          "hadap": -60,
-          "bicara": false
+          "hadap": -60
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Ibu? Ayah? Kok rumah *sepi banget?*",
+      "teks": "Ibu? Ayah? Kok rumah sepi banget...?",
       "sfx": [
         {
           "detik": 0,
           "jenis": "whoosh"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/bangun.wav",
       "narasi": {
         "teks": "Biasanya jam segini, Ibu sudah *masak.*",
-        "detik": 3.9,
-        "suara": "suara/episode1-kita/narasi-bangun.wav"
-      },
-      "suara": "suara/episode1-kita/bangun.wav"
+        "detik": 4.15,
+        "suara": "suara/episode1-elevenlabs/narasi-bangun.wav"
+      }
     },
     {
       "id": "jendela",
@@ -260,8 +253,7 @@
           "ke": [
             2.6,
             -2.9
-          ],
-          "bicara": false
+          ]
         },
         {
           "tokoh": "raka",
@@ -274,23 +266,22 @@
           "ke": [
             1.3,
             -2.0
-          ],
-          "bicara": false
+          ]
         }
       ],
       "pembicara": "",
-      "teks": "Mochi terus menggaruk jendela, seperti mau *kasih tahu sesuatu.*",
+      "teks": "Mochi terus menggaruk jendela... seperti mau *kasih tahu sesuatu.*",
       "sfx": [
         {
           "detik": 0.6,
           "jenis": "meong"
         }
       ],
-      "suara": "suara/episode1-kita/jendela.wav"
+      "suara": "suara/episode1-elevenlabs/jendela.wav"
     },
     {
       "id": "jalan-kosong",
-      "detik": 6.6,
+      "detik": 6,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "misteri",
@@ -337,46 +328,45 @@
           "ke": [
             -1,
             2.6
-          ],
-          "bicara": false
+          ]
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Halo? *Ada orang?*",
+      "teks": "Halooo? Ada orang...?",
       "sfx": [
         {
           "detik": 0,
           "jenis": "whoosh"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/jalan-kosong.wav",
       "narasi": {
-        "teks": "Jalanan sepi. Nggak ada motor, nggak ada *siapa-siapa.*",
-        "detik": 2.5,
-        "suara": "suara/episode1-kita/narasi-jalan-kosong.wav"
-      },
-      "suara": "suara/episode1-kita/jalan-kosong.wav"
+        "teks": "Jalanan sepi. Nggak ada motor... nggak ada *siapa-siapa.*",
+        "detik": 2.0,
+        "suara": "suara/episode1-elevenlabs/narasi-jalan-kosong.wav"
+      }
     },
     {
       "id": "mobil",
-      "detik": 7.1,
+      "detik": 6.5,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "misteri",
       "kamera": {
         "dari": [
-          -4.44,
-          4.82,
-          -26.47
+          -2.6,
+          4.0,
+          -20.5
         ],
         "ke": [
-          -4.24,
-          4.65,
-          -25.72
+          -2.2,
+          3.9,
+          -19.8
         ],
         "lihat": [
-          -1.1,
-          0.63,
-          -14.0
+          0,
+          2.6,
+          -15
         ]
       },
       "aktor": [
@@ -399,24 +389,23 @@
           ],
           "aksi": "diam",
           "ekspresi": "marah",
-          "hadap": 170,
-          "bicara": false
+          "hadap": 170
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Mobil Pak Budi... pintunya *masih kebuka.*",
+      "teks": "Mobil Pak Budi... pintunya masih *kebuka.*",
       "sfx": [
         {
           "detik": 0,
           "jenis": "whoosh"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/mobil.wav",
       "narasi": {
-        "teks": "Kuncinya masih nyantol, seperti ditinggal *buru-buru.*",
-        "detik": 3.5,
-        "suara": "suara/episode1-kita/narasi-mobil.wav"
-      },
-      "suara": "suara/episode1-kita/mobil.wav"
+        "teks": "Kuncinya masih nyantol... seperti ditinggal *buru-buru.*",
+        "detik": 3.1,
+        "suara": "suara/episode1-elevenlabs/narasi-mobil.wav"
+      }
     },
     {
       "id": "pak-rt",
@@ -426,19 +415,19 @@
       "musik": "tegang",
       "kamera": {
         "dari": [
-          2.54,
-          4.4,
-          -13.71
+          3.5,
+          3.8,
+          -5.5
         ],
         "ke": [
-          2.38,
-          4.26,
-          -12.93
+          3.1,
+          3.7,
+          -4.6
         ],
         "lihat": [
-          -0.2,
-          0.57,
-          -0.8
+          0.2,
+          3.2,
+          -1
         ]
       },
       "aktor": [
@@ -461,8 +450,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "marah",
-          "hadap": 180,
-          "bicara": false
+          "hadap": 180
         },
         {
           "tokoh": "pakrt",
@@ -475,12 +463,11 @@
             -8
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Pak RT? Kok mukanya *hijau?*",
+      "teks": "Pak RT?! Kok... mukanya *hijau?*",
       "sfx": [
         {
           "detik": 0,
@@ -491,12 +478,12 @@
           "jenis": "hit"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/pak-rt.wav",
       "narasi": {
         "teks": "Itu bukan Pak RT yang *kukenal.*",
-        "detik": 2.9,
-        "suara": "suara/episode1-kita/narasi-pak-rt.wav"
-      },
-      "suara": "suara/episode1-kita/pak-rt.wav"
+        "detik": 3.8,
+        "suara": "suara/episode1-elevenlabs/narasi-pak-rt.wav"
+      }
     },
     {
       "id": "pak-rt-dekat",
@@ -506,18 +493,18 @@
       "musik": "tegang",
       "kamera": {
         "dari": [
-          3.36,
-          3.9,
-          5.03
+          0.8,
+          4.2,
+          -3.4
         ],
         "ke": [
-          2.85,
-          3.62,
-          3.15
+          0.5,
+          4.0,
+          -4.2
         ],
         "lihat": [
-          0.0,
-          0.68,
+          0,
+          3.6,
           -7.5
         ],
         "guncang": 0.15
@@ -530,41 +517,40 @@
             -7.5
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": true
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "PAK RT",
-      "teks": "Raka... *Raka...*",
+      "teks": "Raaa... kaaa...",
       "sfx": [
         {
           "detik": 0,
           "jenis": "erang2"
         }
       ],
-      "suara": "suara/episode1-kita/pak-rt-dekat.wav"
+      "suara": "suara/episode1-elevenlabs/pak-rt-dekat.wav"
     },
     {
       "id": "gerombolan",
-      "detik": 5.5,
+      "detik": 5,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "tegang",
       "kamera": {
         "dari": [
-          2.48,
-          15.05,
-          -20.85
+          4.2,
+          2.6,
+          6.5
         ],
         "ke": [
-          2.32,
-          14.27,
-          -19.7
+          3.8,
+          2.4,
+          8
         ],
         "lihat": [
-          -0.2,
-          -1.36,
-          -1.8
+          0,
+          3,
+          -5
         ],
         "guncang": 0.25
       },
@@ -581,8 +567,7 @@
             0.4,
             1.5
           ],
-          "hadap": 180,
-          "bicara": true
+          "hadap": 180
         },
         {
           "tokoh": "mochi",
@@ -596,8 +581,7 @@
             -1,
             1.8
           ],
-          "hadap": 180,
-          "bicara": false
+          "hadap": 180
         },
         {
           "tokoh": "pakrt",
@@ -610,8 +594,7 @@
             -5.5
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -624,8 +607,7 @@
             -7
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -638,8 +620,7 @@
             -8
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie3",
@@ -652,8 +633,7 @@
             -10
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie4",
@@ -666,12 +646,11 @@
             -11
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
-      "pembicara": "RAKA",
-      "teks": "Jangan... *jangan mendekat!*",
+      "pembicara": "PAK RT",
+      "teks": "GRRRAAAHHH...",
       "sfx": [
         {
           "detik": 0,
@@ -686,8 +665,8 @@
           "jenis": "hit"
         }
       ],
-      "suaraDetik": 2.7,
-      "suara": "suara/episode1-kita/gerombolan.wav"
+      "suara": "suara/episode1-elevenlabs/gerombolan.wav",
+      "suaraDetik": 2.7
     },
     {
       "id": "lari",
@@ -744,8 +723,7 @@
           "ke": [
             1.5,
             23.5
-          ],
-          "bicara": false
+          ]
         },
         {
           "tokoh": "pakrt",
@@ -758,8 +736,7 @@
             8
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -772,8 +749,7 @@
             6
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -786,12 +762,11 @@
             5
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Lari, Mochi! *Lari!*",
+      "teks": "LARI, MOCHI!!",
       "sfx": [
         {
           "detik": 0,
@@ -806,12 +781,12 @@
           "jenis": "erang2"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/lari.wav",
       "narasi": {
-        "teks": "Kami lari, tanpa tahu *mau ke mana.*",
-        "detik": 3.4,
-        "suara": "suara/episode1-kita/narasi-lari.wav"
-      },
-      "suara": "suara/episode1-kita/lari.wav"
+        "teks": "Kami lari... tanpa tahu *mau ke mana.*",
+        "detik": 4.4,
+        "suara": "suara/episode1-elevenlabs/narasi-lari.wav"
+      }
     },
     {
       "id": "buntu",
@@ -821,19 +796,19 @@
       "musik": "kejar",
       "kamera": {
         "dari": [
-          4.36,
-          5.18,
-          -16.07
+          1.6,
+          4.2,
+          -22.5
         ],
         "ke": [
-          4.09,
-          5.0,
-          -17.09
+          1.4,
+          4.0,
+          -24
         ],
         "lihat": [
-          -0.2,
-          -0.6,
-          -33.1
+          0,
+          2.6,
+          -38
         ],
         "guncang": 0.3
       },
@@ -861,8 +836,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "marah",
-          "hadap": 180,
-          "bicara": false
+          "hadap": 180
         },
         {
           "tokoh": "zombie3",
@@ -875,8 +849,7 @@
             -37
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie5",
@@ -889,8 +862,7 @@
             -38
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie4",
@@ -903,8 +875,7 @@
             -40
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "RAKA",
@@ -919,12 +890,12 @@
           "jenis": "erang3"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/buntu.wav",
       "narasi": {
-        "teks": "Jalan keluar *tertutup semua.*",
+        "teks": "Jalan keluar... *tertutup semua.*",
         "detik": 2.0,
-        "suara": "suara/episode1-kita/narasi-buntu.wav"
-      },
-      "suara": "suara/episode1-kita/buntu.wav"
+        "suara": "suara/episode1-elevenlabs/narasi-buntu.wav"
+      }
     },
     {
       "id": "mochi-tunjuk",
@@ -934,19 +905,19 @@
       "musik": "kejar",
       "kamera": {
         "dari": [
-          0.75,
-          6.6,
-          -12.06
+          -1.6,
+          2.4,
+          -26.8
         ],
         "ke": [
-          0.75,
-          6.33,
-          -13.14
+          -1.2,
+          2.2,
+          -27.6
         ],
         "lihat": [
-          0.75,
-          -0.07,
-          -30.2
+          1.6,
+          1.3,
+          -31
         ]
       },
       "aktor": [
@@ -961,8 +932,7 @@
           "ke": [
             3.6,
             -31
-          ],
-          "bicara": false
+          ]
         },
         {
           "tokoh": "raka",
@@ -972,8 +942,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "takut",
-          "hadap": 110,
-          "bicara": false
+          "hadap": 110
         }
       ],
       "pembicara": "MOCHI",
@@ -984,10 +953,11 @@
           "jenis": "meong2"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/mochi-tunjuk.wav",
       "narasi": {
         "teks": "Tapi Mochi seperti *tahu jalannya.*",
         "detik": 1.0,
-        "suara": "suara/episode1-kita/narasi-mochi-tunjuk.wav"
+        "suara": "suara/episode1-elevenlabs/narasi-mochi-tunjuk.wav"
       }
     },
     {
@@ -1025,8 +995,7 @@
           "ke": [
             -0.8,
             0.2
-          ],
-          "bicara": false
+          ]
         },
         {
           "tokoh": "mochi",
@@ -1039,41 +1008,40 @@
           "ke": [
             1,
             1.2
-          ],
-          "bicara": false
+          ]
         }
       ],
       "pembicara": "",
-      "teks": "Kami sembunyi di toko Bu Sari, *di ujung jalan.*",
+      "teks": "Kami sembunyi di toko Bu Sari di ujung jalan.",
       "sfx": [
         {
           "detik": 0,
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1-kita/masuk-toko.wav"
+      "suara": "suara/episode1-elevenlabs/masuk-toko.wav"
     },
     {
       "id": "sembunyi",
-      "detik": 6.1,
+      "detik": 6,
       "latar": "toko",
       "waktu": "malam",
       "musik": "misteri",
       "kamera": {
         "dari": [
-          1.16,
-          4.42,
-          13.84
+          0,
+          3.2,
+          8
         ],
         "ke": [
-          1.07,
-          4.23,
-          12.78
+          0,
+          3.0,
+          6.4
         ],
         "lihat": [
-          0.0,
-          0.55,
-          0.6
+          0,
+          2.0,
+          0
         ]
       },
       "aktor": [
@@ -1096,8 +1064,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "datar",
-          "hadap": -40,
-          "bicara": false
+          "hadap": -40
         }
       ],
       "pembicara": "RAKA",
@@ -1108,34 +1075,34 @@
           "jenis": "whoosh"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/sembunyi.wav",
       "narasi": {
         "teks": "Pertanyaan itu bikin aku *merinding.*",
         "detik": 3.2,
-        "suara": "suara/episode1-kita/narasi-sembunyi.wav"
-      },
-      "suara": "suara/episode1-kita/sembunyi.wav"
+        "suara": "suara/episode1-elevenlabs/narasi-sembunyi.wav"
+      }
     },
     {
       "id": "gedor",
-      "detik": 6.6,
+      "detik": 5,
       "latar": "toko",
       "waktu": "malam",
       "musik": "tegang",
       "kamera": {
         "dari": [
-          5.52,
-          6.53,
-          14.83
+          -1.8,
+          4.2,
+          4.8
         ],
         "ke": [
-          5.19,
-          6.26,
-          13.81
+          -1.6,
+          4.0,
+          4.0
         ],
         "lihat": [
-          0.0,
-          -0.5,
-          -2.15
+          0,
+          3,
+          -5
         ],
         "guncang": 0.45
       },
@@ -1148,8 +1115,7 @@
           ],
           "aksi": "panik",
           "ekspresi": "takut",
-          "hadap": 180,
-          "bicara": true
+          "hadap": 180
         },
         {
           "tokoh": "mochi",
@@ -1159,8 +1125,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "marah",
-          "hadap": 180,
-          "bicara": false
+          "hadap": 180
         },
         {
           "tokoh": "pakrt",
@@ -1169,8 +1134,7 @@
             -5.2
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -1179,8 +1143,7 @@
             -5.1
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -1189,12 +1152,11 @@
             -5.3
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
-      "pembicara": "RAKA",
-      "teks": "Ssst... Mochi, *jangan bergerak.*",
+      "pembicara": "",
+      "teks": "BRAK! BRAK! *BRAK!*",
       "sfx": [
         {
           "detik": 0,
@@ -1213,8 +1175,8 @@
           "jenis": "erang3"
         }
       ],
-      "suaraDetik": 3.0,
-      "suara": "suara/episode1-kita/gedor.wav"
+      "suara": "suara/episode1-elevenlabs/gedor.wav",
+      "suaraDetik": 3.0
     },
     {
       "id": "lampu-mati",
@@ -1248,8 +1210,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "takut",
-          "hadap": 20,
-          "bicara": false
+          "hadap": 20
         },
         {
           "tokoh": "mochi",
@@ -1259,8 +1220,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "sakti",
-          "hadap": -20,
-          "bicara": false
+          "hadap": -20
         }
       ],
       "pembicara": "",
@@ -1272,7 +1232,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1-kita/lampu-mati.wav"
+      "suara": "suara/episode1-elevenlabs/lampu-mati.wav"
     },
     {
       "id": "mochi-bicara",
@@ -1282,19 +1242,19 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          1.85,
-          3.48,
-          13.8
+          1.0,
+          1.7,
+          4.6
         ],
         "ke": [
-          1.67,
-          3.34,
-          12.48
+          1.0,
+          1.45,
+          3.6
         ],
         "lihat": [
-          0.0,
-          0.6,
-          0.6
+          1,
+          1.15,
+          1.2
         ]
       },
       "aktor": [
@@ -1306,8 +1266,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "takut",
-          "hadap": 20,
-          "bicara": false
+          "hadap": 20
         },
         {
           "tokoh": "mochi",
@@ -1322,7 +1281,7 @@
         }
       ],
       "pembicara": "MOCHI",
-      "teks": "Tenang. Aku yang *melindungimu,* Raka.",
+      "teks": "Tenang. Aku yang *melindungimu*, Raka.",
       "sfx": [
         {
           "detik": 0,
@@ -1334,12 +1293,12 @@
         }
       ],
       "gelap": true,
+      "suara": "suara/episode1-elevenlabs/mochi-bicara.wav",
       "narasi": {
-        "teks": "Suara itu datang dari *kucingku sendiri.*",
-        "detik": 3.1,
-        "suara": "suara/episode1-kita/narasi-mochi-bicara.wav"
-      },
-      "suara": "suara/episode1-kita/mochi-bicara.wav"
+        "teks": "Suara itu... datang dari *kucingku sendiri.*",
+        "detik": 4.3,
+        "suara": "suara/episode1-elevenlabs/narasi-mochi-bicara.wav"
+      }
     },
     {
       "id": "reaksi",
@@ -1349,19 +1308,19 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          -2.27,
-          3.91,
-          13.47
+          -0.6,
+          4.0,
+          4.0
         ],
         "ke": [
-          -2.0,
-          3.69,
-          11.93
+          -0.6,
+          3.9,
+          3.2
         ],
         "lihat": [
-          0.0,
-          0.64,
-          0.6
+          -0.8,
+          3.4,
+          0
         ],
         "guncang": 0.7
       },
@@ -1376,21 +1335,10 @@
           "ekspresi": "kaget",
           "bicara": true,
           "hadap": 20
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            1,
-            1.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "hadap": -60,
-          "bicara": false
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Mochi *bisa ngomong?!*",
+      "teks": "MOCHI BISA *NGOMONG?!*",
       "sfx": [
         {
           "detik": 0,
@@ -1398,7 +1346,7 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1-kita/reaksi.wav"
+      "suara": "suara/episode1-elevenlabs/reaksi.wav"
     },
     {
       "id": "mochi-jelaskan",
@@ -1408,19 +1356,19 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          1.16,
-          3.94,
-          13.82
+          0,
+          3.0,
+          7
         ],
         "ke": [
-          1.09,
-          3.83,
-          13.03
+          0,
+          2.8,
+          6
         ],
         "lihat": [
-          0.0,
-          0.58,
-          0.6
+          0.2,
+          1.8,
+          0.5
         ]
       },
       "aktor": [
@@ -1432,8 +1380,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "kaget",
-          "hadap": 30,
-          "bicara": false
+          "hadap": 30
         },
         {
           "tokoh": "mochi",
@@ -1456,29 +1403,29 @@
         }
       ],
       "gelap": true,
-      "suara": "suara/episode1-kita/mochi-jelaskan.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-jelaskan.wav"
     },
     {
       "id": "raka-jari",
-      "detik": 6.2,
+      "detik": 6,
       "latar": "toko",
       "waktu": "malam",
       "musik": "misteri",
       "kamera": {
         "dari": [
-          5.17,
-          5.01,
-          13.39
+          1.4,
+          4.3,
+          5.6
         ],
         "ke": [
-          4.86,
-          4.83,
-          12.62
+          1.1,
+          4.1,
+          4.8
         ],
         "lihat": [
-          0.0,
-          0.42,
-          0.6
+          -0.8,
+          2.7,
+          0
         ]
       },
       "aktor": [
@@ -1492,29 +1439,18 @@
           "ekspresi": "kaget",
           "bicara": true,
           "hadap": 20
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            1,
-            1.2
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "hadap": -60,
-          "bicara": false
         }
       ],
       "pembicara": "RAKA",
-      "teks": "Jadi... *luka kecil ini?*",
+      "teks": "Jadi... luka kecil ini...?",
       "sfx": [],
       "gelap": true,
+      "suara": "suara/episode1-elevenlabs/raka-jari.wav",
       "narasi": {
-        "teks": "Gigitan itu ternyata yang *menyelamatkanku.*",
-        "detik": 2.8,
-        "suara": "suara/episode1-kita/narasi-raka-jari.wav"
-      },
-      "suara": "suara/episode1-kita/raka-jari.wav"
+        "teks": "Gigitan itu... ternyata yang *menyelamatkanku.*",
+        "detik": 2.5,
+        "suara": "suara/episode1-elevenlabs/narasi-raka-jari.wav"
+      }
     },
     {
       "id": "pintu-pecah",
@@ -1549,8 +1485,7 @@
           ],
           "aksi": "panik",
           "ekspresi": "takut",
-          "hadap": 180,
-          "bicara": false
+          "hadap": 180
         },
         {
           "tokoh": "mochi",
@@ -1560,8 +1495,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "marah",
-          "hadap": 180,
-          "bicara": false
+          "hadap": 180
         },
         {
           "tokoh": "pakrt",
@@ -1574,8 +1508,7 @@
             -2.4
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -1588,8 +1521,7 @@
             -2.8
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -1602,8 +1534,7 @@
             -3
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "",
@@ -1619,10 +1550,11 @@
         }
       ],
       "gelap": true,
+      "suara": "suara/episode1-elevenlabs/pintu-pecah.wav",
       "narasi": {
         "teks": "Mereka *berhasil masuk!*",
         "detik": 1.3,
-        "suara": "suara/episode1-kita/narasi-pintu-pecah.wav"
+        "suara": "suara/episode1-elevenlabs/narasi-pintu-pecah.wav"
       }
     },
     {
@@ -1674,8 +1606,7 @@
           "ke": [
             4,
             3
-          ],
-          "bicara": false
+          ]
         },
         {
           "tokoh": "pakrt",
@@ -1688,8 +1619,7 @@
             -0.4
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -1702,8 +1632,7 @@
             -1
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "MOCHI",
@@ -1719,12 +1648,12 @@
         }
       ],
       "gelap": true,
+      "suara": "suara/episode1-elevenlabs/kabur.wav",
       "narasi": {
         "teks": "Kami naik ke atap *secepat mungkin.*",
-        "detik": 2.7,
-        "suara": "suara/episode1-kita/narasi-kabur.wav"
-      },
-      "suara": "suara/episode1-kita/kabur.wav"
+        "detik": 2.5,
+        "suara": "suara/episode1-elevenlabs/narasi-kabur.wav"
+      }
     },
     {
       "id": "atap",
@@ -1759,8 +1688,7 @@
           "aksi": "napas",
           "ekspresi": "takut",
           "y": 8,
-          "hadap": 90,
-          "bicara": false
+          "hadap": 90
         },
         {
           "tokoh": "mochi",
@@ -1771,8 +1699,7 @@
           "aksi": "diam",
           "ekspresi": "datar",
           "y": 8,
-          "hadap": 90,
-          "bicara": false
+          "hadap": 90
         },
         {
           "tokoh": "zombie3",
@@ -1785,8 +1712,7 @@
             -2
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie5",
@@ -1799,19 +1725,18 @@
             -5
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "",
-      "teks": "Dari atap, aku *baru sadar...*",
+      "teks": "Dari atap, aku baru sadar...",
       "sfx": [
         {
           "detik": 0,
           "jenis": "whoosh"
         }
       ],
-      "suara": "suara/episode1-kita/atap.wav"
+      "suara": "suara/episode1-elevenlabs/atap.wav"
     },
     {
       "id": "seluruh-kota",
@@ -1848,8 +1773,7 @@
             0
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -1862,8 +1786,7 @@
             -4
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -1876,8 +1799,7 @@
             -6
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie3",
@@ -1890,8 +1812,7 @@
             -10
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie4",
@@ -1904,8 +1825,7 @@
             -14
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie5",
@@ -1918,8 +1838,7 @@
             -18
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie1",
@@ -1932,8 +1851,7 @@
             -22
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -1946,8 +1864,7 @@
             -26
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie4",
@@ -1960,8 +1877,7 @@
             -30
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie3",
@@ -1974,12 +1890,11 @@
             -34
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "pembicara": "",
-      "teks": "Seluruh kota *sudah berubah.*",
+      "teks": "...SELURUH KOTA sudah *berubah.*",
       "sfx": [
         {
           "detik": 0,
@@ -1990,12 +1905,12 @@
           "jenis": "gerombolan"
         }
       ],
+      "suara": "suara/episode1-elevenlabs/seluruh-kota.wav",
       "narasi": {
-        "teks": "Dan kami, mungkin yang *terakhir.*",
-        "detik": 2.2,
-        "suara": "suara/episode1-kita/narasi-seluruh-kota.wav"
-      },
-      "suara": "suara/episode1-kita/seluruh-kota.wav"
+        "teks": "Dan kami... mungkin yang *terakhir.*",
+        "detik": 2.8,
+        "suara": "suara/episode1-elevenlabs/narasi-seluruh-kota.wav"
+      }
     },
     {
       "id": "nara",
@@ -2005,19 +1920,19 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          -16.5,
-          15,
-          9.5
+          3.2,
+          10.8,
+          -3.2
         ],
         "ke": [
-          -15.8,
-          14.6,
-          8.6
+          4.4,
+          10.5,
+          -2.6
         ],
         "lihat": [
-          2,
-          9.2,
-          -0.6
+          9.5,
+          9.8,
+          -1.2
         ]
       },
       "aktor": [
@@ -2032,46 +1947,22 @@
           "y": 8,
           "bicara": true,
           "hadap": -110
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            -10.5,
-            2.5
-          ],
-          "aksi": "diam",
-          "ekspresi": "kaget",
-          "y": 8,
-          "hadap": 95,
-          "bicara": false
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            -9,
-            3.4
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 95,
-          "bicara": false
         }
       ],
       "pembicara": "NARA",
-      "teks": "Hei! Kalian *juga manusia?!*",
+      "teks": "HEI! KALIAN *JUGA MANUSIA?!*",
       "sfx": [
         {
           "detik": 0,
           "jenis": "ding"
         }
       ],
+      "suara": "suara/episode1/nara-mila.wav",
       "narasi": {
-        "teks": "Suara anak perempuan, dari *atap sebelah!*",
-        "detik": 2.5,
-        "suara": "suara/episode1-kita/narasi-nara.wav"
-      },
-      "suara": "suara/episode1-kita/nara.wav"
+        "teks": "Suara anak perempuan... dari atap *sebelah!*",
+        "detik": 3.4,
+        "suara": "suara/episode1-elevenlabs/narasi-nara.wav"
+      }
     },
     {
       "id": "raka-senang",
@@ -2081,19 +1972,19 @@
       "musik": "misteri",
       "kamera": {
         "dari": [
-          3.6,
-          12.94,
-          1.67
+          -7.4,
+          11.7,
+          4.6
         ],
         "ke": [
-          2.79,
-          12.77,
-          1.74
+          -7.8,
+          11.6,
+          4.0
         ],
         "lihat": [
-          -9.85,
-          8.5,
-          2.85
+          -10.5,
+          11.2,
+          2.5
         ]
       },
       "aktor": [
@@ -2108,18 +1999,6 @@
           "y": 8,
           "bicara": true,
           "hadap": 80
-        },
-        {
-          "tokoh": "mochi",
-          "dari": [
-            -9,
-            3.4
-          ],
-          "aksi": "diam",
-          "ekspresi": "datar",
-          "y": 8,
-          "hadap": 80,
-          "bicara": false
         }
       ],
       "pembicara": "RAKA",
@@ -2130,7 +2009,7 @@
           "jenis": "pop"
         }
       ],
-      "suara": "suara/episode1-kita/raka-senang.wav"
+      "suara": "suara/episode1-elevenlabs/raka-senang.wav"
     },
     {
       "id": "mochi-curiga",
@@ -2140,19 +2019,19 @@
       "musik": "tegang",
       "kamera": {
         "dari": [
-          -1.55,
-          13.29,
-          -7.04
+          -6.6,
+          9.7,
+          4.6
         ],
         "ke": [
-          -2.38,
-          12.97,
-          -6.05
+          -7.2,
+          9.5,
+          4.0
         ],
         "lihat": [
-          -9.85,
-          8.64,
-          2.85
+          -9,
+          9.1,
+          3.4
         ],
         "guncang": 0.1
       },
@@ -2167,23 +2046,11 @@
           "ekspresi": "sakti",
           "y": 8,
           "bicara": true,
-          "hadap": 120
-        },
-        {
-          "tokoh": "raka",
-          "dari": [
-            -10.5,
-            2.5
-          ],
-          "aksi": "diam",
-          "ekspresi": "senang",
-          "y": 8,
-          "hadap": 80,
-          "bicara": false
+          "hadap": 60
         }
       ],
       "pembicara": "MOCHI",
-      "teks": "Jangan percaya dia, Raka. *Dia bukan manusia.*",
+      "teks": "Jangan percaya dia, Raka... *Dia bukan manusia.*",
       "sfx": [
         {
           "detik": 0,
@@ -2194,7 +2061,7 @@
           "jenis": "zap"
         }
       ],
-      "suara": "suara/episode1-kita/mochi-curiga.wav"
+      "suara": "suara/episode1-elevenlabs/mochi-curiga.wav"
     },
     {
       "id": "bersambung",
@@ -2229,8 +2096,7 @@
           "aksi": "lambai",
           "ekspresi": "senang",
           "y": 8,
-          "hadap": -110,
-          "bicara": false
+          "hadap": -110
         },
         {
           "tokoh": "zombie1",
@@ -2243,8 +2109,7 @@
             0
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "zombie2",
@@ -2257,8 +2122,7 @@
             -2
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         },
         {
           "tokoh": "pakrt",
@@ -2271,8 +2135,7 @@
             -4
           ],
           "aksi": "zombie",
-          "ekspresi": "zombie",
-          "bicara": false
+          "ekspresi": "zombie"
         }
       ],
       "sfx": [
@@ -2287,7 +2150,7 @@
       ],
       "akhir": true,
       "tanya": "Nara itu *manusia* atau *bukan?*\nTulis tebakanmu di komentar!",
-      "suara": "suara/episode1-kita/bersambung.wav"
+      "suara": "suara/episode1-elevenlabs/bersambung.wav"
     }
   ]
 }
