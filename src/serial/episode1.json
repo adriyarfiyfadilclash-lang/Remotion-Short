@@ -98,11 +98,12 @@
           "jenis": "erang"
         }
       ],
-      "judul": "Aku bangun...\ndan SEMUA ORANG\njadi *ZOMBIE*"
+      "judul": "Aku bangun...\ndan SEMUA ORANG\njadi *ZOMBIE*",
+      "suara": "suara/episode1-kita/hook.wav"
     },
     {
       "id": "tidur",
-      "detik": 4,
+      "detik": 4.2,
       "latar": "kamar",
       "waktu": "pagi",
       "musik": "santai",
@@ -159,11 +160,12 @@
           "detik": 1.2,
           "jenis": "meong"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/tidur.wav"
     },
     {
       "id": "bangun",
-      "detik": 7,
+      "detik": 7.2,
       "latar": "kamar",
       "waktu": "pagi",
       "musik": "santai",
@@ -193,7 +195,7 @@
           ],
           "aksi": "regang",
           "ekspresi": "datar",
-          "bicara": false,
+          "bicara": true,
           "hadap": 10
         },
         {
@@ -218,8 +220,10 @@
       ],
       "narasi": {
         "teks": "Biasanya jam segini, Ibu sudah *masak.*",
-        "detik": 4.15
-      }
+        "detik": 3.9,
+        "suara": "suara/episode1-kita/narasi-bangun.wav"
+      },
+      "suara": "suara/episode1-kita/bangun.wav"
     },
     {
       "id": "jendela",
@@ -281,11 +285,12 @@
           "detik": 0.6,
           "jenis": "meong"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/jendela.wav"
     },
     {
       "id": "jalan-kosong",
-      "detik": 6,
+      "detik": 6.6,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "misteri",
@@ -319,7 +324,7 @@
             0.4,
             2
           ],
-          "bicara": false
+          "bicara": true
         },
         {
           "tokoh": "mochi",
@@ -346,12 +351,14 @@
       ],
       "narasi": {
         "teks": "Jalanan sepi. Nggak ada motor, nggak ada *siapa-siapa.*",
-        "detik": 2.0
-      }
+        "detik": 2.5,
+        "suara": "suara/episode1-kita/narasi-jalan-kosong.wav"
+      },
+      "suara": "suara/episode1-kita/jalan-kosong.wav"
     },
     {
       "id": "mobil",
-      "detik": 6.5,
+      "detik": 7.1,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "misteri",
@@ -381,7 +388,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "takut",
-          "bicara": false,
+          "bicara": true,
           "hadap": 150
         },
         {
@@ -406,8 +413,10 @@
       ],
       "narasi": {
         "teks": "Kuncinya masih nyantol, seperti ditinggal *buru-buru.*",
-        "detik": 3.1
-      }
+        "detik": 3.5,
+        "suara": "suara/episode1-kita/narasi-mobil.wav"
+      },
+      "suara": "suara/episode1-kita/mobil.wav"
     },
     {
       "id": "pak-rt",
@@ -441,7 +450,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "takut",
-          "bicara": false,
+          "bicara": true,
           "hadap": 180
         },
         {
@@ -484,8 +493,10 @@
       ],
       "narasi": {
         "teks": "Itu bukan Pak RT yang *kukenal.*",
-        "detik": 3.8
-      }
+        "detik": 2.9,
+        "suara": "suara/episode1-kita/narasi-pak-rt.wav"
+      },
+      "suara": "suara/episode1-kita/pak-rt.wav"
     },
     {
       "id": "pak-rt-dekat",
@@ -520,7 +531,7 @@
           ],
           "aksi": "zombie",
           "ekspresi": "zombie",
-          "bicara": false
+          "bicara": true
         }
       ],
       "pembicara": "PAK RT",
@@ -530,11 +541,12 @@
           "detik": 0,
           "jenis": "erang2"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/pak-rt-dekat.wav"
     },
     {
       "id": "gerombolan",
-      "detik": 5,
+      "detik": 5.5,
       "latar": "jalan",
       "waktu": "mendung",
       "musik": "tegang",
@@ -570,7 +582,7 @@
             1.5
           ],
           "hadap": 180,
-          "bicara": false
+          "bicara": true
         },
         {
           "tokoh": "mochi",
@@ -674,7 +686,8 @@
           "jenis": "hit"
         }
       ],
-      "suaraDetik": 2.7
+      "suaraDetik": 2.7,
+      "suara": "suara/episode1-kita/gerombolan.wav"
     },
     {
       "id": "lari",
@@ -718,7 +731,7 @@
             0,
             21
           ],
-          "bicara": false
+          "bicara": true
         },
         {
           "tokoh": "mochi",
@@ -795,8 +808,10 @@
       ],
       "narasi": {
         "teks": "Kami lari, tanpa tahu *mau ke mana.*",
-        "detik": 4.4
-      }
+        "detik": 3.4,
+        "suara": "suara/episode1-kita/narasi-lari.wav"
+      },
+      "suara": "suara/episode1-kita/lari.wav"
     },
     {
       "id": "buntu",
@@ -836,7 +851,7 @@
             -30
           ],
           "hadap": 180,
-          "bicara": false
+          "bicara": true
         },
         {
           "tokoh": "mochi",
@@ -906,8 +921,10 @@
       ],
       "narasi": {
         "teks": "Jalan keluar *tertutup semua.*",
-        "detik": 2.0
-      }
+        "detik": 2.0,
+        "suara": "suara/episode1-kita/narasi-buntu.wav"
+      },
+      "suara": "suara/episode1-kita/buntu.wav"
     },
     {
       "id": "mochi-tunjuk",
@@ -969,7 +986,8 @@
       ],
       "narasi": {
         "teks": "Tapi Mochi seperti *tahu jalannya.*",
-        "detik": 1.0
+        "detik": 1.0,
+        "suara": "suara/episode1-kita/narasi-mochi-tunjuk.wav"
       }
     },
     {
@@ -1032,11 +1050,12 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/masuk-toko.wav"
     },
     {
       "id": "sembunyi",
-      "detik": 6,
+      "detik": 6.1,
       "latar": "toko",
       "waktu": "malam",
       "musik": "misteri",
@@ -1066,7 +1085,7 @@
           ],
           "aksi": "napas",
           "ekspresi": "takut",
-          "bicara": false,
+          "bicara": true,
           "hadap": 20
         },
         {
@@ -1091,12 +1110,14 @@
       ],
       "narasi": {
         "teks": "Pertanyaan itu bikin aku *merinding.*",
-        "detik": 3.2
-      }
+        "detik": 3.2,
+        "suara": "suara/episode1-kita/narasi-sembunyi.wav"
+      },
+      "suara": "suara/episode1-kita/sembunyi.wav"
     },
     {
       "id": "gedor",
-      "detik": 5,
+      "detik": 6.6,
       "latar": "toko",
       "waktu": "malam",
       "musik": "tegang",
@@ -1128,7 +1149,7 @@
           "aksi": "panik",
           "ekspresi": "takut",
           "hadap": 180,
-          "bicara": false
+          "bicara": true
         },
         {
           "tokoh": "mochi",
@@ -1192,7 +1213,8 @@
           "jenis": "erang3"
         }
       ],
-      "suaraDetik": 3.0
+      "suaraDetik": 3.0,
+      "suara": "suara/episode1-kita/gedor.wav"
     },
     {
       "id": "lampu-mati",
@@ -1249,7 +1271,8 @@
           "jenis": "hit"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1-kita/lampu-mati.wav"
     },
     {
       "id": "mochi-bicara",
@@ -1294,7 +1317,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "sakti",
-          "bicara": false,
+          "bicara": true,
           "hadap": 0
         }
       ],
@@ -1313,8 +1336,10 @@
       "gelap": true,
       "narasi": {
         "teks": "Suara itu datang dari *kucingku sendiri.*",
-        "detik": 4.3
-      }
+        "detik": 3.1,
+        "suara": "suara/episode1-kita/narasi-mochi-bicara.wav"
+      },
+      "suara": "suara/episode1-kita/mochi-bicara.wav"
     },
     {
       "id": "reaksi",
@@ -1349,7 +1374,7 @@
           ],
           "aksi": "panik",
           "ekspresi": "kaget",
-          "bicara": false,
+          "bicara": true,
           "hadap": 20
         },
         {
@@ -1372,7 +1397,8 @@
           "jenis": "hit"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1-kita/reaksi.wav"
     },
     {
       "id": "mochi-jelaskan",
@@ -1417,7 +1443,7 @@
           ],
           "aksi": "diam",
           "ekspresi": "sakti",
-          "bicara": false,
+          "bicara": true,
           "hadap": -50
         }
       ],
@@ -1429,11 +1455,12 @@
           "jenis": "zap"
         }
       ],
-      "gelap": true
+      "gelap": true,
+      "suara": "suara/episode1-kita/mochi-jelaskan.wav"
     },
     {
       "id": "raka-jari",
-      "detik": 6,
+      "detik": 6.2,
       "latar": "toko",
       "waktu": "malam",
       "musik": "misteri",
@@ -1463,7 +1490,7 @@
           ],
           "aksi": "lihatTangan",
           "ekspresi": "kaget",
-          "bicara": false,
+          "bicara": true,
           "hadap": 20
         },
         {
@@ -1484,8 +1511,10 @@
       "gelap": true,
       "narasi": {
         "teks": "Gigitan itu ternyata yang *menyelamatkanku.*",
-        "detik": 2.5
-      }
+        "detik": 2.8,
+        "suara": "suara/episode1-kita/narasi-raka-jari.wav"
+      },
+      "suara": "suara/episode1-kita/raka-jari.wav"
     },
     {
       "id": "pintu-pecah",
@@ -1592,7 +1621,8 @@
       "gelap": true,
       "narasi": {
         "teks": "Mereka *berhasil masuk!*",
-        "detik": 1.3
+        "detik": 1.3,
+        "suara": "suara/episode1-kita/narasi-pintu-pecah.wav"
       }
     },
     {
@@ -1631,7 +1661,7 @@
             5,
             3.5
           ],
-          "bicara": false
+          "bicara": true
         },
         {
           "tokoh": "raka",
@@ -1691,8 +1721,10 @@
       "gelap": true,
       "narasi": {
         "teks": "Kami naik ke atap *secepat mungkin.*",
-        "detik": 2.5
-      }
+        "detik": 2.7,
+        "suara": "suara/episode1-kita/narasi-kabur.wav"
+      },
+      "suara": "suara/episode1-kita/kabur.wav"
     },
     {
       "id": "atap",
@@ -1778,7 +1810,8 @@
           "detik": 0,
           "jenis": "whoosh"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/atap.wav"
     },
     {
       "id": "seluruh-kota",
@@ -1959,8 +1992,10 @@
       ],
       "narasi": {
         "teks": "Dan kami, mungkin yang *terakhir.*",
-        "detik": 2.8
-      }
+        "detik": 2.2,
+        "suara": "suara/episode1-kita/narasi-seluruh-kota.wav"
+      },
+      "suara": "suara/episode1-kita/seluruh-kota.wav"
     },
     {
       "id": "nara",
@@ -1995,7 +2030,7 @@
           "aksi": "lambai",
           "ekspresi": "senang",
           "y": 8,
-          "bicara": false,
+          "bicara": true,
           "hadap": -110
         },
         {
@@ -2033,8 +2068,10 @@
       ],
       "narasi": {
         "teks": "Suara anak perempuan, dari *atap sebelah!*",
-        "detik": 3.4
-      }
+        "detik": 2.5,
+        "suara": "suara/episode1-kita/narasi-nara.wav"
+      },
+      "suara": "suara/episode1-kita/nara.wav"
     },
     {
       "id": "raka-senang",
@@ -2069,7 +2106,7 @@
           "aksi": "lambai",
           "ekspresi": "senang",
           "y": 8,
-          "bicara": false,
+          "bicara": true,
           "hadap": 80
         },
         {
@@ -2092,7 +2129,8 @@
           "detik": 0,
           "jenis": "pop"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/raka-senang.wav"
     },
     {
       "id": "mochi-curiga",
@@ -2128,7 +2166,7 @@
           "aksi": "diam",
           "ekspresi": "sakti",
           "y": 8,
-          "bicara": false,
+          "bicara": true,
           "hadap": 120
         },
         {
@@ -2155,7 +2193,8 @@
           "detik": 2.4,
           "jenis": "zap"
         }
-      ]
+      ],
+      "suara": "suara/episode1-kita/mochi-curiga.wav"
     },
     {
       "id": "bersambung",
@@ -2247,7 +2286,8 @@
         }
       ],
       "akhir": true,
-      "tanya": "Nara itu *manusia* atau *bukan?*\nTulis tebakanmu di komentar!"
+      "tanya": "Nara itu *manusia* atau *bukan?*\nTulis tebakanmu di komentar!",
+      "suara": "suara/episode1-kita/bersambung.wav"
     }
   ]
 }

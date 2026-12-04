@@ -118,5 +118,285 @@
   "lolos": false,
   "suara": "birly",
   "teks": "Raka... Raka..."
+ },
+ "gerombolan": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.879164457321167,
+  "nilai": 0.9516657829284668,
+  "transkrip": "Jangan, jangan mendekat.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Jangan... jangan mendekat!"
+ },
+ "lari": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8626860976219177,
+  "nilai": 0.9450744390487671,
+  "transkrip": "lari mochi  lari",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Lari, Mochi! Lari!"
+ },
+ "narasi-lari": {
+  "seed": 42,
+  "jelas": 0.967741935483871,
+  "mirip": 0.8842687606811523,
+  "nilai": 0.9343526655627836,
+  "transkrip": "Kamilari tanpa tahu mau kemana.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami lari, tanpa tahu mau ke mana."
+ },
+ "buntu": {
+  "seed": 2024,
+  "jelas": 1.0,
+  "mirip": 0.8285678625106812,
+  "nilai": 0.9314271450042725,
+  "transkrip": "di depan juga ada",
+  "lolos": false,
+  "suara": "rian",
+  "teks": "Di depan juga ada?!"
+ },
+ "narasi-buntu": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9004297852516174,
+  "nilai": 0.960171914100647,
+  "transkrip": "Jalan keluar tertutup semua.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Jalan keluar tertutup semua."
+ },
+ "narasi-mochi-tunjuk": {
+  "seed": 42,
+  "jelas": 0.9841269841269841,
+  "mirip": 0.9348615407943726,
+  "nilai": 0.9644208067939395,
+  "transkrip": "Tapi moci seperti tahu jalannya",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Tapi Mochi seperti tahu jalannya."
+ },
+ "masuk-toko": {
+  "seed": 42,
+  "jelas": 0.9885057471264368,
+  "mirip": 0.8939500451087952,
+  "nilai": 0.9506834663193802,
+  "transkrip": "Kami sembunyi di Toko Busari di Ujung Jalan.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami sembunyi di toko Bu Sari, di ujung jalan."
+ },
+ "sembunyi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9306240081787109,
+  "nilai": 0.9722496032714844,
+  "transkrip": "Kenapa cuma kita berdua yang gak berubah?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kenapa cuma kita berdua yang nggak berubah?"
+ },
+ "narasi-sembunyi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9314990043640137,
+  "nilai": 0.9725996017456054,
+  "transkrip": "Pertanyaan itu bikin aku merinding.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Pertanyaan itu bikin aku merinding."
+ },
+ "gedor": {
+  "seed": 42,
+  "jelas": 0.9019607843137255,
+  "mirip": 0.9181356430053711,
+  "nilai": 0.9084307277903837,
+  "transkrip": "Asat moci jangan bergerak",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Ssst... Mochi, jangan bergerak."
+ },
+ "lampu-mati": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8797914981842041,
+  "nilai": 0.9519165992736817,
+  "transkrip": "lalu semua lampu mati",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Lalu... semua lampu mati."
+ },
+ "mochi-bicara": {
+  "seed": 42,
+  "jelas": 0.9696969696969697,
+  "mirip": 0.9137669801712036,
+  "nilai": 0.9473249738866633,
+  "transkrip": "Tenang, aku yang melindungi muraka.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Tenang. Aku yang melindungimu, Raka."
+ },
+ "narasi-mochi-bicara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8842854499816895,
+  "nilai": 0.9537141799926758,
+  "transkrip": "Suara itu datang dari kucingku sendiri.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Suara itu datang dari kucingku sendiri."
+ },
+ "reaksi": {
+  "seed": 42,
+  "jelas": 0.9714285714285714,
+  "mirip": 0.7750309705734253,
+  "nilai": 0.892869531086513,
+  "transkrip": "moci bisa ngomong",
+  "lolos": false,
+  "suara": "rian",
+  "teks": "Mochi bisa ngomong?!"
+ },
+ "mochi-jelaskan": {
+  "seed": 42,
+  "jelas": 0.9908256880733946,
+  "mirip": 0.9105361104011536,
+  "nilai": 0.9587098570044982,
+  "transkrip": "Semalam aku menggigit jari mu, itu yang bikin kamu kebal.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Semalam aku menggigit jarimu. Itu yang bikin kamu kebal."
+ },
+ "raka-jari": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8942392468452454,
+  "nilai": 0.9576956987380981,
+  "transkrip": "jadi luka kecil ini",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Jadi... luka kecil ini?"
+ },
+ "narasi-raka-jari": {
+  "seed": 42,
+  "jelas": 0.9879518072289156,
+  "mirip": 0.9295941591262817,
+  "nilai": 0.9646087479878621,
+  "transkrip": "Gigitan itu ternyata yang menyelamatkan ku",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Gigitan itu ternyata yang menyelamatkanku."
+ },
+ "narasi-pintu-pecah": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9181233048439026,
+  "nilai": 0.9672493219375611,
+  "transkrip": "Mereka berhasil masuk.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mereka berhasil masuk!"
+ },
+ "kabur": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9146357178688049,
+  "nilai": 0.965854287147522,
+  "transkrip": "lewat tangga belakang ikuti aku.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Lewat tangga belakang! Ikuti aku!"
+ },
+ "narasi-kabur": {
+  "seed": 42,
+  "jelas": 0.9696969696969697,
+  "mirip": 0.8752278685569763,
+  "nilai": 0.9319093292409724,
+  "transkrip": "kami naik ke atas secepat mungkin",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami naik ke atap secepat mungkin."
+ },
+ "atap": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8880392909049988,
+  "nilai": 0.9552157163619995,
+  "transkrip": "Dari atap aku baru sadar",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dari atap, aku baru sadar..."
+ },
+ "seluruh-kota": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8512657880783081,
+  "nilai": 0.9405063152313232,
+  "transkrip": "seluruh kota sudah berubah.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Seluruh kota sudah berubah."
+ },
+ "narasi-seluruh-kota": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9006481766700745,
+  "nilai": 0.9602592706680297,
+  "transkrip": "dan kami mungkin yang terakhir.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dan kami, mungkin yang terakhir."
+ },
+ "nara": {
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.8638138771057129,
+  "nilai": 0.9455255508422852,
+  "transkrip": "Hei, kalian juga manusia?",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Hei! Kalian juga manusia?!"
+ },
+ "narasi-nara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9080855846405029,
+  "nilai": 0.9632342338562012,
+  "transkrip": "Suara anak perempuan dari atap sebelah.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Suara anak perempuan, dari atap sebelah!"
+ },
+ "raka-senang": {
+  "seed": 99,
+  "jelas": 1.0,
+  "mirip": 0.8006218671798706,
+  "nilai": 0.9202487468719482,
+  "transkrip": "ada yang selamat",
+  "lolos": false,
+  "suara": "rian",
+  "teks": "Ada yang selamat!"
+ },
+ "mochi-curiga": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.928173840045929,
+  "nilai": 0.9712695360183716,
+  "transkrip": "Jangan percaya dia raka, dia bukan manusia.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Jangan percaya dia, Raka. Dia bukan manusia."
+ },
+ "bersambung": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.952664852142334,
+  "nilai": 0.9810659408569335,
+  "transkrip": "Nara itu manusia atau bukan?  Tulis tebakanmu di komentar",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Nara itu manusia, atau bukan? Tulis tebakanmu di komentar!"
  }
 }

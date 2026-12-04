@@ -2273,7 +2273,7 @@
     },
     {
       "id": "tangan-dingin",
-      "detik": 6.7,
+      "detik": 6.6,
       "latar": "atap",
       "waktu": "malam",
       "musik": "misteri",
@@ -2364,7 +2364,7 @@
       "suara": "suara/episode2/tangan-dingin.wav",
       "narasi": {
         "teks": "Tapi waktu aku pegang tangannya... tangannya *dingin sekali.*",
-        "detik": 2.4,
+        "detik": 2.5,
         "suara": "suara/episode2/tangan-dingin-narasi.wav"
       }
     },
