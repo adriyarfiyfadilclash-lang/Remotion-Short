@@ -2293,6 +2293,264 @@
           }
         }
       ]
+    },
+    {
+      "id": "ada-yang-ikut",
+      "detik": 14.0,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "diam",
+      "kamera": {
+        "dari": [
+          16.6,
+          7.0,
+          -37.4
+        ],
+        "ke": [
+          16.55,
+          6.8,
+          -36.8
+        ],
+        "lihat": [
+          16.0,
+          0.9,
+          -30.4
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            14.7,
+            -32.2
+          ],
+          "aksi": "terbang",
+          "ekspresi": "sakti",
+          "y": 0,
+          "hadap": 180,
+          "yKe": 1.2,
+          "ke": [
+            16.9,
+            -29.0
+          ],
+          "lewat": [
+            16.5,
+            -32.3
+          ],
+          "tunda": 0.4,
+          "selesai": 1.3,
+          "bicara": true,
+          "paling": 170,
+          "ganti": {
+            "detik": 1.6,
+            "ekspresi": "sakti",
+            "aksi": "putarKepala"
+          }
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            15.9,
+            -30.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 180,
+          "putarKe": {
+            "detik": 5.86,
+            "hadap": 0
+          },
+          "ganti": {
+            "detik": 5.86,
+            "ekspresi": "takut"
+          }
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            14.9,
+            -28.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 180,
+          "putarKe": {
+            "detik": 5.96,
+            "hadap": 0
+          },
+          "ganti": {
+            "detik": 5.96,
+            "ekspresi": "takut"
+          }
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            15.1,
+            -26.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 180,
+          "putarKe": {
+            "detik": 6.11,
+            "hadap": 0
+          },
+          "ganti": {
+            "detik": 6.11,
+            "ekspresi": "datar"
+          }
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            16.2,
+            -21.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
+          "y": 0,
+          "hadap": 180,
+          "putarKe": {
+            "detik": 5.91,
+            "hadap": 0
+          },
+          "ganti": {
+            "detik": 5.91,
+            "ekspresi": "takut"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0.4,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 0.65,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 0.9,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 1.15,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 5.91,
+          "jenis": "whoosh"
+        },
+        {
+          "detik": 6.46,
+          "jenis": "tetes"
+        },
+        {
+          "detik": 7.31,
+          "jenis": "tetes"
+        },
+        {
+          "detik": 9.36,
+          "jenis": "tetes"
+        },
+        {
+          "detik": 11.26,
+          "jenis": "tetes"
+        }
+      ],
+      "teks": "Yang di gang tadi... dia *masih mengikuti kita.*",
+      "pembicara": "KELABU",
+      "suaraDetik": 2.9,
+      "papan": true,
+      "gang": true,
+      "teksSampai": 6.11,
+      "shot": [
+        {
+          "detik": 1.6,
+          "kamera": {
+            "dari": [
+              16.46,
+              2.8,
+              -24.02
+            ],
+            "ke": [
+              16.49,
+              2.8,
+              -24.32
+            ],
+            "lihat": [
+              16.9,
+              2.8,
+              -29.0
+            ]
+          }
+        },
+        {
+          "detik": 6.21,
+          "kamera": {
+            "dari": [
+              15.6,
+              6.0,
+              -41.1
+            ],
+            "ke": [
+              15.6,
+              5.85,
+              -40.300000000000004
+            ],
+            "lihat": [
+              15.5,
+              2.6,
+              -22.6
+            ]
+          }
+        },
+        {
+          "detik": 10.46,
+          "kamera": {
+            "dari": [
+              16.2,
+              1.76,
+              -17.1
+            ],
+            "ke": [
+              16.2,
+              1.76,
+              -17.37
+            ],
+            "lihat": [
+              16.2,
+              0.6,
+              -21.6
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/ada-yang-ikut.wav",
+      "mulut": "389888986673388789636764588876410000000000000079997999853957999731632642174124321000",
+      "narasi": {
+        "teks": "Kami menunggu. Tidak ada apa-apa. *Justru itu yang membuatku takut.*",
+        "detik": 7.86,
+        "suara": "suara/episode4/narasi-ada-yang-ikut.wav",
+        "halaman": [
+          {
+            "teks": "Kami menunggu.",
+            "detik": 7.86
+          },
+          {
+            "teks": "Tidak ada apa-apa.",
+            "detik": 8.96
+          },
+          {
+            "teks": "*Justru itu yang membuatku takut.*",
+            "detik": 10.61
+          }
+        ]
+      }
     }
   ]
 }

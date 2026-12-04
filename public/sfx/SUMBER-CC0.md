@@ -7,3 +7,4 @@
 | pecah, gedor | "75 CC0 breaking / falling / hit sfx" oleh rubberduck — https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx | CC0 |
 
 File lain di folder ini dibuat sendiri oleh `scripts/buat-sfx.py`. File di atas sudah dipotong, digabung, dan dinormalkan.
+- tetes.wav: disintesis sendiri (numpy, scripts di riwayat commit Part 4 adegan 5), orisinal, bebas pakai.

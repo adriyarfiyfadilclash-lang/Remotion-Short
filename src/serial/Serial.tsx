@@ -139,7 +139,7 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
 
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
-const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong"];
+const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong", "putarKepala"];
 
 // Angka acak tetap per tokoh supaya gerakan tiap tokoh tidak seragam
 const benih = (a: Aktor) => {
@@ -393,6 +393,10 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     const p = Easing.inOut(Easing.quad)(interpolate(Math.max(0, fReaksi), [0, 18], [0, 1], { extrapolateRight: "clamp" }));
     pose.kepalaAngguk = 0.3 * p;
     pose.kepalaPutar = (((a.paling ?? -40) * Math.PI) / 180) * p;
+  } else if (a.aksi === "putarKepala") {
+    // Burung hantu: kepala berputar pelan (±1,3 detik) tanpa badan ikut berputar, lalu bertahan
+    const p = Easing.inOut(Easing.sin)(interpolate(Math.max(0, fReaksi), [0, 40], [0, 1], { extrapolateRight: "clamp" }));
+    pose.kepalaPutar = (((a.paling ?? 160) * Math.PI) / 180) * p;
   } else if (a.aksi === "tunjuk") {
     pose.tunjuk = true;
     pose.condong = 0.06;
@@ -763,7 +767,7 @@ const Bersambung: React.FC<{ part: number; tanya?: string }> = ({ part, tanya })
 const VOLUME: Record<string, number> = {
   hit: 0.55, whoosh: 0.35, pop: 0.4, ding: 0.4, tick: 0.3, riser: 0.4, zap: 0.4, gelembung: 0.35,
   erang: 0.4, erang2: 0.4, erang3: 0.4, gerombolan: 0.45, meong: 0.45, meong2: 0.45, pecah: 0.6, gedor: 0.6,
-  langkah: 0.22, langkah2: 0.22, kepak: 0.3,
+  langkah: 0.22, langkah2: 0.22, kepak: 0.3, tetes: 0.3,
 };
 const VOLUME_MUSIK: Record<string, number> = { santai: 0.16, misteri: 0.2, tegang: 0.18, kejar: 0.17 };
 
@@ -855,8 +859,8 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       {a.narasi && (
         <>
           {a.teks && (
-            <Sequence from={mulaiTeks} durationInFrames={Math.round(a.narasi.detik * ep.fps) - mulaiTeks} layout="none">
-              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(a.narasi.detik * ep.fps) - mulaiTeks} />
+            <Sequence from={mulaiTeks} durationInFrames={Math.round(Math.min(a.teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} layout="none">
+              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(Math.min(a.teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} />
             </Sequence>
           )}
           {(a.narasi.halaman ?? [{ teks: a.narasi.teks, detik: a.narasi.detik }]).map((h, i, hs) => {

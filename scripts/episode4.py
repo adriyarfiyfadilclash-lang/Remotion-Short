@@ -166,7 +166,7 @@ def lebar(target, semua, sudut_list, **kw):
     return bingkai(target, sudut_list[0], **kw)
 
 
-def dekat(a, semua=(), jarak=(4.0, 5.0, 6.0), naik=(0.6, 1.4, 2.2), maks_sisi=75, dorong=0.1, lihat_naik=None):
+def dekat(a, semua=(), jarak=(4.0, 5.0, 6.0), naik=(0.6, 1.4, 2.2), maks_sisi=75, dorong=0.1, lihat_naik=None, x_rentang=None):
     """Close/medium shot di ruang sempit: kamera di lingkaran sekitar tokoh `a`, menatap wajahnya.
     Dipilih sudut paling dekat ke depan wajah yang wajahnya tidak terhalang dan kameranya tidak menempel tokoh lain."""
     from kamera import UKURAN, UKURAN_ORANG
@@ -183,6 +183,8 @@ def dekat(a, semua=(), jarak=(4.0, 5.0, 6.0), naik=(0.6, 1.4, 2.2), maks_sisi=75
                 cx, cz = x0 + math.sin(sd) * r, z0 + math.cos(sd) * r
                 cy = wajah_y + dy
                 if any(math.hypot(cx - o["dari"][0], cz - o["dari"][1]) < 1.3 for o in semua if o is not a):
+                    continue
+                if x_rentang and not x_rentang[0] <= cx <= x_rentang[1]:  # mis. di dalam gang: kamera tidak menembus dinding
                     continue
                 ux, uz = (x0 - cx) / r, (z0 - cz) / r
                 k = {"dari": [round(cx, 2), round(cy, 2), round(cz, 2)],
@@ -593,6 +595,52 @@ adegan("gang", 10, tracking4, akt, papan=True, gang=True, musik="diam",
        mataMerah=MATA4, mataMerahDetik=list(MERAH4), shot=[{"detik": T_MOCHI4, "kamera": mochi_tr}],
        sfx=langkah([nara4, raka4, dodi4], 0.42) + kepak(kel4a, 0, 1.3, 0.3) + [{"detik": MERAH4[0] + 0.1, "jenis": "detak"}],
        )
+
+
+# ================= ADEGAN 5 — ADA YANG MENGIKUTI =================
+# Posisi = akhir adegan 4 (semua sudah berhenti, menghadap 180). Kelabu berhenti, melompat-kepak ke atas tong sampah
+# (16,9, -29, tinggi 1,2), lalu kepalanya berputar pelan ke belakang memeriksa gang. Ia bicara pelan.
+# Semua langsung berbalik ke arah gang (utara). Gang kosong: hening 2 detik, hanya tetesan air. Lalu narasi.
+NARASI.update({"ada-yang-ikut": "Kami menunggu. Tidak ada apa-apa. *Justru itu yang membuatku takut.*"})
+NARASI_HAL.update({"ada-yang-ikut": [("Kami menunggu.", 0), ("Tidak ada apa-apa.", 1.1), ("*Justru itu yang membuatku takut.*", 2.75)]})
+P5 = {"nara": N4[1], "raka": R4[1], "dodi": D4[1], "mochi": M4[1], "kelabu": KEL4[1]}
+TONG = (16.9, -29.0)
+GANG_X = (13.6, 17.2)       # kamera tetap di dalam gang (tembok barat x 13,05, gedung timur x 17,6)
+LOMPAT5 = (0.4, 1.3)
+PUTAR5 = 1.6                # kepala Kelabu mulai berputar ke belakang
+SD5 = 2.9                   # Kelabu bicara setelah kepalanya sampai di belakang
+d_ayi = durasi_suara("ada-yang-ikut")
+BALIK = round(SD5 + d_ayi + 0.15, 2)   # semua langsung menoleh/berbalik
+HENING = 2.0
+kel5 = aktor("kelabu", P5["kelabu"], "terbang", "sakti", 180, y=0, yKe=1.2, ke=list(TONG), lewat=[16.5, -32.3],
+             tunda=LOMPAT5[0], selesai=LOMPAT5[1], bicara=True, paling=170,
+             ganti={"detik": PUTAR5, "ekspresi": "sakti", "aksi": "putarKepala"})
+def balik(t, p, eks="takut", tunda=0.0):
+    a = aktor(t, p, "diam", "datar", 180, y=0, putarKe={"detik": BALIK + tunda, "hadap": 0})
+    a["ganti"] = {"detik": BALIK + tunda, "ekspresi": eks}
+    return a
+nara5, raka5, dodi5 = balik("nara", P5["nara"]), balik("raka", P5["raka"], tunda=0.1), balik("dodi", P5["dodi"], "datar", 0.25)
+mochi5 = balik("mochi", P5["mochi"], tunda=0.05)
+mochi5["ekspresi"] = "curiga"
+akt = [kel5, nara5, raka5, dodi5, mochi5]
+# kamera: semua dalam posisi akhir masing-masing
+kel5_k = aktor("kelabu", TONG, "diam", "sakti", 180 + 170, y=1.2)        # wajah Kelabu menghadap ke belakang (utara)
+akt5_k = [kel5_k] + [x | {"hadap": 0} for x in akt[1:]]
+raka5_k = akt5_k[2]
+lebar5 = {"dari": tracking4["ke"], "ke": [tracking4["ke"][0], tracking4["ke"][1] - 0.15, tracking4["ke"][2] + 0.8],
+          "lihat": tracking4["lihatKe"]}   # sudut sama dengan akhir adegan 4: gang kini kosong
+n5 = round(BALIK + HENING, 2)
+adegan("ada-yang-ikut", 6, {"dari": [16.6, 7.0, -37.4], "ke": [16.55, 6.8, -36.8], "lihat": [16.0, 0.9, -30.4]}, akt,
+       teks="Yang di gang tadi... dia *masih mengikuti kita.*", pembicara="KELABU", suaraDetik=SD5, papan=True, gang=True,
+       musik="diam", narasiMulai=n5, ekor=1.2, teksSampai=round(SD5 + d_ayi + 0.4, 2),
+       sfx=kepak(kel5, 0, LOMPAT5[1], 0.25) + [{"detik": round(BALIK + 0.05, 2), "jenis": "whoosh"}]
+           + [{"detik": round(t, 2), "jenis": "tetes"} for t in (BALIK + 0.6, BALIK + 1.45, n5 + 1.5, n5 + 3.4)],
+       # Kelabu melompat ke tong -> kepala berputar & bicara (wajah ke arah gang) -> semua berbalik: lebar ke gang kosong
+       # (sudut adegan 4) -> Mochi (paling belakang, paling dekat ke gang kosong) menatap gelap ("Justru itu yang membuatku takut").
+       # Wajah Raka tidak bisa diambil: Dodi tepat di depannya dan gang terlalu sempit untuk sudut samping
+       shot=[{"detik": PUTAR5, "kamera": dekat(kel5_k, akt5_k, jarak=(4.0, 5.0), naik=(0.0, 0.5, 1.0), maks_sisi=80, dorong=0.06, x_rentang=GANG_X)},
+             {"detik": BALIK + 0.35, "kamera": lebar5},
+             {"detik": "n+2.6", "kamera": dekat(akt5_k[4], akt5_k, jarak=(4.5, 5.5), naik=(0.4, 1.0, 1.6), maks_sisi=60, dorong=0.06, x_rentang=GANG_X, lihat_naik=0.6)}])
 
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:
