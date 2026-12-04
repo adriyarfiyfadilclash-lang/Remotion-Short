@@ -308,5 +308,35 @@
   "lolos": true,
   "suara": "walrman",
   "teks": "Di bawah, para zombie sudah menunggu kami jatuh."
+ },
+ "narasi-mendarat": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9281375408172607,
+  "nilai": 0.9712550163269043,
+  "transkrip": "Mochi berbisik pelan, dia belum percaya pada Nara.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Mochi berbisik pelan. Dia belum percaya pada Nara."
+ },
+ "narasi-nara-santai": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9180867671966553,
+  "nilai": 0.9672347068786621,
+  "transkrip": "Nara tersenyum seolah dia sama sekali tidak takut.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Nara tersenyum, seolah dia sama sekali tidak takut."
+ },
+ "narasi-raka-tanya": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9193317294120789,
+  "nilai": 0.9677326917648316,
+  "transkrip": "Nara terdiam sebentar lalu menatap ke langit.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Nara terdiam sebentar, lalu menatap ke langit."
  }
 }
