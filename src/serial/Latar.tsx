@@ -277,6 +277,77 @@ const PapanGoyang: React.FC<{ goyang?: number[] }> = ({ goyang = [] }) => {
   );
 };
 
+// ---------- Gedung di bawah atap ketiga + tangga besi + gang belakang (Part 4) ----------
+// Jendela kecil berderet, menyala acak (tidak berpasangan) supaya dinding tidak terlihat seperti wajah
+const DindingJendela: React.FC<{ x: number; z0: number; z1: number; y1: number; arahX: number; benih: number }> = ({ x, z0, z1, y1, arahX, benih }) => {
+  const isi: React.ReactNode[] = [];
+  let k = 0;
+  for (let y = 1.6; y < y1 - 0.8; y += 1.7) {
+    for (let z = z0 + 0.8; z < z1 - 0.5; z += 1.3) {
+      k++;
+      const nyala = (k * 7 + benih * 3) % 11 === 0;
+      isi.push(<K key={`${y}${z}`} u={[0.08, 0.6, 0.45]} p={[x + arahX * 0.05, y, z]} w="#1d2436" nyala={nyala ? "#d9b45f" : undefined} />);
+    }
+  }
+  return <>{isi}</>;
+};
+
+export const TANGGA = { x: 13.25, z: -15.0 }; // tangga besi di dinding timur gedung atap ketiga
+
+export const Gang: React.FC = () => {
+  // Gang (x 13,2 .. 17,6) membentang ke selatan: sisi barat = tembok belakang rumah-rumah di tepi jalan besar,
+  // sisi timur = deretan gedung tinggi
+  const timur = [
+    { z0: -9, z1: -17, h: 8.8, w: "#575c6b" },
+    { z0: -17, z1: -24, h: 7.4, w: "#615a5f" },
+    { z0: -24, z1: -33, h: 9.4, w: "#4c535e" },
+    { z0: -33, z1: -46, h: 7.8, w: "#5a5f57" },
+  ];
+  return (
+    <group>
+      {/* Gedung di bawah atap ketiga (atap = Platform x10 z-16) */}
+      <K u={[6.4, 7.5, 7.4]} p={[10, 3.75, -16]} w="#55525e" />
+      <DindingJendela x={13.2} z0={-19.7} z1={-12.3} y1={7.5} arahX={1} benih={2} />
+      {/* Tangga besi: dua rel + anak tangga + pegangan melengkung di atas */}
+      {[-0.6, 0.6].map((dz) => (
+        <K key={dz} u={[0.09, 9.2, 0.09]} p={[TANGGA.x + 0.28, 4.6, TANGGA.z + dz]} w="#6f747c" />
+      ))}
+      {Array.from({ length: 17 }).map((_, i) => (
+        <K key={i} u={[0.07, 0.07, 1.2]} p={[TANGGA.x + 0.28, 0.4 + i * 0.47, TANGGA.z]} w="#6f747c" />
+      ))}
+      {[-0.6, 0.6].map((dz) => (
+        <K key={`p${dz}`} u={[0.5, 0.09, 0.09]} p={[TANGGA.x + 0.05, 9.2, TANGGA.z + dz]} w="#6f747c" />
+      ))}
+      {/* Lantai gang (beton) */}
+      <K u={[4.4, 0.06, 40]} p={[15.4, 0.03, -27]} w="#3a3d44" />
+      {/* Tembok bata belakang rumah (sisi barat gang) */}
+      <K u={[0.35, 2.4, 27]} p={[13.05, 1.2, -33.2]} w="#6b5348" />
+      <K u={[0.35, 2.4, 3.2]} p={[13.05, 1.2, -10.7]} w="#6b5348" />
+      {timur.map((g, i) => (
+        <group key={`t${i}`}>
+          <K u={[6, g.h, g.z0 - g.z1]} p={[20.6, g.h / 2, (g.z0 + g.z1) / 2]} w={g.w} />
+          <DindingJendela x={17.6} z0={g.z1} z1={g.z0} y1={g.h} arahX={-1} benih={i + 9} />
+        </group>
+      ))}
+      {/* Barang di gang: tong sampah, tumpukan kardus (kedalaman latar depan) */}
+      <K u={[0.9, 1.2, 0.9]} p={[16.9, 0.6, -19.5]} w="#2f5d50" />
+      <K u={[1.1, 0.8, 1.0]} p={[13.9, 0.4, -22.5]} w="#8a6a45" />
+      <K u={[0.8, 0.6, 0.8]} p={[14.0, 1.1, -22.4]} w="#9b7a52" />
+      <K u={[0.9, 1.2, 0.9]} p={[16.9, 0.6, -29]} w="#3b4f6b" />
+      {/* Lampu dinding redup di atas kaki tangga */}
+      <K u={[0.3, 0.25, 0.3]} p={[TANGGA.x + 0.15, 5.4, TANGGA.z + 1.6]} w="#fff1c4" nyala="#ffe7a8" />
+      <pointLight position={[TANGGA.x + 0.9, 5.1, TANGGA.z + 1.6]} intensity={2.2} distance={9} color="#ffd998" />
+      {/* Lampu dinding redup di sepanjang gang (sisi timur), supaya lantai & jalur gang terbaca */}
+      {[-24, -34].map((z) => (
+        <group key={`l${z}`}>
+          <K u={[0.3, 0.25, 0.3]} p={[17.45, 4.6, z]} w="#fff1c4" nyala="#ffe7a8" />
+          <pointLight position={[16.8, 4.3, z]} intensity={2.4} distance={10} color="#ffd998" />
+        </group>
+      ))}
+    </group>
+  );
+};
+
 export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; tandonGoyang?: number[]; papan?: boolean; papanGoyang?: number[]; mataMerah?: [number, number, number] }> = ({
   tandon = false,
   tandonBuka = false,

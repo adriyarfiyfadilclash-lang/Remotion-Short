@@ -253,8 +253,10 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
         if any(x.get("bicara") for x in aktor_):
             a["mulut"] = amplop(sid)
     dn = durasi_suara(nid)
+    narasi_mulai = kw.get("narasiMulai")
+    a.pop("narasiMulai", None)
     if id_ in NARASI and dn:
-        m = mulai_narasi(sid, a.get("suaraDetik", 0.1))
+        m = narasi_mulai if narasi_mulai is not None else mulai_narasi(sid, a.get("suaraDetik", 0.1))
         a["narasi"] = {"teks": NARASI[id_], "detik": m, "suara": f"suara/episode4/{nid}.wav"}
         if id_ in NARASI_HAL:
             a["narasi"]["halaman"] = [{"teks": t, "detik": round(m + d, 2)} for t, d in NARASI_HAL[id_]]
@@ -452,6 +454,103 @@ adegan("raka-membela", 6, dua_2, akt,
        shot=[{"detik": PALING, "kamera": muka_mochi_2},
              {"detik": "n+1.75", "kamera": pov(MOCHI_RAKA, P["dodi"], Y + 1.5, Y + 3.2, mundur=1.2, samping=0.7, dorong=0.15)},
              {"detik": "n+3.4", "kamera": muka_mochi_2b}])
+
+
+# ================= ADEGAN 3 — TURUN DARI ATAP =================
+# 3a. Kelabu terbang memeriksa jalan besar (penuh zombie), kembali ke kotak, lalu memutuskan: lewat gang.
+#     Posisi = akhir adegan 2 (Raka berdiri menghadap -91, Mochi menghadap Raka, Dodi -80, Nara di tepi barat).
+INTAI = (2.5, -31.0)        # titik putar Kelabu di atas jalan besar
+TERBANG = (0.5, 4.3)        # detik lepas landas .. mendarat kembali di kotak
+SD3 = 4.7                   # Kelabu bicara setelah mendarat
+GANG_LIHAT = (15.4, -24.0)  # gang di belakang gedung (sisi timur)
+d_ta = durasi_suara("turun-atap")
+LEWAT_GANG = SD3 + 1.75     # "...Kita lewat gang." (jeda ucapan di file suara)
+kel3 = aktor("kelabu", R3_KELABU, "terbang", "sakti", arah(R3_KELABU, P["raka"]), y=Y_KOTAK, ke=list(R3_KELABU), lewat=list(INTAI),
+             tunda=TERBANG[0], selesai=TERBANG[1], bicara=True, putarKe={"detik": LEWAT_GANG - 0.3, "hadap": 90})
+lihat_k = lambda pos: [{"detik": 0.6, "hadap": arah(pos, INTAI)}, {"detik": TERBANG[1] - 0.2, "hadap": arah(pos, R3_KELABU)},
+                       {"detik": LEWAT_GANG + 0.2, "hadap": arah(pos, (13.2, -15.0))}]
+raka3 = aktor("raka", P["raka"], "diam", "datar", -91, putarKe=lihat_k(P["raka"]))
+mochi3 = aktor("mochi", MOCHI_RAKA, "diam", "curiga", MOCHI_KE_RAKA, putarKe=lihat_k(MOCHI_RAKA)[:2])
+dodi3 = aktor("dodi", P["dodi"], "diam", "datar", -80, putarKe=lihat_k(P["dodi"]))
+nara3 = aktor("nara", NARA_TEPI, "diam", "datar", arah(NARA_TEPI, RS), putarKe=lihat_k(NARA_TEPI))
+nara3["ganti"] = {"detik": SD3 + 0.6, "ekspresi": "takut"}
+zombie3 = [aktor(t, p0, "zombie", "zombie", y=0, ke=p1) for t, p0, p1 in [
+    ("zombie1", (-1.6, -27.0), [-1.0, -24.5]), ("zombie2", (1.8, -33.0), [1.4, -30.4]), ("zombie3", (-0.4, -37.5), [0.2, -35.0]),
+    ("zombie1", (3.2, -40.0), [2.6, -37.6]), ("zombie2", (-2.8, -43.0), [-2.2, -40.5]), ("zombie3", (0.9, -24.0), [1.6, -21.8])]]
+akt = [kel3, raka3, mochi3, dodi3, nara3] + zombie3
+kel3_d = kel3 | {"aksi": "diam", "hadap": arah(R3_KELABU, P["raka"])}
+akt_d = [kel3_d] + akt[1:5]
+nara3_k = nara3 | {"hadap": arah(NARA_TEPI, (13.2, -15.0))}  # Nara sudah menoleh ke arah tangga
+adegan("turun-atap", 6, dekat(kel3_d, akt_d, jarak=(4.5, 5.5), naik=(0.0, 0.6, 1.2), dorong=0.05), akt,
+       teks="Jalan besar *penuh zombie.* Kita lewat *gang.*", pembicara="KELABU", suaraDetik=SD3, papan=True, gang=True,
+       musik="tegang", ekor=0.9,
+       sfx=kepak(kel3, 0, TERBANG[1], 0.28) + [{"detik": 1.6, "jenis": "erang"}],
+       # Kelabu lepas landas -> lebar di atas jalan besar: zombie di mana-mana -> Kelabu kembali & bicara
+       # -> "lewat gang": sudut pandang dari tepi timur ke gang di bawah (establishing gang)
+       shot=[{"detik": 1.1, "kamera": {"dari": [9.8, 15.2, -18.5], "ke": [9.4, 15.0, -19.6], "lihat": [1.6, 4.0, -31.0]}},
+             {"detik": TERBANG[1] - 0.15, "kamera": dekat(kel3_d, akt_d, jarak=(4.5, 5.5), naik=(0.0, 0.6, 1.2), dorong=0.06)},
+             {"detik": LEWAT_GANG, "kamera": {"dari": [13.7, 11.0, -13.0], "ke": [13.9, 10.6, -13.8], "lihat": [15.4, 0.4, -30.0]}},
+             {"detik": SD3 + d_ta + 0.15, "kamera": dekat(nara3_k, [nara3_k if x is nara3 else x for x in akt_d], jarak=(4.5, 5.5, 6.5), naik=(0.0, 0.6, 1.2, 1.8), maks_sisi=90, dorong=0.05)}])
+
+def langkah_tangga(a, sampai=None):
+    """SFX pijakan di anak tangga besi: tiap akhir langkah turun (sama dengan rumus aksi "panjat" di Serial.tsx)."""
+    t0, t1 = a.get("tunda", 0), a["selesai"]
+    datar = min(max(1 / 30, t1 - t0 - 0.2), math.hypot(a["ke"][0] - a["dari"][0], a["ke"][1] - a["dari"][1]) / 2)
+    n = max(1, round(abs(a["yKe"] - a["y"]) / 0.94))
+    return [{"detik": round(t0 + datar + k / n * (t1 - t0 - datar), 2), "jenis": "langkah" if k % 2 else "langkah2"}
+            for k in range(1, n + 1) if sampai is None or t0 + datar + k / n * (t1 - t0 - datar) < sampai]
+
+
+# 3b. Gang: Nara turun duluan lewat tangga besi, Raka menyusul menggendong Mochi, Dodi paling akhir.
+#     Kelabu melayang turun ke atas tong sampah. Mochi melompat dari punggung Raka lalu menatap Dodi yang turun.
+TANGGA_X, TANGGA_Z = 14.15, -15.0           # titik berdiri di tangga (rel di x 13,53), menghadap dinding (-90)
+ATAS = (12.6, -15.0)                        # tepi atap tepat di depan tangga
+NARA_GANG, RAKA_GANG, MOCHI_GANG = (16.0, -21.6), (15.0, -19.6), (15.5, -16.3)  # Raka & Nara maju mengawasi gang
+KELABU_GANG = (16.9, -19.5)                 # di atas tong sampah (tinggi 1,2)
+GENDONG_X, GENDONG_Y = 0.8, 1.9             # Mochi di punggung Raka: di belakang (arah +x saat Raka menghadap -90) & tinggi
+TUNGGU = (11.3, -15.0)                       # Raka menunggu giliran di atap, membelakangi tangga
+N_TURUN = (0.0, 3.0)                         # Nara: tunda, selesai (sampai tanah)
+R_TURUN = (1.6, 5.4)                         # Raka
+LOMPAT = 5.55                                # Mochi melompat dari punggung
+R_JALAN = (6.1, 7.8)
+D_JALAN, D_TURUN = (3.0, 4.1), (5.9, 9.4)    # Dodi maju ke tepi atap, lalu turun
+nara_t = aktor("nara", ATAS, "panjat", "datar", -90, ke=[TANGGA_X, TANGGA_Z], yKe=0, tunda=N_TURUN[0], selesai=N_TURUN[1],
+               tampil=[0, N_TURUN[1] + 0.1])
+nara_g = aktor("nara", (TANGGA_X, TANGGA_Z), "jalan", "datar", 180, y=0, ke=list(NARA_GANG), hadapAwal=-90,
+               tunda=N_TURUN[1] + 0.1, selesai=N_TURUN[1] + 2.4, tampil=[N_TURUN[1] + 0.1, 99])
+raka_t = aktor("raka", TUNGGU, "panjat", "datar", -90, ke=[TANGGA_X, TANGGA_Z], yKe=0, tunda=R_TURUN[0], selesai=R_TURUN[1],
+               tampil=[0, R_JALAN[0]])
+mochi_t = aktor("mochi", (TUNGGU[0] + GENDONG_X, TUNGGU[1]), "digendong", "takut", -90, y=Y + GENDONG_Y,
+                ke=[TANGGA_X + GENDONG_X, TANGGA_Z], yKe=GENDONG_Y, tunda=R_TURUN[0], selesai=R_TURUN[1], tampil=[0, LOMPAT])
+raka_g = aktor("raka", (TANGGA_X, TANGGA_Z), "jalan", "datar", 180, y=0, ke=list(RAKA_GANG), hadapAwal=-90,
+               tunda=R_JALAN[0], selesai=R_JALAN[1], tampil=[R_JALAN[0], 99])
+MOCHI_KE_TANGGA = arah(MOCHI_GANG, (TANGGA_X, TANGGA_Z))
+mochi_g = aktor("mochi", (TANGGA_X + GENDONG_X, TANGGA_Z), "lompatJauh", "datar", MOCHI_KE_TANGGA, y=GENDONG_Y, yKe=0,
+                ke=list(MOCHI_GANG), tunda=LOMPAT, selesai=LOMPAT + 0.75, tampil=[LOMPAT, 99],
+                putarKe={"detik": LOMPAT + 0.9, "hadap": MOCHI_KE_TANGGA},
+                ganti={"detik": D_TURUN[0] + 0.3, "ekspresi": "curiga", "aksi": "lihatAtas"})
+dodi_a = aktor("dodi", (11.2, -16.7), "jalan", "datar", -90, ke=[TUNGGU[0], TUNGGU[1]], tunda=D_JALAN[0], selesai=D_JALAN[1],
+               hadapAwal=90, tampil=[0, D_TURUN[0]])
+dodi_t = aktor("dodi", TUNGGU, "panjat", "datar", -90, ke=[TANGGA_X, TANGGA_Z], yKe=0, tunda=D_TURUN[0], selesai=D_TURUN[1],
+               tampil=[D_TURUN[0], 99])
+kel_t = aktor("kelabu", R3_KELABU, "terbang", "sakti", 180, y=Y_KOTAK, yKe=1.2, ke=list(KELABU_GANG), tunda=3.2, selesai=4.7)
+akt = [nara_t, nara_g, raka_t, mochi_t, raka_g, mochi_g, dodi_a, dodi_t, kel_t]
+# kamera: titik target di tanah / di tangga
+mochi_gd = mochi_g | {"dari": list(MOCHI_GANG), "y": 0, "aksi": "diam"}
+semua_g = [mochi_gd, aktor("dodi", (TANGGA_X, TANGGA_Z), y=0), aktor("raka", RAKA_GANG, y=0), aktor("nara", NARA_GANG, y=0), aktor("kelabu", KELABU_GANG, y=1.2)]
+NARASI.update({"turun-tangga": "Untuk pertama kalinya malam itu, *kami meninggalkan atap.*"})
+n3 = R_TURUN[1] + 0.25
+adegan("turun-tangga", 6, {"dari": [16.5, 1.3, -24.2], "ke": [16.3, 1.4, -23.4], "lihat": [13.9, 6.2, -15.0]}, akt,
+       papan=True, gang=True, musik="tegang", nid="narasi-turun-atap", narasiMulai=n3, ekor=1.0,
+       sfx=langkah_tangga(nara_t) + langkah_tangga(raka_t) + langkah_tangga(dodi_t, 99)
+           + [{"detik": LOMPAT + 0.6, "jenis": "pop"}] + langkah([nara_g, raka_g]) + kepak(kel_t, 0, 4.7, 0.35),
+       # rendah dari gang: Nara turun, Raka menunggu -> mengikuti Raka turun -> Raka menapak, Mochi melompat
+       # -> sudut pandang Mochi menatap Dodi yang turun paling akhir -> wajah Mochi
+       shot=[{"detik": R_TURUN[0] + 0.9, "kamera": {"dari": [16.9, 10.6, -7.6], "ke": [16.9, 3.6, -7.6],
+                                                    "lihat": [TANGGA_X, 9.6, TANGGA_Z], "lihatKe": [TANGGA_X, 2.6, TANGGA_Z]}},
+             {"detik": R_TURUN[1] - 0.2, "kamera": {"dari": [16.6, 3.3, -6.6], "ke": [16.5, 3.2, -7.4], "lihat": [14.9, 1.9, -16.5]}},
+             {"detik": R_JALAN[1] - 0.4, "kamera": pov(MOCHI_GANG, (TANGGA_X, TANGGA_Z), 2.1, 5.2, mundur=1.4, samping=-0.4, dorong=0.15)},
+             {"detik": D_TURUN[1] - 0.9, "kamera": keliling(mochi_gd, 30, 5.5, 1.6, dorong=0.06, lihat_y=0.5)}])
 
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:

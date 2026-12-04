@@ -140,21 +140,21 @@
   "teks": "Belasan zombie lewat. Cukup satu suara, dan kami ketahuan."
  },
  "narasi-zombie-endus": {
-  "seed": 42,
+  "seed": 1001,
   "jelas": 1.0,
-  "mirip": 0.9193390607833862,
-  "nilai": 0.9677356243133545,
-  "transkrip": "zombie itu ada tepat di depannya  dan dia pergi begitu saja",
+  "mirip": 0.9287856817245483,
+  "nilai": 0.9715142726898194,
+  "transkrip": "Zombie itu ada tepat di depannya, dan dia pergi begitu saja.",
   "lolos": true,
   "suara": "walrman",
   "teks": "Zombie itu ada tepat di depannya. Dan dia pergi begitu saja."
  },
  "nara-mochi": {
-  "seed": 42,
+  "seed": 8888,
   "jelas": 1.0,
-  "mirip": 0.8353343605995178,
-  "nilai": 0.9341337442398071,
-  "transkrip": "Kamu juga lihat, kan?",
+  "mirip": 0.8484481573104858,
+  "nilai": 0.9393792629241944,
+  "transkrip": "Kamu juga lihat kan?",
   "lolos": false,
   "suara": "mila",
   "teks": "Kamu juga lihat, kan?"

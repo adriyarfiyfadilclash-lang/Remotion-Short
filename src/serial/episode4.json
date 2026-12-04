@@ -972,6 +972,898 @@
           }
         ]
       }
+    },
+    {
+      "id": "turun-atap",
+      "detik": 8.6,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "tegang",
+      "kamera": {
+        "dari": [
+          9.05,
+          10.8,
+          -22.96
+        ],
+        "ke": [
+          9.19,
+          10.8,
+          -22.72
+        ],
+        "lihat": [
+          11.8,
+          10.8,
+          -18.2
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "terbang",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -90,
+          "ke": [
+            11.8,
+            -18.2
+          ],
+          "lewat": [
+            2.5,
+            -31.0
+          ],
+          "tunda": 0.5,
+          "selesai": 4.3,
+          "bicara": true,
+          "putarKe": {
+            "detik": 6.15,
+            "hadap": 90
+          }
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            9.4,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -91,
+          "putarKe": [
+            {
+              "detik": 0.6,
+              "hadap": -152
+            },
+            {
+              "detik": 4.1,
+              "hadap": 90
+            },
+            {
+              "detik": 6.65,
+              "hadap": 50
+            }
+          ]
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            8.0,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "curiga",
+          "y": 8,
+          "hadap": 131,
+          "putarKe": [
+            {
+              "detik": 0.6,
+              "hadap": -159
+            },
+            {
+              "detik": 4.1,
+              "hadap": 108
+            }
+          ]
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.6,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -80,
+          "putarKe": [
+            {
+              "detik": 0.6,
+              "hadap": -150
+            },
+            {
+              "detik": 4.1,
+              "hadap": 135
+            },
+            {
+              "detik": 6.65,
+              "hadap": 52
+            }
+          ]
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            7.3,
+            -19.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -163,
+          "putarKe": [
+            {
+              "detik": 0.6,
+              "hadap": -158
+            },
+            {
+              "detik": 4.1,
+              "hadap": 77
+            },
+            {
+              "detik": 6.65,
+              "hadap": 55
+            }
+          ],
+          "ganti": {
+            "detik": 5.3,
+            "ekspresi": "takut"
+          }
+        },
+        {
+          "tokoh": "zombie1",
+          "dari": [
+            -1.6,
+            -27.0
+          ],
+          "aksi": "zombie",
+          "ekspresi": "zombie",
+          "y": 0,
+          "ke": [
+            -1.0,
+            -24.5
+          ]
+        },
+        {
+          "tokoh": "zombie2",
+          "dari": [
+            1.8,
+            -33.0
+          ],
+          "aksi": "zombie",
+          "ekspresi": "zombie",
+          "y": 0,
+          "ke": [
+            1.4,
+            -30.4
+          ]
+        },
+        {
+          "tokoh": "zombie3",
+          "dari": [
+            -0.4,
+            -37.5
+          ],
+          "aksi": "zombie",
+          "ekspresi": "zombie",
+          "y": 0,
+          "ke": [
+            0.2,
+            -35.0
+          ]
+        },
+        {
+          "tokoh": "zombie1",
+          "dari": [
+            3.2,
+            -40.0
+          ],
+          "aksi": "zombie",
+          "ekspresi": "zombie",
+          "y": 0,
+          "ke": [
+            2.6,
+            -37.6
+          ]
+        },
+        {
+          "tokoh": "zombie2",
+          "dari": [
+            -2.8,
+            -43.0
+          ],
+          "aksi": "zombie",
+          "ekspresi": "zombie",
+          "y": 0,
+          "ke": [
+            -2.2,
+            -40.5
+          ]
+        },
+        {
+          "tokoh": "zombie3",
+          "dari": [
+            0.9,
+            -24.0
+          ],
+          "aksi": "zombie",
+          "ekspresi": "zombie",
+          "y": 0,
+          "ke": [
+            1.6,
+            -21.8
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0.5,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 0.78,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 1.06,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 1.34,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 1.62,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 1.9,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 2.18,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 2.46,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 2.74,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 3.02,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 3.3,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 3.58,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 3.86,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 4.14,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 1.6,
+          "jenis": "erang"
+        }
+      ],
+      "teks": "Jalan besar *penuh zombie.* Kita lewat *gang.*",
+      "pembicara": "KELABU",
+      "suaraDetik": 4.7,
+      "papan": true,
+      "gang": true,
+      "shot": [
+        {
+          "detik": 1.1,
+          "kamera": {
+            "dari": [
+              9.8,
+              15.2,
+              -18.5
+            ],
+            "ke": [
+              9.4,
+              15.0,
+              -19.6
+            ],
+            "lihat": [
+              1.6,
+              4.0,
+              -31.0
+            ]
+          }
+        },
+        {
+          "detik": 4.1499999999999995,
+          "kamera": {
+            "dari": [
+              9.05,
+              10.8,
+              -22.96
+            ],
+            "ke": [
+              9.21,
+              10.8,
+              -22.68
+            ],
+            "lihat": [
+              11.8,
+              10.8,
+              -18.2
+            ]
+          }
+        },
+        {
+          "detik": 6.45,
+          "kamera": {
+            "dari": [
+              13.7,
+              11.0,
+              -13.0
+            ],
+            "ke": [
+              13.9,
+              10.6,
+              -13.8
+            ],
+            "lihat": [
+              15.4,
+              0.4,
+              -30.0
+            ]
+          }
+        },
+        {
+          "detik": 8.055578231292518,
+          "kamera": {
+            "dari": [
+              10.05,
+              11.28,
+              -13.31
+            ],
+            "ke": [
+              9.91,
+              11.28,
+              -13.6
+            ],
+            "lihat": [
+              7.3,
+              11.28,
+              -19.2
+            ]
+          }
+        }
+      ],
+      "suara": "suara/episode4/turun-atap.wav",
+      "mulut": "179989889866542887520579998569877666310000000000000000000000000002941188888888862100267766542100"
+    },
+    {
+      "id": "turun-tangga",
+      "detik": 10.1,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "tegang",
+      "kamera": {
+        "dari": [
+          16.5,
+          1.3,
+          -24.2
+        ],
+        "ke": [
+          16.3,
+          1.4,
+          -23.4
+        ],
+        "lihat": [
+          13.9,
+          6.2,
+          -15.0
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "nara",
+          "dari": [
+            12.6,
+            -15.0
+          ],
+          "aksi": "panjat",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -90,
+          "ke": [
+            14.15,
+            -15.0
+          ],
+          "yKe": 0,
+          "tunda": 0.0,
+          "selesai": 3.0,
+          "tampil": [
+            0,
+            3.1
+          ]
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            14.15,
+            -15.0
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 180,
+          "ke": [
+            16.0,
+            -21.6
+          ],
+          "hadapAwal": -90,
+          "tunda": 3.1,
+          "selesai": 5.4,
+          "tampil": [
+            3.1,
+            99
+          ]
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            11.3,
+            -15.0
+          ],
+          "aksi": "panjat",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -90,
+          "ke": [
+            14.15,
+            -15.0
+          ],
+          "yKe": 0,
+          "tunda": 1.6,
+          "selesai": 5.4,
+          "tampil": [
+            0,
+            6.1
+          ]
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            12.100000000000001,
+            -15.0
+          ],
+          "aksi": "digendong",
+          "ekspresi": "takut",
+          "y": 9.9,
+          "hadap": -90,
+          "ke": [
+            14.950000000000001,
+            -15.0
+          ],
+          "yKe": 1.9,
+          "tunda": 1.6,
+          "selesai": 5.4,
+          "tampil": [
+            0,
+            5.55
+          ]
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            14.15,
+            -15.0
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 0,
+          "hadap": 180,
+          "ke": [
+            15.0,
+            -19.6
+          ],
+          "hadapAwal": -90,
+          "tunda": 6.1,
+          "selesai": 7.8,
+          "tampil": [
+            6.1,
+            99
+          ]
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            14.950000000000001,
+            -15.0
+          ],
+          "aksi": "lompatJauh",
+          "ekspresi": "datar",
+          "y": 1.9,
+          "hadap": -46,
+          "yKe": 0,
+          "ke": [
+            15.5,
+            -16.3
+          ],
+          "tunda": 5.55,
+          "selesai": 6.3,
+          "tampil": [
+            5.55,
+            99
+          ],
+          "putarKe": {
+            "detik": 6.45,
+            "hadap": -46
+          },
+          "ganti": {
+            "detik": 6.2,
+            "ekspresi": "curiga",
+            "aksi": "lihatAtas"
+          }
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            11.2,
+            -16.7
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -90,
+          "ke": [
+            11.3,
+            -15.0
+          ],
+          "tunda": 3.0,
+          "selesai": 4.1,
+          "hadapAwal": 90,
+          "tampil": [
+            0,
+            5.9
+          ]
+        },
+        {
+          "tokoh": "dodi",
+          "dari": [
+            11.3,
+            -15.0
+          ],
+          "aksi": "panjat",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -90,
+          "ke": [
+            14.15,
+            -15.0
+          ],
+          "yKe": 0,
+          "tunda": 5.9,
+          "selesai": 9.4,
+          "tampil": [
+            5.9,
+            99
+          ]
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "terbang",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": 180,
+          "yKe": 1.2,
+          "ke": [
+            16.9,
+            -19.5
+          ],
+          "tunda": 3.2,
+          "selesai": 4.7
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 1.02,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.27,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 1.52,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 1.76,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 2.01,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 2.26,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 2.51,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 2.75,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 3.0,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 3.29,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 3.55,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 3.82,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 4.08,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 4.34,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 4.61,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 4.87,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 5.14,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 5.4,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 7.56,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 7.79,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 8.02,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 8.25,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 8.48,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 8.71,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 8.94,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 9.17,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 9.4,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 6.1499999999999995,
+          "jenis": "pop"
+        },
+        {
+          "detik": 3.25,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 3.59,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 3.93,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 4.27,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 4.61,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 4.95,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 5.29,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 6.25,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 6.59,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 6.93,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 7.27,
+          "jenis": "langkah2"
+        },
+        {
+          "detik": 7.61,
+          "jenis": "langkah"
+        },
+        {
+          "detik": 3.2,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 3.55,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 3.9,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 4.25,
+          "jenis": "kepak"
+        },
+        {
+          "detik": 4.6,
+          "jenis": "kepak"
+        }
+      ],
+      "papan": true,
+      "gang": true,
+      "shot": [
+        {
+          "detik": 2.5,
+          "kamera": {
+            "dari": [
+              16.9,
+              10.6,
+              -7.6
+            ],
+            "ke": [
+              16.9,
+              3.6,
+              -7.6
+            ],
+            "lihat": [
+              14.15,
+              9.6,
+              -15.0
+            ],
+            "lihatKe": [
+              14.15,
+              2.6,
+              -15.0
+            ]
+          }
+        },
+        {
+          "detik": 5.2,
+          "kamera": {
+            "dari": [
+              16.6,
+              3.3,
+              -6.6
+            ],
+            "ke": [
+              16.5,
+              3.2,
+              -7.4
+            ],
+            "lihat": [
+              14.9,
+              1.9,
+              -16.5
+            ]
+          }
+        },
+        {
+          "detik": 7.3999999999999995,
+          "kamera": {
+            "dari": [
+              16.79,
+              2.1,
+              -16.98
+            ],
+            "ke": [
+              16.68,
+              2.1,
+              -16.88
+            ],
+            "lihat": [
+              14.15,
+              5.2,
+              -15.0
+            ]
+          }
+        },
+        {
+          "detik": 8.5,
+          "kamera": {
+            "dari": [
+              13.98,
+              2.96,
+              -11.01
+            ],
+            "ke": [
+              14.07,
+              2.96,
+              -11.33
+            ],
+            "lihat": [
+              15.5,
+              0.5,
+              -16.3
+            ]
+          }
+        }
+      ],
+      "narasi": {
+        "teks": "Untuk pertama kalinya malam itu, *kami meninggalkan atap.*",
+        "detik": 5.65,
+        "suara": "suara/episode4/narasi-turun-atap.wav"
+      }
     }
   ]
 }

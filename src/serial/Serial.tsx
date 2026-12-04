@@ -17,7 +17,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/LilitaOne";
 import { BurungHantuBlok, Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
-import { Atap, Jalan, Kamar, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
+import { Atap, Gang, Jalan, Kamar, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
 
 const { fontFamily: FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -41,7 +41,9 @@ export type Aktor = {
   pegang?: string; // benda di tangan kanan (mis. "roti")
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
   mataMerah?: [number, number];
-  putarKe?: { detik: number; hadap: number }; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini
+  putarKe?: { detik: number; hadap: number } | { detik: number; hadap: number }[]; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini (boleh beberapa kali)
+  tampil?: [number, number]; // detik [mulai, selesai] tokoh tampil (satu tokoh bisa dipecah jadi beberapa tahap gerak)
+  gendongDi?: number; // "digendong": tinggi di atas tokoh penggendong (dipakai skrip untuk menyelaraskan jalur)
   jongkokMaju?: number; // jarak badan maju saat berjongkok (langkah satu lutut ke depan)
   paling?: number; // derajat kepala berpaling untuk aksi "paling" (+ = ke kiri tokoh)
   hadapAwal?: number; // arah hadap (derajat) sebelum `tunda` // detik [mulai, selesai] mata menyala merah sesaat
@@ -56,6 +58,7 @@ export type Adegan = {
   tandonBuka?: boolean | number; // true = terbuka; angka = detik tutup mulai dibuka perlahan
   tandonGoyang?: number[]; // detik-detik gedoran: tandon terguncang (ada yang menggedor dari dalam)
   papan?: boolean;
+  gang?: boolean; // gedung di bawah atap ketiga + tangga besi + gang belakang (Part 4)
   papanGoyang?: number[]; // detik-detik papan terhentak (bergoyang lebih kuat)
   teksSampai?: number; // detik subtitle dialog/narasi tunggal berhenti tampil (bawaan: sampai akhir adegan)
   mataMerah?: V3;
@@ -134,7 +137,7 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
 
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
-const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling"];
+const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong"];
 
 // Angka acak tetap per tokoh supaya gerakan tiap tokoh tidak seragam
 const benih = (a: Aktor) => {
@@ -158,11 +161,24 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   const akhir = a.selesai !== undefined ? Math.min(durasi, a.selesai * fps) : durasi;
   const tLinier = interpolate(f, [mulai, akhir], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const lompatJauh = a.aksi === "lompatJauh";
+  // Memanjat/turun tangga: mundur dari tepi atap (±2 unit/detik), lalu turun anak tangga demi anak tangga.
+  // "digendong" memakai jalur & waktu yang sama (Mochi di punggung Raka).
+  const panjat = a.aksi === "panjat" || a.aksi === "digendong";
+  const keP = a.ke ?? a.dari;
+  const jarakDatar = Math.hypot(keP[0] - a.dari[0], keP[1] - a.dari[1]);
+  const fDatar = panjat ? Math.min(Math.max(1, akhir - mulai - 6), (jarakDatar / 2) * fps) : 0;
+  const tDatar = panjat ? Easing.inOut(Easing.quad)(interpolate(f, [mulai, mulai + fDatar], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })) : 0;
+  const tTurun = panjat ? interpolate(f, [mulai + fDatar, akhir], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const nAnak = Math.max(1, Math.round(Math.abs((a.yKe ?? a.y ?? 0) - (a.y ?? 0)) / 0.94)); // satu langkah = dua anak tangga
+  // tiap langkah mulai & berhenti pelan (kecepatan 1 - cos): turun bertahap, bukan meluncur
+  const tAnak = tTurun - Math.sin(2 * Math.PI * nAnak * tTurun) / (2 * Math.PI * nAnak);
   // Jalan/lari dimulai dan berhenti perlahan (slow in / slow out)
   const halus = a.aksi === "jalan" || a.aksi === "lari";
   // Lompatan: 20% awal ancang-ancang (diam di tempat), 65% melayang, 15% akhir mendarat
   const tLompat = interpolate(tLinier, [0.2, 0.85], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const t = lompatJauh
+  const t = panjat
+    ? tDatar
+    : lompatJauh
     ? Easing.inOut(Easing.sin)(tLompat)
     : halus
       ? interpolate(tLinier, [0, 0.12, 0.88, 1], [0, 0.07, 0.93, 1])
@@ -208,12 +224,12 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   while (beda > Math.PI) beda -= 2 * Math.PI;
   while (beda < -Math.PI) beda += 2 * Math.PI;
   let hadap = ikutArah ? sudutGerak + beda * Easing.inOut(Easing.quad)(sesudah) : sudutHadap;
-  if (a.putarKe) {
+  for (const pk of Array.isArray(a.putarKe) ? a.putarKe : a.putarKe ? [a.putarKe] : []) {
     // Berbalik pelan (±0,5 detik, slow in/out) ke arah baru
-    let db = (a.putarKe.hadap * Math.PI) / 180 - hadap;
+    let db = (pk.hadap * Math.PI) / 180 - hadap;
     while (db > Math.PI) db -= 2 * Math.PI;
     while (db < -Math.PI) db += 2 * Math.PI;
-    hadap += db * Easing.inOut(Easing.quad)(interpolate(f, [a.putarKe.detik * fps, a.putarKe.detik * fps + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    hadap += db * Easing.inOut(Easing.quad)(interpolate(f, [pk.detik * fps, pk.detik * fps + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   }
 
   // Ekspresi bisa berganti di tengah adegan (reaksi)
@@ -351,6 +367,25 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
       pose.elus = Math.max(0, fReaksi) * 0.2;
       pose.kepalaAngguk = 0.2;
     }
+  } else if (a.aksi === "panjat") {
+    // Tangan berpegangan pada rel tangga, bergantian naik-turun mengikuti langkah; kaki bergantian menapak anak tangga
+    const fasa = 2 * Math.PI * nAnak * tTurun;
+    const turun = tTurun > 0 && tTurun < 1 ? 1 : 0;
+    const raih = interpolate(f, [mulai - 6, mulai + 8, akhir, akhir + 14], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    pose.gerakTangan = raih * (1.85 + 0.3 * Math.sin(fasa) * turun);
+    pose.gerakKiri = raih * (2.0 - 0.3 * Math.sin(fasa) * turun);
+    if (tDatar > 0 && tDatar < 1) {
+      pose.fase = tDatar * jarakDatar * 4.2; // mundur pelan ke tangga
+      pose.ayun = 0.5;
+    } else {
+      pose.fase = fasa / 2;
+      pose.ayun = 0.4 * turun;
+    }
+    pose.condong = 0.06 * raih;
+    pose.kepalaAngguk = 0.15 * raih * turun; // menunduk melihat pijakan
+  } else if (a.aksi === "digendong") {
+    pose.ayun = 0;
+    pose.condong = 0.12;
   } else if (a.aksi === "paling") {
     // Menunduk lalu memalingkan muka pelan (merajuk), bertahan
     const p = Easing.inOut(Easing.quad)(interpolate(Math.max(0, fReaksi), [0, 18], [0, 1], { extrapolateRight: "clamp" }));
@@ -477,7 +512,8 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   pose.kedip = (f + Math.floor(Math.abs(acak * 53))) % periode < 4;
 
   const rebah = a.aksi === "tidur";
-  const yLantai = (a.y ?? 0) + ((a.yKe ?? a.y ?? 0) - (a.y ?? 0)) * t;
+  const yLantai = (a.y ?? 0) + ((a.yKe ?? a.y ?? 0) - (a.y ?? 0)) * (panjat ? 0.05 * tDatar + 0.95 * tAnak : t);
+  if (a.tampil && (f < a.tampil[0] * fps || f >= a.tampil[1] * fps)) return null;
   const ukuranBayang = a.tokoh === "mochi" ? 0.55 : a.tokoh === "kelabu" ? 0.5 : 0.8;
   const tinggiLompat = Math.max(0, pose.lompat ?? 0);
   const terbang = a.aksi === "terbang" && sesudah < 1;
@@ -485,7 +521,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   return (
     <group position={[x + Math.sin(hadap) * (a.jongkokMaju ?? 0) * (pose.jongkok ?? 0), yLantai, z + Math.cos(hadap) * (a.jongkokMaju ?? 0) * (pose.jongkok ?? 0)]}>
       {/* Bayangan lembut di kaki supaya tokoh menapak (tidak terlihat melayang) */}
-      {!rebah && !terbang && (
+      {!rebah && !terbang && !(panjat && (a.aksi === "digendong" || (tDatar > 0.5 && tTurun < 1))) && (
         <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1 / (1 + tinggiLompat * 0.35)}>
           <circleGeometry args={[ukuranBayang, 20]} />
           <meshBasicMaterial color="#000000" transparent opacity={0.32 / (1 + tinggiLompat)} depthWrite={false} />
@@ -542,6 +578,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {a.latar === "kamar" && <Kamar />}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
+      {a.gang && <Gang />}
       {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} tandonGoyang={a.tandonGoyang} papan={a.papan} papanGoyang={a.papanGoyang} mataMerah={a.mataMerah} />}
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
       {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
