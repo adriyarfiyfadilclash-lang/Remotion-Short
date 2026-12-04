@@ -1,0 +1,172 @@
+{
+ "narasi-pembuka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9556254744529724,
+  "nilai": 0.9822501897811889,
+  "transkrip": "Malam itu, terdengar suara dari dalam tandon air.  Kami semua langsung terdiam.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Malam itu, terdengar suara dari dalam tandon air. Kami semua langsung terdiam."
+ },
+ "buka-tandon": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8909494876861572,
+  "nilai": 0.9563797950744629,
+  "transkrip": "Semua mundur, biar aku yang buka.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Semua mundur. Biar aku yang buka."
+ },
+ "narasi-buka-tandon": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8964880704879761,
+  "nilai": 0.9585952281951904,
+  "transkrip": "Nara mendekat pelan-pelan lalu membuka tutupnya",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Nara mendekat pelan-pelan... lalu membuka tutupnya."
+ },
+ "dodi-keluar": {
+  "seed": 42,
+  "jelas": 0.9545454545454546,
+  "mirip": 0.852115273475647,
+  "nilai": 0.9135733821175316,
+  "transkrip": "Ah, akhirnya ada orang.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Aaah! Akhirnya ada orang!"
+ },
+ "kenal-dodi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8943007588386536,
+  "nilai": 0.9577203035354614,
+  "transkrip": "Dodi, kamu kan teman sekelasku?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dodi?! Kamu kan teman sekelasku!"
+ },
+ "narasi-kenal-dodi": {
+  "seed": 42,
+  "jelas": 0.9902912621359223,
+  "mirip": 0.922722339630127,
+  "nilai": 0.9632636931336042,
+  "transkrip": "wajahnya pucat, dia pasti ketakutan sendirian disana.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Wajahnya pucat. Dia pasti ketakutan sendirian di sana."
+ },
+ "roti": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8787897229194641,
+  "nilai": 0.9515158891677856,
+  "transkrip": "Nih makan dulu, pelan-pelan ya",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Nih, makan dulu. Pelan-pelan, ya."
+ },
+ "narasi-roti": {
+  "seed": 42,
+  "jelas": 0.9514563106796117,
+  "mirip": 0.9195423126220703,
+  "nilai": 0.9386907114565951,
+  "transkrip": "Dodi menerima roti itu, tapi tidak langsung memakai.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dodi menerima roti itu... tapi tidak langsung memakannya."
+ },
+ "roti-tanya": {
+  "seed": 42,
+  "jelas": 0.975609756097561,
+  "mirip": 0.8702346086502075,
+  "nilai": 0.9334596971186195,
+  "transkrip": "Kok enggak dimakan, Dodi?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kok nggak dimakan, Dodi?"
+ },
+ "roti-jawab": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8876655697822571,
+  "nilai": 0.9550662279129029,
+  "transkrip": "Eh, nanti aja. Perutku lagi aneh.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Eh... nanti aja. Perutku lagi... aneh."
+ },
+ "narasi-roti-jawab": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9375385046005249,
+  "nilai": 0.97501540184021,
+  "transkrip": "Dia bilang dia lapar, tapi rotinya tidak dia sentuh sama sekali.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dia bilang dia lapar. Tapi rotinya... tidak dia sentuh sama sekali."
+ },
+ "dingin-tanya": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8797569274902344,
+  "nilai": 0.9519027709960938,
+  "transkrip": "Dodi, tanganmu kok dingin banget?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dodi... tanganmu kok dingin banget?"
+ },
+ "narasi-tangan-dingin": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.894392192363739,
+  "nilai": 0.9577568769454956,
+  "transkrip": "Dia tidak menjawab pertanyaanku.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dia tidak menjawab pertanyaanku."
+ },
+ "narasi-jalan-lagi": {
+  "seed": 42,
+  "jelas": 0.9929078014184397,
+  "mirip": 0.926694393157959,
+  "nilai": 0.9664224381142474,
+  "transkrip": "Kami kembali berjalan menuju rumah sakit, moci berjalan paling belakang.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami kembali berjalan menuju rumah sakit. Mochi berjalan paling belakang."
+ },
+ "mata-dodi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8806871175765991,
+  "nilai": 0.9522748470306397,
+  "transkrip": "Raka Jangan Lengah.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Raka... jangan lengah."
+ },
+ "narasi-mata-dodi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9049559831619263,
+  "nilai": 0.9619823932647705,
+  "transkrip": "Tidak ada yang melihatnya, kecuali mochi.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Tidak ada yang melihatnya... kecuali Mochi."
+ },
+ "bersambung": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9322032928466797,
+  "nilai": 0.9728813171386719,
+  "transkrip": "Siapa sebenarnya Dodi, manusia atau bukan tulis tebakanmu di komentar?",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Siapa sebenarnya Dodi? Manusia... atau bukan? Tulis tebakanmu di komentar!"
+ }
+}

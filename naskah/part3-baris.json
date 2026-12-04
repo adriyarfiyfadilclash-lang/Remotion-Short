@@ -1,19 +1,87 @@
 [
- {"id": "narasi-pembuka", "suara": "walrman", "teks": "Malam itu, terdengar suara dari dalam tandon air. Kami semua langsung terdiam."},
- {"id": "buka-tandon", "suara": "mila", "teks": "Mundur. Biar aku yang buka."},
- {"id": "narasi-buka-tandon", "suara": "walrman", "teks": "Nara mendekat pelan-pelan... lalu membuka tutupnya."},
- {"id": "dodi-keluar", "suara": "virman", "teks": "Aaah! Akhirnya ada orang!"},
- {"id": "kenal-dodi", "suara": "rian", "teks": "Dodi?! Kamu kan teman sekelasku!"},
- {"id": "narasi-kenal-dodi", "suara": "walrman", "teks": "Wajahnya pucat. Dia pasti ketakutan sendirian di sana."},
- {"id": "roti", "suara": "mila", "teks": "Nih, makan dulu. Pelan-pelan, ya."},
- {"id": "narasi-roti", "suara": "walrman", "teks": "Dodi menerima roti itu... tapi tidak langsung memakannya."},
- {"id": "roti-tanya", "suara": "rian", "teks": "Kok nggak dimakan, Dod?"},
- {"id": "roti-jawab", "suara": "virman", "teks": "Eh... nanti aja. Perutku lagi... aneh."},
- {"id": "narasi-roti-jawab", "suara": "walrman", "teks": "Dia bilang dia lapar. Tapi rotinya... tidak dia sentuh sama sekali."},
- {"id": "dingin-tanya", "suara": "rian", "teks": "Dodi... tanganmu kok dingin banget?"},
- {"id": "narasi-tangan-dingin", "suara": "walrman", "teks": "Dia tidak menjawab pertanyaanku."},
- {"id": "narasi-jalan-lagi", "suara": "walrman", "teks": "Kami kembali berjalan menuju rumah sakit. Mochi berjalan paling belakang."},
- {"id": "mata-dodi", "suara": "yono", "teks": "Raka... jangan lengah."},
- {"id": "narasi-mata-dodi", "suara": "walrman", "teks": "Tidak ada yang melihatnya... kecuali Mochi."},
- {"id": "bersambung", "suara": "walrman", "teks": "Siapa sebenarnya Dodi? Manusia... atau bukan? Tulis tebakanmu di komentar!"}
+ {
+  "id": "narasi-pembuka",
+  "suara": "walrman",
+  "teks": "Malam itu, terdengar suara dari dalam tandon air. Kami semua langsung terdiam."
+ },
+ {
+  "id": "buka-tandon",
+  "suara": "mila",
+  "teks": "Semua mundur. Biar aku yang buka."
+ },
+ {
+  "id": "narasi-buka-tandon",
+  "suara": "walrman",
+  "teks": "Nara mendekat pelan-pelan... lalu membuka tutupnya."
+ },
+ {
+  "id": "dodi-keluar",
+  "suara": "virman",
+  "teks": "Aaah! Akhirnya ada orang!"
+ },
+ {
+  "id": "kenal-dodi",
+  "suara": "rian",
+  "teks": "Dodi?! Kamu kan teman sekelasku!"
+ },
+ {
+  "id": "narasi-kenal-dodi",
+  "suara": "walrman",
+  "teks": "Wajahnya pucat. Dia pasti ketakutan sendirian di sana."
+ },
+ {
+  "id": "roti",
+  "suara": "mila",
+  "teks": "Nih, makan dulu. Pelan-pelan, ya."
+ },
+ {
+  "id": "narasi-roti",
+  "suara": "walrman",
+  "teks": "Dodi menerima roti itu... tapi tidak langsung memakannya."
+ },
+ {
+  "id": "roti-tanya",
+  "suara": "rian",
+  "teks": "Kok nggak dimakan, Dodi?"
+ },
+ {
+  "id": "roti-jawab",
+  "suara": "virman",
+  "teks": "Eh... nanti aja. Perutku lagi... aneh."
+ },
+ {
+  "id": "narasi-roti-jawab",
+  "suara": "walrman",
+  "teks": "Dia bilang dia lapar. Tapi rotinya... tidak dia sentuh sama sekali."
+ },
+ {
+  "id": "dingin-tanya",
+  "suara": "rian",
+  "teks": "Dodi... tanganmu kok dingin banget?"
+ },
+ {
+  "id": "narasi-tangan-dingin",
+  "suara": "walrman",
+  "teks": "Dia tidak menjawab pertanyaanku."
+ },
+ {
+  "id": "narasi-jalan-lagi",
+  "suara": "walrman",
+  "teks": "Kami kembali berjalan menuju rumah sakit. Mochi berjalan paling belakang."
+ },
+ {
+  "id": "mata-dodi",
+  "suara": "yono",
+  "teks": "Raka... jangan lengah."
+ },
+ {
+  "id": "narasi-mata-dodi",
+  "suara": "walrman",
+  "teks": "Tidak ada yang melihatnya... kecuali Mochi."
+ },
+ {
+  "id": "bersambung",
+  "suara": "walrman",
+  "teks": "Siapa sebenarnya Dodi? Manusia... atau bukan? Tulis tebakanmu di komentar!"
+ }
 ]

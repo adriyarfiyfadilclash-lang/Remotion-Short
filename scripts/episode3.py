@@ -289,7 +289,7 @@ akt = grup("raka", "mochi", "nara", "kelabu", ekspresi={"raka": "kaget", "nara":
 hadapkan(akt, TANDON)
 cari(akt, "raka")["ganti"] = {"detik": m_n("suara-tandon", 0.3), "ekspresi": "takut"}
 adegan("pembuka", 4, bingkai(akt, 30, miring=14, tambah=[TANDON_ATAS], dorong=0.05), akt,
-       sid="suara-tandon", nid="narasi-pembuka", suaraDetik=0.3,
+       sid="suara-tandon", nid="narasi-pembuka", suaraDetik=0.3, ekor=1.3,
        judul="KOTA ZOMBIE\n*PART 3*", teks="WOI! Ada orang?! *Tolongin aku dong!*", pembicara="???",
        tandon=True, tandonGoyang=GEDOR, transisi="gelap", musik="misteri",
        sfx=[{"detik": t, "jenis": "gedor"} for t in GEDOR] + [{"detik": 0, "jenis": "hit"}],
@@ -305,12 +305,12 @@ akt = grup("raka", "mochi", "kelabu", ekspresi={"raka": "takut", "mochi": "curig
 hadapkan(akt, TANDON)
 akt.insert(0, nara_jalan)
 BUKA = round(n_buka + 2.1, 2)
-adegan("buka-tandon", 5, depan(aktor("nara", NARA, hadap=arah(NARA, RAKA)), semua=akt, sisi=-10, miring=6, badan=0.65, dorong=0.05),
-       akt, teks="Mundur. *Biar aku yang buka.*", pembicara="NARA", tandon=True, tandonBuka=BUKA, ekor=1.4,
+adegan("buka-tandon", 5, bingkai([aktor("nara", NARA)], arah(NARA, RAKA) + 75, miring=8, badan=0.7, dorong=0.05),
+       akt, teks="Semua mundur. *Biar aku yang buka.*", pembicara="NARA", tandon=True, tandonBuka=BUKA, ekor=1.4,
        sfx=langkah([nara_jalan]) + [{"detik": BUKA, "jenis": "tick"}, {"detik": BUKA + 1.0, "jenis": "gelembung"}], musik="misteri",
        # Nara melangkah ke tandon -> close-up tutup yang terbuka perlahan (bunyi gerakan dari dalam)
-       shot=[{"detik": "n", "kamera": bingkai([nara_jalan | {"dari": list(NARA_T)}], arah(NARA_T, TANDON) + 120, miring=10, tambah=[TUTUP])},
-             {"detik": BUKA - 0.2, "kamera": {"dari": [5.0, 12.6, -1.6], "ke": [5.6, 12.3, -2.3], "lihat": [8.2, 11.2, -4.4]}}])
+       shot=[{"detik": "n", "kamera": bingkai([nara_jalan | {"dari": list(NARA_T)}], 60, miring=14, tambah=[TUTUP, (NARA[0], Y, NARA[1])])},
+             {"detik": BUKA - 0.2, "kamera": {"dari": [3.4, 12.7, -1.2], "ke": [4.2, 12.4, -1.9], "lihat": [8.2, 11.2, -4.4]}}])
 
 # Dodi menyembul dari dalam tandon
 dodi_naik = aktor("dodi", TANDON, "panik", "kaget", arah(TANDON, RAKA), y=7.0, yKe=9.6, tunda=0.15, selesai=0.7, bicara=True)
@@ -319,7 +319,7 @@ nara_mundur = aktor("nara", NARA_T, "jalan", "kaget", ke=list(NARA), tunda=0.25,
 akt = grup("raka", "mochi", "kelabu", ekspresi={"raka": "kaget", "mochi": "curiga", "kelabu": "sakti"})
 hadapkan(akt, TANDON)
 akt += [nara_mundur, dodi_naik]
-adegan("dodi-keluar", 4, bingkai([dodi_naik | {"y": 9.6}], arah(TANDON, RAKA), miring=-4, badan=0.65, dorong=0.04),
+adegan("dodi-keluar", 4, bingkai([dodi_naik | {"y": 9.6}], arah(TANDON, RAKA) + 60, miring=2, badan=0.65, dorong=0.04),
        akt, nid="dodi-muncul", teks="Aaah! *Akhirnya ada orang!*", pembicara="DODI", tandon=True, tandonBuka=True, transisi="potong",
        sfx=[{"detik": 0, "jenis": "gelembung"}, {"detik": 0.2, "jenis": "pop"}] + langkah([nara_mundur]), musik="santai",
        shot=[{"detik": "n", "kamera": bingkai(akt[:2] + [nara_mundur | {"dari": list(NARA)}, dodi_naik | {"y": 9.6}], 25, miring=12)}])
@@ -336,16 +336,16 @@ dodi_turun["ganti"] = {"detik": n_kenal + 1.4, "ekspresi": "datar"}   # sesaat e
 dodi_turun["ganti2"] = {"detik": n_kenal + 2.2, "ekspresi": "senang"}  # ...lalu tersenyum lagi
 akt = [raka_dekat, dodi_turun] + grup("mochi", "nara", "kelabu", ekspresi={"mochi": "curiga", "nara": "datar", "kelabu": "sakti"})
 hadapkan(akt[2:], DODI, kecuali=("kelabu",))
-adegan("kenal-dodi", 5, bingkai([raka_dekat, dodi_turun | {"dari": list(DODI), "y": Y}], arah(RAKA, DODI) + 70, miring=10, dorong=0.05),
+adegan("kenal-dodi", 5, bingkai([raka_dekat, dodi_turun | {"dari": list(DODI), "y": Y}], arah(RAKA, DODI) - 75, miring=12, dorong=0.05),
        akt, teks="Dodi?! Kamu kan *teman sekelasku!*", pembicara="RAKA", tandon=True, tandonBuka=True, suaraDetik=1.8,
-       sfx=[{"detik": 1.3, "jenis": "pop"}, {"detik": 1.5, "jenis": "hit"}] + langkah([raka_dekat]), musik="santai", ekor=0.7,
+       sfx=[{"detik": 1.3, "jenis": "pop"}, {"detik": 1.5, "jenis": "hit"}] + langkah([raka_dekat]), musik="santai", ekor=1.2,
        # Close-up Dodi: senyum lega, sesaat janggal
-       shot=[{"detik": "n", "kamera": depan(aktor("dodi", DODI, hadap=arah(DODI, RAKA2)), semua=akt, sisi=10, miring=4, badan=0.55, dorong=0.05)}])
+       shot=[{"detik": "n", "kamera": bingkai([aktor("dodi", DODI)], arah(DODI, RAKA2) - 40, miring=6, badan=0.55, dorong=0.05)}])
 
 RAKA = RAKA2  # Raka kini berdiri lebih dekat ke Dodi
 # Dodi bercerita: penonton dibuat kasihan dulu
 akt = grup("dodi", "raka", "mochi", "nara", "kelabu", bicara="dodi", ekspresi={"dodi": "sedih", "raka": "sedih", "mochi": "curiga"})
-adegan("dodi-lapar", 5, depan(cari(akt, "dodi"), semua=akt, sisi=10, miring=8, badan=0.75, dorong=0.06), akt,
+adegan("dodi-lapar", 5, bingkai(pilih(akt, "dodi"), 88, miring=18, badan=0.75, dorong=0.06), akt,
        teks="Aku ngumpet di tandon dari kemarin. *Lapar banget,* sumpah!", pembicara="DODI", tandon=True, tandonBuka=True,
        musik="santai", shot=[{"detik": "n", "kamera": bingkai(pilih(akt, "dodi", "raka", "mochi", "nara"), 30, miring=12)}])
 
@@ -355,31 +355,29 @@ akt = grup("nara", "dodi", "raka", "mochi", "kelabu", bicara="nara", aksi={"nara
            ekspresi={"nara": "senang", "dodi": "senang", "mochi": "curiga"})
 cari(akt, "nara").update(pegang="roti", pegangDetik=[0, n_roti - 0.1])
 cari(akt, "nara")["ganti"] = {"detik": n_roti - 0.1, "ekspresi": "senang", "aksi": "diam"}
-cari(akt, "dodi").update(pegang="roti", pegangDetik=[n_roti - 0.1, 99])
+cari(akt, "dodi").update(pegang="roti", pegangDetik=[n_roti - 0.1, 99], hadap=arah(DODI, NARA))
 cari(akt, "dodi")["ganti"] = {"detik": n_roti - 0.1, "ekspresi": "datar", "aksi": "lihatTangan"}
 adegan("roti", 5, bingkai(pilih(akt, "nara", "dodi"), arah(NARA, DODI) + 80, miring=10, dorong=0.06), akt,
        teks="Nih, makan dulu. *Pelan-pelan,* ya.", pembicara="NARA", tandon=True, tandonBuka=True, musik="santai",
        sfx=[{"detik": 0, "jenis": "ding"}], ekor=0.6,
-       shot=[{"detik": "n", "kamera": depan(cari(akt, "dodi"), semua=akt, sisi=25, miring=14, badan=0.7, dorong=0.06)}])
+       shot=[{"detik": "n", "kamera": bingkai(pilih(akt, "dodi"), 88, miring=24, badan=0.7, dorong=0.06)}])
 ROTI_KAMERA = None  # close-up roti di tangan Dodi (dihitung dari posisi tangan)
 akt = grup("raka", "dodi", "mochi", "nara", "kelabu", bicara="raka", ekspresi={"raka": "curiga", "dodi": "datar", "mochi": "curiga"},
            aksi={"dodi": "lihatTangan"})
-cari(akt, "dodi")["pegang"] = "roti"
+cari(akt, "dodi").update(pegang="roti", hadap=30)
 hd = math.radians(cari(akt, "dodi")["hadap"])
 tangan = (DODI[0] + math.sin(hd) * 0.9, Y + 1.9, DODI[1] + math.cos(hd) * 0.9)
-ROTI_KAMERA = {"dari": [tangan[0] + math.sin(hd + 0.9) * 2.6, tangan[1] + 1.0, tangan[2] + math.cos(hd + 0.9) * 2.6],
-               "ke": [tangan[0] + math.sin(hd + 0.9) * 2.1, tangan[1] + 0.8, tangan[2] + math.cos(hd + 0.9) * 2.1],
-               "lihat": list(tangan)}
+ROTI_KAMERA = bingkai([cari(akt, "dodi")], 88, miring=34, badan=0.6, dorong=0.08)
 d_tanya = durasi_suara("roti-tanya")
-adegan("roti-tanya", 4, ROTI_KAMERA, akt, teks="Kok *nggak dimakan,* Dod?", pembicara="RAKA", tandon=True, tandonBuka=True,
-       suaraDetik=1.2, musik="misteri",
+adegan("roti-tanya", 4, ROTI_KAMERA, akt, teks="Kok *nggak dimakan,* Dodi?", pembicara="RAKA", tandon=True, tandonBuka=True,
+       suaraDetik=1.7, musik="misteri",
        # Roti masih utuh (1 detik hening) -> Raka bertanya
-       shot=[{"detik": 1.1, "kamera": depan(cari(akt, "raka"), semua=akt, sisi=-15, miring=6, badan=0.6, dorong=0.05)}])
+       shot=[{"detik": 1.6, "kamera": depan(cari(akt, "raka"), semua=akt, sisi=-15, miring=6, badan=0.6, dorong=0.05)}])
 akt = grup("dodi", "raka", "mochi", "nara", "kelabu", bicara="dodi", ekspresi={"dodi": "senang", "raka": "curiga", "mochi": "curiga"})
-cari(akt, "dodi").update(pegang="roti")
+cari(akt, "dodi").update(pegang="roti", hadap=30)
 cari(akt, "dodi")["ganti"] = {"detik": 0.1, "ekspresi": "datar"}
 cari(akt, "dodi")["ganti2"] = {"detik": 0.9, "ekspresi": "senang"}  # senyum dipaksakan
-adegan("roti-jawab", 5, depan(cari(akt, "dodi"), semua=akt, sisi=-10, miring=6, badan=0.6, dorong=0.05), akt,
+adegan("roti-jawab", 5, bingkai(pilih(akt, "dodi"), 88, miring=14, badan=0.6, dorong=0.05), akt,
        teks="Eh... nanti aja. Perutku lagi... *aneh.*", pembicara="DODI", tandon=True, tandonBuka=True, musik="misteri", ekor=0.8,
        sfx=[{"detik": m_n("roti-jawab"), "jenis": "detak"}],
        shot=[{"detik": "n", "kamera": ROTI_KAMERA}])
@@ -417,13 +415,14 @@ adegan("ibu", 4, depan(cari(akt, "raka"), semua=akt, sisi=20, miring=6, badan=0.
 akt = [aktor("nara", (10, -4.6), "jalan", "takut", ke=[10, -15.0], selesai=4.2),
        aktor("raka", (10, -3.0), "jalan", "takut", ke=[10, -13.4], tunda=0.7, selesai=4.9),
        aktor("mochi", (10, -1.6), "jalan", "datar", ke=[10, -11.8], tunda=1.4, selesai=5.6),
-       aktor("dodi", (10, -0.2), "diam", "takut", 180),
+       aktor("dodi", (10, -0.2), "jalan", "takut", ke=[10, -7.4], tunda=5.6, selesai=9.4),
        aktor("kelabu", KELABU, "terbang", "sakti", y=Y_KOTAK, yKe=Y_KOTAK, ke=list(R3_KELABU), tunda=0.5, selesai=4.5)]
 lacak = {"dari": [25, 15.5, -3], "lihat": [10, 9.2, -7.5]}
-adegan("menyeberang", 6, {"dari": lacak["dari"], "ke": [25, 15.3, -6], "lihat": lacak["lihat"], "lihatKe": [10, 9.2, -9.7]}, akt,
+adegan("menyeberang", 10, {"dari": lacak["dari"], "ke": [25, 15.3, -6], "lihat": lacak["lihat"], "lihatKe": [10, 9.2, -9.7]}, akt,
        teks="Kami menyeberang satu per satu. *Jangan lihat ke bawah.*", papan=True, musik="tegang",
-       sfx=[{"detik": 0, "jenis": "tick"}] + langkah(akt[:2]) + langkah(akt[2:3], 0.24) + kepak(akt[4], 0, 1.6, 0.35),
-       shot=[{"detik": 2.3, "kamera": {"dari": [24, 22, -2], "ke": [23.2, 22.6, -4.5], "lihat": [10, 2.5, -10.5], "lihatKe": [10, 4, -12.5]}}])
+       sfx=[{"detik": 0, "jenis": "tick"}] + langkah(akt[:2]) + langkah(akt[2:4], 0.24) + kepak(akt[4], 0, 1.6, 0.35),
+       shot=[{"detik": 2.3, "kamera": {"dari": [24, 22, -2], "ke": [23.2, 22.6, -4.5], "lihat": [10, 2.5, -10.5], "lihatKe": [10, 4, -12.5]}},
+             {"detik": 6.4, "kamera": {"dari": [19, 14.5, -1], "ke": [19, 14.2, -6], "lihat": [10, 9.4, -2.5], "lihatKe": [10, 9.4, -7]}}])
 
 # ---------- Babak 4: Tangan yang dingin ----------
 DODI_P, RAKA_P = (10, -8.3), (10, -10.4)
@@ -443,8 +442,8 @@ DODI_G = (10, -8.25)
 akt = [aktor("dodi", DODI_G, "raih", "datar", 180), aktor("raka", RAKA_P, "raih", "kaget", 0, ganti={"detik": 1.4, "ekspresi": "takut"}),
        aktor("nara", R3_NARA, "diam", "takut", arah(R3_NARA, (10, -9))),
        aktor("mochi", R3_MOCHI, "diam", "curiga", arah(R3_MOCHI, (10, -9)))]
-adegan("pegang-tangan", 4, {"dari": [12.6, TANGAN[1] + 0.3, TANGAN[2] + 0.3], "ke": [12.0, TANGAN[1] + 0.2, TANGAN[2] + 0.2], "lihat": TANGAN},
-       akt, nid="tangan-dingin-narasi", papan=True, suaraDetik=1.1, musik="diam", ekor=0.8,
+adegan("pegang-tangan", 4, {"dari": [14.6, TANGAN[1] - 0.6, TANGAN[2] + 0.4], "ke": [14.0, TANGAN[1] - 0.5, TANGAN[2] + 0.3], "lihat": [TANGAN[0], TANGAN[1] - 0.4, TANGAN[2]]},
+       akt, nid="tangan-dingin-narasi", papan=True, suaraDetik=1.6, musik="diam", ekor=1.0,
        shot=[{"detik": "n+0.6", "kamera": depan(akt[1], semua=akt, sisi=35, miring=4, badan=0.55, dorong=0.04)}])
 akt = [aktor("raka", R3_RAKA, "diam", "curiga", arah(R3_RAKA, R3_DODI), bicara=True),
        aktor("dodi", R3_DODI, "diam", "datar", arah(R3_DODI, R3_RAKA)),
@@ -473,8 +472,8 @@ JL = {"nara": ((9.0, -13.0), (9.0, -17.0)), "raka": ((10.8, -13.2), (10.8, -17.0
 akt = [aktor(t, a, "jalan", "datar", ke=list(b), tunda=0.2 + k * 0.35, selesai=4.6 + k * 0.35, hadap=arah(b, RS))
        for k, (t, (a, b)) in enumerate(JL.items())]
 cari(akt, "mochi")["hadap"] = arah(JL["mochi"][1], JL["dodi"][1])
-adegan("jalan-lagi", 5, {"dari": [17.5, 13.2, -10.5], "ke": [17.5, 13.0, -14.0], "lihat": [10, 9.6, -12.5], "lihatKe": [10, 9.6, -15.5]},
-       akt + [aktor("kelabu", R3_KELABU, "diam", "sakti", arah(R3_KELABU, RS), y=Y_KOTAK)], papan=True, musik="misteri",
+adegan("jalan-lagi", 5, {"dari": [21.5, 15.2, -9.5], "ke": [21.5, 14.8, -13.5], "lihat": [10, 9.6, -12.5], "lihatKe": [10, 9.6, -15.5]},
+       akt + [aktor("kelabu", R3_KELABU, "diam", "sakti", arah(R3_KELABU, RS), y=Y_KOTAK)], papan=True, musik="misteri", ekor=1.0,
        sfx=langkah(akt[:3]) + langkah(akt[3:], 0.24))
 # Mochi berhenti & menoleh; Dodi berbalik menatapnya, matanya menyala merah sesaat
 P = {t: b for t, (a, b) in JL.items()}
@@ -485,17 +484,17 @@ mochi_m = aktor("mochi", P["mochi"], "diam", "curiga", arah(P["mochi"], P["dodi"
 akt = [dodi_m, mochi_m, aktor("raka", P["raka"], "diam", "datar", arah(P["raka"], RS)),
        aktor("nara", P["nara"], "diam", "datar", arah(P["nara"], RS)),
        aktor("kelabu", R3_KELABU, "diam", "sakti", arah(R3_KELABU, RS), y=Y_KOTAK)]
-adegan("mata-dodi", 5, bingkai([mochi_m], arah(P["mochi"], P["dodi"]), miring=6, badan=1.0, dorong=0.05), akt,
-       teks="Raka... *jangan lengah.*", pembicara="MOCHI", papan=True, suaraDetik=3.4, musik="diam", ekor=1.2,
+adegan("mata-dodi", 5, bingkai([mochi_m], arah(P["mochi"], P["dodi"]) + 60, miring=10, badan=1.0, dorong=0.05), akt,
+       teks="Raka... *jangan lengah.*", pembicara="MOCHI", papan=True, suaraDetik=3.4, musik="diam", ekor=1.8,
        sfx=[{"detik": MERAH[0], "jenis": "detak"}],
        # POV Mochi (rendah) ke wajah Dodi -> mata merah sesaat -> Mochi ketakutan -> lebar: Raka & Nara tak sadar
        shot=[{"detik": 1.5, "kamera": depan(dodi_m, semua=akt, sisi=0, miring=-8, badan=0.5, dorong=0.06)},
-             {"detik": 2.8, "kamera": bingkai([mochi_m], arah(P["mochi"], P["dodi"]) + 10, miring=4, badan=1.0, dorong=0.08)},
+             {"detik": 2.8, "kamera": bingkai([mochi_m], arah(P["mochi"], P["dodi"]) - 55, miring=8, badan=1.0, dorong=0.08)},
              {"detik": "n", "kamera": bingkai(akt[:4], arah(P["dodi"], P["mochi"]) + 40, miring=14, dorong=0.04)}])
 
 # ---------- Penutup ----------
 akt = [aktor(t, P[t], "diam", "datar", arah(P[t], RS)) for t in ("nara", "raka", "dodi", "mochi")]
-adegan("bersambung", 7, {"dari": [20, 15, -4], "ke": [24, 17, 2], "lihat": [10, 9, -15]}, akt, akhir=True, papan=True,
+adegan("bersambung", 8, {"dari": [20, 15, -4], "ke": [24, 17, 2], "lihat": [10, 9, -15]}, akt, akhir=True, papan=True,
        transisi="gelap", musik="tegang",
        tanya="SIAPA SEBENARNYA *DODI?*\nManusia... atau *bukan?*\nTulis tebakanmu di *komentar!*",
        sfx=[{"detik": 0, "jenis": "hit"}, {"detik": 1.2, "jenis": "ding"}])
