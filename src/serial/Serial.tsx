@@ -26,11 +26,13 @@ export type Aktor = {
   dari: [number, number];
   ke?: [number, number];
   y?: number;
+  yKe?: number; // tinggi akhir (mis. turun dari tandon)
   aksi: string;
   ekspresi: Ekspresi;
   hadap?: number;
   bicara?: boolean;
   tunda?: number;
+  selesai?: number; // detik gerakan selesai (bawaan: akhir adegan)
 };
 export type Adegan = {
   id: string;
@@ -91,17 +93,29 @@ const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13
 const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; batasBicara?: number }> = ({ a, durasi, fps, batasBicara }) => {
   const f = useCurrentFrame();
   const mulai = (a.tunda ?? 0) * fps;
-  const t = interpolate(f, [mulai, durasi], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const akhir = a.selesai !== undefined ? Math.min(durasi, a.selesai * fps) : durasi;
+  const tLinier = interpolate(f, [mulai, akhir], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // Jalan/lari dimulai dan berhenti perlahan (tidak tiba-tiba meluncur)
+  const halus = a.aksi === "jalan" || a.aksi === "lari";
+  const t = halus ? interpolate(tLinier, [0, 0.12, 0.88, 1], [0, 0.07, 0.93, 1]) : tLinier;
   const ke = a.ke ?? a.dari;
   const x = a.dari[0] + (ke[0] - a.dari[0]) * t;
   const z = a.dari[1] + (ke[1] - a.dari[1]) * t;
   const dx = ke[0] - a.dari[0];
   const dz = ke[1] - a.dari[1];
   const bergerak = Math.abs(dx) + Math.abs(dz) > 0.01;
-  const hadap = a.hadap !== undefined ? (a.hadap * Math.PI) / 180 : bergerak ? Math.atan2(dx, dz) : 0;
+  // Saat berjalan/berlari/melompat, tubuh selalu menghadap arah gerak
+  const ikutArah = bergerak && ["jalan", "lari", "zombie", "lompatJauh", "terbang"].includes(a.aksi);
+  const hadap = ikutArah || a.hadap === undefined ? (bergerak ? Math.atan2(dx, dz) : 0) : (a.hadap * Math.PI) / 180;
 
   const v = KECEPATAN[a.aksi] ?? 0;
-  const pose: Pose = { fase: f * v + a.dari[0], ayun: bergerak ? (a.aksi === "lari" ? 1 : 0.7) : 0 };
+  // Langkah kaki mengikuti jarak tempuh, supaya kaki tidak "meluncur"
+  const jarak = Math.hypot(dx, dz) * t;
+  const melangkah = bergerak && (a.aksi === "jalan" || a.aksi === "lari" || a.aksi === "zombie");
+  const pose: Pose = {
+    fase: melangkah ? jarak * (a.aksi === "lari" ? 3.2 : 4.2) + a.dari[0] : f * v + a.dari[0],
+    ayun: bergerak ? (a.aksi === "lari" ? 1 : 0.7) * (melangkah ? Math.min(1, Math.sin(Math.PI * tLinier) * 4) : 1) : 0,
+  };
   if (a.aksi === "zombie") {
     pose.ayun = 0.45;
     pose.lenganDepan = 1;
@@ -139,7 +153,18 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; batasBicara?:
   } else if (a.aksi === "tunjuk") {
     pose.tunjuk = true;
   } else if (a.aksi === "diam") {
-    pose.lompat = Math.sin(f * 0.1) * 0.015;
+    // Diam tapi hidup: bernapas, sedikit bergoyang dan menoleh pelan
+    const acak = a.dari[0] * 1.7 + a.dari[1];
+    pose.lompat = Math.sin(f * 0.1 + acak) * 0.025;
+    pose.kepalaPutar = Math.sin(f * 0.035 + acak) * 0.12;
+    pose.kepalaAngguk = Math.sin(f * 0.05 + acak) * 0.04;
+  }
+
+  // Saat bicara: kepala mengangguk kecil dan tangan ikut bergerak
+  const sedangBicara = !!a.bicara && f < (batasBicara ?? durasi) - 12;
+  if (sedangBicara && (a.aksi === "diam" || a.aksi === "napas" || a.aksi === "colek")) {
+    pose.kepalaAngguk = (pose.kepalaAngguk ?? 0) + Math.sin(f * 0.32) * 0.07;
+    pose.gerakTangan = 0.35 + Math.sin(f * 0.21) * 0.3;
   }
 
   // Mulut membuka-menutup saat bicara (berhenti 12 frame sebelum adegan habis)
@@ -147,7 +172,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; batasBicara?:
   const rebah = a.aksi === "tidur";
 
   return (
-    <group position={[x, a.y ?? 0, z]} rotation={rebah ? [-Math.PI / 2, 0, 0] : [0, hadap, 0]}>
+    <group position={[x, (a.y ?? 0) + ((a.yKe ?? a.y ?? 0) - (a.y ?? 0)) * t, z]} rotation={rebah ? [-Math.PI / 2, 0, 0] : [0, hadap, 0]}>
       <group position={rebah ? [0, -2.6, 0] : [0, 0, 0]}>
         {a.tokoh === "mochi" ? (
           <KucingBlok ekspresi={a.ekspresi} mulutBuka={mulutBuka} pose={pose} />

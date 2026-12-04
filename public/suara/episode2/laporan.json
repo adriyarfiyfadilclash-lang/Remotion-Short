@@ -1,0 +1,222 @@
+{
+ "pembuka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9223024249076843,
+  "nilai": 0.9689209699630738,
+  "transkrip": "Halo semuanya, ini dia kota zombie part 2",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Halo semuanya! Ini dia, Kota Zombie, Part 2!"
+ },
+ "rekap": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9359145164489746,
+  "nilai": 0.9743658065795898,
+  "transkrip": "Sebelumnya, seluruh kota berubah jadi zombie.  Kucing raka ternyata bisa bicara.  Lalu muncul gadis misterius Nara.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Sebelumnya, seluruh kota berubah jadi zombie. Kucing Raka ternyata bisa bicara. Lalu muncul gadis misterius... Nara."
+ },
+ "nara-panggil": {
+  "seed": 42,
+  "jelas": 0.9787234042553191,
+  "mirip": 0.9117114543914795,
+  "nilai": 0.9519186243097832,
+  "transkrip": "Hei! Lompat kesini, cepat!",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Hei! Lompat ke sini, cepat!"
+ },
+ "raka-ragu": {
+  "seed": 42,
+  "jelas": 0.9743589743589743,
+  "mirip": 0.8602536916732788,
+  "nilai": 0.9287168612846961,
+  "transkrip": "Ha? Lompat dari sini?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Hah?! Lompat... dari sini?!"
+ },
+ "lompat": {
+  "seed": 42,
+  "jelas": 0.9896907216494846,
+  "mirip": 0.9202840328216553,
+  "nilai": 0.9619280461183528,
+  "transkrip": "Aku ga pernah lompat setinggi ini seumur hidupku",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Aku nggak pernah lompat setinggi ini, seumur hidupku."
+ },
+ "mendarat": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9267165064811707,
+  "nilai": 0.9706866025924683,
+  "transkrip": "Hati-hati Raka. Jangan terlalu percaya.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Hati-hati, Raka. Jangan terlalu percaya."
+ },
+ "nara-santai": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8413055539131165,
+  "nilai": 0.9365222215652466,
+  "transkrip": "Tenang aku gak gigit kok",
+  "lolos": false,
+  "suara": "mila",
+  "teks": "Tenang... aku nggak gigit, kok."
+ },
+ "raka-tanya": {
+  "seed": 42,
+  "jelas": 0.9859154929577465,
+  "mirip": 0.9136223196983337,
+  "nilai": 0.9569982236539814,
+  "transkrip": "Kamu kenapa enggak berubah jadi zombie?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kamu... kenapa nggak berubah jadi zombie?"
+ },
+ "penjaga": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8788999319076538,
+  "nilai": 0.9515599727630615,
+  "transkrip": "karena aku juga punya penjaga.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Karena aku juga punya... penjaga."
+ },
+ "kelabu-muncul": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9483500123023987,
+  "nilai": 0.9793400049209595,
+  "transkrip": "Kucingmu benar, raka.  Kami bukan hewan biasa.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Kucingmu benar, Raka. Kami bukan hewan biasa."
+ },
+ "saling-kenal": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8787753582000732,
+  "nilai": 0.9515101432800293,
+  "transkrip": "Kelabu sudah lama ya",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Kelabu... sudah lama, ya."
+ },
+ "raka-kaget": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8542042970657349,
+  "nilai": 0.9416817188262939,
+  "transkrip": "Kalian saling kenal",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kalian saling kenal?!"
+ },
+ "tujuh-penjaga": {
+  "seed": 42,
+  "jelas": 0.9508196721311475,
+  "mirip": 0.9620780944824219,
+  "nilai": 0.9553230410716572,
+  "transkrip": "Dulu ada 7 penjaga di kota ini.  Sekarang tinggal kami berdua.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Dulu ada tujuh penjaga di kota ini. Sekarang, tinggal kami berdua."
+ },
+ "narasi-tujuh": {
+  "seed": 123,
+  "jelas": 0.987012987012987,
+  "mirip": 0.9013848304748535,
+  "nilai": 0.9527617243977335,
+  "transkrip": "tujuh penjaga lalu kemana, lima lainnya",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Tujuh penjaga... lalu ke mana lima lainnya?"
+ },
+ "bekas-gigitan": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8662171363830566,
+  "nilai": 0.9464868545532227,
+  "transkrip": "Lihat aku juga digigit sama kayak kamu.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Lihat. Aku juga digigit, sama kayak kamu."
+ },
+ "suara-tandon": {
+  "seed": 99,
+  "jelas": 1.0,
+  "mirip": 0.8565547466278076,
+  "nilai": 0.942621898651123,
+  "transkrip": "Woi, ada orang. Tolongin aku dong.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Woi! Ada orang?! Tolongin aku dong!"
+ },
+ "dodi-muncul": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9185712337493896,
+  "nilai": 0.9674284934997559,
+  "transkrip": "Ternyata kami bukan satu-satunya yang selamat.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ternyata, kami bukan satu-satunya yang selamat."
+ },
+ "dodi-lapar": {
+  "seed": 42,
+  "jelas": 0.9906542056074766,
+  "mirip": 0.890959620475769,
+  "nilai": 0.9507763715547937,
+  "transkrip": "aku ngumpet ditandon dari kemarin, lapar banget, sumpah",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Aku ngumpet di tandon dari kemarin. Lapar banget, sumpah!"
+ },
+ "mochi-curiga": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9206094145774841,
+  "nilai": 0.9682437658309937,
+  "transkrip": "Dia nggak punya penjaga, tapi kenapa dia nggak berubah?",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Dia nggak punya penjaga... tapi kenapa dia nggak berubah?"
+ },
+ "zombie-berkumpul": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.912513792514801,
+  "nilai": 0.9650055170059204,
+  "transkrip": "Mereka mencium bau kita, kita harus pergi sebelum tengah malam.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Mereka mencium bau kita. Kita harus pergi sebelum tengah malam."
+ },
+ "rumah-sakit": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9311884045600891,
+  "nilai": 0.9724753618240356,
+  "transkrip": "ada tempat aman, rumah sakit kota, di seberang jembatan.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Ada tempat aman. Rumah sakit kota, di seberang jembatan."
+ },
+ "ibu": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8817880749702454,
+  "nilai": 0.9527152299880981,
+  "transkrip": "rumah sakit, ibu kerja di sana.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Rumah sakit... Ibu kerja di sana!"
+ }
+}

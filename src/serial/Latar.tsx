@@ -168,11 +168,27 @@ export const Toko: React.FC<{ gelap?: boolean }> = ({ gelap = false }) => {
 };
 
 // ---------- Atap rumah (malam) di atas jalan kota ----------
-const Platform: React.FC<{ x: number; z: number }> = ({ x, z }) => (
+// Pagar pendek tepi atap; `celah` = lubang di tengah untuk jalan ke papan
+const Pagar: React.FC<{ z: number; celah?: boolean }> = ({ z, celah }) =>
+  celah ? (
+    <>
+      <K u={[2.4, 0.6, 0.3]} p={[-2, 8.3, z]} w="#8a8c95" />
+      <K u={[2.4, 0.6, 0.3]} p={[2, 8.3, z]} w="#8a8c95" />
+    </>
+  ) : (
+    <K u={[6.4, 0.6, 0.3]} p={[0, 8.3, z]} w="#8a8c95" />
+  );
+
+const Platform: React.FC<{ x: number; z: number; celahDepan?: boolean; celahBelakang?: boolean }> = ({
+  x,
+  z,
+  celahDepan,
+  celahBelakang,
+}) => (
   <group position={[x, 0, z]}>
     <K u={[6.4, 0.5, 7.4]} p={[0, 7.75, 0]} w="#6d6f78" />
-    <K u={[6.4, 0.6, 0.3]} p={[0, 8.3, 3.55]} w="#8a8c95" />
-    <K u={[6.4, 0.6, 0.3]} p={[0, 8.3, -3.55]} w="#8a8c95" />
+    <Pagar z={3.55} celah={celahDepan} />
+    <Pagar z={-3.55} celah={celahBelakang} />
     <K u={[0.3, 0.6, 7.4]} p={[x > 0 ? -3.05 : 3.05, 8.3, 0]} w="#8a8c95" />
     <K u={[1.2, 1.2, 1.2]} p={[x > 0 ? 1.8 : -1.8, 8.6, -2.2]} w="#b0b3bb" />
     <K u={[0.15, 1.6, 0.15]} p={[x > 0 ? 2.2 : -2.2, 8.8, 2.4]} w="#444" />
@@ -213,13 +229,13 @@ export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean; papan?: bo
   <group>
     <Jalan waktu="malam" />
     <Platform x={-10} z={2} />
-    <Platform x={10} z={-2} />
+    <Platform x={10} z={-2} celahBelakang={papan} />
     <RumahSakit />
     {tandon && <Tandon x={8.2} z={-4.4} buka={tandonBuka} />}
     {papan && (
       <>
         {/* Atap ketiga di belakang atap Nara, disambung papan kayu sempit */}
-        <Platform x={10} z={-16} />
+        <Platform x={10} z={-16} celahDepan />
         <K u={[0.9, 0.12, 6.8]} p={[10, 8.06, -9.1]} w="#9b6a3c" />
       </>
     )}

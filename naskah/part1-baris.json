@@ -1,0 +1,202 @@
+[
+ {
+  "id": "hook",
+  "suara": "walrman",
+  "teks": "Aku bangun... dan semua orang... jadi zombie."
+ },
+ {
+  "id": "tidur",
+  "suara": "walrman",
+  "teks": "Pagi itu, Mochi membangunkanku lebih awal dari biasanya."
+ },
+ {
+  "id": "bangun",
+  "suara": "rian",
+  "teks": "Ibu? Ayah? Kok rumah sepi banget?"
+ },
+ {
+  "id": "narasi-bangun",
+  "suara": "walrman",
+  "teks": "Biasanya jam segini, Ibu sudah masak."
+ },
+ {
+  "id": "jendela",
+  "suara": "walrman",
+  "teks": "Mochi terus menggaruk jendela, seperti mau kasih tahu sesuatu."
+ },
+ {
+  "id": "jalan-kosong",
+  "suara": "rian",
+  "teks": "Halo? Ada orang?"
+ },
+ {
+  "id": "narasi-jalan-kosong",
+  "suara": "walrman",
+  "teks": "Jalanan sepi. Nggak ada motor, nggak ada siapa-siapa."
+ },
+ {
+  "id": "mobil",
+  "suara": "rian",
+  "teks": "Mobil Pak Budi... pintunya masih kebuka."
+ },
+ {
+  "id": "narasi-mobil",
+  "suara": "walrman",
+  "teks": "Kuncinya masih nyantol, seperti ditinggal buru-buru."
+ },
+ {
+  "id": "pak-rt",
+  "suara": "rian",
+  "teks": "Pak RT? Kok mukanya hijau?"
+ },
+ {
+  "id": "narasi-pak-rt",
+  "suara": "walrman",
+  "teks": "Itu bukan Pak RT yang kukenal."
+ },
+ {
+  "id": "pak-rt-dekat",
+  "suara": "birly",
+  "teks": "Raka... Raka..."
+ },
+ {
+  "id": "gerombolan",
+  "suara": "rian",
+  "teks": "Jangan... jangan mendekat!"
+ },
+ {
+  "id": "lari",
+  "suara": "rian",
+  "teks": "Lari, Mochi! Lari!"
+ },
+ {
+  "id": "narasi-lari",
+  "suara": "walrman",
+  "teks": "Kami lari, tanpa tahu mau ke mana."
+ },
+ {
+  "id": "buntu",
+  "suara": "rian",
+  "teks": "Di depan juga ada?!"
+ },
+ {
+  "id": "narasi-buntu",
+  "suara": "walrman",
+  "teks": "Jalan keluar tertutup semua."
+ },
+ {
+  "id": "narasi-mochi-tunjuk",
+  "suara": "walrman",
+  "teks": "Tapi Mochi seperti tahu jalannya."
+ },
+ {
+  "id": "masuk-toko",
+  "suara": "walrman",
+  "teks": "Kami sembunyi di toko Bu Sari, di ujung jalan."
+ },
+ {
+  "id": "sembunyi",
+  "suara": "rian",
+  "teks": "Kenapa cuma kita berdua yang nggak berubah?"
+ },
+ {
+  "id": "narasi-sembunyi",
+  "suara": "walrman",
+  "teks": "Pertanyaan itu bikin aku merinding."
+ },
+ {
+  "id": "gedor",
+  "suara": "rian",
+  "teks": "Ssst... Mochi, jangan bergerak."
+ },
+ {
+  "id": "lampu-mati",
+  "suara": "walrman",
+  "teks": "Lalu... semua lampu mati."
+ },
+ {
+  "id": "mochi-bicara",
+  "suara": "yono",
+  "teks": "Tenang. Aku yang melindungimu, Raka."
+ },
+ {
+  "id": "narasi-mochi-bicara",
+  "suara": "walrman",
+  "teks": "Suara itu datang dari kucingku sendiri."
+ },
+ {
+  "id": "reaksi",
+  "suara": "rian",
+  "teks": "Mochi bisa ngomong?!"
+ },
+ {
+  "id": "mochi-jelaskan",
+  "suara": "yono",
+  "teks": "Semalam aku menggigit jarimu. Itu yang bikin kamu kebal."
+ },
+ {
+  "id": "raka-jari",
+  "suara": "rian",
+  "teks": "Jadi... luka kecil ini?"
+ },
+ {
+  "id": "narasi-raka-jari",
+  "suara": "walrman",
+  "teks": "Gigitan itu ternyata yang menyelamatkanku."
+ },
+ {
+  "id": "narasi-pintu-pecah",
+  "suara": "walrman",
+  "teks": "Mereka berhasil masuk!"
+ },
+ {
+  "id": "kabur",
+  "suara": "yono",
+  "teks": "Lewat tangga belakang! Ikuti aku!"
+ },
+ {
+  "id": "narasi-kabur",
+  "suara": "walrman",
+  "teks": "Kami naik ke atap secepat mungkin."
+ },
+ {
+  "id": "atap",
+  "suara": "walrman",
+  "teks": "Dari atap, aku baru sadar..."
+ },
+ {
+  "id": "seluruh-kota",
+  "suara": "walrman",
+  "teks": "Seluruh kota sudah berubah."
+ },
+ {
+  "id": "narasi-seluruh-kota",
+  "suara": "walrman",
+  "teks": "Dan kami, mungkin yang terakhir."
+ },
+ {
+  "id": "nara",
+  "suara": "mila",
+  "teks": "Hei! Kalian juga manusia?!"
+ },
+ {
+  "id": "narasi-nara",
+  "suara": "walrman",
+  "teks": "Suara anak perempuan, dari atap sebelah!"
+ },
+ {
+  "id": "raka-senang",
+  "suara": "rian",
+  "teks": "Ada yang selamat!"
+ },
+ {
+  "id": "mochi-curiga",
+  "suara": "yono",
+  "teks": "Jangan percaya dia, Raka. Dia bukan manusia."
+ },
+ {
+  "id": "bersambung",
+  "suara": "walrman",
+  "teks": "Nara itu manusia, atau bukan? Tulis tebakanmu di komentar!"
+ }
+]

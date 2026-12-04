@@ -210,6 +210,7 @@ export type Pose = {
   lompat?: number; // tinggi lompatan
   lambai?: number; // >0: tangan kanan diangkat dan melambai (nilai = fase)
   tunjuk?: boolean; // tangan kanan lurus menunjuk ke depan
+  gerakTangan?: number; // 0..1, tangan kanan terangkat sedikit ke depan (gestur saat bicara)
 };
 
 const Kotak: React.FC<{
@@ -240,7 +241,11 @@ export const OrangBlok: React.FC<{
   // Sudut lengan: ayunan biasa, ke depan (zombie) atau ke atas (panik)
   const lenganKiri = -s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
   const lambai = pose.lambai !== undefined;
-  const lenganKanan = lambai ? -2.9 : pose.tunjuk ? -1.55 : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9;
+  const lenganKanan = lambai
+    ? -2.9
+    : pose.tunjuk
+      ? -1.55
+      : s * 0.9 * (1 - depan) - depan * 1.45 - atas * 2.9 - (pose.gerakTangan ?? 0) * 1.1;
 
   return (
     <group position={[0, bob, 0]}>
