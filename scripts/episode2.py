@@ -178,11 +178,48 @@ def depan(a, sisi=0, semua=(), miring=6, **kw):
 KELABU_LOW = {"dari": [10.25, 9.15, -1.3], "ke": [10.4, 9.2, -1.6], "lihat": [11.8, 10.35, -4.2]}
 
 
+def LEBAR(akt_):
+    """Shot lebar rombongan di atap Nara, selalu dari sisi yang sama (arah kota) supaya arah layar konsisten."""
+    return bingkai([x for x in akt_ if x.get("y", Y) >= Y - 0.5], -30, miring=18, dorong=0.05)
+
+
 def cari(akt_, nama):
     return next(x for x in akt_ if x["tokoh"] == nama)
 
 
-def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musik="misteri", **kw):
+# Narasi pembawa cerita setelah dialog tiap adegan (suara: public/suara/episode2/narasi-<id>.wav)
+NARASI = {
+    "pembuka": "Malam itu, aku dan Mochi terjebak di atas atap. Di bawah, *zombie ada di mana-mana.*",
+    "nara-panggil": "Nara memanggil dari atap sebelah. *Jaraknya jauh sekali.*",
+    "raka-ragu": "Di bawah, para zombie sudah *menunggu kami jatuh.*",
+    "mendarat": "Mochi berbisik pelan. Dia *belum percaya* pada Nara.",
+    "nara-santai": "Nara tersenyum, seolah dia *sama sekali tidak takut.*",
+    "raka-tanya": "Nara terdiam sebentar, lalu *menatap ke langit.*",
+    "penjaga": "Seekor *burung hantu besar* turun dari langit malam.",
+    "kelabu-muncul": "Burung hantu itu *bisa bicara,* sama seperti Mochi.",
+    "saling-kenal": "Mochi dan Kelabu saling menatap, seperti *teman lama.*",
+    "raka-kaget": "Ternyata Mochi menyimpan *banyak rahasia.*",
+    "tujuh-penjaga": "Suara Kelabu terdengar *sedih* saat menceritakannya.",
+    "bekas-gigitan": "Bekas gigitan di tangan Nara, *sama persis* dengan punyaku.",
+    "suara-tandon": "Suara itu datang dari *dalam tandon air!*",
+    "dodi-lapar": "Namanya Dodi. Anak *paling berisik* yang pernah kukenal.",
+    "mochi-curiga": "Mochi terus menatap Dodi. *Ada yang aneh* dengannya.",
+    "zombie-berkumpul": "Dari bawah, para zombie mulai *memanjat dinding.*",
+    "rumah-sakit": "Jauh di sana, lampu rumah sakit *masih menyala.*",
+    "ibu": "Ibu... semoga Ibu *masih ada di sana.*",
+    "dodi-tergelincir": "Papan itu bergoyang, dan Dodi *hampir jatuh!*",
+    "mata-merah": "Di kegelapan, sepasang *mata merah* sedang menatap kami.",
+}
+JEDA_NARASI = 0.45
+
+
+def mulai_narasi(id_, suara_detik=0.1):
+    """Detik mulai narasi pembawa cerita: sesudah dialog selesai + jeda singkat."""
+    return round(suara_detik + durasi_suara(id_) + JEDA_NARASI, 1)
+
+
+def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musik="misteri", ekor=0.6, **kw):
+    """Shot dengan "detik" berupa teks "n+X" dimulai X detik setelah narasi mulai."""
     a = {"id": id_, "detik": detik, "latar": kw.pop("latar", "atap"), "waktu": kw.pop("waktu", "malam"), "musik": musik,
          "kamera": kamera, "aktor": aktor_, "sfx": sfx or []}
     if teks:
@@ -195,6 +232,17 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
         a["detik"] = max(detik, round(d + a.get("suaraDetik", 0.1) + 0.7, 1))
         if any(x.get("bicara") for x in aktor_):
             a["mulut"] = amplop(id_)
+    dn = durasi_suara(f"narasi-{id_}")
+    if id_ in NARASI and dn:
+        m = mulai_narasi(id_, a.get("suaraDetik", 0.1))
+        a["narasi"] = {"teks": NARASI[id_], "detik": m, "suara": f"suara/episode2/narasi-{id_}.wav"}
+        a["detik"] = round(m + dn + ekor, 1)
+    for sh in a.get("shot", []):
+        if isinstance(sh["detik"], str):
+            sh["detik"] = round(a["narasi"]["detik"] + float(sh["detik"][1:] or 0), 2) if "narasi" in a else None
+    a["shot"] = [sh for sh in a.get("shot", []) if sh["detik"] is not None and sh["detik"] < a["detik"] - 0.3]
+    if not a["shot"]:
+        a.pop("shot")
     A.append(a)
     return a
 
@@ -224,7 +272,7 @@ def pilih(akt, *nama):
 akt = [aktor("raka", R1_RAKA, "napas", "takut", 90), aktor("mochi", R1_MOCHI, "diam", "datar", 90)] + ZOMBIE_JALAN
 adegan("pembuka", 4, {"dari": [-17, 14, 13.5], "ke": [-15.5, 13, 11], "lihat": [-9.5, 9.5, 2]}, akt,
        judul="KOTA ZOMBIE\n*PART 2*", sfx=[{"detik": 0, "jenis": "hit"}, {"detik": 0.3, "jenis": "riser"}], musik="tegang",
-       transisi="gelap")
+       transisi="gelap", shot=[{"detik": "n+0.9", "kamera": {"dari": [-6.2, 13.2, 3.4], "ke": [-5.4, 12.6, 2.6], "lihat": [0, 0, -5]}}])
 # Rekap: kota zombie (high angle) -> Raka & Mochi -> Nara, mengikuti isi narasi
 r1 = [aktor("raka", R1_RAKA, "diam", "takut", 60), aktor("mochi", R1_MOCHI, "diam", "sakti", 75)]
 nara_lambai = aktor("nara", NARA, "lambai", "senang", -90)
@@ -243,12 +291,13 @@ akt = [aktor("nara", NARA, "lambai", "senang", -95, bicara=True),
        aktor("mochi", R1_MOCHI, "diam", "datar", 95)]
 adegan("nara-panggil", 4, {"dari": [-16.5, 15, 9.5], "ke": [-15.8, 14.6, 8.6], "lihat": [2, 9.2, -0.6]}, akt,
        teks="Hei! Lompat ke sini, *cepat!*", pembicara="NARA", sfx=[{"detik": 0, "jenis": "ding"}],
-       shot=[{"detik": 2.75, "kamera": depan(akt[1], semua=akt, sisi=-15, miring=6, badan=0.55, dorong=0.05)}])
+       # Narasi "jaraknya jauh": shot lebar memperlihatkan celah antara dua atap
+       shot=[{"detik": "n", "kamera": {"dari": [-2, 14, 19], "ke": [-1, 13.6, 17], "lihat": [0, 8.6, 0.5]}}])
 akt = [aktor("raka", R1_RAKA, "panik", "kaget", 95, bicara=True), aktor("mochi", R1_MOCHI, "diam", "datar", 70)] + ZOMBIE_JALAN
 adegan("raka-ragu", 4, bingkai(akt[:2], 125, miring=20, dorong=0.08) | {"guncang": 0.12}, akt,
        teks="Hah?! Lompat... *dari sini?!*", pembicara="RAKA", sfx=[{"detik": 0.3, "jenis": "erang"}], musik="tegang",
        # High angle: sudut pandang Raka menatap ke bawah, ke zombie di jalan
-       shot=[{"detik": 1.7, "kamera": {"dari": [-6.2, 12.6, 1.4], "ke": [-5.6, 12.2, 1.0], "lihat": [0, 0, -5]}}])
+       shot=[{"detik": "n", "kamera": {"dari": [-6.2, 12.6, 1.4], "ke": [-5.6, 12.2, 1.0], "lihat": [0, 0, -5]}}])
 # Tracking: kamera mengikuti lompatan (ancang-ancang -> melayang -> mendarat)
 akt = [aktor("raka", R1_RAKA, "lompatJauh", "kaget", ke=list(RAKA), selesai=2.6, hadap=arah(RAKA, NARA)),
        aktor("mochi", R1_MOCHI, "lompatJauh", "datar", ke=list(MOCHI), tunda=0.5, selesai=3.0, hadap=arah(MOCHI, NARA)),
@@ -258,55 +307,56 @@ adegan("lompat", 5, {"dari": [-6, 13.5, 17], "ke": [5, 13.2, 16], "lihat": [-7.8
        teks="Aku nggak pernah lompat setinggi ini, *seumur hidupku.*",
        sfx=[{"detik": 0.5, "jenis": "whoosh"}, {"detik": 2.2, "jenis": "hit"}, {"detik": 2.75, "jenis": "pop"}], musik="kejar")
 akt = grup("raka", "mochi", "nara", bicara="mochi", ekspresi={"raka": "takut", "nara": "senang", "mochi": "curiga"}, aksi={"raka": "napas"})
-adegan("mendarat", 4, bingkai(akt, -150, miring=16), akt,
+adegan("mendarat", 4, bingkai(pilih(akt, "mochi", "raka"), cari(akt, "mochi")["hadap"] + 10, miring=22, dorong=0.06), akt,
        teks="Hati-hati, Raka. *Jangan terlalu percaya.*", pembicara="MOCHI", sfx=[{"detik": 0, "jenis": "pop"}],
-       # Close-up setinggi kucing saat Mochi memperingatkan
-       shot=[{"detik": 1.5, "kamera": bingkai(pilih(akt, "mochi", "raka"), cari(akt, "mochi")["hadap"] + 10, miring=22, dorong=0.06)}])
+       shot=[{"detik": "n", "kamera": LEBAR(akt)}])
 akt = grup("raka", "mochi", "nara", bicara="nara", ekspresi={"nara": "senang", "raka": "takut"})
-cari(akt, "raka")["ganti"] = {"detik": 2.3, "ekspresi": "datar"}
+cari(akt, "raka")["ganti"] = {"detik": mulai_narasi("nara-santai"), "ekspresi": "datar"}
 adegan("nara-santai", 4, bingkai(pilih(akt, "nara", "raka"), arah(NARA, RAKA) + 25, miring=10), akt,
        teks="Tenang... aku *nggak gigit,* kok.", pembicara="NARA", sfx=[{"detik": 0, "jenis": "ding"}],
-       shot=[{"detik": 2.2, "kamera": depan(cari(akt, "raka"), semua=akt, sisi=15, miring=6, badan=0.6, dorong=0.04)}])
+       shot=[{"detik": "n", "kamera": depan(cari(akt, "nara"), semua=akt, sisi=-10, miring=6, badan=0.6, dorong=0.06)}])
 akt = grup("raka", "mochi", "nara", bicara="raka", ekspresi={"raka": "takut", "nara": "datar"})
 adegan("raka-tanya", 4, bingkai(pilih(akt, "raka", "nara"), arah(RAKA, NARA) + 25, miring=10, dorong=0.1), akt,
        teks="Kamu... kenapa *nggak berubah* jadi zombie?", pembicara="RAKA", suaraDetik=0.3,
-       shot=[{"detik": 2.9, "kamera": depan(cari(akt, "nara"), semua=akt, sisi=-10, miring=6, badan=0.6, dorong=0.06)}])
+       shot=[{"detik": "n", "kamera": LEBAR(akt)}])
 
 # ---------- Babak 3: Penjaga ----------
 akt = grup("raka", "mochi", "nara", bicara="nara", ekspresi={"nara": "sakti", "raka": "datar"})
-cari(akt, "raka")["ganti"] = {"detik": 2.0, "ekspresi": "kaget"}
-kelabu_terbang = aktor("kelabu", (16, -10), "terbang", "sakti", y=13, yKe=Y_KOTAK, ke=list(KELABU), tunda=0.8, selesai=3.6)
+n_penjaga = mulai_narasi("penjaga", 0.4)
+cari(akt, "raka")["ganti"] = {"detik": n_penjaga + 1.2, "ekspresi": "kaget"}
+kelabu_terbang = aktor("kelabu", (16, -10), "terbang", "sakti", y=13, yKe=Y_KOTAK, ke=list(KELABU),
+                       tunda=n_penjaga - 0.2, selesai=n_penjaga + 2.6)
 akt.append(kelabu_terbang)
 adegan("penjaga", 5, depan(cari(akt, "nara"), semua=akt, sisi=0, miring=8, badan=0.6, dorong=0.08), akt,
        teks="Karena aku juga punya... *penjaga.*", pembicara="NARA", suaraDetik=0.4,
-       sfx=[{"detik": 0.5, "jenis": "riser"}, {"detik": 2.0, "jenis": "whoosh"}] + kepak(kelabu_terbang, 0.2),
-       # Low angle: burung hantu datang dari langit
-       shot=[{"detik": 1.8, "kamera": bingkai(akt[:3], -20, miring=3, tambah=[(KELABU[0], Y_KOTAK + 2, KELABU[1]), (14, 12.5, -8)])}])
+       sfx=[{"detik": 0.5, "jenis": "riser"}, {"detik": n_penjaga + 0.4, "jenis": "whoosh"}] + kepak(kelabu_terbang, 0.2),
+       # Low angle: burung hantu datang dari langit saat narasi
+       shot=[{"detik": "n-0.3", "kamera": bingkai(akt[:3], -20, miring=3, tambah=[(KELABU[0], Y_KOTAK + 2, KELABU[1]), (14, 12.5, -8)])}])
 akt = grup("raka", "mochi", "nara", "kelabu", bicara="kelabu", ekspresi={"kelabu": "sakti", "raka": "kaget", "mochi": "sakti"})
 adegan("kelabu-muncul", 5, KELABU_LOW, akt,
        teks="Kucingmu benar, Raka. Kami *bukan hewan biasa.*", pembicara="KELABU", sfx=[{"detik": 0, "jenis": "zap"}],
-       shot=[{"detik": 2.2, "kamera": bingkai(akt, -60, miring=26)}])
+       shot=[{"detik": "n", "kamera": bingkai(akt, -60, miring=26)}])
 akt = grup("mochi", "kelabu", "raka", "nara", bicara="mochi", ekspresi={"mochi": "sakti", "kelabu": "sakti"})
 adegan("saling-kenal", 5, bingkai(pilih(akt, "mochi", "kelabu"), -70, miring=18), akt,
        teks="Kelabu... *sudah lama,* ya.", pembicara="MOCHI", suaraDetik=0.3, sfx=[{"detik": 0, "jenis": "tick"}],
-       shot=[{"detik": 2.4, "kamera": KELABU_LOW}])
+       shot=[{"detik": "n", "kamera": KELABU_LOW}])
 akt = grup("raka", "mochi", "nara", "kelabu", bicara="raka", ekspresi={"raka": "kaget", "nara": "senang"}, aksi={"raka": "panik"})
 adegan("raka-kaget", 3, depan(cari(akt, "raka"), semua=akt, sisi=0, miring=4, badan=0.55, dorong=0.04) | {"guncang": 0.25}, akt,
        teks="KALIAN *SALING KENAL?!*", pembicara="RAKA", sfx=[{"detik": 0, "jenis": "hit"}], transisi="kilat",
-       shot=[{"detik": 1.95, "kamera": bingkai(akt, 55, dorong=0.06)}])
+       shot=[{"detik": "n", "kamera": bingkai(pilih(akt, "mochi", "raka"), cari(akt, "mochi")["hadap"] + 10, miring=22, dorong=0.06)}])
 akt = grup("raka", "mochi", "nara", "kelabu", bicara="kelabu", ekspresi={"kelabu": "sakti", "raka": "takut"})
 adegan("tujuh-penjaga", 6, bingkai(akt, -62, miring=26, geser=-6), akt,
        teks="Dulu ada *tujuh penjaga* di kota ini. Sekarang, tinggal *kami berdua.*", pembicara="KELABU", suaraDetik=0.4,
        sfx=[{"detik": 0, "jenis": "riser"}],
        # "...tinggal kami berdua": dua penjaga dalam satu bingkai
-       shot=[{"detik": 2.7, "kamera": bingkai(pilih(akt, "mochi", "kelabu"), -40, miring=10, dorong=0.1)}])
+       shot=[{"detik": "n", "kamera": KELABU_LOW}])
 adegan("narasi-tujuh", 4, {"dari": [0, 22, 20], "ke": [0, 20, 14], "lihat": [0, 0, -20]}, ZOMBIE_JALAN,
        teks="Tujuh penjaga... lalu ke mana *lima lainnya?*", sfx=[{"detik": 0, "jenis": "whoosh"}])
 akt = grup("raka", "mochi", "nara", "kelabu", bicara="nara", aksi={"nara": "lihatTangan"}, ekspresi={"raka": "datar"})
-cari(akt, "raka")["ganti"] = {"detik": 2.0, "ekspresi": "kaget"}
+cari(akt, "raka")["ganti"] = {"detik": 1.6, "ekspresi": "kaget"}
 adegan("bekas-gigitan", 5, depan(cari(akt, "nara"), semua=akt, sisi=-25, miring=10, badan=0.7, dorong=0.06), akt,
        teks="Lihat. Aku juga digigit, *sama kayak kamu.*", pembicara="NARA", sfx=[{"detik": 0, "jenis": "ding"}],
-       shot=[{"detik": 1.9, "kamera": bingkai(pilih(akt, "raka", "mochi", "nara"), -45)}])
+       shot=[{"detik": "n", "kamera": bingkai(pilih(akt, "raka", "mochi", "nara"), -45)}])
 
 # ---------- Babak 4: Dodi ----------
 # Dodi muncul dari dalam tandon (badan bawah tertutup tandon)
@@ -317,7 +367,7 @@ for x in akt:
 adegan("suara-tandon", 4, bingkai(akt + [dodi_tandon], 25, miring=12) | {"guncang": 0.3}, akt + [dodi_tandon],
        teks="WOI! Ada orang?! *Tolongin aku dong!*", pembicara="DODI", tandon=True, tandonBuka=True, transisi="kilat",
        sfx=[{"detik": 0, "jenis": "gedor"}, {"detik": 0.4, "jenis": "pop"}], musik="tegang",
-       shot=[{"detik": 1.3, "kamera": bingkai([dodi_tandon | {"y": 9.6}], arah(TANDON, RAKA), miring=-2, badan=0.6, dorong=0.05)}])
+       shot=[{"detik": "n", "kamera": bingkai([dodi_tandon | {"y": 9.6}], arah(TANDON, RAKA), miring=-2, badan=0.6, dorong=0.05)}])
 dodi_turun = aktor("dodi", TANDON, "lompatJauh", "senang", y=9.6, yKe=Y, ke=list(DODI), selesai=1.8, hadap=arah(DODI, RAKA))
 akt = grup("raka", "mochi", "nara", "kelabu", ekspresi={"raka": "kaget", "nara": "kaget"})
 for x in akt:
@@ -331,7 +381,7 @@ akt = grup("dodi", "raka", "mochi", "nara", "kelabu", bicara="dodi", aksi={"dodi
 adegan("dodi-lapar", 5, depan(cari(akt, "dodi"), semua=akt, sisi=10, miring=8, badan=0.75, dorong=0.06), akt,
        teks="Aku ngumpet di tandon dari kemarin. *Lapar banget,* sumpah!", pembicara="DODI", tandon=True, tandonBuka=True,
        sfx=[{"detik": 0, "jenis": "pop"}], musik="santai",
-       shot=[{"detik": 2.5, "kamera": bingkai(pilih(akt, "dodi", "raka", "mochi", "nara"), 30, miring=12)}])
+       shot=[{"detik": "n", "kamera": bingkai(pilih(akt, "dodi", "raka", "mochi", "nara"), 30, miring=12)}])
 akt = grup("mochi", "raka", "dodi", "nara", "kelabu", bicara="mochi", ekspresi={"mochi": "curiga", "dodi": "senang"})
 for x in akt:
     if x["tokoh"] == "mochi":
@@ -340,9 +390,9 @@ for x in akt:
         x["hadap"] = arah(DODI, NARA)
 adegan("mochi-curiga", 5, bingkai(pilih(akt, "mochi", "raka"), cari(akt, "mochi")["hadap"] + 15, miring=24, dorong=0.08) | {"guncang": 0.04},
        akt, teks="Dia nggak punya penjaga... tapi kenapa dia *nggak berubah?*", pembicara="MOCHI", tandon=True, suaraDetik=0.4,
-       sfx=[{"detik": 0, "jenis": "riser"}, {"detik": 2.5, "jenis": "zap"}], musik="tegang",
+       sfx=[{"detik": 0, "jenis": "riser"}, {"detik": mulai_narasi("mochi-curiga", 0.4), "jenis": "zap"}], musik="tegang",
        # Reaction shot: Dodi tersenyum, tidak sadar sedang dicurigai
-       shot=[{"detik": 2.5, "kamera": depan(cari(akt, "dodi"), semua=akt, sisi=-20, miring=4, badan=0.55, dorong=0.06)}])
+       shot=[{"detik": "n", "kamera": depan(cari(akt, "dodi"), semua=akt, sisi=-20, miring=4, badan=0.55, dorong=0.06)}])
 
 # ---------- Babak 5: Kabur ke rumah sakit ----------
 akt = grup("raka", "mochi", "nara", "dodi", "kelabu", bicara="kelabu", ekspresi={"raka": "takut", "nara": "takut", "dodi": "takut"})
@@ -350,21 +400,21 @@ zombie_naik = [aktor("zombie1", (3, -1), "zombie", "zombie", y=0, ke=[5.5, -1.5]
                aktor("zombie2", (2, -4), "zombie", "zombie", y=0, ke=[5.6, -3.5]),
                aktor("pakrt", (1, -7), "zombie", "zombie", y=0, ke=[5.4, -5.5]),
                aktor("zombie3", (0, 2), "zombie", "zombie", y=0, ke=[5.5, 1])]
-adegan("zombie-berkumpul", 5, bingkai(akt, 60, miring=30, tambah=[(4.5, 0.5, -1.5), (4.5, 0.5, 1.5)]) | {"guncang": 0.15},
+adegan("zombie-berkumpul", 5, bingkai(pilih(akt, "raka", "nara", "dodi"), 150, miring=20, badan=0.8, dorong=0.05),
        akt + zombie_naik, teks="Mereka mencium bau kita. Kita harus pergi *sebelum tengah malam.*", pembicara="KELABU", tandon=True,
        sfx=[{"detik": 0, "jenis": "gerombolan"}, {"detik": 1.5, "jenis": "erang2"}], musik="tegang",
-       # Reaction shot: wajah-wajah yang ketakutan melihat zombie memanjat
-       shot=[{"detik": 2.0, "kamera": bingkai(pilih(akt, "raka", "nara", "dodi"), 150, miring=20, badan=0.8, dorong=0.05)}])
+       # Narasi "zombie memanjat dinding": high angle ke zombie di bawah atap
+       shot=[{"detik": "n", "kamera": bingkai(akt, 60, miring=30, tambah=[(4.5, 0.5, -1.5), (4.5, 0.5, 1.5)]) | {"guncang": 0.15}}])
 akt = grup("raka", "mochi", "nara", "dodi", "kelabu", bicara="nara", aksi={"nara": "tunjuk"})
 for x in akt:
     x["hadap"] = arah(x["dari"], (-6, -62))  # semua menatap rumah sakit di kejauhan
 # Kamera di belakang rombongan, rumah sakit terlihat jauh di depan
 adegan("rumah-sakit", 5, {"dari": [15, 16, 9], "ke": [14.6, 16.2, 8.2], "lihat": [4, 9.6, -16]}, akt,
-       teks="Ada tempat aman. *Rumah sakit kota,* di seberang jembatan.", pembicara="NARA", tandon=True)
+       teks="Ada tempat aman. *Rumah sakit kota,* di seberang jembatan.", pembicara="NARA", tandon=True,
+       shot=[{"detik": "n", "kamera": {"dari": [12, 13.5, -6], "ke": [10.5, 13.2, -12], "lihat": [-6, 9, -62]}}])
 akt = grup("raka", "nara", "mochi", "dodi", "kelabu", bicara="raka", ekspresi={"raka": "takut", "nara": "datar"})
-adegan("ibu", 4, depan(cari(akt, "raka"), semua=akt, sisi=20, miring=6, badan=0.6, dorong=0.06), akt,
-       teks="Rumah sakit... *Ibu kerja di sana!*", pembicara="RAKA", suaraDetik=0.3, sfx=[{"detik": 0, "jenis": "ding"}],
-       shot=[{"detik": 2.6, "kamera": bingkai(pilih(akt, "raka", "nara", "mochi"), 60, miring=10, dorong=0.1)}])
+adegan("ibu", 4, depan(cari(akt, "raka"), semua=akt, sisi=20, miring=6, badan=0.6, dorong=0.14), akt,
+       teks="Rumah sakit... *Ibu kerja di sana!*", pembicara="RAKA", suaraDetik=0.3, sfx=[{"detik": 0, "jenis": "ding"}])
 
 # Menyeberang papan satu per satu (berjalan menghadap ke depan, jarak antartokoh tetap)
 akt = [aktor("nara", (10, -4.6), "jalan", "takut", ke=[10, -15.0], selesai=4.2),
@@ -377,8 +427,7 @@ adegan("menyeberang", 6, {"dari": lacak["dari"], "ke": [25, 15.3, -6], "lihat": 
        teks="Kami menyeberang satu per satu. *Jangan lihat ke bawah.*", papan=True, musik="tegang",
        sfx=[{"detik": 0, "jenis": "tick"}] + langkah(akt[:2]) + langkah(akt[2:3], 0.24) + kepak(akt[4], 0, 1.6, 0.35),
        # "Jangan lihat ke bawah": sudut pandang dari papan ke jalan jauh di bawah, lalu kembali mengikuti rombongan
-       shot=[{"detik": 2.3, "kamera": {"dari": [24, 22, -2], "ke": [23.6, 22.3, -3], "lihat": [10, 2.5, -10.5]}},
-             {"detik": 3.6, "kamera": {"dari": [25, 15.2, -8], "ke": lacak["ke"], "lihat": [10, 9.2, -11], "lihatKe": lacak["lihatKe"]}}])
+       shot=[{"detik": 2.3, "kamera": {"dari": [24, 22, -2], "ke": [23.2, 22.6, -4.5], "lihat": [10, 2.5, -10.5], "lihatKe": [10, 4, -12.5]}}])
 akt = [aktor("dodi", (10, -8.4), "tergelincir", "takut", 180),
        aktor("raka", (10, -10.4), "panik", "kaget", 0, bicara=True),
        aktor("nara", R3_NARA, "diam", "takut", arah(R3_NARA, (10, -9))),
@@ -388,23 +437,23 @@ adegan("dodi-tergelincir", 5, bingkai(akt[:2], 90, miring=-3) | {"guncang": 0.3}
        teks="DODI! *Pegang tanganku!*", pembicara="RAKA", papan=True, transisi="kilat",
        sfx=[{"detik": 0, "jenis": "pecah"}, {"detik": 0.2, "jenis": "whoosh"}], musik="kejar",
        shot=[{"detik": 1.4, "kamera": depan(akt[1], semua=akt, sisi=30, miring=10, badan=0.6) | {"guncang": 0.12}},
-             {"detik": 2.9, "kamera": bingkai(akt[:2], 90, miring=12)}])
+             {"detik": "n", "kamera": bingkai(akt[:2], 90, miring=12)}])
 akt = [aktor("dodi", R3_DODI, "diam", "senang", arah(R3_DODI, R3_RAKA), bicara=True),
        aktor("raka", R3_RAKA, "diam", "senang", arah(R3_RAKA, R3_DODI)),
        aktor("nara", R3_NARA, "diam", "datar", arah(R3_NARA, R3_DODI)),
        aktor("mochi", R3_MOCHI, "diam", "curiga", arah(R3_MOCHI, R3_DODI)),
        aktor("kelabu", R3_KELABU, "diam", "sakti", arah(R3_KELABU, R3_DODI), y=Y_KOTAK)]
 d_dodi, d_nar = durasi_suara("tangan-dingin"), durasi_suara("tangan-dingin-narasi")
-mulai_narasi = round(d_dodi + 0.1 + 0.7, 1)  # jeda hening sebelum narasi yang menegangkan
+m_dingin = round(d_dodi + 0.1 + 0.7, 1)  # jeda hening sebelum narasi yang menegangkan
 # Saat narasi: Raka menatap tangannya, senyum hilang
-akt[1]["ganti"] = {"detik": mulai_narasi - 0.3, "ekspresi": "takut", "aksi": "lihatTangan"}
+akt[1]["ganti"] = {"detik": m_dingin - 0.3, "ekspresi": "takut", "aksi": "lihatTangan"}
 dingin = adegan("tangan-dingin", 6, bingkai(akt[:2], 20, miring=10, dorong=0.1), akt,
                 teks="Makasih, bro! *Utang nyawa* nih.", pembicara="DODI", papan=True, sfx=[{"detik": 0, "jenis": "pop"}],
-                shot=[{"detik": mulai_narasi - 0.3, "kamera": depan(akt[1], semua=akt, sisi=-20, miring=14, badan=0.6, dorong=0.08)}])
-dingin["narasi"] = {"teks": "Tapi waktu aku pegang tangannya... tangannya *dingin sekali.*", "detik": mulai_narasi}
+                shot=[{"detik": m_dingin - 0.3, "kamera": depan(akt[1], semua=akt, sisi=-20, miring=14, badan=0.8, dorong=0.06)}])
+dingin["narasi"] = {"teks": "Tapi waktu aku pegang tangannya... tangannya *dingin sekali.*", "detik": m_dingin}
 if d_nar:
     dingin["narasi"]["suara"] = "suara/episode2/tangan-dingin-narasi.wav"
-    dingin["detik"] = max(dingin["detik"], round(mulai_narasi + d_nar + 0.8, 1))
+    dingin["detik"] = max(dingin["detik"], round(m_dingin + d_nar + 0.8, 1))
 MATA = [-3, 1.6, -15]
 akt = [aktor("kelabu", R3_KELABU, "diam", "sakti", -90, y=Y_KOTAK, bicara=True)]
 for t, p in (("raka", R3_RAKA), ("dodi", R3_DODI), ("nara", R3_NARA), ("mochi", R3_MOCHI)):
@@ -412,10 +461,10 @@ for t, p in (("raka", R3_RAKA), ("dodi", R3_DODI), ("nara", R3_NARA), ("mochi", 
 cari(akt, "dodi")["ganti"] = {"detik": 1.0, "ekspresi": "datar"}  # hanya Dodi yang tidak takut
 adegan("mata-merah", 5, bingkai(akt, 75, miring=24, tambah=[tuple(MATA)]) | {"guncang": 0.1}, akt,
        teks="Awas... *ada yang mengikuti kita.*", pembicara="KELABU", papan=True, mataMerah=MATA, suaraDetik=0.6,
-       sfx=[{"detik": 0, "jenis": "riser"}, {"detik": 2.5, "jenis": "erang3"}], musik="tegang",
-       # Extreme close-up: sepasang mata merah di kegelapan, lalu wajah-wajah yang ketakutan
-       shot=[{"detik": 2.5, "kamera": {"dari": [-0.6, 2.4, -10.4], "ke": [-1.6, 2.0, -12.4], "lihat": MATA}},
-             {"detik": 3.7, "kamera": bingkai(pilih(akt, "raka", "dodi", "nara"), -70, miring=6, badan=0.6, dorong=0.05)}])
+       sfx=[{"detik": 0, "jenis": "riser"}, {"detik": mulai_narasi("mata-merah", 0.6), "jenis": "erang3"}], musik="tegang", ekor=1.6,
+       # Narasi "mata merah": extreme close-up sepasang mata di kegelapan, lalu wajah-wajah yang ketakutan
+       shot=[{"detik": "n", "kamera": {"dari": [-0.6, 2.4, -10.4], "ke": [-1.6, 2.0, -12.4], "lihat": MATA}},
+             {"detik": f"n+{durasi_suara('narasi-mata-merah'):.2f}", "kamera": bingkai(pilih(akt, "raka", "dodi", "nara"), -70, miring=6, badan=0.6, dorong=0.05)}])
 
 # ---------- Babak 6: Penutup ----------
 adegan("bersambung", 7, {"dari": [0, 8, 18], "ke": [0, 11, 24], "lihat": [0, 3, -10]},

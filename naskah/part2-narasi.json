@@ -1,0 +1,22 @@
+[
+ {"id": "narasi-pembuka", "suara": "walrman", "teks": "Malam itu, aku dan Mochi terjebak di atas atap. Di bawah, zombie ada di mana-mana."},
+ {"id": "narasi-nara-panggil", "suara": "walrman", "teks": "Nara memanggil dari atap sebelah. Jaraknya jauh sekali."},
+ {"id": "narasi-raka-ragu", "suara": "walrman", "teks": "Di bawah, para zombie sudah menunggu kami jatuh."},
+ {"id": "narasi-mendarat", "suara": "walrman", "teks": "Mochi berbisik pelan. Dia belum percaya pada Nara."},
+ {"id": "narasi-nara-santai", "suara": "walrman", "teks": "Nara tersenyum, seolah dia sama sekali tidak takut."},
+ {"id": "narasi-raka-tanya", "suara": "walrman", "teks": "Nara terdiam sebentar, lalu menatap ke langit."},
+ {"id": "narasi-penjaga", "suara": "walrman", "teks": "Seekor burung hantu besar turun dari langit malam."},
+ {"id": "narasi-kelabu-muncul", "suara": "walrman", "teks": "Burung hantu itu bisa bicara, sama seperti Mochi."},
+ {"id": "narasi-saling-kenal", "suara": "walrman", "teks": "Mochi dan Kelabu saling menatap, seperti teman lama."},
+ {"id": "narasi-raka-kaget", "suara": "walrman", "teks": "Ternyata Mochi menyimpan banyak rahasia."},
+ {"id": "narasi-tujuh-penjaga", "suara": "walrman", "teks": "Suara Kelabu terdengar sedih saat menceritakannya."},
+ {"id": "narasi-bekas-gigitan", "suara": "walrman", "teks": "Bekas gigitan di tangan Nara, sama persis dengan punyaku."},
+ {"id": "narasi-suara-tandon", "suara": "walrman", "teks": "Suara itu datang dari dalam tandon air!"},
+ {"id": "narasi-dodi-lapar", "suara": "walrman", "teks": "Namanya Dodi. Anak paling berisik yang pernah kukenal."},
+ {"id": "narasi-mochi-curiga", "suara": "walrman", "teks": "Mochi terus menatap Dodi. Ada yang aneh dengannya."},
+ {"id": "narasi-zombie-berkumpul", "suara": "walrman", "teks": "Dari bawah, para zombie mulai memanjat dinding."},
+ {"id": "narasi-rumah-sakit", "suara": "walrman", "teks": "Jauh di sana, lampu rumah sakit masih menyala."},
+ {"id": "narasi-ibu", "suara": "walrman", "teks": "Ibu... semoga Ibu masih ada di sana."},
+ {"id": "narasi-dodi-tergelincir", "suara": "walrman", "teks": "Papan itu bergoyang, dan Dodi hampir jatuh!"},
+ {"id": "narasi-mata-merah", "suara": "walrman", "teks": "Di kegelapan, sepasang mata merah sedang menatap kami."}
+]

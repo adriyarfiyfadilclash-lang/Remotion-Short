@@ -52,7 +52,7 @@ export type Adegan = {
   // Shot tambahan dalam adegan yang sama (potongan ke reaksi, close-up, dsb.), mulai di detik ke-`detik`
   shot?: { detik: number; kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number } }[];
   mulut?: string; // amplop keras suara per frame (0-9) untuk gerak mulut
-  transisi?: "kilat" | "gelap"; // bawaan: potong langsung
+  transisi?: "kilat" | "gelap" | "potong"; // bawaan: crossfade halus dari adegan sebelumnya
   aktor: Aktor[];
   judul?: string;
   pembicara?: string;
@@ -74,6 +74,10 @@ export type Episode = {
   ambien?: string; // suara suasana sepanjang episode (file di public/sfx/)
   adegan: Adegan[];
 };
+
+// Lama crossfade antaradegan (frame): adegan lama tetap tampil di bawah adegan baru yang muncul perlahan
+const SILANG = 10;
+const pakaiSilang = (ep: Episode, i: number) => i > 0 && !ep.adegan[i].transisi && !ep.adegan[i].akhir;
 
 export const durasiEpisode = (ep: Episode) => ep.adegan.reduce((a, s) => a + Math.round(s.detik * ep.fps), 0);
 
@@ -585,8 +589,8 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
     return (
     <AbsoluteFill style={{ background: "#000" }}>
       {ep.adegan.map((a, i) => (
-        <Sequence key={a.id} from={awal[i]} durationInFrames={panjang[i]}>
-          <AdeganLengkap a={a} durasi={panjang[i]} ep={ep} />
+        <Sequence key={a.id} from={awal[i]} durationInFrames={panjang[i] + (i + 1 < ep.adegan.length && pakaiSilang(ep, i + 1) ? SILANG : 0)}>
+          <AdeganLengkap a={a} durasi={panjang[i]} ep={ep} silang={pakaiSilang(ep, i)} />
         </Sequence>
       ))}
       {musik &&
@@ -628,19 +632,21 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
   );
 };
 
-const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode }> = ({ a, durasi, ep }) => {
+const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?: boolean }> = ({ a, durasi, ep, silang }) => {
   const f = useCurrentFrame();
+  const muncul = silang ? interpolate(f, [0, SILANG], [0, 1], { extrapolateRight: "clamp" }) : 1;
+  const sisa = f >= durasi; // frame tambahan untuk crossfade: hanya gambar, tanpa teks
   // Transisi hanya bila dibutuhkan: kilat untuk kejutan, gelap untuk pergantian waktu/tempat. Selain itu potong langsung.
   const kilat = a.transisi === "kilat" ? interpolate(f, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) : 0;
   const gelap = a.transisi === "gelap" ? interpolate(f, [0, 10], [1, 0], { extrapolateRight: "clamp" }) : 0;
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ opacity: muncul }}>
       <Adegan3D a={a} durasi={durasi} lebar={ep.lebar} tinggi={ep.tinggi} fps={ep.fps} />
       {/* Vinyet agar teks lebih terbaca */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
-      {a.judul && <JudulHook teks={a.judul} />}
-      {a.teks && !a.narasi && <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={durasi} />}
+      {a.judul && !sisa && (!a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
+      {a.teks && !a.narasi && !sisa && <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={durasi} />}
       {a.narasi && (
         <>
           {a.teks && (
@@ -648,7 +654,7 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode }> = ({ a
               <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(a.narasi.detik * ep.fps)} />
             </Sequence>
           )}
-          <Sequence from={Math.round(a.narasi.detik * ep.fps)} layout="none">
+          <Sequence from={Math.round(a.narasi.detik * ep.fps)} durationInFrames={durasi - Math.round(a.narasi.detik * ep.fps)} layout="none">
             <Subjudul teks={a.narasi.teks} durasi={durasi - Math.round(a.narasi.detik * ep.fps)} />
           </Sequence>
         </>
