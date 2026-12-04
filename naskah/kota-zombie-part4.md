@@ -1,6 +1,6 @@
 # KOTA ZOMBIE – Part 4: "Yang Mengikuti dari Belakang"
 
-**Status:** NASKAH DRAF — menunggu persetujuan. Belum ada TTS, animasi, atau render.
+**Status:** NASKAH FINAL v1 (skrip pengguna + perbaikan editor) — menunggu perintah produksi. Belum ada TTS, animasi, atau render.
 **Target durasi:** ±164 detik (2:44).
 **Latar:** malam yang sama, sebelum tengah malam. Urutan lokasi: atap ketiga → tangga besi → gang sempit → mulut gang (mobil terbengkalai) → jembatan kota berkabut.
 **Arah emosi terhadap Dodi:** curiga (Mochi) → kasihan lagi (pengorbanan) → curiga menyebar (Nara) → bingung total (dua Dodi).
@@ -32,105 +32,123 @@
 
 ---
 
-## 1. Naskah lengkap
+## 1. Naskah lengkap (FINAL v1 — skrip pengguna + perbaikan editor)
 
-**[1. PEMBUKA — Atap ketiga]**
-*Posisi persis seperti akhir Part 3: Mochi di belakang, Raka dan Nara menatap rumah sakit, Dodi di depan Mochi.*
-Mochi masih menatap Dodi. Ia berlari kecil ke Raka dan menarik ujung celananya dengan mulut.
-MOCHI (berbisik, cepat): Raka! Matanya merah! Aku lihat sendiri!
-RAKA (pelan, tanpa menoleh lama): Kamu capek, Mochi.
-Kamera ke Dodi. Dodi menoleh dan tersenyum kecil, ramah dan wajar.
-NARATOR: Aku tidak mau percaya. *Tidak pada temanku sendiri.*
+```
+KOTA ZOMBIE – PART 4
+YANG MENGIKUTI DARI BELAKANG
 
-**[2. RAKA MEMBELA DODI]**
-Raka berjongkok di depan Mochi agar sejajar.
-RAKA (lembut tapi tegas): Dia teman sekelasku. Aku kenal dia.
-Mochi menunduk. Telinganya turun, lalu ia memalingkan muka. Raka mengelus kepala Mochi sekali, kemudian berdiri.
-NARATOR: Mochi tidak membantah lagi. *Tapi dia juga tidak berhenti mengawasi.*
+ADEGAN 1 — PEMBUKA: ATAP KETIGA
+(Posisi semua tokoh sama persis dengan akhir Part 3.)
+(Mochi berlari kecil menghampiri Raka dan menarik ujung celananya.)
+Mochi: Raka! Matanya merah! Aku lihat sendiri!
+Raka: Kamu capek, Mochi.
+(Dodi menoleh dan tersenyum kecil dengan ramah.)
+Narator: Aku tidak mau percaya. Tidak pada temanku sendiri.
 
-**[3. TURUN DARI ATAP — Tangga besi]**
-Rombongan sampai di tepi atap. Ada tangga besi di sisi gedung. Kelabu terbang ke depan lalu kembali.
-KELABU: Jalan besar penuh zombie. Kita lewat gang.
-Nara turun lebih dulu. Potong ke bawah: Raka menjejak tanah, Mochi melompat dari anak tangga terakhir.
-NARATOR: Untuk pertama kalinya malam itu, kami *meninggalkan atap.*
+ADEGAN 2 — RAKA MEMBELA DODI
+(Raka berjongkok di depan Mochi.)
+Raka: Dia teman sekelasku. Aku kenal dia.
+(Mochi menunduk dan memalingkan muka. Raka mengelus kepalanya, lalu berdiri.)
+Narator: Mochi tidak membantah lagi. Tapi dia juga tidak berhenti mengawasi.
 
-**[4. GANG — Hening]**
-Gang sempit, sampah berserakan, sepeda roboh, jendela-jendela gelap. Rombongan berjalan pelan.
-Tanpa dialog. Hanya langkah kaki dan angin.
-Kamera menatap jauh ke ujung gang di belakang mereka. **Dua titik merah menyala sesaat, lalu padam.**
-Tidak ada tokoh yang menoleh. Hanya penonton yang melihat.
+ADEGAN 3 — TURUN DARI ATAP
+(Kelabu terbang ke depan untuk memeriksa keadaan, kemudian kembali.)
+Kelabu: Jalan besar penuh zombie. Kita lewat gang.
+(Nara turun lebih dahulu melalui tangga besi. Raka menyusul sambil menggendong Mochi. Dodi turun paling akhir.)
+(Potong ke bawah: Raka menjejak tanah dan menurunkan Mochi.)
+Narator: Untuk pertama kalinya malam itu, kami meninggalkan atap.
 
-**[5. ADA YANG MENGIKUTI]**
-Kelabu tiba-tiba berhenti di bahu Nara. Kepalanya berputar ke belakang.
-KELABU (pelan): Yang di gang tadi... dia masih mengikuti kita.
-Semua menoleh. Gang di belakang **kosong**. Hening dua detik. Hanya ada tetesan air dari talang.
-NARATOR: Kami menunggu. *Tidak ada apa-apa.* Justru itu yang membuatku takut.
+ADEGAN 4 — GANG: DUA TITIK MERAH
+(Rombongan berjalan perlahan memasuki gang sempit yang gelap. Tidak ada dialog dan narasi.)
+(Kamera dari depan rombongan, menatap ke belakang melewati mereka. Di ujung gang di belakang mereka,
+dua titik merah menyala sesaat, kemudian padam.)
+(Tidak ada satu pun yang menoleh.)
 
-**[6. DODI BERKORBAN]**
-Dodi maju ke tengah rombongan.
-DODI (serius, suara pelan): Kalau ada apa-apa, aku yang lari duluan. Biar kalian selamat.
-Raka menatap Dodi, lalu menepuk bahunya.
-RAKA: Kita nggak akan ninggalin siapa pun. Kita pergi bersama.
-Dodi tersenyum, lalu menunduk. Mochi memperhatikan dari belakang, ekspresinya ragu.
-NARATOR: Mungkin... Mochi memang *salah lihat.*
+ADEGAN 5 — ADA YANG MENGIKUTI
+(Kelabu berhenti di bahu Nara. Kepalanya berputar pelan ke belakang.)
+Kelabu: Yang di gang tadi... dia masih mengikuti kita.
+(Semua langsung menoleh. Gang terlihat kosong.)
+(Hening selama dua detik. Hanya terdengar tetesan air.)
+Narator: Kami menunggu. Tidak ada apa-apa. Justru itu yang membuatku takut.
 
-**[7. ZOMBIE LEWAT — Mulut gang]**
-Erangan terdengar dari depan. Nara mengangkat tangan.
-NARA (berbisik): Sembunyi!
-Semua merunduk di balik mobil terbengkalai. Dari celah bawah mobil terlihat kaki-kaki zombie berjalan pelan melewati mulut gang.
-NARATOR: Belasan zombie lewat. *Cukup satu suara,* dan kami ketahuan.
+ADEGAN 6 — DODI BERKORBAN
+(Dodi melihat teman-temannya yang mulai ketakutan.)
+Dodi: Kalau ada apa-apa, aku yang lari duluan. Biar kalian selamat.
+(Raka menepuk bahu Dodi.)
+Raka: Kita nggak akan ninggalin siapa pun. Kita pergi bersama.
+(Dodi tersenyum kecil lalu menunduk, terlihat lelah. Mochi memperhatikannya dengan ragu.)
+Narator: Mungkin... Mochi memang salah lihat.
 
-**[8. ZOMBIE MENGENDUS DODI]**
-Satu zombie berhenti, berbalik, lalu berjalan ke ujung mobil, tepat ke tempat Dodi merunduk.
-Zombie berhenti di depan Dodi dan mengendus udara. Napas Raka tertahan, sementara Nara menutup mulutnya sendiri.
-Kamera memperlihatkan wajah Dodi yang **tenang**, tidak gemetar dan tidak menahan napas.
-Zombie memiringkan kepala... lalu **berbalik dan pergi** tanpa menyerang.
-Nara melihat semuanya dari jarak satu lengan.
-NARATOR (setelah zombie pergi): Zombie itu ada *tepat di depannya.* Dan dia pergi begitu saja.
+ADEGAN 7 — ZOMBIE LEWAT
+(Terdengar erangan dari arah mulut gang. Nara langsung mengangkat tangan.)
+Nara: Sembunyi!
+(Semua merunduk di balik mobil terbengkalai. Raka, Nara, dan Mochi berada lebih dalam,
+sementara Dodi berada dekat ujung mobil.)
+(Kaki beberapa zombie terlihat melewati celah bawah mobil.)
+Narator: Belasan zombie lewat. Cukup satu suara, dan kami ketahuan.
 
-**[9. NARA DAN MOCHI]**
-Gerombolan menjauh. Nara bergeser ke dekat Mochi.
-NARA (berbisik, tanpa menatap Dodi): Kamu juga lihat, kan?
-Mochi mengangguk pelan. Matanya membesar dan tubuhnya merapat ke kaki Nara.
-NARATOR: Sekarang, *bukan cuma Mochi* yang curiga.
+ADEGAN 8 — ZOMBIE MENGENDUS DODI
+(Satu zombie tiba-tiba berhenti dan mendekati ujung mobil.)
+(Zombie berdiri tepat di depan Dodi, lalu mengendus udara beberapa kali.)
+(Dodi tetap diam. Wajahnya tenang tanpa menunjukkan rasa takut.)
+(Di balik mobil, Nara menutup mulutnya sendiri. Ia melihat semuanya.)
+(Zombie memiringkan kepala, memperhatikan Dodi beberapa saat, kemudian berbalik dan pergi.)
+Narator: Zombie itu ada tepat di depannya. Dan dia pergi begitu saja.
 
-**[10. LARI KE JEMBATAN]**
-Raka memberi isyarat, dan semua berlari keluar gang. Kabut turun. Di depan, jembatan kota memanjang. Di seberangnya, lampu rumah sakit menyala.
-NARATOR: Jembatan itu satu-satunya jalan ke rumah sakit.
+ADEGAN 9 — NARA DAN MOCHI
+(Gerombolan menjauh. Rombongan mulai berdiri. Nara perlahan mendekati Mochi.)
+Nara: Kamu juga lihat, kan?
+(Mochi mengangguk pelan dan merapat ke kaki Nara.)
+(Nara melirik ke arah Dodi yang berjalan di samping Raka. Wajah Dodi datar, tanpa senyum.)
+Narator: Sekarang, bukan cuma Mochi yang curiga.
 
-**[11. RAKA DAN IBU — Tengah jembatan]**
-Langkah melambat. Raka berhenti sebentar dan menatap lampu rumah sakit.
-RAKA (pelan): Sedikit lagi, Bu.
-Jeda. Angin. Nara berdiri di samping Raka tanpa bicara.
-NARATOR: *Sedikit lagi.* Itu yang terus kukatakan pada diriku sendiri.
+ADEGAN 10 — LARI MENUJU JEMBATAN
+(Rombongan keluar dari gang dan mulai berlari.)
+(Jembatan kota dipenuhi kabut. Di kejauhan, lampu rumah sakit terlihat menyala.)
+Narator: Jembatan itu satu-satunya jalan ke rumah sakit.
 
-**[12. SOSOK KEDUA MUNCUL]**
-Bunyi *dzzt*: lampu jembatan di depan berkedip. Saat menyala lagi, ada seseorang berdiri di bawahnya, membelakangi rombongan, menunduk, dan diam.
-Kamera dari belakang sosok itu memperlihatkan rombongan jauh di depannya.
-Kamera ke Raka.
-RAKA (waspada): Siapa itu?
-Sosok perlahan mengangkat kepala, lalu menoleh. **Mata merah menyala.**
-Kamera berpindah ke rombongan: **Dodi berdiri di antara Raka dan Nara.**
-NARATOR: Tapi... *Dodi ada di sini. Bersama kami.*
+ADEGAN 11 — RAKA DAN IBU
+(Di tengah jembatan, Raka memperlambat langkahnya dan menatap cahaya rumah sakit. Kamera dari depan.)
+Raka: Sedikit lagi, Bu.
+(Nara berdiri di samping Raka tanpa berkata apa-apa. Kamera beralih ke belakang mereka.)
+Narator: Sedikit lagi. Itu yang terus kukatakan pada diriku sendiri.
 
-**[13. SOSOK MENDEKAT KE CAHAYA]**
-Sosok melangkah dua kali ke tengah cahaya lampu. Wajah, rambut acak-acakan, dan kaos hijaunya terlihat jelas. **Itu Dodi.** Kaosnya kotor dan sobek di bahu.
-Semua membeku. Mochi mundur ke belakang kaki Raka. Nara perlahan menjauh dari Dodi yang di sampingnya.
-Dodi yang bersama rombongan **diam dan datar**, menatap sosok itu tanpa terkejut.
-NARATOR: Dua wajah yang sama. *Dan hanya satu yang bisa jadi Dodi.*
+ADEGAN 12 — SOSOK KEDUA MUNCUL
+(Lampu jembatan tiba-tiba berkedip.)
+(Di bawah lampu terlihat seseorang berdiri sendirian, membelakangi rombongan, kepala tertunduk.)
+(Kamera perlahan mendekat dari belakang sosok tersebut. Rombongan terlihat kecil di kejauhan.)
+(Potong ke wajah Raka.)
+Raka: Siapa itu?
+(Sosok perlahan mengangkat kepala dan menoleh. Sepasang mata merah menyala dalam kegelapan.)
+(Kamera berpindah ke rombongan. Dodi masih berdiri di antara Raka dan Nara.)
+Narator: Tapi... Dodi ada di sini. Bersama kami.
 
-**[14. CLIFFHANGER]**
-Close-up 3/4 wajah sosok kedua. Matanya masih merah samar.
-DODI KEDUA (label "???", suara Dodi): Raka... yang bersamamu itu bukan aku.
-**Langsung potong ke layar hitam.** Tidak ada narasi.
+ADEGAN 13 — SOSOK MENDEKAT KE CAHAYA
+(Sosok tersebut melangkah ke bawah cahaya lampu jembatan.)
+(Wajahnya terlihat jelas. Itu adalah Dodi. Namun, kaos hijaunya kotor dan sobek.)
+(Wajah, rambut, dan bentuk tubuhnya sama persis dengan Dodi yang bersama rombongan.)
+(Gambar lebar: Dodi kedua di bawah lampu dan Dodi pertama di tengah rombongan, keduanya dalam
+satu bingkai, minimal 2 detik.)
+(Mochi perlahan mundur dan bersembunyi di belakang kaki Raka. Nara menjauh dari Dodi yang berdiri di sampingnya.)
+(Close-up bergantian: Dodi kedua, lalu Dodi pertama yang diam, datar, tidak terkejut.)
+Narator: Dua wajah yang sama. Dan hanya satu yang bisa jadi Dodi.
 
-**[15. PENUTUP]**
-Layar hitam, teks muncul bertahap:
-> KOTA ZOMBIE
-> "Jika ada dua Dodi... siapa yang sebenarnya bersama Raka?"
-> BERSAMBUNG...
+ADEGAN 14 — CLIFFHANGER
+(Close-up Dodi kedua dari depan/3/4, menatap langsung ke arah Raka.)
+??? : Raka... yang bersamamu itu bukan aku.
+(Potong ±0,8 detik ke Dodi yang berada di samping Raka: wajah datar, mata TIDAK merah.)
+(Langsung potong ke layar hitam. Tidak ada narasi.)
 
-Ajakan berkomentar hanya ditaruh di **deskripsi video** dan **komentar tersemat**, tidak di layar, supaya suasana tetap terjaga.
+ADEGAN 15 — PENUTUP
+(Layar hitam.)
+KOTA ZOMBIE
+"Jika ada dua Dodi... siapa yang sebenarnya bersama Raka?"
+BERSAMBUNG...
+```
+
+Catatan: label subtitle Dodi kedua adalah **???**, suaranya `virman` dengan intonasi serak dan lelah. Ajakan
+berkomentar hanya di deskripsi dan komentar tersemat.
 
 ---
 
@@ -217,7 +235,7 @@ Pemeriksaan narasi: tidak ada narasi yang menyebut ulang isi dialog. Narasi adeg
 | 11 | `depan(raka)` 3/4, lampu rumah sakit di latar | Lebar dari samping: Raka dan Nara kecil di tengah jembatan | Jeda ±2 detik tanpa potong |
 | 12 | Lampu berkedip (close) → lebar lampu + sosok | Dari belakang sosok ke rombongan → `depan(raka)` "Siapa itu?" → sosok menoleh → lebar rombongan dengan Dodi di tengah | Penonton wajib paham posisi dua Dodi |
 | 13 | Lebar: sosok di cahaya (kiri bingkai), rombongan (kanan bingkai) dalam satu shot | Close-up Dodi pertama datar | Kedua Dodi terlihat dalam **satu shot** minimal 2 detik |
-| 14 | Close-up 3/4 sosok kedua | — | Potong keras ke hitam setelah kata "aku" + 0,4 detik |
+| 14 | Close-up 3/4 sosok kedua | Potong ±0,8 dtk ke Dodi pertama (datar, mata tidak merah) | Potong keras ke hitam setelah kata "aku" + 0,4 detik |
 | 15 | Layar hitam, teks | — | Teks di area aman |
 
 Aturan 180°: di jembatan, rombongan selalu di sisi kanan layar dan sosok di sisi kiri. Kamera tidak menyeberangi garis rombongan–sosok.
@@ -230,7 +248,7 @@ Aturan 180°: di jembatan, rombongan selalu di sisi kanan layar dan sosok di sis
 | **Mochi** | Ekor rendah dan telinga turun saat dibantah. Selalu berjalan di belakang, menjaga jarak dari Dodi. Takut di adegan 9 dan 13: merapat ke kaki Nara/Raka. Tidak gemetar cepat. |
 | **Nara** | Pemimpin di lapangan: memberi isyarat tangan "sembunyi". Setelah adegan 8, ia menjaga jarak lebih jauh dari Dodi (2,6–3 unit, sebelumnya 1,8). |
 | **Kelabu** | Kepala berputar pelan (ciri burung hantu) di adegan 5. Terbang hanya di adegan 3. |
-| **Dodi (bersama)** | Ramah dan wajar di adegan 1 dan 6. Di adegan 8 **diam total**, tanpa napas tertahan. Di adegan 13 **datar**, tidak terkejut, tidak bergerak. Mata **tidak** merah di Part 4. |
+| **Dodi (bersama)** | Ramah dan wajar di adegan 1 dan 6 (adegan 6: menunduk lelah, bukan sinis). Datar tanpa senyum saat dilirik Nara di adegan 9. Di adegan 8 **diam total**, tanpa napas tertahan. Di adegan 13 **datar**, tidak terkejut, tidak bergerak. Mata **tidak** merah di Part 4. |
 | **Dodi kedua** | Bahu tegang, tangan menggantung kaku. Langkah pelan dan berat (aksi baru `goyah` pelan). Mata merah dengan intensitas rendah dan stabil, tidak berkedip-kedip. |
 | **Zombie** | Jalan lambat (aksi `zombie`). Mengendus: kepala maju-mundur pelan 2 kali, lalu miring ±20°, lalu berbalik. Tidak ada gerak cepat. |
 
