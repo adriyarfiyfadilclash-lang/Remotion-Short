@@ -1,5 +1,15 @@
 [
  {
+  "id": "narasi-rekap",
+  "suara": "walrman",
+  "teks": "Sebelumnya... Dodi hampir jatuh dari papan. Aku berhasil menangkap tangannya. Tapi tangannya... dingin sekali."
+ },
+ {
+  "id": "narasi-lihat-merah",
+  "suara": "walrman",
+  "teks": "Aku tidak melihatnya. Tapi Mochi... melihat semuanya."
+ },
+ {
   "id": "pembuka",
   "suara": "yono",
   "teks": "Raka! Matanya merah! Aku lihat sendiri!"

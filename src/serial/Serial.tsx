@@ -65,14 +65,14 @@ export type Adegan = {
   transisi?: "kilat" | "gelap" | "potong"; // bawaan: crossfade halus dari adegan sebelumnya
   aktor: Aktor[];
   judul?: string;
-  judulSampai?: number; // detik judul pembuka berhenti tampil (bawaan: sampai narasi mulai)
+  judulSampai?: number; // detik judul pembuka berhenti tampil, boleh menumpuk narasi (bawaan: sampai narasi mulai)
   pembicara?: string;
   teks?: string;
   akhir?: boolean;
   suara?: string; // file dialog (VoxCPM2/ElevenLabs) di folder public/
   suaraDetik?: number; // detik mulai suara dalam adegan (bawaan 0,1)
   // Narasi pembawa cerita setelah dialog karakter: teks & suaranya muncul mulai detik ke-`detik`
-  narasi?: { teks: string; detik: number; suara?: string };
+  narasi?: { teks: string; detik: number; suara?: string; halaman?: { teks: string; detik: number }[] }; // halaman: narasi panjang dipecah (maks 2 baris), detik = awal tiap halaman dalam adegan
   tanya?: string; // pertanyaan di layar "Bersambung" untuk memancing komentar
   sfx: { detik: number; jenis: string }[];
 };
@@ -754,7 +754,7 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       {/* Vinyet agar teks lebih terbaca */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
-      {a.judul && !sisa && (!a.narasi || f < a.narasi.detik * ep.fps) && (a.judulSampai === undefined || f < a.judulSampai * ep.fps) && <JudulHook teks={a.judul} />}
+      {a.judul && !sisa && (a.judulSampai !== undefined ? f < a.judulSampai * ep.fps : !a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
       {a.teks && !a.narasi && !sisa && (
         <Sequence from={mulaiTeks} durationInFrames={(a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi) - mulaiTeks} layout="none">
           <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={(a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi) - mulaiTeks} />
@@ -767,9 +767,15 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
               <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(a.narasi.detik * ep.fps) - mulaiTeks} />
             </Sequence>
           )}
-          <Sequence from={Math.round(a.narasi.detik * ep.fps)} durationInFrames={durasi - Math.round(a.narasi.detik * ep.fps)} layout="none">
-            <Subjudul teks={a.narasi.teks} durasi={durasi - Math.round(a.narasi.detik * ep.fps)} />
-          </Sequence>
+          {(a.narasi.halaman ?? [{ teks: a.narasi.teks, detik: a.narasi.detik }]).map((h, i, hs) => {
+            const dari = Math.round(h.detik * ep.fps);
+            const lama = (i + 1 < hs.length ? Math.round(hs[i + 1].detik * ep.fps) : durasi) - dari;
+            return (
+              <Sequence key={i} from={dari} durationInFrames={lama} layout="none">
+                <Subjudul teks={h.teks} durasi={lama} />
+              </Sequence>
+            );
+          })}
         </>
       )}
       {a.akhir && <Bersambung part={ep.part} tanya={a.tanya} />}

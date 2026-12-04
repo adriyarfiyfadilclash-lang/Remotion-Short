@@ -38,6 +38,14 @@
 KOTA ZOMBIE – PART 4
 YANG MENGIKUTI DARI BELAKANG
 
+ADEGAN 0 — KILAS BALIK (tambahan produksi atas permintaan pengguna)
+(Judul KOTA ZOMBIE PART 4. Di papan antara atap: Dodi oleng, tergelincir, Raka menangkap tangannya. Wajah Dodi kosong.)
+Narator: Sebelumnya... Dodi hampir jatuh dari papan. Aku berhasil menangkap tangannya. Tapi tangannya... dingin sekali.
+(Atap ketiga. Mochi menoleh ke Dodi. Dodi menatapnya, matanya menyala merah sesaat. Mochi ketakutan.
+Raka dan Nara membelakangi, tidak sadar.)
+Narator: Aku tidak melihatnya. Tapi Mochi... melihat semuanya.
+(Potong langsung ke Adegan 1: Mochi berlari ke Raka.)
+
 ADEGAN 1 — PEMBUKA: ATAP KETIGA
 (Posisi semua tokoh sama persis dengan akhir Part 3.)
 (Mochi berlari kecil menghampiri Raka dan menarik ujung celananya.)

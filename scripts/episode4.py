@@ -227,6 +227,7 @@ def cari(akt_, nama):
 
 # Narasi pembawa cerita setelah dialog tiap adegan (suara: public/suara/episode4/narasi-<id>.wav)
 NARASI = {}  # diisi di bawah
+NARASI_HAL = {}  # narasi panjang dipecah per halaman (maks 2 baris): [(teks, detik sejak narasi mulai)]
 JEDA_NARASI = 0.35
 
 
@@ -255,6 +256,8 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
     if id_ in NARASI and dn:
         m = mulai_narasi(sid, a.get("suaraDetik", 0.1))
         a["narasi"] = {"teks": NARASI[id_], "detik": m, "suara": f"suara/episode4/{nid}.wav"}
+        if id_ in NARASI_HAL:
+            a["narasi"]["halaman"] = [{"teks": t, "detik": round(m + d, 2)} for t, d in NARASI_HAL[id_]]
         a["detik"] = round(m + dn + ekor, 1)
     for sh in a.get("shot", []):
         if isinstance(sh["detik"], str):
@@ -287,10 +290,71 @@ NARASI.update({
     "pembuka-raka": "Aku tidak mau percaya. *Tidak pada temanku sendiri.*",
 })
 
-# ================= ADEGAN 1 — PEMBUKA: ATAP KETIGA =================
+# ================= ADEGAN 0 — KILAS BALIK AKHIR PART 3 =================
+# Penonton baru perlu tahu kenapa Mochi panik: Dodi tergelincir & tangannya dingin, lalu mata merah yang
+# hanya dilihat Mochi (pementasan sama dengan Part 3: dodi-tergelincir & mata-dodi, posisi identik).
+NARASI.update({
+    "rekap": "*Sebelumnya...* Dodi hampir jatuh dari papan. Aku berhasil menangkap tangannya. Tapi tangannya... *dingin sekali.*",
+    "lihat-merah": "Aku tidak melihatnya. Tapi Mochi... *melihat semuanya.*",
+})
+# Halaman subtitle mengikuti jeda ucapan pada file suara (dicek dengan deteksi hening)
+NARASI_HAL.update({
+    "rekap": [("*Sebelumnya...* Dodi hampir jatuh dari papan.", 0), ("Aku berhasil menangkap tangannya.", 2.95),
+              ("Tapi tangannya... *dingin sekali.*", 5.1)],
+    "lihat-merah": [("Aku tidak melihatnya.", 0), ("Tapi Mochi... *melihat semuanya.*", 1.7)],
+})
 Y_KOTAK = 9.2
-P = dict(AKHIR_P3)
 kelabu = lambda h: aktor("kelabu", R3_KELABU, "diam", "sakti", h, y=Y_KOTAK)
+DODI_PAPAN, RAKA_PAPAN, DODI_G = (10, -8.3), (10, -10.4), (10, -8.25)
+TIBA_NARA, TIBA_MOCHI = (10, -15.6), (10, -13.6)  # titik tiba di atap ketiga (Part 3)
+# selaras narasi: tergelincir saat "Dodi hampir jatuh", digenggam saat "menangkap tangannya"
+GELINCIR, RAIH = 1.6, 3.4
+dodi0 = aktor("dodi", DODI_PAPAN, "goyah", "takut", 180, ganti={"detik": GELINCIR, "ekspresi": "takut", "aksi": "tergelincir"})
+dodi0["ganti2"] = {"detik": RAIH + 0.3, "ekspresi": "datar", "aksi": "raih"}  # wajah Dodi mendadak kosong saat digenggam
+raka0 = aktor("raka", RAKA_PAPAN, "diam", "takut", 0, ganti={"detik": GELINCIR, "ekspresi": "kaget", "aksi": "panik"})
+raka0["ganti2"] = {"detik": RAIH, "ekspresi": "kaget", "aksi": "raih"}
+akt = [dodi0, raka0, aktor("nara", TIBA_NARA, "diam", "takut", arah(TIBA_NARA, (10, -9))),
+       aktor("mochi", TIBA_MOCHI, "diam", "datar", arah(TIBA_MOCHI, (10, -9))), kelabu(arah(R3_KELABU, (10, -9)))]
+adegan("rekap", 6, bingkai(akt[:1], 90, miring=6, badan=0.9, dorong=0.05), akt,
+       judul="KOTA ZOMBIE\n*PART 4*", judulSampai=2.2, papan=True, papanGoyang=[0.5, GELINCIR], musik="misteri", ekor=0.5,
+       sfx=[{"detik": 0.5, "jenis": "tick"}, {"detik": GELINCIR, "jenis": "pecah"}, {"detik": GELINCIR + 0.05, "jenis": "whoosh"}],
+       # oleng -> lebar terguncang saat tergelincir -> Raka meraih -> wajah Dodi yang kosong ("dingin sekali")
+       shot=[{"detik": GELINCIR, "kamera": bingkai(akt[:2], 90, miring=-3) | {"guncang": 0.3}},
+             {"detik": RAIH - 0.2, "kamera": depan(raka0, semua=akt, sisi=30, miring=10, badan=0.6) | {"guncang": 0.1}},
+             {"detik": "n+5.2",  # "Tapi tangannya... dingin sekali."
+              "kamera": dekat(dodi0, akt, jarak=(4.5, 5.5), naik=(0.6, 1.2), dorong=0.05)}])
+
+# 0b. Atap ketiga: Mochi menoleh, Dodi menatapnya, mata merah menyala sesaat. Raka & Nara membelakangi.
+P = dict(AKHIR_P3)
+MERAH = (2.4, 3.2)
+dodi_m = aktor("dodi", P["dodi"], "diam", "datar", arah(P["dodi"], P["mochi"]), mataMerah=list(MERAH))
+# Mochi menatap Dodi, 'dicurangi' 40° ke arah kamera supaya wajahnya terbaca (≈ arah lari Mochi di awal adegan 1)
+MOCHI_HADAP0 = arah(P["mochi"], P["dodi"]) + 40
+mochi_m = aktor("mochi", (11.2, -15.0), "jalan", "datar", ke=list(P["mochi"]), selesai=1.0, hadap=MOCHI_HADAP0,
+                ganti={"detik": 1.3, "ekspresi": "curiga"})
+mochi_m["ganti2"] = {"detik": MERAH[1] + 0.05, "ekspresi": "takut"}
+akt = [dodi_m, mochi_m, aktor("raka", P["raka"], "diam", "datar", arah(P["raka"], RS)),
+       aktor("nara", P["nara"], "diam", "datar", arah(P["nara"], RS)), kelabu(arah(R3_KELABU, RS))]
+mochi_diam = mochi_m | {"dari": list(P["mochi"])}
+akt_d = [mochi_diam if x is mochi_m else x for x in akt]
+_muka = [(o, r) for o in (-15, 15, -30, 30, 0) for r in (5.8, 5.0)
+         if not _terhalang(k := keliling(mochi_diam, o, r, 1.3, dorong=0.06, lihat_y=8.7), mochi_diam, akt_d, True)
+         and not _terhalang(k | {"dari": k["ke"]}, mochi_diam, akt_d, True)]
+O_MOCHI, R_MOCHI = _muka[0]
+muka_mochi = keliling(mochi_diam, O_MOCHI, R_MOCHI, 1.3, dorong=0.06, lihat_y=8.7)
+# shot akhir: sudut sama, kamera menunduk lebih rendah supaya wajah Mochi naik keluar dari area subtitle
+muka_mochi2 = keliling(mochi_diam, O_MOCHI, R_MOCHI, 1.3, dorong=0.1, lihat_y=7.9)
+adegan("lihat-merah", 5, bingkai([mochi_diam], arah(P["mochi"], P["dodi"]) + 60, miring=10, badan=1.0, dorong=0.05), akt,
+       papan=True, musik="diam", suaraDetik=MERAH[1] + 0.4, ekor=0.6, sfx=[{"detik": MERAH[0], "jenis": "detak"}],
+       # POV rendah Mochi ke wajah Dodi -> mata merah -> Mochi ketakutan -> lebar: Raka & Nara tidak sadar -> Mochi
+       shot=[{"detik": 1.9, "kamera": depan(dodi_m, semua=akt, sisi=0, miring=-8, badan=0.5, dorong=0.06)},
+             {"detik": MERAH[1] + 0.05, "kamera": muka_mochi},
+             {"detik": "n", "kamera": bingkai(akt[:4], arah(P["dodi"], P["mochi"]) + 40, miring=14, dorong=0.04)},
+             {"detik": "n+1.75",  # "Tapi Mochi... melihat semuanya."
+              "kamera": muka_mochi2}])
+
+# ================= ADEGAN 1 — PEMBUKA: ATAP KETIGA =================
+P = dict(AKHIR_P3)
 
 # 1a. Mochi berlari kecil memutari Dodi, berhenti di kaki Raka, menarik celananya, lalu berbisik.
 #     Nara melangkah ke tepi atap memeriksa jalan turun (motivasi adegan 3).
@@ -310,7 +374,7 @@ adegan("pembuka", 6,
        # Tracking samping (±9 unit) mengikuti Mochi berlari melewati kaki Dodi menuju Raka
        {"dari": [0.4, 11.8, -15.4], "ke": [0.7, 11.7, -16.4], "lihat": [11.0, 10.5, -15.5], "lihatKe": [8.0, 10.5, -17.0]},
        akt, teks="Raka! Matanya *merah!* Aku lihat *sendiri!*", pembicara="MOCHI", suaraDetik=2.5,
-       judul="KOTA ZOMBIE\n*PART 4*", judulSampai=2.3, papan=True, musik="tegang", transisi="potong",
+       papan=True, musik="tegang", transisi="potong",
        sfx=langkah([mochi], 0.2) + langkah([nara]) + [{"detik": TARIK, "jenis": "pop"}],
        # Mochi bicara: 3/4 dari sisi kota (sisi garis aksi Mochi–Raka yang dipakai di seluruh adegan 1)
        shot=[{"detik": 2.3, "kamera": keliling(mochi_akhir, -25, 5.8, 1.3, dorong=0.06, lihat_y=8.7)}])

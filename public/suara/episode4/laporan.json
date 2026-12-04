@@ -238,5 +238,25 @@
   "lolos": true,
   "suara": "virman",
   "teks": "Raka... yang bersamamu itu bukan aku."
+ },
+ "narasi-rekap": {
+  "seed": 42,
+  "jelas": 0.9900990099009901,
+  "mirip": 0.9445163607597351,
+  "nilai": 0.9718659502444881,
+  "transkrip": "Sebelumnya, doli hampir jatuh dari papan. Aku berhasil menangkap tangannya, tapi tangannya dingin sekali.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Sebelumnya... Dodi hampir jatuh dari papan. Aku berhasil menangkap tangannya. Tapi tangannya... dingin sekali."
+ },
+ "narasi-lihat-merah": {
+  "seed": 42,
+  "jelas": 0.967741935483871,
+  "mirip": 0.917215883731842,
+  "nilai": 0.9475315147830594,
+  "transkrip": "Aku tidak melihatnya, tapi mochi melihat semua",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Aku tidak melihatnya. Tapi Mochi... melihat semuanya."
  }
 }

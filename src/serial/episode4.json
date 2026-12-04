@@ -7,6 +7,414 @@
   "ambien": "angin",
   "adegan": [
     {
+      "id": "rekap",
+      "detik": 8.2,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "misteri",
+      "kamera": {
+        "dari": [
+          21.83,
+          11.52,
+          -8.3
+        ],
+        "ke": [
+          21.24,
+          11.46,
+          -8.3
+        ],
+        "lihat": [
+          10.0,
+          9.05,
+          -8.3
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10,
+            -8.3
+          ],
+          "aksi": "goyah",
+          "ekspresi": "takut",
+          "y": 8,
+          "hadap": 180,
+          "ganti": {
+            "detik": 1.6,
+            "ekspresi": "takut",
+            "aksi": "tergelincir"
+          },
+          "ganti2": {
+            "detik": 3.6999999999999997,
+            "ekspresi": "datar",
+            "aksi": "raih"
+          }
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            10,
+            -10.4
+          ],
+          "aksi": "diam",
+          "ekspresi": "takut",
+          "y": 8,
+          "hadap": 0,
+          "ganti": {
+            "detik": 1.6,
+            "ekspresi": "kaget",
+            "aksi": "panik"
+          },
+          "ganti2": {
+            "detik": 3.4,
+            "ekspresi": "kaget",
+            "aksi": "raih"
+          }
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            10,
+            -15.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "takut",
+          "y": 8,
+          "hadap": 0
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            10,
+            -13.6
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": 0
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -11
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 0.5,
+          "jenis": "tick"
+        },
+        {
+          "detik": 1.6,
+          "jenis": "pecah"
+        },
+        {
+          "detik": 1.6500000000000001,
+          "jenis": "whoosh"
+        }
+      ],
+      "judul": "KOTA ZOMBIE\n*PART 4*",
+      "judulSampai": 2.2,
+      "papan": true,
+      "papanGoyang": [
+        0.5,
+        1.6
+      ],
+      "shot": [
+        {
+          "detik": 1.6,
+          "kamera": {
+            "dari": [
+              23.08,
+              9.39,
+              -9.35
+            ],
+            "ke": [
+              22.3,
+              9.43,
+              -9.35
+            ],
+            "lihat": [
+              10.0,
+              8.83,
+              -9.35
+            ],
+            "guncang": 0.3
+          }
+        },
+        {
+          "detik": 3.1999999999999997,
+          "kamera": {
+            "dari": [
+              17.42,
+              12.41,
+              -6.12
+            ],
+            "ke": [
+              16.97,
+              12.32,
+              -6.37
+            ],
+            "lihat": [
+              10.0,
+              9.87,
+              -10.4
+            ],
+            "guncang": 0.1
+          }
+        },
+        {
+          "detik": 5.6,
+          "kamera": {
+            "dari": [
+              14.76,
+              11.88,
+              -11.05
+            ],
+            "ke": [
+              14.52,
+              11.88,
+              -10.91
+            ],
+            "lihat": [
+              10,
+              11.28,
+              -8.3
+            ]
+          }
+        }
+      ],
+      "narasi": {
+        "teks": "*Sebelumnya...* Dodi hampir jatuh dari papan. Aku berhasil menangkap tangannya. Tapi tangannya... *dingin sekali.*",
+        "detik": 0.4,
+        "suara": "suara/episode4/narasi-rekap.wav",
+        "halaman": [
+          {
+            "teks": "*Sebelumnya...* Dodi hampir jatuh dari papan.",
+            "detik": 0.4
+          },
+          {
+            "teks": "Aku berhasil menangkap tangannya.",
+            "detik": 3.35
+          },
+          {
+            "teks": "Tapi tangannya... *dingin sekali.*",
+            "detik": 5.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "lihat-merah",
+      "detik": 8.7,
+      "latar": "atap",
+      "waktu": "malam",
+      "musik": "diam",
+      "kamera": {
+        "dari": [
+          5.1,
+          9.95,
+          -17.08
+        ],
+        "ke": [
+          5.4,
+          9.9,
+          -17.0
+        ],
+        "lihat": [
+          11.0,
+          8.15,
+          -15.5
+        ]
+      },
+      "aktor": [
+        {
+          "tokoh": "dodi",
+          "dari": [
+            10.6,
+            -17.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": 15,
+          "mataMerah": [
+            2.4,
+            3.2
+          ]
+        },
+        {
+          "tokoh": "mochi",
+          "dari": [
+            11.2,
+            -15.0
+          ],
+          "aksi": "jalan",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -125,
+          "ke": [
+            11.0,
+            -15.5
+          ],
+          "selesai": 1.0,
+          "ganti": {
+            "detik": 1.3,
+            "ekspresi": "curiga"
+          },
+          "ganti2": {
+            "detik": 3.25,
+            "ekspresi": "takut"
+          }
+        },
+        {
+          "tokoh": "raka",
+          "dari": [
+            9.4,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -161
+        },
+        {
+          "tokoh": "nara",
+          "dari": [
+            8.6,
+            -19.0
+          ],
+          "aksi": "diam",
+          "ekspresi": "datar",
+          "y": 8,
+          "hadap": -161
+        },
+        {
+          "tokoh": "kelabu",
+          "dari": [
+            11.8,
+            -18.2
+          ],
+          "aksi": "diam",
+          "ekspresi": "sakti",
+          "y": 9.2,
+          "hadap": -158
+        }
+      ],
+      "sfx": [
+        {
+          "detik": 2.4,
+          "jenis": "detak"
+        }
+      ],
+      "papan": true,
+      "suaraDetik": 3.6,
+      "shot": [
+        {
+          "detik": 1.9,
+          "kamera": {
+            "dari": [
+              10.6,
+              10.1,
+              -9.87
+            ],
+            "ke": [
+              10.6,
+              10.16,
+              -10.3
+            ],
+            "lihat": [
+              10.6,
+              10.49,
+              -17.0
+            ]
+          }
+        },
+        {
+          "detik": 3.25,
+          "kamera": {
+            "dari": [
+              5.22,
+              10.66,
+              -16.01
+            ],
+            "ke": [
+              5.57,
+              10.66,
+              -15.98
+            ],
+            "lihat": [
+              11.0,
+              8.7,
+              -15.5
+            ]
+          }
+        },
+        {
+          "detik": 4.0,
+          "kamera": {
+            "dari": [
+              22.99,
+              14.09,
+              -7.86
+            ],
+            "ke": [
+              22.47,
+              13.93,
+              -8.23
+            ],
+            "lihat": [
+              9.8,
+              7.88,
+              -17.1
+            ]
+          }
+        },
+        {
+          "detik": 5.75,
+          "kamera": {
+            "dari": [
+              5.22,
+              10.66,
+              -16.01
+            ],
+            "ke": [
+              5.8,
+              10.66,
+              -15.95
+            ],
+            "lihat": [
+              11.0,
+              7.9,
+              -15.5
+            ]
+          }
+        }
+      ],
+      "narasi": {
+        "teks": "Aku tidak melihatnya. Tapi Mochi... *melihat semuanya.*",
+        "detik": 4.0,
+        "suara": "suara/episode4/narasi-lihat-merah.wav",
+        "halaman": [
+          {
+            "teks": "Aku tidak melihatnya.",
+            "detik": 4.0
+          },
+          {
+            "teks": "Tapi Mochi... *melihat semuanya.*",
+            "detik": 5.7
+          }
+        ]
+      }
+    },
+    {
       "id": "pembuka",
       "detik": 6.3,
       "latar": "atap",
@@ -202,8 +610,6 @@
       "teks": "Raka! Matanya *merah!* Aku lihat *sendiri!*",
       "pembicara": "MOCHI",
       "suaraDetik": 2.5,
-      "judul": "KOTA ZOMBIE\n*PART 4*",
-      "judulSampai": 2.3,
       "papan": true,
       "transisi": "potong",
       "shot": [
