@@ -278,5 +278,35 @@
   "lolos": true,
   "suara": "walrman",
   "teks": "Siapa yang mengikuti mereka? Dan kenapa tangan Dodi dingin? Tulis tebakanmu di komentar!"
+ },
+ "narasi-pembuka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9324465990066528,
+  "nilai": 0.9729786396026612,
+  "transkrip": "Malam itu aku dan mochi terjebak di atas atap, di bawah zombie ada di mana-mana.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Malam itu, aku dan Mochi terjebak di atas atap. Di bawah, zombie ada di mana-mana."
+ },
+ "narasi-nara-panggil": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9411089420318604,
+  "nilai": 0.9764435768127442,
+  "transkrip": "Nara memanggil dari atap sebelah. Jaraknya jauh sekali.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Nara memanggil dari atap sebelah. Jaraknya jauh sekali."
+ },
+ "narasi-raka-ragu": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8546751141548157,
+  "nilai": 0.9418700456619262,
+  "transkrip": "Di bawah para zombie sudah menunggu kami jatuh.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Di bawah, para zombie sudah menunggu kami jatuh."
  }
 }
