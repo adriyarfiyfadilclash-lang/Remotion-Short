@@ -612,6 +612,27 @@ const Poster: React.FC = () => {
   );
 };
 
+const PapanNama: React.FC = () => {
+  const tex = React.useMemo(
+    () =>
+      teksTekstur(512, 64, (c) => {
+        c.fillStyle = "#24365a";
+        c.fillRect(0, 0, 512, 64);
+        c.fillStyle = "#e8f0ff";
+        c.font = "bold 40px Arial Black, Arial, sans-serif";
+        c.textAlign = "center";
+        c.fillText("RUMAH SAKIT KOTA", 256, 47);
+      }),
+    [],
+  );
+  return (
+    <mesh position={[0, 5.4, RS.fasadZ + 0.12]}>
+      <planeGeometry args={[8, 1.0]} />
+      <meshBasicMaterial map={tex} color="#9fb0c8" toneMapped={false} />
+    </mesh>
+  );
+};
+
 const PapanLobi: React.FC<{ nyala?: number }> = ({ nyala }) => {
   const f = useCurrentFrame();
   const tex = React.useMemo(
@@ -713,7 +734,7 @@ export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: numb
           <K key={i} u={[0.08, 1.8, 0.08]} p={[0.25 + i * 0.45, 1.2, 0]} w="#6b737e" />
         ))}
       </group>
-      <group position={[2.3, 0, RS.gerbangZ]} rotation={[0, -1.15, 0]}>
+      <group position={[2.3, 0, RS.gerbangZ]} rotation={[0, -1.5, 0]}>
         <K u={[2.2, 0.1, 0.1]} p={[-1.1, 2.0, 0]} w="#6b737e" />
         <K u={[2.2, 0.1, 0.1]} p={[-1.1, 0.4, 0]} w="#6b737e" />
         {Array.from({ length: 5 }).map((_, i) => (
@@ -729,7 +750,7 @@ export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: numb
       {/* Salib merah & papan nama */}
       <K u={[1.3, 4.0, 0.25]} p={[0, 21.6, RS.fasadZ + 0.1]} w="#e53935" nyala="#ff4d4d" />
       <K u={[4.0, 1.3, 0.25]} p={[0, 21.6, RS.fasadZ + 0.1]} w="#e53935" nyala="#ff4d4d" />
-      <K u={[9.5, 0.9, 0.15]} p={[0, 5.4, RS.fasadZ + 0.12]} w="#2a3a5a" nyala="#3d5a8c" />
+      <PapanNama />
       {/* Kanopi & tiang */}
       <K u={[10, 0.4, 4.6]} p={[0, 4.4, RS.fasadZ + 2.2]} w="#e8edf2" />
       {[-4.4, 4.4].map((x) => (

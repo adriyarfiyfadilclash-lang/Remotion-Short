@@ -6,6 +6,7 @@ import episode1 from "./serial/episode1.json";
 import episode2 from "./serial/episode2.json";
 import episode3 from "./serial/episode3.json";
 import episode4 from "./serial/episode4.json";
+import episode5 from "./serial/episode5.json";
 import { Episode, SerialEpisode, durasiEpisode } from "./serial/Serial";
 import { PosterSerial } from "./serial/Poster";
 
@@ -15,6 +16,7 @@ const ep1 = episode1 as Episode;
 const ep2 = episode2 as unknown as Episode;
 const ep3 = episode3 as unknown as Episode;
 const ep4 = episode4 as unknown as Episode;
+const ep5 = episode5 as unknown as Episode;
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -65,6 +67,15 @@ export const RemotionRoot: React.FC = () => (
       height={ep4.tinggi}
       fps={ep4.fps}
       durationInFrames={durasiEpisode(ep4)}
+    />
+    <Composition
+      id="Serial-Part5"
+      component={SerialEpisode}
+      defaultProps={{ ep: ep5 }}
+      width={ep5.lebar}
+      height={ep5.tinggi}
+      fps={ep5.fps}
+      durationInFrames={durasiEpisode(ep5)}
     />
   </>
 );

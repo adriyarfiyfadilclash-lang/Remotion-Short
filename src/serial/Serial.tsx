@@ -46,6 +46,7 @@ export type Aktor = {
   kepalaTetap?: boolean; // putarKepala + putarKe: arah kepala di dunia tetap saat badan berbalik
   putarKe?: { detik: number; hadap: number } | { detik: number; hadap: number }[]; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini (boleh beberapa kali)
   diangkut?: boolean; // bertengger di tokoh yang berjalan (mis. Kelabu di bahu Nara): ikut jalurnya, tanpa gerak kaki
+  fase0?: number; // fase langkah awal (dua tokoh dengan fase0 & laju sama melangkah serempak)
   tampil?: [number, number]; // detik [mulai, selesai] tokoh tampil (satu tokoh bisa dipecah jadi beberapa tahap gerak)
   gendongDi?: number; // "digendong": tinggi di atas tokoh penggendong (dipakai skrip untuk menyelaraskan jalur)
   jongkokMaju?: number; // jarak badan maju saat berjongkok (langkah satu lutut ke depan)
@@ -74,9 +75,9 @@ export type Adegan = {
   mataMerahDetik?: [number, number]; // detik [nyala, padam] mata merah di latar (bawaan: menyala sepanjang adegan)
   musik?: "santai" | "misteri" | "tegang" | "kejar" | "diam";
   waktu: Waktu;
-  kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number };
+  kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number; linier?: boolean };
   // Shot tambahan dalam adegan yang sama (potongan ke reaksi, close-up, dsb.), mulai di detik ke-`detik`
-  shot?: { detik: number; kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number } }[];
+  shot?: { detik: number; kamera: { dari: V3; ke?: V3; lihat: V3; lihatKe?: V3; guncang?: number; linier?: boolean } }[];
   mulut?: string; // amplop keras suara per frame (0-9) untuk gerak mulut
   transisi?: "kilat" | "gelap" | "potong"; // bawaan: crossfade halus dari adegan sebelumnya
   keluarGelap?: number; // detik memudar ke hitam di akhir adegan (mis. keluar dari kilas balik), dipasangkan dengan transisi "gelap"
@@ -129,7 +130,8 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
   const { camera } = useThree();
   const cahaya = React.useRef<DirectionalLight>(null);
   const { k, f, durasi: d } = shotAktif(a, fGlobal, fps, durasi);
-  const t = interpolate(f, [0, d], [0, 1], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) });
+  // linier: kamera tracking yang mengikuti tokoh berlari dengan laju tetap
+  const t = interpolate(f, [0, d], [0, 1], { extrapolateRight: "clamp", easing: k.linier ? undefined : Easing.inOut(Easing.quad) });
   const pos = lerp3(k.dari, k.ke ?? k.dari, t);
   const lihat = lerp3(k.lihat, k.lihatKe ?? k.lihat, t);
   const g = (k.guncang ?? 0) * interpolate(f, [0, 12, 40], [1, 0.6, 0.15], { extrapolateRight: "clamp" });
@@ -257,7 +259,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   const jarak = Math.hypot(dx, dz) * t;
   const melangkah = bergerak && (a.aksi === "jalan" || a.aksi === "lari" || a.aksi === "zombie");
   const pose: Pose = {
-    fase: melangkah ? jarak * (a.aksi === "lari" ? 3.2 : 4.2) + a.dari[0] : f * v + a.dari[0],
+    fase: melangkah ? jarak * (a.aksi === "lari" ? 3.2 : 4.2) + (a.fase0 ?? a.dari[0]) : f * v + (a.fase0 ?? a.dari[0]),
     ayun: bergerak ? (a.aksi === "lari" ? 1 : 0.7) * (melangkah ? Math.min(1, Math.sin(Math.PI * tLinier) * 4) : 1) : 0,
     ekorFase: f * 0.12 + acak,
   };
@@ -942,6 +944,7 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
         (a.balas ?? []).map((b, j) => {
           const dari = Math.round(b.detik * ep.fps);
           const lama = Math.min(durasi, Math.round(b.sampai * ep.fps)) - dari;
+          if (!b.teks) return null; // suara serempak: satu subtitle cukup
           return (
             <Sequence key={`bt${j}`} from={dari} durationInFrames={lama} layout="none">
               <Subjudul pembicara={b.pembicara} teks={b.teks} durasi={lama} />
