@@ -88,6 +88,9 @@ export type Adegan = {
   // Narasi pembawa cerita setelah dialog karakter: teks & suaranya muncul mulai detik ke-`detik`
   narasi?: { teks: string; detik: number; suara?: string; halaman?: { teks: string; detik: number }[] }; // halaman: narasi panjang dipecah (maks 2 baris), detik = awal tiap halaman dalam adegan
   tanya?: string; // pertanyaan di layar "Bersambung" untuk memancing komentar
+  // Balasan dialog dalam adegan yang sama (tokoh lain menjawab): suara, subtitle & gerak mulut sendiri.
+  // detik = mulai suara; sampai = subtitle berhenti (detik dalam adegan)
+  balas?: { tokoh: string; pembicara: string; teks: string; suara: string; detik: number; sampai: number; mulut?: string }[];
   sfx: { detik: number; jenis: string }[];
 };
 export type Episode = {
@@ -624,7 +627,15 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
     mulai: mulaiSuara,
     amplop: a.mulut,
     adaSuara: !!a.suara,
-    batas: Math.min(durasi - 12, a.narasi ? Math.round(a.narasi.detik * fps) + 6 : durasi),
+    batas: Math.min(durasi - 12, a.narasi ? Math.round(a.narasi.detik * fps) + 6 : durasi, a.balas?.length ? Math.round(a.balas[0].detik * fps) : durasi),
+  };
+  const f = useCurrentFrame();
+  // Tokoh yang membalas: sejak balasannya mulai, mulut & gestur mengikuti suara balasan itu
+  const untuk = (ak: Aktor): [Aktor, InfoSuara] => {
+    const b = (a.balas ?? []).filter((x) => x.tokoh === ak.tokoh && f >= Math.round(x.detik * fps) - 3).pop();
+    if (!b) return [ak, info];
+    const m = Math.round(b.detik * fps);
+    return [{ ...ak, bicara: true }, { mulai: m, amplop: b.mulut, adaSuara: true, batas: Math.min(durasi - 6, m + (b.mulut?.length ?? 30) + 4) }];
   };
   return (
     <ThreeCanvas
@@ -651,9 +662,10 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {a.mataMerah && a.mataMerahDetik && <MataBerkala p={a.mataMerah} detik={a.mataMerahDetik} fps={fps} />}
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
       {a.gelap && <pointLight position={[0.5, 3.5, 5]} intensity={5} distance={11} color="#6fe9ff" />}
-      {a.aktor.map((ak, i) => (
-        <TokohAnim key={i} a={ak} durasi={durasi} fps={fps} suara={info} />
-      ))}
+      {a.aktor.map((ak, i) => {
+        const [ak2, info2] = untuk(ak);
+        return <TokohAnim key={i} a={ak2} durasi={durasi} fps={fps} suara={info2} />;
+      })}
     </ThreeCanvas>
   );
 };
@@ -854,6 +866,13 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
         ) : null,
       )}
       {ep.adegan.map((a, i) =>
+        (a.balas ?? []).map((b, j) => (
+          <Sequence key={`b${a.id}-${j}`} from={awal[i] + Math.round(b.detik * ep.fps)} durationInFrames={panjang[i] - Math.round(b.detik * ep.fps)} layout="none">
+            <Audio src={staticFile(b.suara)} volume={0.9} />
+          </Sequence>
+        )),
+      )}
+      {ep.adegan.map((a, i) =>
         a.narasi?.suara ? (
           <Sequence key={`n${a.id}`} from={awal[i] + Math.round(a.narasi.detik * ep.fps)} durationInFrames={panjang[i] - Math.round(a.narasi.detik * ep.fps)} layout="none">
             <Audio src={staticFile(a.narasi.suara)} volume={0.9} />
@@ -877,6 +896,7 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
   const sisa = f >= durasi; // frame tambahan untuk crossfade: hanya gambar, tanpa teks
   // Subtitle dialog muncul bersamaan dengan suaranya (bukan sejak awal adegan)
   const mulaiTeks = Math.max(0, Math.round(((a.suaraDetik ?? 0.1) - 0.1) * ep.fps));
+  const teksSampai = a.balas?.length ? Math.min(a.teksSampai ?? 999, a.balas[0].detik - 0.05) : a.teksSampai;
   // Transisi hanya bila dibutuhkan: kilat untuk kejutan, gelap untuk pergantian waktu/tempat. Selain itu potong langsung.
   const kilat = a.transisi === "kilat" ? interpolate(f, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) : 0;
   const gelapMasuk = a.transisi === "gelap" ? interpolate(f, [0, 10], [1, 0], { extrapolateRight: "clamp" }) : 0;
@@ -892,15 +912,15 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
       {a.judul && !sisa && (a.judulSampai !== undefined ? f < a.judulSampai * ep.fps : !a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
       {a.teks && !a.narasi && !sisa && (
-        <Sequence from={mulaiTeks} durationInFrames={(a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi) - mulaiTeks} layout="none">
-          <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={(a.teksSampai ? Math.round(a.teksSampai * ep.fps) : durasi) - mulaiTeks} />
+        <Sequence from={mulaiTeks} durationInFrames={(teksSampai ? Math.round(teksSampai * ep.fps) : durasi) - mulaiTeks} layout="none">
+          <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={(teksSampai ? Math.round(teksSampai * ep.fps) : durasi) - mulaiTeks} />
         </Sequence>
       )}
       {a.narasi && (
         <>
           {a.teks && (
-            <Sequence from={mulaiTeks} durationInFrames={Math.round(Math.min(a.teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} layout="none">
-              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(Math.min(a.teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} />
+            <Sequence from={mulaiTeks} durationInFrames={Math.round(Math.min(teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} layout="none">
+              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(Math.min(teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} />
             </Sequence>
           )}
           {(a.narasi.halaman ?? [{ teks: a.narasi.teks, detik: a.narasi.detik }]).map((h, i, hs) => {
@@ -914,6 +934,16 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
           })}
         </>
       )}
+      {!sisa &&
+        (a.balas ?? []).map((b, j) => {
+          const dari = Math.round(b.detik * ep.fps);
+          const lama = Math.min(durasi, Math.round(b.sampai * ep.fps)) - dari;
+          return (
+            <Sequence key={`bt${j}`} from={dari} durationInFrames={lama} layout="none">
+              <Subjudul pembicara={b.pembicara} teks={b.teks} durasi={lama} />
+            </Sequence>
+          );
+        })}
       {a.akhir && <Bersambung part={ep.part} tanya={a.tanya} />}
       {kilat > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: kilat }} />}
       {gelap > 0 && <AbsoluteFill style={{ background: "#000000", opacity: gelap }} />}

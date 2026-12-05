@@ -128,5 +128,35 @@
   "id": "cliffhanger",
   "suara": "virman",
   "teks": "Raka... yang bersamamu itu bukan aku."
+ },
+ {
+  "id": "pembuka-raka-balas",
+  "suara": "yono",
+  "teks": "Aku nggak capek! Aku lihat sendiri, Raka!"
+ },
+ {
+  "id": "ada-yang-ikut-balas",
+  "suara": "rian",
+  "teks": "Di mana?!"
+ },
+ {
+  "id": "raka-bersama-balas",
+  "suara": "virman",
+  "teks": "Makasih... Raka."
+ },
+ {
+  "id": "nara-mochi-balas",
+  "suara": "yono",
+  "teks": "Dari awal."
+ },
+ {
+  "id": "sosok-muncul-balas",
+  "suara": "mila",
+  "teks": "Jangan ada yang bergerak."
+ },
+ {
+  "id": "bersambung",
+  "suara": "walrman",
+  "teks": "Ada dua Dodi. Mana yang asli? Tulis tebakanmu di komentar!"
  }
 ]

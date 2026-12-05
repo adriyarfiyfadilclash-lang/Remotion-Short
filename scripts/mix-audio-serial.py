@@ -43,6 +43,11 @@ def main():
             x = baca(f"public/{a['suara']}")
             s = int((awal[i] / fps + a.get("suaraDetik", 0.1)) * SR)
             suara[s:s + len(x)] += x[: len(suara) - s]
+        for bl in a.get("balas", []):  # balasan dialog tokoh lain dalam adegan yang sama
+            if "--tanpa-suara" not in sys.argv:
+                x = baca(f"public/{bl['suara']}")
+                s = int((awal[i] / fps + bl["detik"]) * SR)
+                suara[s:s + len(x)] += x[: len(suara) - s]
         n = a.get("narasi") or {}
         if n.get("suara") and "--tanpa-suara" not in sys.argv:
             x = baca(f"public/{n['suara']}")
@@ -52,7 +57,8 @@ def main():
     k = SR // 4  # rata-rata bergerak 0,25 detik (pakai cumsum supaya cepat)
     c = np.cumsum(np.concatenate([np.zeros(k), (np.abs(suara) > 0.01).astype(float), np.zeros(k)]))
     aktif = (c[2 * k:] - c[:-2 * k])[: len(suara)] / (2 * k)
-    redam = 1 - 0.75 * np.clip(aktif * 4, 0, 1)
+    # "redamMusik" (opsional per episode): seberapa dalam musik diturunkan saat ada suara (bawaan 0,75)
+    redam = 1 - ep.get("redamMusik", 0.75) * np.clip(aktif * 4, 0, 1)
     musik = np.zeros_like(buf)
 
     if pakai_musik:
