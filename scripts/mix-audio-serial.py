@@ -89,7 +89,8 @@ def main():
             env[:fade_in] = np.linspace(0, 1, fade_in)
             env[-fade:] = np.linspace(1, 0, fade)
             s = int(dari / fps * SR)
-            musik[s:s + n] += x * env * VOLUME_MUSIK.get(jenis, 0.15)
+            # "kuatMusik" (opsional per episode): pengali volume musik (bawaan 1)
+            musik[s:s + n] += x * env * VOLUME_MUSIK.get(jenis, 0.15) * ep.get("kuatMusik", 1.0)
 
     for i, a in enumerate(ep["adegan"]):
         for e in a["sfx"]:

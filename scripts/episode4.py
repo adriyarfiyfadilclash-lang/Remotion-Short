@@ -293,7 +293,7 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
         a["detik"] = round(m + dn + ekor, 1)
     for i, bl in enumerate(a.get("balas", [])):  # subtitle balasan tampil sampai balasan berikutnya / narasi / akhir adegan
         nxt = a["balas"][i + 1]["detik"] if i + 1 < len(a["balas"]) else a["narasi"]["detik"] if "narasi" in a else a["detik"]
-        bl["sampai"] = round(nxt - 0.05, 2)
+        bl["sampai"] = round(min(nxt - 0.05, bl["detik"] + durasi_suara(bl["suara"].split("/")[-1][:-4]) + 0.8), 2)
     for sh in a.get("shot", []):
         if isinstance(sh["detik"], str):
             sh["detik"] = round(a["narasi"]["detik"] + float(sh["detik"][1:] or 0), 2) if "narasi" in a else None
@@ -351,7 +351,7 @@ raka0["ganti2"] = {"detik": RAIH, "ekspresi": "kaget", "aksi": "raih"}
 akt = [dodi0, raka0, aktor("nara", TIBA_NARA, "diam", "takut", arah(TIBA_NARA, (10, -9))),
        aktor("mochi", TIBA_MOCHI, "diam", "datar", arah(TIBA_MOCHI, (10, -9))), kelabu(arah(R3_KELABU, (10, -9)))]
 adegan("rekap", 6, bingkai(akt[:1], 90, miring=6, badan=0.9, dorong=0.05), akt,
-       judul="KOTA ZOMBIE\n*PART 4*", judulSampai=2.2, papan=True, papanGoyang=[0.5, GELINCIR], musik="misteri", ekor=1.1,
+       judul="KOTA ZOMBIE\n*PART 4*", judulSampai=2.2, papan=True, papanGoyang=[0.5, GELINCIR], musik="misteri", ekor=0.7,
        sfx=[{"detik": 0.5, "jenis": "tick"}, {"detik": GELINCIR, "jenis": "pecah"}, {"detik": GELINCIR + 0.05, "jenis": "whoosh"}],
        # oleng -> lebar terguncang saat tergelincir -> Raka meraih -> wajah Dodi yang kosong ("dingin sekali")
        shot=[{"detik": GELINCIR, "kamera": bingkai(akt[:2], 90, miring=-3) | {"guncang": 0.3}},
@@ -380,7 +380,7 @@ muka_mochi = keliling(mochi_diam, O_MOCHI, R_MOCHI, 1.3, dorong=0.06, lihat_y=8.
 # shot akhir: sudut sama, kamera menunduk lebih rendah supaya wajah Mochi naik keluar dari area subtitle
 muka_mochi2 = keliling(mochi_diam, O_MOCHI, R_MOCHI, 1.3, dorong=0.1, lihat_y=7.9)
 adegan("lihat-merah", 5, bingkai([mochi_diam], arah(P["mochi"], P["dodi"]) + 60, miring=10, badan=1.0, dorong=0.05), akt,
-       papan=True, musik="misteri", suaraDetik=MERAH[1] + 0.4, ekor=1.2, keluarGelap=0.6, sfx=[{"detik": MERAH[0], "jenis": "detak"}],
+       papan=True, musik="misteri", suaraDetik=MERAH[1] + 0.4, ekor=0.8, keluarGelap=0.6, sfx=[{"detik": MERAH[0], "jenis": "detak"}],
        # POV rendah Mochi ke wajah Dodi -> mata merah -> Mochi ketakutan -> lebar: Raka & Nara tidak sadar -> Mochi
        shot=[{"detik": 1.9, "kamera": depan(dodi_m, semua=akt, sisi=0, miring=-8, badan=0.5, dorong=0.06)},
              {"detik": MERAH[1] + 0.05, "kamera": muka_mochi},
@@ -426,7 +426,7 @@ dodi_b["ganti"] = {"detik": n1 + 0.4, "ekspresi": "senang"}
 mochi_b["ganti"] = {"detik": BALAS1, "ekspresi": "marah"}
 mochi_b["ganti2"] = {"detik": n1 + 2.0, "ekspresi": "curiga"}
 adegan("pembuka-raka", 4, dekat(raka_b, akt, jarak=(4.5, 5.5), naik=(0.2, 0.8, 1.4)), akt,
-       teks="Kamu capek, *Mochi.*", pembicara="RAKA", papan=True, musik="misteri", ekor=1.2,
+       teks="Kamu capek, *Mochi.*", pembicara="RAKA", papan=True, musik="misteri", ekor=0.8,
        balas=[{"tokoh": "mochi", "pembicara": "MOCHI", "sid": "pembuka-raka-balas", "teks": "Aku *nggak* capek! Aku lihat *sendiri,* Raka!", "detik": BALAS1}],
        shot=[{"detik": round(BALAS1 - 0.1, 2), "kamera": keliling(mochi_b, -25, 5.8, 1.3, dorong=0.06, lihat_y=8.7)},
              {"detik": "n", "kamera": dekat(dodi_b, akt, jarak=(5.0, 6.0))},
@@ -599,8 +599,8 @@ adegan("turun-tangga", 6, {"dari": [16.5, 1.3, -24.2], "ke": [16.3, 1.4, -23.4],
 JALAN4 = 1.6                                   # rombongan mulai melangkah
 N4 = (NARA_GANG, (15.9, -30.6)); R4 = (RAKA_GANG, (14.9, -28.6))
 D4 = ((TANGGA_X, TANGGA_Z), (15.1, -26.2)); M4 = (MOCHI_GANG, (16.2, -21.6))  # sisi timur supaya terlihat di belakang rombongan
-S4 = 9.6                                       # selesai berjalan (di akhir adegan)
-MERAH4 = (5.4, 6.6)
+S4 = 8.3                                       # selesai berjalan (di akhir adegan)
+MERAH4 = (4.6, 5.8)
 MATA4 = [16.3, 3.7, -12.6]                     # di kegelapan dekat kaki tangga, di belakang rombongan
 nara4 = aktor("nara", N4[0], "jalan", "datar", 180, y=0, ke=list(N4[1]), tunda=JALAN4, selesai=S4)
 raka4 = aktor("raka", R4[0], "jalan", "datar", 180, y=0, ke=list(R4[1]), tunda=JALAN4 + 0.3, selesai=S4, hadapAwal=180)
@@ -620,14 +620,14 @@ t_tr = 0.0
 def _pos(a, t):
     u = min(1, max(0, (t - a["tunda"]) / (a["selesai"] - a["tunda"])))
     return a["dari"][0] + (a["ke"][0] - a["dari"][0]) * u, a["dari"][1] + (a["ke"][1] - a["dari"][1]) * u
-rz0, rz1 = _pos(raka4, t_tr)[1], _pos(raka4, 10.0)[1]
+rz0, rz1 = _pos(raka4, t_tr)[1], _pos(raka4, 8.6)[1]
 tracking4 = {"dari": [15.6, 6.2, round(rz0 - 12.5, 2)], "ke": [15.6, 6.0, round(rz1 - 12.5, 2)],
              "lihat": [15.5, 2.6, round(rz0 + 6, 2)], "lihatKe": [15.5, 2.6, round(rz1 + 6, 2)]}
 T_MOCHI4 = MERAH4[1] + 0.8   # titik merah padam -> Mochi di barisan belakang, menatap punggung Dodi di depannya
-_m0, _m1 = _pos(mochi4, T_MOCHI4), _pos(mochi4, 10.0)
+_m0, _m1 = _pos(mochi4, T_MOCHI4), _pos(mochi4, 8.6)
 mochi_tr = {"dari": [16.95, 2.0, round(_m0[1] - 3.9, 2)], "ke": [16.95, 2.0, round(_m1[1] - 3.9, 2)],
             "lihat": [round(_m0[0] - 0.3, 2), 1.2, _m0[1]], "lihatKe": [round(_m1[0] - 0.3, 2), 1.2, _m1[1]]}
-adegan("gang", 10, tracking4, akt, papan=True, gang=True, musik="misteri",
+adegan("gang", 8.6, tracking4, akt, papan=True, gang=True, musik="misteri",
        mataMerah=MATA4, mataMerahDetik=list(MERAH4), shot=[{"detik": T_MOCHI4, "kamera": mochi_tr}],
        sfx=langkah([nara4, raka4, dodi4], 0.42) + kepak(kel4a, 0, 1.3, 0.3) + [{"detik": MERAH4[0] + 0.1, "jenis": "detak"}],
        )
@@ -668,8 +668,7 @@ lebar5 = {"dari": tracking4["ke"], "ke": [tracking4["ke"][0], tracking4["ke"][1]
 n5 = round(BALIK + HENING, 2)
 adegan("ada-yang-ikut", 6, {"dari": [16.6, 7.0, -37.4], "ke": [16.55, 6.8, -36.8], "lihat": [16.0, 0.9, -30.4]}, akt,
        teks="Yang di gang tadi... dia *masih mengikuti kita.*", pembicara="KELABU", suaraDetik=SD5, papan=True, gang=True,
-       musik="misteri", narasiMulai=n5, ekor=1.2, teksSampai=round(SD5 + d_ayi + 0.4, 2),
-       balas=[{"tokoh": "raka", "pembicara": "RAKA", "sid": "ada-yang-ikut-balas", "teks": "Di *mana?!*", "detik": round(BALIK + 0.3, 2)}],
+       musik="misteri", narasiMulai=n5, ekor=0.8, teksSampai=round(SD5 + d_ayi + 0.4, 2),
        sfx=kepak(kel5, 0, LOMPAT5[1], 0.25) + [{"detik": round(BALIK + 0.05, 2), "jenis": "whoosh"}]
            + [{"detik": round(t, 2), "jenis": "tetes"} for t in (BALIK + 0.6, BALIK + 1.45, n5 + 1.5, n5 + 3.4)],
        # Kelabu melompat ke tong -> kepala berputar & bicara (wajah ke arah gang) -> semua berbalik: lebar ke gang kosong
@@ -807,8 +806,8 @@ if TEPUK6_CAM is None:
 NARASI.update({"raka-bersama": "Mungkin... *Mochi memang salah lihat.*"})
 adegan("raka-bersama", 6, RAKA6B_CAM, akt,
        teks="Kita nggak akan ninggalin siapa pun. Kita *pergi bersama.*", pembicara="RAKA", suaraDetik=SD6b,
-       papan=True, gang=True, musik="santai", ekor=1.0,
-       balas=[{"tokoh": "dodi", "pembicara": "DODI", "sid": "raka-bersama-balas", "teks": "Makasih... *Raka.*", "detik": round(SENYUM + 0.15, 2)}],
+       papan=True, gang=True, musik="santai", ekor=0.8,
+       balas=[{"tokoh": "dodi", "pembicara": "DODI", "sid": "raka-bersama-balas2", "teks": "Makasih, Raka... Kamu memang *teman yang baik.*", "detik": SENYUM}],
        sfx=langkah([raka6b], 0.35) + [{"detik": round(TEPUK + 0.45, 2), "jenis": "tepuk"}, {"detik": round(TEPUK + 0.85, 2), "jenis": "tepuk"}],
        # Raka bicara 3/4 -> lebar saat maju & menepuk bahu -> Dodi tersenyum lalu menunduk -> Mochi ragu (narasi)
        shot=[{"detik": round(TEPUK - 0.9, 2), "kamera": TEPUK6_CAM},
@@ -1007,7 +1006,7 @@ adegan("zombie-endus", D8, ATAS7, akt, gang=True, mulutGang=True, musik="tegang"
 # Gerombolan menjauh ke timur. Semua berdiri. Raka maju ke celah ujung mobil untuk mengintip jalan; Kelabu terbang ke
 # atap mobil. Nara pindah ke samping Mochi (keduanya membelakangi Dodi), berbisik: "Kamu juga lihat, kan?" -> Mochi
 # mengangguk & merapat ke kaki Nara -> Nara melirik ke Dodi: Dodi ternyata sudah menatap mereka, datar. Narasi.
-NARASI.update({"nara-mochi": "Sekarang, bukan cuma *Mochi* yang curiga."})
+# v2: narasi "Sekarang, bukan cuma Mochi yang curiga." diganti jawaban Mochi (balasan dialog)
 RAKA9 = (17.05, -44.15)                     # di celah ujung mobil (samping Dodi), mengintip jalan
 NARA9 = (13.85, -43.95)                     # di sisi barat Mochi
 MOCHI9 = (14.3, -43.85)                     # merapat ke kaki Nara (setelah mengangguk)
@@ -1015,9 +1014,10 @@ JALAN_NARA9 = (1.45, 2.45)
 SD9 = 2.6
 d_nm = durasi_suara("nara-mochi")
 ANGGUK9 = round(SD9 + d_nm + 0.25, 2)
-LIRIK9 = round(ANGGUK9 + 1.2, 2)
-N9 = round(LIRIK9 + 0.6, 2)
-D9 = round(N9 + durasi_suara("narasi-nara-mochi") + 0.5, 1)
+BALAS9 = round(ANGGUK9 + 0.05, 2)          # Mochi menjawab sambil mengangguk
+LIRIK9 = round(BALAS9 + durasi_suara("nara-mochi-balas2") + 0.15, 2)
+N9 = round(LIRIK9 + 0.6, 2)                 # (narasi dihapus di v2: jawaban Mochi sudah menyampaikannya)
+D9 = round(LIRIK9 + 2.4, 1)
 H_NARA9 = 50                                # menghadap Mochi (dicondongkan ke arah kamera)
 H_MOCHI9 = -45                              # menengadah ke Nara
 H_DODI9 = -68                               # badan ke arah Nara-Mochi (barat), sedikit dicondongkan ke kamera
@@ -1075,7 +1075,7 @@ DODI9_CAM = cari_grid([_d9], _s9, [13.6, 13.9, 14.2], [3.8, 4.2, 3.4], [-39.4, -
 print("KAMERA9", LEBAR9["dari"], DUA9["dari"], NARA9_CAM["dari"], DODI9_CAM["dari"])
 adegan("nara-mochi", D9, LEBAR9, akt, teks="Kamu juga lihat, *kan?*", pembicara="NARA", suaraDetik=SD9, gang=True, mulutGang=True,
        musik="misteri", narasiMulai=N9, ekor=0.5,
-       balas=[{"tokoh": "mochi", "pembicara": "MOCHI", "sid": "nara-mochi-balas", "teks": "Dari *awal.*", "detik": round(ANGGUK9 + 0.05, 2)}],
+       balas=[{"tokoh": "mochi", "pembicara": "MOCHI", "sid": "nara-mochi-balas2", "teks": "Iya. Dari awal *aku lihat.*", "detik": BALAS9}],
        sfx=langkah([x for x in akt if x["aksi"] == "jalan" and x["tokoh"] in ("raka", "nara")], 0.42) + [{"detik": 0.3, "jenis": "erang2"}]
            + kepak(kel9[1], 0, TERBANG9[1] - TERBANG9[0], 0.25),
        # lebar: semua berdiri -> Nara & Mochi berbisik -> Mochi mengangguk -> Nara melirik ke Dodi ->
@@ -1223,6 +1223,8 @@ SOSOK12_CAM = {"dari": [2.3, 3.6, -50.4], "ke": [2.35, 3.55, -51.2], "lihat": [2
 ROMBONGAN12 = cari_grid(_s12[:3], _s12, [0.6, 0.9, 0.3], [3.8, 4.2, 3.4], [-46.4, -47.0, -45.8], [[0.3, 2.7, -37.5]])
 adegan("sosok-muncul", D12, POV12, akt12, teks="Siapa itu?", pembicara="RAKA", suaraDetik=SD12, latar="jembatan", lampuKedip=[KEDIP12],
        musik="tegang", narasiMulai=N12, ekor=0.5, teksSampai=round(SD12 + d_sm + 0.3, 2),
+       # Nara berbisik (di luar bingkai, saat sosok mengangkat kepala); harus selesai sebelum narasi
+       balas=[{"tokoh": "nara", "pembicara": "NARA", "sid": "sosok-muncul-balas", "teks": "Jangan ada yang *bergerak.*", "detik": round(ANGKAT12 + 0.1, 2)}],
        sfx=[{"detik": KEDIP12, "jenis": "dengung"}, {"detik": round(KEDIP12 + 0.45, 2), "jenis": "dengung"},
             {"detik": 1.8, "jenis": "detak"}, {"detik": round(MERAH12[0] - 0.05, 2), "jenis": "riser"}],
        shot=[{"detik": 1.75, "kamera": BELAKANG_SOSOK},
@@ -1293,10 +1295,10 @@ adegan("cliffhanger", D14, SOSOK14, akt14, teks="Raka... yang bersamamu itu *buk
 
 # ================= ADEGAN 15 — PENUTUP =================
 adegan("bersambung", 5.0, SOSOK14, akt14[1:], latar="jembatan", musik="tegang", akhir=True, transisi="potong", hitamDetik=0,
-       suaraDetik=0.5, ekor=0.9,
+       suaraDetik=0.3,
        tanya="Ada *dua Dodi*...\nMana yang *asli?*\nTulis tebakanmu di *komentar!*", sfx=[{"detik": 0.0, "jenis": "hit"}, {"detik": 1.2, "jenis": "ding"}])
 
-ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "redamMusik": 0.6, "adegan": A}
+ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "redamMusik": 0.6, "kuatMusik": 1.3, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:
     f.write(json.dumps(ep, ensure_ascii=False, indent=2) + "\n")
 total = sum(a["detik"] for a in A)

@@ -258,5 +258,55 @@
   "lolos": true,
   "suara": "walrman",
   "teks": "Aku tidak melihatnya. Tapi Mochi... melihat semuanya."
+ },
+ "pembuka-raka-balas": {
+  "seed": 42,
+  "jelas": 0.9444444444444444,
+  "mirip": 0.9284816980361938,
+  "nilai": 0.9380593458811441,
+  "transkrip": "Aku nggak capai aku lihat sendiri, Raka.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Aku nggak capek! Aku lihat sendiri, Raka!"
+ },
+ "sosok-muncul-balas": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8786143064498901,
+  "nilai": 0.9514457225799561,
+  "transkrip": "Jangan ada yang bergerak.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Jangan ada yang bergerak."
+ },
+ "bersambung": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9440773725509644,
+  "nilai": 0.9776309490203857,
+  "transkrip": "ada dua dodi, mana yang asli tulis tebakanmu di komentar",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ada dua Dodi. Mana yang asli? Tulis tebakanmu di komentar!"
+ },
+ "raka-bersama-balas2": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8636348843574524,
+  "nilai": 0.9454539537429809,
+  "transkrip": "Makasih Raka, kamu memang teman yang baik.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Makasih, Raka... Kamu memang teman yang baik."
+ },
+ "nara-mochi-balas2": {
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.8758609294891357,
+  "nilai": 0.9503443717956543,
+  "transkrip": "Iya, dari awal aku lihat.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Iya. Dari awal aku lihat."
  }
 }
