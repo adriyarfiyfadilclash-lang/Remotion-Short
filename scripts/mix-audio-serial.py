@@ -1,5 +1,6 @@
 """Mix audio episode serial (musik per suasana + SFX) langsung dari episodeN.json, tanpa render frame.
 Pemakaian: python3 scripts/mix-audio-serial.py src/serial/episode1.json out/audio.wav [--tanpa-musik] [--tanpa-suara]
+           [--musik-ganti lagu.wav [--loop-akhir 9.0] [--awal-detik 3] [--kuat-awal 1.4] [--kuat 0.74]]
 Aturan volume & fade sama dengan src/serial/Serial.tsx.
 """
 import json
@@ -24,6 +25,10 @@ def baca(jalur):
         if w.getnchannels() == 2:
             x = x.reshape(-1, 2).mean(axis=1)
     return x
+
+
+def opsi(nama):
+    return sys.argv[sys.argv.index(nama) + 1] if nama in sys.argv else None
 
 
 def main():
@@ -61,7 +66,44 @@ def main():
     redam = 1 - ep.get("redamMusik", 0.75) * np.clip(aktif * 4, 0, 1)
     musik = np.zeros_like(buf)
 
-    if pakai_musik:
+    ganti = opsi("--musik-ganti")
+    if pakai_musik and ganti:
+        # Satu lagu (mis. musik pilihan pengguna) sepanjang episode menggantikan musik per suasana.
+        # Diputar berulang (bagian 0..--loop-akhir detik) dengan crossfade antar-ulangan supaya sambungan halus.
+        # Bagian awal (--awal-detik) lebih keras (--kuat-awal), lalu turun dalam 1 detik ke --kuat.
+        # Adegan "diam" tetap hening (memudar 0,8 detik).
+        lagu = baca(ganti)
+        akhir = float(opsi("--loop-akhir") or len(lagu) / SR)
+        lagu = lagu[: int(akhir * SR)]
+        xf = int(0.4 * SR)
+        n = int(total / fps * SR)
+        trek = np.zeros(n + len(lagu))
+        pos, ramp = 0, np.linspace(0, 1, xf)
+        while pos < n:
+            seg = lagu.copy()
+            if pos > 0:
+                seg[:xf] *= ramp
+            seg[-xf:] *= ramp[::-1]
+            trek[pos:pos + len(seg)] += seg
+            pos += len(seg) - xf
+        trek = trek[:n]
+        awal_d, k_awal, k = float(opsi("--awal-detik") or 3), float(opsi("--kuat-awal") or 1.4), float(opsi("--kuat") or 0.74)
+        t = np.arange(n) / SR
+        gain = np.interp(t, [0, awal_d, awal_d + 1.0, t[-1] + 1], [k_awal, k_awal, k, k])
+        hidup = np.ones(n)
+        for i, a in enumerate(ep["adegan"]):
+            if a.get("musik") == "diam":
+                hidup[int(awal[i] / fps * SR): int((awal[i] + panjang[i]) / fps * SR)] = 0
+        w = int(0.8 * SR)
+        hidup = np.convolve(np.concatenate([np.full(w, hidup[0]), hidup, np.full(w, hidup[-1])]), np.ones(w) / w, "same")[w:-w]
+        env = np.ones(n)
+        env[: int(0.3 * SR)] = np.linspace(0, 1, int(0.3 * SR))
+        env[-int(1.0 * SR):] = np.linspace(1, 0, int(1.0 * SR))
+        # Selama bagian awal, peredaman saat ada suara lebih ringan (30%) supaya musik pembuka benar-benar terdengar
+        dalam = np.interp(t, [0, awal_d, awal_d + 1.0, t[-1] + 1], [0.3, 0.3, ep.get("redamMusik", 0.75), ep.get("redamMusik", 0.75)])
+        koreksi = (1 - dalam * np.clip(aktif[:n] * 4, 0, 1)) / redam[:n]
+        musik[:n] += trek * gain * hidup * env * koreksi
+    elif pakai_musik:
         potong = []
         for i, a in enumerate(ep["adegan"]):
             j = a.get("musik", "tegang")
