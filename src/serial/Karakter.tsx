@@ -311,8 +311,9 @@ export const OrangBlok: React.FC<{
   mulut: number;
   pose: Pose;
   pegang?: string;
+  gelang?: "pasien" | "bekas";
   mataNyala?: number; // 0..1: mata menyala merah (cahaya sendiri, tidak terpengaruh gelapnya malam)
-}> = ({ gaya, ekspresi, mulut, pose, pegang, mataNyala = 0 }) => {
+}> = ({ gaya, ekspresi, mulut, pose, pegang, gelang, mataNyala = 0 }) => {
   const kedip = !!pose.kedip;
   const tex = useMemo(() => wajah(gaya.kulit, ekspresi, mulut, false, kedip), [gaya.kulit, ekspresi, mulut, kedip]);
   const s = Math.sin(pose.fase) * pose.ayun;
@@ -362,10 +363,26 @@ export const OrangBlok: React.FC<{
       <group position={[-0.86, 2.36, 0]} rotation={[lenganKiri, 0, -atas * 0.75 - buka * 0.6 + tegang * 0.35]}>
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
+        {gelang === "pasien" && (
+          <>
+            {/* Gelang pasien putih dengan label biru kecil */}
+            <Kotak ukuran={[0.47, 0.11, 0.51]} warna="#f4f4f0" posisi={[0, -0.98, 0]} />
+            <Kotak ukuran={[0.2, 0.08, 0.02]} warna="#2f6fd6" posisi={[0, -0.98, 0.26]} />
+          </>
+        )}
+        {gelang === "bekas" && <Kotak ukuran={[0.44, 0.07, 0.48]} warna="#f7dcc4" posisi={[0, -0.98, 0]} />}
       </group>
       <group position={[0.86, 2.36, 0]} rotation={[lenganKanan, 0, lambai ? 0.3 + Math.sin(pose.lambai ?? 0) * 0.45 : atas * 0.75 + buka * 0.6 - tegang * 0.35]}>
         <Kotak ukuran={[0.45, 0.75, 0.5]} warna={gaya.baju} posisi={[0, -0.3, 0]} />
         <Kotak ukuran={[0.42, 0.5, 0.46]} warna={gaya.kulit} posisi={[0, -0.88, 0]} />
+        {pegang === "kartu" && (
+          <>
+            {/* Kartu pegawai rumah sakit bertali biru */}
+            <Kotak ukuran={[0.06, 0.44, 0.32]} warna="#f4f6f8" posisi={[0, -1.18, 0.2]} />
+            <Kotak ukuran={[0.065, 0.18, 0.16]} warna="#7fa6c9" posisi={[0, -1.1, 0.2]} />
+            <Kotak ukuran={[0.05, 0.5, 0.06]} warna="#2f6fd6" posisi={[0, -0.86, 0.32]} />
+          </>
+        )}
         {pegang === "roti" && (
           <>
             {/* Roti tawar utuh di genggaman */}

@@ -17,7 +17,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/LilitaOne";
 import { BurungHantuBlok, Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
-import { Atap, Gang, Jalan, Jembatan, Kamar, MulutGang, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
+import { Atap, Gang, Jalan, Jembatan, Kamar, MulutGang, RumahSakitDepan, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
 
 const { fontFamily: FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -38,7 +38,8 @@ export type Aktor = {
   ganti?: { detik: number; ekspresi: Ekspresi; aksi?: string }; // reaksi: ekspresi (dan aksi) berganti di tengah adegan
   ganti2?: { detik: number; ekspresi: Ekspresi; aksi?: string }; // reaksi kedua (mis. ekspresi janggal sesaat lalu kembali)
   seimbang?: boolean; // berjalan di papan sempit: tangan terentang menjaga keseimbangan
-  pegang?: string; // benda di tangan kanan (mis. "roti")
+  pegang?: string; // benda di tangan kanan (mis. "roti", "kartu")
+  gelang?: "pasien" | "bekas"; // gelang pasien di pergelangan kiri / bekasnya (Part 5)
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
   mataMerah?: [number, number];
   mataKuat?: number; // pengali nyala mata merah (mis. 0,45 = redup & stabil)
@@ -54,7 +55,9 @@ export type Aktor = {
 export type Adegan = {
   id: string;
   detik: number;
-  latar: "kamar" | "jalan" | "toko" | "atap" | "jembatan";
+  latar: "kamar" | "jalan" | "toko" | "atap" | "jembatan" | "rumahsakit";
+  papanNyala?: number; // detik papan lobi rumah sakit menyala (Part 5)
+  kartuSampai?: number; // detik kartu di tanah dipungut (hilang dari tanah)
   mulutGang?: boolean; // mobil boks di mulut gang + jalan melintang (Part 4)
   lampuKedip?: number[]; // jembatan: detik lampu sosok mulai berkedip
   hitamDetik?: number; // potong keras ke layar hitam mulai detik ini (cliffhanger)
@@ -586,7 +589,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
           ) : a.tokoh === "kelabu" ? (
             <BurungHantuBlok ekspresi={ekspresi} mulut={mulut} pose={pose} terbang={terbang} />
           ) : (
-            <OrangBlok gaya={TOKOH[a.tokoh] ?? TOKOH.raka} ekspresi={ekspresi} mulut={mulut} pose={pose} mataNyala={merah} pegang={!a.pegangDetik || (f >= a.pegangDetik[0] * fps && f < a.pegangDetik[1] * fps) ? a.pegang : undefined} />
+            <OrangBlok gaya={TOKOH[a.tokoh] ?? TOKOH.raka} ekspresi={ekspresi} mulut={mulut} pose={pose} mataNyala={merah} pegang={!a.pegangDetik || (f >= a.pegangDetik[0] * fps && f < a.pegangDetik[1] * fps) ? a.pegang : undefined} gelang={a.gelang} />
           )}
         </group>
       </group>
@@ -646,13 +649,14 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       style={{ position: "absolute", inset: 0 }}
     >
       <color attach="background" args={[dalam ? (a.latar === "toko" ? "#1b2030" : "#cfe3f0") : s.langit]} />
-      {!dalam && (a.latar === "jembatan" ? <fog attach="fog" args={["#1c2438", 12, 62]} /> : <fog attach="fog" args={[s.kabut, 22, 75]} />)}
+      {!dalam && (a.latar === "jembatan" || a.latar === "rumahsakit" ? <fog attach="fog" args={["#1c2438", 12, 62]} /> : <fog attach="fog" args={[s.kabut, 22, 75]} />)}
       <Kamera a={a} durasi={durasi} fps={fps} malam={a.waktu === "malam" && !dalam} />
       <ambientLight intensity={a.latar === "toko" ? (a.gelap ? 0.1 : 0.35) : dalam ? 0.85 : s.ambient} />
       <hemisphereLight args={[s.langit, "#556b2f", a.latar === "toko" ? 0.25 : 0.45]} />
       <directionalLight position={[6, 12, 8]} intensity={a.latar === "toko" ? (a.gelap ? 0.12 : 0.5) : s.matahari} color={s.warnaMatahari} />
       <directionalLight position={[-6, 4, -4]} intensity={0.35} color="#bcd4ff" />
       {a.latar === "kamar" && <Kamar />}
+      {a.latar === "rumahsakit" && <RumahSakitDepan papanNyala={a.papanNyala} kartuSampai={a.kartuSampai} />}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
       {a.gang && <Gang />}

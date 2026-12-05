@@ -1,6 +1,7 @@
 // Set 3D blok untuk serial: kamar, jalan kota, toko gelap. Semua dibuat dari kotak sederhana.
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { CanvasTexture } from "three";
 
 export type Waktu = "pagi" | "mendung" | "malam";
 
@@ -549,6 +550,232 @@ export const Jembatan: React.FC<{ kedip?: number[] }> = ({ kedip = [] }) => {
         <boxGeometry args={[6, 6, 1]} />
         <meshBasicMaterial color="#fff6d8" fog={false} transparent opacity={0.5} />
       </mesh>
+    </group>
+  );
+};
+
+// ---------- Rumah sakit kota: ujung jembatan, gerbang, halaman, lobi (Part 5) ----------
+// Koordinat sendiri: ujung jembatan di z > 2, pagar & gerbang di z -4, halaman z -4..-24, fasad z -24,
+// lobi (kaca) x -5..5 masuk sampai z -32. Fasad terang (sama dengan gedung rumah sakit di Part 1-3) dengan
+// jendela kecil menyala acak (tidak berpasangan seperti mata).
+
+const teksTekstur = (lebar: number, tinggi: number, gambar: (c: CanvasRenderingContext2D) => void) => {
+  const kanvas = document.createElement("canvas");
+  kanvas.width = lebar;
+  kanvas.height = tinggi;
+  gambar(kanvas.getContext("2d")!);
+  const t = new CanvasTexture(kanvas);
+  t.anisotropy = 4;
+  return t;
+};
+
+export const RS = { gerbangZ: -4, fasadZ: -24, poster: { x: -4.3, y: 1.55 }, kartu: { x: 1.6, z: -15.5 }, papan: { y: 2.9, z: -31.85 } };
+
+const Poster: React.FC = () => {
+  const tex = React.useMemo(
+    () =>
+      teksTekstur(256, 352, (c) => {
+        c.fillStyle = "#f3efe3";
+        c.fillRect(0, 0, 256, 352);
+        c.fillStyle = "#c62828";
+        c.fillRect(0, 0, 256, 62);
+        c.fillStyle = "#ffffff";
+        c.font = "bold 46px Arial Black, Arial, sans-serif";
+        c.textAlign = "center";
+        c.fillText("DICARI", 128, 48);
+        // foto Dodi (wajah blok): kulit, rambut cokelat, mata & senyum kecil
+        c.fillStyle = "#9db4c8";
+        c.fillRect(68, 76, 120, 120);
+        c.fillStyle = "#e8b48a";
+        c.fillRect(88, 102, 80, 80);
+        c.fillStyle = "#5a3a1e";
+        c.fillRect(84, 92, 88, 18);
+        c.fillStyle = "#2a2a2a";
+        c.fillRect(106, 132, 10, 12);
+        c.fillRect(140, 132, 10, 12);
+        c.fillRect(116, 160, 24, 5);
+        c.fillStyle = "#222222";
+        c.font = "bold 40px Arial Black, Arial, sans-serif";
+        c.fillText("DODI", 128, 240);
+        c.font = "bold 22px Arial, sans-serif";
+        c.fillText("Pasien kamar 13", 128, 276);
+        c.fillText("Hilang sejak", 128, 306);
+        c.fillText("12 hari lalu", 128, 334);
+      }),
+    [],
+  );
+  return (
+    <mesh position={[RS.poster.x, RS.poster.y, RS.gerbangZ + 0.09]}>
+      <planeGeometry args={[1.1, 1.5]} />
+      <meshLambertMaterial map={tex} />
+    </mesh>
+  );
+};
+
+const PapanLobi: React.FC<{ nyala?: number }> = ({ nyala }) => {
+  const f = useCurrentFrame();
+  const tex = React.useMemo(
+    () =>
+      teksTekstur(512, 170, (c) => {
+        c.fillStyle = "#07090d";
+        c.fillRect(0, 0, 512, 170);
+        c.fillStyle = "#ff5a3c";
+        c.font = "bold 60px Courier New, monospace";
+        c.textAlign = "center";
+        c.fillText("KAMAR 13", 256, 72);
+        c.font = "bold 50px Courier New, monospace";
+        c.fillText("2 PASIEN", 256, 140);
+      }),
+    [],
+  );
+  // Mati sampai `nyala`, lalu berkedip ±0,6 detik sebelum menyala stabil (dengan dengung halus)
+  let k = 0;
+  if (nyala !== undefined) {
+    const t = f - nyala * 30;
+    if (t >= 0) k = t < 18 ? ([0, 1, 2, 7, 8, 12].includes(t) || t >= 14 ? 1 : 0.06) : 0.92 + Math.sin(f * 0.9) * 0.04;
+  }
+  return (
+    <group position={[0, RS.papan.y, RS.papan.z]}>
+      <K u={[3.9, 1.5, 0.12]} p={[0, 0, -0.08]} w="#22262e" />
+      <mesh position={[0, 0, 0.0]}>
+        <planeGeometry args={[3.6, 1.2]} />
+        <meshBasicMaterial map={tex} color={k > 0.1 ? "#ffffff" : "#0b0d12"} transparent opacity={k > 0.1 ? k : 1} toneMapped={false} />
+      </mesh>
+      {k > 0.1 && <pointLight position={[0, 0, 1.2]} intensity={2.2 * k} distance={7} color="#ff6a4a" />}
+    </group>
+  );
+};
+
+const KartuTanah: React.FC = () => (
+  <group position={[RS.kartu.x, 0.03, RS.kartu.z]} rotation={[0, 0.5, 0]}>
+    <K u={[0.36, 0.03, 0.52]} p={[0, 0, 0]} w="#f4f6f8" />
+    <K u={[0.22, 0.035, 0.2]} p={[0, 0.005, -0.08]} w="#7fa6c9" />
+    <K u={[0.08, 0.03, 0.9]} p={[0.05, 0, 0.62]} w="#2f6fd6" r={[0, 0.3, 0]} />
+  </group>
+);
+
+export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: number }> = ({ papanNyala, kartuSampai }) => {
+  const f = useCurrentFrame();
+  const kertas = Array.from({ length: 14 }).map((_, i) => ({
+    x: ((i * 37) % 26) - 13 + (i % 3) * 0.4,
+    z: -6 - ((i * 53) % 17),
+    r: i * 0.9,
+  }));
+  const jendela: React.ReactNode[] = [];
+  let n = 0;
+  for (let y = 6.2; y < 18.5; y += 1.8) {
+    for (let x = -17.2; x < 17.5; x += 1.4) {
+      n++;
+      if (Math.abs(x) < 5.4 && y < 6.6) continue;
+      const nyalaJ = (n * 7 + 3) % 5 === 0 || (n * 11) % 13 === 0;
+      jendela.push(<K key={`j${n}`} u={[0.7, 0.85, 0.08]} p={[x, y, RS.fasadZ + 0.05]} w="#27304a" nyala={nyalaJ ? "#ffe2a0" : undefined} />);
+    }
+  }
+  return (
+    <group>
+      {/* Sungai & ujung jembatan (z > 2): sama dengan latar jembatan */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -9, 40]}>
+        <planeGeometry args={[400, 120]} />
+        <meshLambertMaterial color="#0c1424" />
+      </mesh>
+      <K u={[7, 0.6, 60]} p={[0, -0.3, 32]} w="#3e424b" />
+      {[-1, 1].map((s) => (
+        <group key={`j${s}`}>
+          <K u={[1.3, 0.8, 60]} p={[s * 4.15, -0.2, 32]} w="#7d7a73" />
+          <K u={[0.14, 0.14, 60]} p={[s * 4.75, 1.4, 32]} w="#8b9099" />
+          <K u={[0.1, 0.1, 60]} p={[s * 4.75, 0.75, 32]} w="#8b9099" />
+          {Array.from({ length: 30 }).map((_, i) => (
+            <K key={`t${i}`} u={[0.12, 1.4, 0.12]} p={[s * 4.75, 0.7, 3 + i * 2]} w="#8b9099" />
+          ))}
+        </group>
+      ))}
+      {/* Tanah seberang sungai: jalan masuk & halaman */}
+      <K u={[80, 0.6, 40]} p={[0, -0.3, -16]} w="#2f343c" />
+      <K u={[38, 0.04, 20]} p={[0, 0.02, -14]} w="#58606c" />
+      {Array.from({ length: 10 }).map((_, i) => (
+        <K key={`g${i}`} u={[38, 0.02, 0.06]} p={[0, 0.05, -5 - i * 2]} w="#4a515c" />
+      ))}
+      {/* Pagar besi & gerbang (kiri tertutup, kanan setengah terbuka ke dalam) */}
+      {[-1, 1].map((s) => (
+        <group key={`p${s}`}>
+          <K u={[19.8, 0.12, 0.12]} p={[s * 12.1, 2.1, RS.gerbangZ]} w="#5f6670" />
+          <K u={[19.8, 0.1, 0.1]} p={[s * 12.1, 0.5, RS.gerbangZ]} w="#5f6670" />
+          {Array.from({ length: 34 }).map((_, i) => (
+            <K key={`b${i}`} u={[0.08, 2.3, 0.08]} p={[s * (2.6 + i * 0.6), 1.15, RS.gerbangZ]} w="#5f6670" />
+          ))}
+          <K u={[0.35, 2.8, 0.35]} p={[s * 2.3, 1.4, RS.gerbangZ]} w="#8b9099" />
+        </group>
+      ))}
+      <group position={[-2.3, 0, RS.gerbangZ]}>
+        <K u={[2.2, 0.1, 0.1]} p={[1.1, 2.0, 0]} w="#6b737e" />
+        <K u={[2.2, 0.1, 0.1]} p={[1.1, 0.4, 0]} w="#6b737e" />
+        {Array.from({ length: 5 }).map((_, i) => (
+          <K key={i} u={[0.08, 1.8, 0.08]} p={[0.25 + i * 0.45, 1.2, 0]} w="#6b737e" />
+        ))}
+      </group>
+      <group position={[2.3, 0, RS.gerbangZ]} rotation={[0, -1.15, 0]}>
+        <K u={[2.2, 0.1, 0.1]} p={[-1.1, 2.0, 0]} w="#6b737e" />
+        <K u={[2.2, 0.1, 0.1]} p={[-1.1, 0.4, 0]} w="#6b737e" />
+        {Array.from({ length: 5 }).map((_, i) => (
+          <K key={i} u={[0.08, 1.8, 0.08]} p={[-0.25 - i * 0.45, 1.2, 0]} w="#6b737e" />
+        ))}
+      </group>
+      <Poster />
+      {/* Gedung: kiri & kanan lobi, bagian atas lobi */}
+      <K u={[13, 20, 12]} p={[-11.5, 10, RS.fasadZ - 6]} w="#c9d1db" />
+      <K u={[13, 20, 12]} p={[11.5, 10, RS.fasadZ - 6]} w="#c9d1db" />
+      <K u={[10, 15.5, 12]} p={[0, 12.25, RS.fasadZ - 6]} w="#c9d1db" />
+      {jendela}
+      {/* Salib merah & papan nama */}
+      <K u={[1.3, 4.0, 0.25]} p={[0, 21.6, RS.fasadZ + 0.1]} w="#e53935" nyala="#ff4d4d" />
+      <K u={[4.0, 1.3, 0.25]} p={[0, 21.6, RS.fasadZ + 0.1]} w="#e53935" nyala="#ff4d4d" />
+      <K u={[9.5, 0.9, 0.15]} p={[0, 5.4, RS.fasadZ + 0.12]} w="#2a3a5a" nyala="#3d5a8c" />
+      {/* Kanopi & tiang */}
+      <K u={[10, 0.4, 4.6]} p={[0, 4.4, RS.fasadZ + 2.2]} w="#e8edf2" />
+      {[-4.4, 4.4].map((x) => (
+        <K key={x} u={[0.35, 4.4, 0.35]} p={[x, 2.2, RS.fasadZ + 4.1]} w="#b8c0ca" />
+      ))}
+      {/* Lobi: lantai, dinding dalam yang terang, meja resepsionis */}
+      <K u={[10, 0.1, 8]} p={[0, 0.05, RS.fasadZ - 4]} w="#cfd6de" />
+      <K u={[10, 4.5, 0.2]} p={[0, 2.25, RS.fasadZ - 8]} w="#e6edf2" />
+      <K u={[0.2, 4.5, 8]} p={[-4.9, 2.25, RS.fasadZ - 4]} w="#dde5ec" />
+      <K u={[0.2, 4.5, 8]} p={[4.9, 2.25, RS.fasadZ - 4]} w="#dde5ec" />
+      <K u={[4.2, 1.1, 1.0]} p={[-2.4, 0.55, RS.fasadZ - 5.2]} w="#8c9aab" />
+      <PapanLobi nyala={papanNyala} />
+      <pointLight position={[0, 3.6, RS.fasadZ - 4]} intensity={2.4} distance={10} color="#dff3ff" />
+      {/* Kaca depan lobi + kusen */}
+      <mesh position={[0, 2.0, RS.fasadZ + 0.02]}>
+        <planeGeometry args={[9.6, 4.0]} />
+        <meshLambertMaterial color="#9fc8e6" transparent opacity={0.22} depthWrite={false} />
+      </mesh>
+      {[-4.8, -1.6, 1.6, 4.8].map((x) => (
+        <K key={`k${x}`} u={[0.12, 4.1, 0.12]} p={[x, 2.05, RS.fasadZ + 0.03]} w="#5f6670" />
+      ))}
+      <K u={[9.7, 0.12, 0.12]} p={[0, 4.1, RS.fasadZ + 0.03]} w="#5f6670" />
+      {/* Lampu halaman */}
+      {[-7.5, 7.5].map((x) => (
+        <group key={`l${x}`}>
+          <K u={[0.2, 5.6, 0.2]} p={[x, 2.8, -9]} w="#5a5e66" />
+          <mesh position={[x, 5.7, -9]}>
+            <boxGeometry args={[0.6, 0.22, 0.6]} />
+            <meshBasicMaterial color="#ffe2a0" />
+          </mesh>
+          <pointLight position={[x, 5.3, -9]} intensity={2.8} distance={12} color="#ffd998" />
+        </group>
+      ))}
+      <pointLight position={[0, 4.2, 6]} intensity={1.6} distance={10} color="#ffd998" />
+      {/* Kertas berserakan, bergeser pelan tertiup angin */}
+      {kertas.map((k, i) => (
+        <K key={`x${i}`} u={[0.42, 0.02, 0.32]} p={[k.x + Math.sin(f * 0.02 + k.r) * 0.08, 0.07, k.z]} r={[0, k.r + Math.sin(f * 0.03 + i) * 0.06, 0]} w="#e9e6dc" />
+      ))}
+      {(kartuSampai === undefined || f < kartuSampai * 30) && <KartuTanah />}
+      {/* Gedung kota di kejauhan */}
+      {Array.from({ length: 8 }).map((_, i) => (
+        <React.Fragment key={`c${i}`}>
+          <K u={[10, 14 + ((i * 7) % 9), 10]} p={[-30 - (i % 3) * 6, 6, -10 - i * 12]} w="#1b2236" />
+          <K u={[10, 12 + ((i * 5) % 11), 10]} p={[30 + (i % 2) * 7, 6, -6 - i * 12]} w="#1b2236" />
+        </React.Fragment>
+      ))}
     </group>
   );
 };
