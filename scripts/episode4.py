@@ -91,8 +91,11 @@ def kepak(a, dari=0.0, sampai=None, jeda=0.3):
 
 # Benda yang bisa menghalangi kamera: (x, z, jari-jari, y bawah, y atas)
 HALANGAN = [(11.8, -4.2, 0.75, 7.5, 9.2), (-11.8, -0.2, 0.75, 7.5, 9.2), (11.8, -18.2, 0.75, 7.5, 9.2),
-            (8.2, -4.4, 1.15, 8.0, 11.5)]
+            (8.2, -4.4, 1.15, 8.0, 11.5),
+            # mobil boks di mulut gang (Latar.tsx MOBIL: x 14,95, z -45,6, 3,4 x 2,0, tinggi 3,4)
+            (14.1, -45.6, 1.0, 0.0, 3.4), (15.8, -45.6, 1.0, 0.0, 3.4)]
 PLATFORM = [(-10, 2), (10, -2), (10, -16)]
+KLIP_LAYAR = False  # diaktifkan mulai adegan 8 agar adegan yang sudah disetujui tidak berubah
 
 
 def _kotak_layar(cam, lihat, cx, cz, r, ya, yb):
@@ -106,6 +109,7 @@ def _terhalang(k, target, semua, wajah=False):
     """True bila tokoh target tertutup (di layar) oleh tokoh lain/benda yang lebih dekat ke kamera, atau gedung."""
     from kamera import UKURAN, UKURAN_ORANG
     lw, h = UKURAN.get(target["tokoh"], UKURAN_ORANG)
+    h *= 0.62 if target.get("aksi") == "jongkok" else 1
     y0 = target.get("y", Y)
     # Kotak tempat target berdiri tidak dihitung sebagai penghalang
     benda = [(ox, oz, r, ya, yb) for ox, oz, r, ya, yb in HALANGAN
@@ -114,13 +118,19 @@ def _terhalang(k, target, semua, wajah=False):
         if o is target:
             continue
         ow, oh = UKURAN.get(o["tokoh"], UKURAN_ORANG)
+        oh *= 0.62 if o.get("aksi") == "jongkok" else 1
         for px, pz in {tuple(o["dari"]), tuple(o.get("ke", o["dari"]))}:
-            benda.append((px, pz, ow, o.get("y", Y), o.get("y", Y) + oh))
+            # adegan 8 dst.: lebar penghalang mendekati lebar badan voxel (0,5), bukan kotak 0,8 yang terlalu longgar
+            benda.append((px, pz, ow * (0.65 if KLIP_LAYAR else 1), o.get("y", Y), o.get("y", Y) + oh))
     cam = k["dari"]
     if any(abs(cam[0] - px) < 3.4 and abs(cam[2] - pz) < 3.9 and cam[1] < 8.2 for px, pz in PLATFORM):
         return True
     for ujung in {tuple(target["dari"]), tuple(target.get("ke", target["dari"]))}:
         x0, x1, y0s, y1, zt = _kotak_layar(cam, k["lihat"], ujung[0], ujung[1], lw * 0.8, y0 + h * (0.62 if wajah else 0.3), y0 + h)
+        if KLIP_LAYAR:  # hanya bagian target yang ada di layar yang dihitung (adegan 8 dst.)
+            x0, x1, y0s, y1 = max(x0, -1), min(x1, 1), max(y0s, -1), min(y1, 1)
+            if x1 <= x0 or y1 <= y0s:
+                continue
         luas = (x1 - x0) * (y1 - y0s)
         for ox, oz, r, ya, yb in benda:
             a0, a1, b0, b1, zo = _kotak_layar(cam, k["lihat"], ox, oz, r, ya, yb)
@@ -200,6 +210,7 @@ def keliling(a, off, r, naik, dorong=0.1, lihat_y=None):
     """Kamera eksplisit di sekitar tokoh: `off` derajat dari arah hadapnya, jarak r, setinggi wajah + naik."""
     from kamera import UKURAN, UKURAN_ORANG
     lw, h = UKURAN.get(a["tokoh"], UKURAN_ORANG)
+    h *= 0.62 if a.get("aksi") == "jongkok" else 1
     wy = a.get("y", Y) + h * 0.8
     sd = math.radians(a.get("hadap", 0) + off)
     x0, z0 = a["dari"]
@@ -777,6 +788,274 @@ adegan("raka-bersama", 6, RAKA6B_CAM, akt,
              {"detik": round(SENYUM - 0.1, 2), "kamera": DODI6B_CAM},
              {"detik": "n+1.1", "kamera": dekat(mochi6b, akt6b_k2, jarak=(3.0, 3.5, 4.0), naik=(0.4, 1.0, 1.6), maks_sisi=80, dorong=0.06,
                                                 x_rentang=GANG_X, lihat_naik=0.6)}])
+
+
+def rangkai(tokoh, tahap, y=0, **umum):
+    """Satu tokoh dengan beberapa tahap gerak berurutan (jalan -> lari -> jongkok ...): tiap tahap = aktor
+    tersendiri yang tampil dari awal tahapnya sampai awal tahap berikutnya. tahap: dict(aksi, dari, ke?, t0, t1?, ...)."""
+    hasil = []
+    for i, t in enumerate(tahap):
+        t = dict(t)
+        t0 = t.pop("t0")
+        t1 = t.pop("t1", None)
+        aksi, dari = t.pop("aksi"), t.pop("dari")
+        eks = t.pop("ekspresi", umum.get("ekspresi", "datar"))
+        a = aktor(tokoh, dari, aksi, eks, t.pop("hadap", None), y=t.pop("y", y), **{k: v for k, v in umum.items() if k != "ekspresi"})
+        a.update(t)
+        if aksi in ("jalan", "lari", "zombie", "terbang") or "ke" in t:
+            a["tunda"] = t0
+            if t1 is not None:
+                a["selesai"] = t1
+        elif aksi in ("jongkok", "berdiri"):
+            a["tunda"] = t0
+        sampai = tahap[i + 1]["t0"] if i + 1 < len(tahap) else 99
+        a["tampil"] = [t0, sampai] if (i > 0 or i + 1 < len(tahap)) else None
+        if a["tampil"] is None:
+            a.pop("tampil")
+        if i > 0:
+            a["hadapAwal"] = a.get("hadapAwal", hasil[-1].get("hadap", 180))
+        hasil.append(a)
+    return hasil
+
+
+def posisi(a, t):
+    """Posisi (x, z) aktor berjalan pada detik t (linier; cukup untuk penempatan kamera)."""
+    if "ke" not in a:
+        return tuple(a["dari"])
+    t0, t1 = a.get("tunda", 0), a.get("selesai", t)
+    u = 1 if t1 <= t0 else min(1, max(0, (t - t0) / (t1 - t0)))
+    return (a["dari"][0] + (a["ke"][0] - a["dari"][0]) * u, a["dari"][1] + (a["ke"][1] - a["dari"][1]) * u)
+
+
+# ================= ADEGAN 7 — ZOMBIE LEWAT (mulut gang, mobil boks) =================
+# Lompatan waktu singkat (crossfade + shot tinggi establishing): rombongan sudah berjalan pelan menuju mulut gang,
+# formasi sama dengan akhir adegan 6 (Nara di depan, Raka-Dodi, Mochi di belakang; Kelabu berjalan di tanah).
+# Erangan dari jalan -> Nara berhenti & mengangkat tangan: "Sembunyi!" -> semua bergegas merunduk di balik mobil boks.
+# Kaki zombie terlihat lewat kolong mobil. Narasi.
+SEMBUNYI = {  # titik sembunyi di balik mobil (sisi utara), semua menghadap mobil (selatan)
+    "raka": (13.75, -43.5), "mochi": (14.45, -43.95), "nara": (14.95, -42.8), "dodi": (16.2, -43.6), "kelabu": (13.65, -42.4)}
+AWAL7 = {"nara": (14.7, -35.0), "raka": (14.3, -32.6), "dodi": (16.1, -32.3), "mochi": (15.7, -29.6), "kelabu": (15.0, -30.8)}
+HENTI7 = {"nara": (14.75, -39.2), "raka": (14.35, -36.6), "dodi": (16.1, -36.3), "mochi": (15.7, -33.4), "kelabu": (15.0, -34.6)}
+ERANG7, ANGKAT7, SD7 = 0.9, 1.45, 1.75
+d_zl = durasi_suara("zombie-lewat")
+LARI7 = round(SD7 + d_zl + 0.15, 2)          # semua bergegas setelah "Sembunyi!"
+RUNDUK7 = {"nara": LARI7 + 0.75, "raka": LARI7 + 0.9, "dodi": LARI7 + 0.95, "mochi": LARI7 + 1.05, "kelabu": LARI7 + 1.1}
+akt7 = []
+for t in ("nara", "raka", "dodi", "mochi", "kelabu"):
+    eks = "takut" if t != "dodi" else "datar"
+    tahap = [dict(aksi="jalan", dari=AWAL7[t], ke=list(HENTI7[t]), t0=0, t1=ERANG7 + 0.35, hadap=180, ekspresi="datar")]
+    if t == "nara":
+        tahap.append(dict(aksi="angkatTangan", dari=HENTI7[t], t0=ERANG7 + 0.35, hadap=180, ekspresi="takut", bicara=True,
+                          ganti={"detik": ANGKAT7, "ekspresi": "takut", "aksi": "angkatTangan"}))
+        tahap[-1]["aksi"] = "diam"
+    else:
+        tahap.append(dict(aksi="diam", dari=HENTI7[t], t0=ERANG7 + 0.35, hadap=180, ekspresi=eks))
+    tahap.append(dict(aksi="lari", dari=HENTI7[t], ke=list(SEMBUNYI[t]), t0=LARI7 + (0.1 if t != "nara" else 0), t1=RUNDUK7[t],
+                      hadap=180, ekspresi=eks))
+    tahap.append(dict(aksi="jongkok", dari=SEMBUNYI[t], t0=RUNDUK7[t], hadap=180, ekspresi=eks))
+    akt7 += rangkai(t, tahap)
+# Gerombolan zombie lewat di jalan melintang (dari balik rumah di barat ke timur), berselang-seling
+GEROMBOL = [("zombie1", -51.6), ("zombie3", -50.4), ("zombie2", -52.2), ("zombie4", -50.9), ("zombie5", -51.8),
+            ("zombie1", -50.2), ("zombie3", -52.0), ("zombie2", -51.0), ("zombie4", -51.7), ("zombie5", -50.6),
+            ("zombie1", -51.3), ("zombie3", -52.3)]
+def gerombolan(t_mulai, n, durasi_adegan, jeda=0.55, laju=1.5):
+    z_ = []
+    for i in range(n):
+        tk, zz = GEROMBOL[i % len(GEROMBOL)]
+        t0 = t_mulai + i * jeda
+        x0, x1 = 8.5, 8.5 + laju * (durasi_adegan + 1 - t0)
+        z_.append(aktor(tk, (x0, zz), "zombie", "zombie", 90, y=0, ke=[round(x1, 2), zz], tunda=round(t0, 2), selesai=durasi_adegan + 1))
+    return z_
+NARASI.update({"zombie-lewat": "Belasan zombie lewat. *Cukup satu suara,* dan kami ketahuan."})
+N7 = round(RUNDUK7["kelabu"] - 0.3, 2)
+D7 = round(N7 + durasi_suara("narasi-zombie-lewat") + 0.45, 1)
+zomb7 = gerombolan(1.6, 8, D7, jeda=0.85)   # zombie pertama tiba di mulut gang (x 13) tepat setelah semua merunduk
+akt = akt7 + zomb7
+nara7_k = aktor("nara", HENTI7["nara"], "diam", "takut", 180, y=0)
+NARA7_CAM = cari_tunggal(nara7_k, [nara7_k] + [aktor(t, HENTI7[t], "diam", "datar", 180, y=0) for t in ("raka", "dodi", "mochi", "kelabu")],
+                         [180, 175, 185, 170, 190], [4.6, 5.0, 4.2], naik_list=(0.0, 0.5, 1.0))
+TINGGI7 = {"dari": [16.6, 10.5, -20.5], "ke": [16.5, 10.2, -21.5], "lihat": [15.2, 0.6, -42.0]}
+RUNDUK7_CAM = {"dari": [16.9, 8.6, -33.0], "ke": [16.85, 8.4, -33.6], "lihat": [15.1, 0.8, -45.0]}
+KOLONG7 = {"dari": [15.3, 0.34, -44.15], "ke": [15.3, 0.34, -44.3], "lihat": [15.3, 0.42, -51.0]}  # di antara rombongan & mobil
+ATAS7 = {"dari": [14.3, 10.0, -35.5], "ke": [14.4, 9.9, -36.0], "lihat": [16.0, 0.4, -50.0]}
+adegan("zombie-lewat", D7, TINGGI7, akt, teks="Sembunyi!", pembicara="NARA", suaraDetik=SD7, gang=True, mulutGang=True,
+       musik="tegang", narasiMulai=N7, ekor=0.45, teksSampai=round(LARI7 + 0.05, 2),
+       sfx=langkah([x for x in akt7 if x["aksi"] in ("jalan", "lari")], 0.4) + [{"detik": ERANG7, "jenis": "erang"},
+            {"detik": round(RUNDUK7["nara"] + 0.3, 2), "jenis": "gerombolan"}, {"detik": round(N7 + 2.2, 2), "jenis": "erang2"}],
+       # Tinggi dari belakang rombongan: mobil & jalan di depan -> Nara 3/4 (angkat tangan, "Sembunyi!") ->
+       # semua merunduk -> kolong mobil: kaki zombie lewat -> dari atas: rombongan merunduk, gerombolan di balik mobil
+       shot=[{"detik": round(ANGKAT7 - 0.2, 2), "kamera": NARA7_CAM},
+             {"detik": LARI7, "kamera": RUNDUK7_CAM},
+             {"detik": round(RUNDUK7["kelabu"] + 0.4, 2), "kamera": KOLONG7},
+             {"detik": round(N7 + 2.0, 2), "kamera": ATAS7}])
+
+
+# ================= ADEGAN 8 — ZOMBIE MENGENDUS DODI (hening, tanpa musik) =================
+# Gerombolan terus lewat. Satu zombie (zombie4) berhenti, berbalik ke utara, masuk celah antara ujung mobil & gedung,
+# berdiri di depan Dodi, mengendus dua kali, memiringkan kepala, lalu berbalik dan pergi. Dodi diam total, tenang.
+# Nara melihat semuanya (takut). Narasi setelah zombie pergi.
+def runduk(t, eks="takut", hadap=180, **kw):
+    return aktor(t, SEMBUNYI[t], "jongkok", eks, hadap, y=0, tunda=-1, **kw)
+def lanjut_gerombolan(zs, d_lalu, durasi_adegan, kecuali=()):
+    hasil = []
+    for i, z in enumerate(zs):
+        if i in kecuali:
+            continue
+        x0 = posisi(z, d_lalu)[0]
+        laju = (z["ke"][0] - z["dari"][0]) / (z["selesai"] - z["tunda"])
+        hasil.append(aktor(z["tokoh"], (round(x0, 2), z["dari"][1]), "zombie", "zombie", 90, y=0,
+                           ke=[round(x0 + laju * (durasi_adegan + 1), 2), z["dari"][1]], tunda=0, selesai=durasi_adegan + 1))
+    return hasil
+
+def cari_grid(targets, semua, xs, ys, zs, lihat_list, dorong=0.35):
+    """Kamera tetap pertama (grid posisi x lihat) yang membuat wajah semua `targets` tidak terhalang."""
+    for lh in lihat_list:
+        for y in ys:
+            for x in xs:
+                for z in zs:
+                    dx, dz = lh[0] - x, lh[2] - z
+                    n = math.hypot(dx, dz) or 1
+                    k = {"dari": [x, y, z], "ke": [round(x + dx / n * dorong, 2), round(y - 0.1, 2), round(z + dz / n * dorong, 2)], "lihat": list(lh)}
+                    if all(not _terhalang(k, t, [o for o in semua if o is not t], True) and
+                           not _terhalang(k | {"dari": k["ke"]}, t, [o for o in semua if o is not t], True) for t in targets):
+                        return k
+    print("PERINGATAN: shot terhalang (grid) di adegan ke-", len(A) + 1, [t["tokoh"] for t in targets])
+    return k
+
+KLIP_LAYAR = True
+IZ = 3                                    # zombie ke-4 di gerombolan (zombie4, berkuncir)
+zx0 = posisi(zomb7[IZ], D7)
+DEPAN_DODI = (17.1, -44.45)               # di celah ujung mobil (x 16,65)–gedung (x 17,6), tepat di samping kepala Dodi
+TIBA8, ENDUS8, BALIK8 = 4.4, 4.6, 7.5
+z8a = aktor("zombie4", (round(zx0[0], 2), zx0[1]), "zombie", "zombie", 0, y=0, ke=[16.9, -50.3], tunda=0, selesai=0.9, tampil=[0, 0.9])
+z8b = aktor("zombie4", (16.9, -50.3), "zombie", "zombie", arah(DEPAN_DODI, SEMBUNYI["dodi"]), y=0, ke=list(DEPAN_DODI), tunda=0.9,
+            selesai=TIBA8, hadapAwal=0, tampil=[0.9, TIBA8 + 0.05])
+z8c = aktor("zombie4", DEPAN_DODI, "diam", "zombie", arah(DEPAN_DODI, SEMBUNYI["dodi"]), y=0,
+            ganti={"detik": ENDUS8, "ekspresi": "zombie", "aksi": "endus"}, tampil=[TIBA8 + 0.05, BALIK8 + 0.6],
+            putarKe={"detik": BALIK8, "hadap": 170})
+z8d = aktor("zombie4", DEPAN_DODI, "zombie", "zombie", 150, y=0, ke=[19.6, -51.4], tunda=BALIK8 + 0.6, hadapAwal=170,
+            tampil=[BALIK8 + 0.6, 99])
+NARASI.update({"zombie-endus": "Zombie itu ada *tepat di depannya.* Dan dia pergi begitu saja."})
+N8 = round(BALIK8 + 0.9, 2)
+D8 = round(N8 + durasi_suara("narasi-zombie-endus") + 0.45, 1)
+zomb8 = lanjut_gerombolan(zomb7, D7, D8, kecuali=(IZ,))
+# Setelah gerombolan mulai lewat, anak-anak berbalik & menyandarkan punggung ke mobil (tak terlihat dari jalan).
+# Dodi paling timur, dekat ujung mobil. Zombie muncul di ujung mobil, di samping kepala Dodi; Dodi tidak bergeming.
+HADAP_DODI8 = -10
+dodi8 = runduk("dodi", "datar", 180, putarKe={"detik": 0.9, "hadap": HADAP_DODI8})
+nara8 = runduk("nara", "takut", 180, putarKe={"detik": TIBA8 - 1.2, "hadap": 70})
+nara8["ganti"] = {"detik": ENDUS8 + 0.4, "ekspresi": "kaget", "aksi": "jongkok"}
+raka8 = runduk("raka", "takut", 180, putarKe={"detik": 0.7, "hadap": 10})
+mochi8 = runduk("mochi", "takut", 180, putarKe={"detik": 1.0, "hadap": 5})
+kel8 = runduk("kelabu", "sakti", 180, putarKe={"detik": 1.2, "hadap": 20})
+akt = [dodi8, nara8, raka8, mochi8, kel8, z8a, z8b, z8c, z8d] + zomb8
+_d8 = runduk("dodi", "datar", HADAP_DODI8); _n8 = runduk("nara", "takut", 70)
+_z8 = aktor("zombie4", DEPAN_DODI, "diam", "zombie", arah(DEPAN_DODI, SEMBUNYI["dodi"]), y=0)
+_lain8 = [runduk("raka", hadap=10), runduk("mochi", hadap=5), runduk("kelabu", "sakti", 20)]
+_s8 = [_d8, _n8, _z8] + _lain8
+# Lebar dari dalam gang (utara): wajah anak-anak, kepala zombie bergerak di balik atap mobil menuju celah
+LEBAR8 = cari_grid([_d8, _n8], _s8, [16.6, 16.9, 17.2], [4.6, 5.2, 5.8, 4.0], [-34.0, -33.0, -35.0, -32.0], [[15.4, 2.2, -44.0], [15.7, 2.2, -44.0]])
+# Two-shot: wajah Dodi yang datar & zombie yang mengendus di sampingnya (sengaja berdampingan, tokoh lain tetap dicek)
+DUA8 = cari_grid([_d8, _z8], [_n8] + _lain8, [17.0, 17.2, 16.8], [3.4, 3.8, 3.0, 4.2], [-38.4, -37.8, -39.0, -37.2], [[16.6, 2.5, -44.0], [16.5, 2.5, -44.0], [16.7, 2.5, -44.0]])
+# Zombie 3/4 (menghadap Dodi = barat laut) saat memiringkan kepala
+ZOMBIE8_CAM = cari_grid([_z8], _s8, [15.0, 15.4, 15.8, 14.6], [4.6, 5.0, 4.2], [-39.6, -39.0, -40.2], [[16.95, 3.3, -44.45]])
+# Reaksi Nara (menatap ke arah Dodi/zombie)
+NARA8_CAM = cari_grid([_n8], _s8, [16.8, 16.4, 17.1], [3.4, 3.0, 3.8], [-36.4, -36.0, -37.0], [[14.95, 2.3, -42.8], [15.1, 2.3, -42.8]])
+print("KAMERA8", LEBAR8["dari"], DUA8["dari"], ZOMBIE8_CAM["dari"], NARA8_CAM["dari"])
+adegan("zombie-endus", D8, ATAS7, akt, gang=True, mulutGang=True, musik="diam", narasiMulai=N8, ekor=0.45,
+       sfx=[{"detik": 0.3, "jenis": "erang3"}] + [{"detik": round(TIBA8 - 1.6 + k * 0.62, 2), "jenis": "langkah" if k % 2 else "langkah2"} for k in range(3)]
+           + [{"detik": round(ENDUS8 + 0.15, 2), "jenis": "endus"}, {"detik": round(ENDUS8 + 0.95, 2), "jenis": "endus"},
+              {"detik": round(ENDUS8 + 0.6, 2), "jenis": "detak"}, {"detik": round(ENDUS8 + 1.6, 2), "jenis": "detak"},
+              {"detik": round(ENDUS8 + 2.6, 2), "jenis": "detak"}, {"detik": round(BALIK8 + 0.4, 2), "jenis": "erang2"}],
+       # lanjut dari atas -> lebar samping: satu zombie keluar barisan menuju ujung mobil -> wajah Dodi tenang (dari atas mobil)
+       # -> zombie mengendus & memiringkan kepala (dari sisi Dodi) -> reaksi Nara -> lebar: zombie pergi, narasi
+       shot=[{"detik": 0.8, "kamera": LEBAR8},
+             {"detik": round(TIBA8 - 0.3, 2), "kamera": DUA8},
+             {"detik": round(ENDUS8 + 1.5, 2), "kamera": ZOMBIE8_CAM},
+             {"detik": round(ENDUS8 + 2.7, 2), "kamera": NARA8_CAM},
+             {"detik": round(BALIK8 + 0.4, 2), "kamera": LEBAR8}])
+
+
+# ================= ADEGAN 9 — NARA DAN MOCHI =================
+# Gerombolan menjauh ke timur. Semua berdiri. Raka maju ke celah ujung mobil untuk mengintip jalan; Kelabu terbang ke
+# atap mobil. Nara pindah ke samping Mochi (keduanya membelakangi Dodi), berbisik: "Kamu juga lihat, kan?" -> Mochi
+# mengangguk & merapat ke kaki Nara -> Nara melirik ke Dodi: Dodi ternyata sudah menatap mereka, datar. Narasi.
+NARASI.update({"nara-mochi": "Sekarang, bukan cuma *Mochi* yang curiga."})
+RAKA9 = (17.05, -44.15)                     # di celah ujung mobil (samping Dodi), mengintip jalan
+NARA9 = (13.85, -43.95)                     # di sisi barat Mochi
+MOCHI9 = (14.3, -43.85)                     # merapat ke kaki Nara (setelah mengangguk)
+JALAN_NARA9 = (1.45, 2.45)
+SD9 = 2.6
+d_nm = durasi_suara("nara-mochi")
+ANGGUK9 = round(SD9 + d_nm + 0.25, 2)
+LIRIK9 = round(ANGGUK9 + 1.2, 2)
+N9 = round(LIRIK9 + 0.6, 2)
+D9 = round(N9 + durasi_suara("narasi-nara-mochi") + 0.5, 1)
+H_NARA9 = 50                                # menghadap Mochi (dicondongkan ke arah kamera)
+H_MOCHI9 = -45                              # menengadah ke Nara
+H_DODI9 = -68                               # badan ke arah Nara-Mochi (barat), sedikit dicondongkan ke kamera
+def bangun(t, eks, hadap, t_berdiri, **kw):
+    a = aktor(t, SEMBUNYI[t], "jongkok", eks, hadap, y=0, tunda=-1, **kw)
+    a["ganti"] = {"detik": t_berdiri, "ekspresi": eks, "aksi": "berdiri"}
+    return a
+nara9 = rangkai("nara", [
+    dict(aksi="jongkok", dari=SEMBUNYI["nara"], t0=0, hadap=70, ekspresi="takut", tunda=-1,
+         ganti={"detik": 0.75, "ekspresi": "takut", "aksi": "berdiri"}),
+    dict(aksi="jalan", dari=SEMBUNYI["nara"], ke=list(NARA9), t0=JALAN_NARA9[0], t1=JALAN_NARA9[1],
+         hadap=arah(SEMBUNYI["nara"], NARA9), ekspresi="takut"),
+    dict(aksi="diam", dari=NARA9, t0=JALAN_NARA9[1], hadap=H_NARA9, ekspresi="takut", bicara=True,
+         putarKe={"detik": LIRIK9, "hadap": 85}, ganti={"detik": LIRIK9 + 0.25, "ekspresi": "curiga"})])
+mochi9 = rangkai("mochi", [
+    dict(aksi="jongkok", dari=SEMBUNYI["mochi"], t0=0, hadap=5, ekspresi="takut", tunda=-1,
+         ganti={"detik": 0.55, "ekspresi": "takut", "aksi": "berdiri"}, putarKe={"detik": 1.6, "hadap": H_MOCHI9}),
+    dict(aksi="angguk", dari=SEMBUNYI["mochi"], t0=ANGGUK9, hadap=H_MOCHI9, ekspresi="takut"),
+    dict(aksi="jalan", dari=SEMBUNYI["mochi"], ke=list(MOCHI9), t0=ANGGUK9 + 0.75, t1=ANGGUK9 + 1.15, hadap=H_MOCHI9, ekspresi="takut"),
+    dict(aksi="diam", dari=MOCHI9, t0=ANGGUK9 + 1.15, hadap=H_MOCHI9, ekspresi="takut")])
+mochi9[1]["tunda"] = ANGGUK9              # angguk dimulai saat tahapnya mulai
+dodi9 = bangun("dodi", "datar", HADAP_DODI8, 0.35, putarKe={"detik": JALAN_NARA9[1] - 0.2, "hadap": H_DODI9})
+RAKA9_LEWAT = (15.3, -42.2)
+raka9 = rangkai("raka", [
+    dict(aksi="jongkok", dari=SEMBUNYI["raka"], t0=0, hadap=10, ekspresi="tegang", tunda=-1,
+         ganti={"detik": 0.2, "ekspresi": "tegang", "aksi": "berdiri"}),
+    dict(aksi="jalan", dari=SEMBUNYI["raka"], ke=list(RAKA9_LEWAT), t0=0.7, t1=1.85, hadap=arah(SEMBUNYI["raka"], RAKA9_LEWAT), ekspresi="tegang"),
+    dict(aksi="jalan", dari=RAKA9_LEWAT, ke=list(RAKA9), t0=1.85, t1=3.0, hadap=arah(RAKA9_LEWAT, RAKA9), ekspresi="tegang"),
+    dict(aksi="diam", dari=RAKA9, t0=3.0, hadap=150, ekspresi="tegang")])
+# Kelabu terbang ke atap mobil (sisi barat), mengintai jalan
+KEL9_ATAP = (13.75, -45.7)
+TERBANG9 = (0.9, 1.8)
+kel9 = [aktor("kelabu", SEMBUNYI["kelabu"], "diam", "sakti", 20, y=0, putarKe={"detik": 0.4, "hadap": 170}, tampil=[0, TERBANG9[0]]),
+        aktor("kelabu", SEMBUNYI["kelabu"], "terbang", "sakti", 170, y=0, yKe=3.45, ke=list(KEL9_ATAP), tunda=TERBANG9[0],
+              selesai=TERBANG9[1], hadapAwal=170, tampil=[TERBANG9[0], TERBANG9[1] + 0.03]),
+        aktor("kelabu", KEL9_ATAP, "diam", "sakti", 180, y=3.45, tampil=[TERBANG9[1] + 0.03, 99])]
+zomb9 = lanjut_gerombolan(zomb8, D8, D9)
+akt = [dodi9] + nara9 + kel9 + mochi9 + raka9 + zomb9
+_n9 = aktor("nara", NARA9, "diam", "takut", H_NARA9, y=0)
+_n9b = aktor("nara", NARA9, "diam", "curiga", 85, y=0)
+_m9 = aktor("mochi", SEMBUNYI["mochi"], "diam", "takut", H_MOCHI9, y=0)
+_d9 = aktor("dodi", SEMBUNYI["dodi"], "diam", "datar", H_DODI9, y=0)
+_r9 = aktor("raka", RAKA9, "diam", "tegang", 150, y=0)
+_k9 = aktor("kelabu", KEL9_ATAP, "diam", "sakti", 180, y=3.45)
+_s9 = [_n9, _m9, _d9, _r9, _k9]
+# Lebar dari dalam gang: semua berdiri, Raka ke celah, Nara ke samping Mochi
+LEBAR9 = cari_grid([_n9, _d9], _s9, [15.6, 15.2, 16.0], [5.2, 5.8, 4.6], [-33.0, -32.0, -34.0], [[15.1, 2.6, -43.6]])
+# Two-shot berbisik (dari utara): Nara & Mochi saling menghadap, keduanya 3/4
+DUA9 = cari_grid([_n9, _m9], [_d9, _r9, _k9],  # sengaja berdampingan
+                  [14.1, 13.9, 14.4], [3.0, 3.4, 2.6], [-36.8, -36.2, -37.4], [[14.1, 2.3, -43.9], [14.0, 2.4, -43.9]])
+# Nara melirik Dodi: 3/4 dari timur laut
+NARA9_CAM = cari_grid([_n9b], _s9, [16.0, 15.6, 16.4], [3.8, 3.4, 4.2], [-39.2, -38.6, -39.8], [[13.9, 3.1, -43.95]])
+# Dodi sudah menatap mereka: 3/4 dari barat laut
+DODI9_CAM = cari_grid([_d9], _s9, [13.6, 13.9, 14.2], [3.8, 4.2, 3.4], [-39.4, -38.8, -40.0], [[16.2, 3.1, -43.6]])
+print("KAMERA9", LEBAR9["dari"], DUA9["dari"], NARA9_CAM["dari"], DODI9_CAM["dari"])
+adegan("nara-mochi", D9, LEBAR9, akt, teks="Kamu juga lihat, *kan?*", pembicara="NARA", suaraDetik=SD9, gang=True, mulutGang=True,
+       musik="misteri", narasiMulai=N9, ekor=0.5,
+       sfx=langkah([x for x in akt if x["aksi"] == "jalan" and x["tokoh"] in ("raka", "nara")], 0.42) + [{"detik": 0.3, "jenis": "erang2"}]
+           + kepak(kel9[1], 0, TERBANG9[1] - TERBANG9[0], 0.25),
+       # lebar: semua berdiri -> Nara & Mochi berbisik -> Mochi mengangguk -> Nara melirik ke Dodi ->
+       # Dodi sudah menatap, datar -> Nara curiga (narasi)
+       shot=[{"detik": round(SD9 - 0.3, 2), "kamera": DUA9},
+             {"detik": round(LIRIK9 - 0.1, 2), "kamera": NARA9_CAM},
+             {"detik": round(LIRIK9 + 0.8, 2), "kamera": DODI9_CAM},
+             {"detik": round(N9 + 1.0, 2), "kamera": NARA9_CAM}])
 
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:

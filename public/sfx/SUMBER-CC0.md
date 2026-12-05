@@ -9,3 +9,5 @@
 File lain di folder ini dibuat sendiri oleh `scripts/buat-sfx.py`. File di atas sudah dipotong, digabung, dan dinormalkan.
 - tetes.wav: disintesis sendiri (numpy, scripts di riwayat commit Part 4 adegan 5), orisinal, bebas pakai.
 - tepuk.wav: disintesis sendiri (derau tersaring + nada rendah), orisinal, bebas pakai.
+- endus.wav: disintesis sendiri (derau pita 1,5–5 kHz, dua tarikan napas), orisinal, bebas pakai.
+- dengung.wav: disintesis sendiri (dengung 100 Hz + harmonik + derau tipis), orisinal, bebas pakai.
