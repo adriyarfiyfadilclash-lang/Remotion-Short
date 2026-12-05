@@ -1,6 +1,6 @@
 # KOTA ZOMBIE – Part 5: "Kamar Tiga Belas"
 
-**Status:** NASKAH DRAF v1 (usulan editor). Menunggu persetujuan atau revisi pengguna. Belum ada TTS, animasi, atau render.
+**Status:** NASKAH FINAL v1. Pengguna meminta lanjut produksi; keputusan terbuka diisi usulan editor (lihat bagian 7). Siap TTS.
 **Target durasi:** ±2:45 (maksimal 2:58).
 **Latar:** malam yang sama, beberapa menit setelah Part 4. Urutan lokasi: tengah jembatan (di bawah lampu) →
 ujung jembatan → gerbang rumah sakit kota → lobi rumah sakit (dari luar pintu kaca).
@@ -67,21 +67,21 @@ Kelabu: Bau obat. Bau rumah sakit.
 
 ADEGAN 3 — USUL NARA
 (Nara menarik lengan Raka, berbisik tanpa melepas pandangan dari kedua Dodi.)
-Nara: Tanya sesuatu. Yang cuma Dodi asli yang tahu.
+Nara: Raka, tanya sesuatu. Yang cuma Dodi asli yang tahu.
 (Raka menelan ludah, berpikir.)
 
 ADEGAN 4 — UJIAN
 (Raka menatap keduanya bergantian.)
 Raka: Kelas lima. Kamu jatuh dari pohon. Siapa yang gendong kamu ke UKS?
 (Hening sejenak. Kedua Dodi membuka mulut pada saat yang sama.)
-Dodi & Dodi kedua (serempak): Kamu, Raka.
+Dodi & Dodi kedua (serempak): Kamu, Raka. Kamu yang gendong aku.
 (Nara mundur selangkah. Mochi menyembunyikan kepala di balik kaki Raka.)
 Narator: Jawabannya sama. Detiknya sama. Seperti... satu orang.
 
 ADEGAN 5 — GELANG
 (Kelabu terbang rendah dan hinggap di pagar dekat Dodi kedua. Close-up pergelangan Dodi kedua: gelang pasien
 putih bertuliskan "DODI – KMR 13".)
-Kelabu: Gelang pasien.
+Kelabu: Itu... gelang pasien.
 (Semua menoleh ke Dodi pertama. Ia menurunkan lengan dan menutup pergelangannya. Sekilas terlihat garis pucat
 melingkar, bekas gelang.)
 Narator: Yang satu memakai gelang rumah sakit. Yang satu lagi... pernah memakainya.
@@ -115,7 +115,7 @@ Raka: Nggak mungkin. Minggu lalu dia masih masuk sekolah.
 
 ADEGAN 11 — KARTU IBU
 (Kaki Raka menginjak sesuatu. Ia memungutnya: kartu pegawai rumah sakit bertali biru, foto seorang perawat.)
-Raka: Ini... punya Ibu.
+Raka: Ini kartu Ibu... Bu? Ibu di mana?
 (Raka menggenggam kartu itu dan menatap pintu kaca lobi.)
 Narator: Ibu ada di sini. Atau... pernah ada di sini.
 
@@ -123,7 +123,7 @@ ADEGAN 12 — CLIFFHANGER
 (Papan pengumuman digital di lobi, terlihat dari balik pintu kaca, tiba-tiba menyala dan berkedip.)
 (Insert papan: "KAMAR 13 — 2 PASIEN")
 (Kedua Dodi menoleh ke pintu pada saat yang sama, lalu melangkah maju bersamaan.)
-Raka: Dodi...?!
+Raka: Dodi! Tunggu, jangan masuk!
 (Potong ke layar hitam.)
 
 ADEGAN 13 — PENUTUP
@@ -165,20 +165,19 @@ perkiraan hasil akhir **±2:45–2:50**.
 | DODI KEDUA (`virman`) | 1 | Dia keluar dari tandon, kan? Aku nggak pernah masuk tandon! | Serak, lelah, marah |
 | MOCHI (`yono`) | 2 | Raka... baunya sama. Dua-duanya. | Berbisik, takut |
 | KELABU (`keling`) | 2 | Bau obat. Bau rumah sakit. | Pelan, tajam |
-| NARA (`mila`) | 3 | Tanya sesuatu. Yang cuma Dodi asli yang tahu. | Bisikan cepat |
+| NARA (`mila`) | 3 | Raka, tanya sesuatu. Yang cuma Dodi asli yang tahu. | Bisikan cepat |
 | RAKA (`rian`) | 4 | Kelas lima. Kamu jatuh dari pohon. Siapa yang gendong kamu ke UKS? | Pelan, menguji, menahan takut |
-| DODI + DODI KEDUA (`virman`, satu file) | 4 | Kamu, Raka. | Datar, serempak |
-| KELABU | 5 | Gelang pasien. | Singkat, berat |
+| DODI + DODI KEDUA (`virman`, satu file) | 4 | Kamu, Raka. Kamu yang gendong aku. | Datar, serempak |
+| KELABU | 5 | Itu... gelang pasien. | Singkat, berat |
 | NARA | 6 | Mereka datang! Ke rumah sakit, sekarang! | Panik, tegas |
 | RAKA | 7 | Dua-duanya ikut. Jalan di depan, biar aku bisa lihat kalian. | Tegas, memutuskan |
 | NARA | 10 | Dua belas hari... sebelum semua ini mulai. | Pelan, tidak percaya |
 | RAKA | 10 | Nggak mungkin. Minggu lalu dia masih masuk sekolah. | Bingung, menyangkal |
-| RAKA | 11 | Ini... punya Ibu. | Lirih, bergetar |
-| RAKA | 12 | Dodi...?! | Kaget, setengah berteriak |
+| RAKA | 11 | Ini kartu Ibu... Bu? Ibu di mana? | Lirih, bergetar, memanggil |
+| RAKA | 12 | Dodi! Tunggu, jangan masuk! | Kaget, setengah berteriak |
 
-Ada 14 baris dialog baru. Catatan QC dari Part 4: baris di bawah ±1,2 detik ("Gelang pasien.", "Kamu, Raka.",
-"Dodi...?!") rawan gagal kemiripan ≥ 0,85. Bila gagal, kalimatnya diperpanjang sedikit tanpa mengubah makna, misalnya
-"Itu... gelang pasien."
+Ada 14 baris dialog baru. Baris yang terlalu pendek sudah diperpanjang sejak awal, karena di Part 4 baris di bawah
+±1,2 detik selalu gagal kemiripan ≥ 0,85.
 
 ## 4. Narasi penghubung (WALRMAN, sudut pandang Raka dewasa)
 
@@ -237,7 +236,14 @@ Ada 14 baris dialog baru. Catatan QC dari Part 4: baris di bawah ±1,2 detik ("G
 
 ---
 
-## 7. Hal yang perlu keputusan pengguna
+## 7. Keputusan (diisi usulan editor, bisa diubah pengguna)
+
+- **Musim 1 = 8 part** (lihat bagian 8).
+- **Ibu Raka belum muncul** di Part 5; hanya kartunya. Tidak ada identitas suara baru.
+- **Musik:** tegang/misteri per adegan seperti Part 4 v2. Musik unggahan tidak dipakai kecuali diminta.
+- **Ingatan "jatuh dari pohon di kelas lima"** dipakai.
+
+### Catatan draf (asli)
 
 1. **Akhir cerita Part 5.** Draf ini berakhir di papan "KAMAR 13 — 2 PASIEN". Ibu Raka belum muncul; hanya
    kartunya. Bila ingin Ibu muncul di Part 5, perlu identitas suara baru, dan QC suaranya perlu waktu tambahan.
@@ -245,3 +251,15 @@ Ada 14 baris dialog baru. Catatan QC dari Part 4: baris di bawah ±1,2 detik ("G
    musik tegang/misteri per adegan, dengan musik unggahan hanya di pembuka atau penutup bila ingin dipertahankan.
 3. **Ingatan "jatuh dari pohon di kelas lima"** adalah detail baru. Bila ada ingatan Raka–Dodi yang sudah
    direncanakan, ganti dengan itu.
+
+---
+
+## 8. Rencana Musim 1 (usulan, 8 part)
+
+| Part | Isi utama |
+|---|---|
+| 1–4 | Sudah tayang: Raka & Mochi, Nara & Kelabu, Dodi muncul, dua Dodi |
+| 5 | Rumah sakit: petunjuk kamar 13, kartu Ibu |
+| 6 | Masuk rumah sakit, menuju kamar 13, kedua Dodi dipisahkan |
+| 7 | Kebenaran Dodi terungkap, Ibu Raka ditemukan |
+| 8 | Kabur dari rumah sakit, misteri Musim 1 selesai, satu petunjuk untuk Musim 2 |
