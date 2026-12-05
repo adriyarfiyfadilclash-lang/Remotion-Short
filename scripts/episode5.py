@@ -706,13 +706,13 @@ KEL_G = (4.75, -45.3)
 SD5 = 2.4
 d_gl = durasi_suara("gelang")
 N5 = m_n("gelang", SD5)
-TOLEH5 = round(N5 + 0.5, 2)
-LIHAT_D1 = round(N5 + 2.3, 2)
+TOLEH5 = round(N5 + 1.9, 2)     # gelang pasien tampil dulu sepanjang kalimat pertama narasi
+LIHAT_D1 = round(N5 + 2.6, 2)
 kel5 = ak("kelabu", KEL_J, "terbang", "curiga", arah(KEL_G, FIG_TEPI), y=1.5, ke=list(KEL_G), tunda=0.2, selesai=1.8, bicara=True)
 d5b = ak("dodi2", FIG_TEPI, "diam", "datar", H_D2_R, putarKe={"detik": 1.6, "hadap": arah(FIG_TEPI, KEL_G)},
          ganti={"detik": 2.0, "ekspresi": "datar", "aksi": "lihatTangan"})
 d5 = ak("dodi", D1_MAJU, "diam", "datar", H_D1_R, putarKe={"detik": 1.0, "hadap": H_D1_D2},
-        ganti={"detik": LIHAT_D1, "ekspresi": "takut", "aksi": "lihatTangan"}, ganti2={"detik": round(LIHAT_D1 + 1.6, 2), "ekspresi": "datar", "aksi": "diam"})
+        ganti={"detik": LIHAT_D1, "ekspresi": "takut", "aksi": "lihatTangan"}, ganti2={"detik": round(LIHAT_D1 + 2.7, 2), "ekspresi": "datar", "aksi": "diam"})
 r5 = ak("raka", POS_J["raka"], "diam", "kaget", 185, putarKe=[{"detik": 1.2, "hadap": arah(POS_J["raka"], FIG_TEPI)}, {"detik": TOLEH5, "hadap": arah(POS_J["raka"], D1_MAJU)}],
         ganti={"detik": TOLEH5, "ekspresi": "curiga"})
 n5 = ak("nara", NARA_MUNDUR, "diam", "takut", 150, putarKe={"detik": TOLEH5 + 0.1, "hadap": arah(NARA_MUNDUR, D1_MAJU)})
@@ -744,7 +744,7 @@ def kamera_gelang(a, jarak=2.6, turun=False):
 # Close-up pergelangan Dodi kedua (tangan terangkat di depan dada)
 GELANG2 = kamera_gelang(_d5b)
 TOLEH5_CAM = cari_wajah([statis(r5, hadap=arah(POS_J["raka"], D1_MAJU))], [_d5, _d5b, m5, _k5], terlihat=[n5 | {"hadap": arah(NARA_MUNDUR, D1_MAJU)}])
-GELANG1 = kamera_gelang(_d5, turun=True)
+GELANG1 = kamera_gelang(_d5)
 adegan("gelang", 7, KEL5_CAM, akt5, teks="Itu... *gelang pasien.*", pembicara="KELABU", suaraDetik=SD5, musik="misteri", ekor=0.6,
        teksSampai=round(SD5 + d_gl + 0.4, 2),
        sfx=kepak(kel5, 0, 1.8, 0.25) + [{"detik": round(SD5 + d_gl + 0.15, 2), "jenis": "detak"}],

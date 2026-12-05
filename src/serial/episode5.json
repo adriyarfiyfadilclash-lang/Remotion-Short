@@ -1344,12 +1344,12 @@
             "hadap": -173
           },
           "ganti": {
-            "detik": 6.5,
+            "detik": 6.8,
             "ekspresi": "takut",
             "aksi": "lihatTangan"
           },
           "ganti2": {
-            "detik": 8.1,
+            "detik": 9.5,
             "ekspresi": "datar",
             "aksi": "diam"
           },
@@ -1371,12 +1371,12 @@
               "hadap": 176
             },
             {
-              "detik": 4.7,
+              "detik": 6.1,
               "hadap": 144
             }
           ],
           "ganti": {
-            "detik": 4.7,
+            "detik": 6.1,
             "ekspresi": "curiga"
           }
         },
@@ -1391,7 +1391,7 @@
           "y": 0,
           "hadap": 150,
           "putarKe": {
-            "detik": 4.8,
+            "detik": 6.199999999999999,
             "hadap": 132
           }
         },
@@ -1406,7 +1406,7 @@
           "y": 0,
           "hadap": 177,
           "putarKe": {
-            "detik": 4.9,
+            "detik": 6.3,
             "hadap": 136
           }
         }
@@ -1471,7 +1471,7 @@
           }
         },
         {
-          "detik": 4.7,
+          "detik": 6.1,
           "kamera": {
             "dari": [
               2.29,
@@ -1491,22 +1491,22 @@
           }
         },
         {
-          "detik": 6.75,
+          "detik": 7.05,
           "kamera": {
             "dari": [
-              5.55,
-              2.16,
-              -41.58
+              4.65,
+              2.82,
+              -42.63
             ],
             "ke": [
-              5.29,
-              2.04,
-              -41.31
+              4.51,
+              2.68,
+              -42.29
             ],
             "lihat": [
-              3.82,
-              1.03,
-              -39.8
+              3.75,
+              1.56,
+              -40.37
             ]
           }
         }
