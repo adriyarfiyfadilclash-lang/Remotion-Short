@@ -28,6 +28,8 @@ export const TOKOH: Record<string, Gaya> = {
   pakrt: { kulit: "#86c46f", baju: "#e8e2d0", celana: "#3b3b3b", sepatu: "#2a2a2a", topi: "#222222", sobek: true },
   // Part 2
   dodi: { kulit: "#e8b48a", baju: "#3fae4f", celana: "#4a4a5a", sepatu: "#c0392b", rambut: "#5a3a1e" },
+  // Part 4: "Dodi kedua" — wajah, rambut, proporsi identik; kaos hijau lebih gelap & kotor, sobek, celana bernoda
+  dodi2: { kulit: "#e8b48a", baju: "#2f7a3a", celana: "#3e3d47", sepatu: "#8a2e25", rambut: "#5a3a1e", sobek: true },
 };
 
 // ---------- Tekstur wajah ----------

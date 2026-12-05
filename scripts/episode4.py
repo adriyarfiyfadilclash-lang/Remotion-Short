@@ -1057,6 +1057,216 @@ adegan("nara-mochi", D9, LEBAR9, akt, teks="Kamu juga lihat, *kan?*", pembicara=
              {"detik": round(LIRIK9 + 0.8, 2), "kamera": DODI9_CAM},
              {"detik": round(N9 + 1.0, 2), "kamera": NARA9_CAM}])
 
+
+# ================= ADEGAN 10a — KELUAR DARI GANG =================
+# Satu per satu lewat celah ujung mobil (Raka memimpin), lalu lari ke barat menyusuri jalan melintang, menjauhi gerombolan.
+CELAH = (17.08, -44.4)
+JALAN_S = (17.1, -47.3)
+def keluar(t, awal, t0, x_akhir, z_jalan, lewat=None):
+    tahap, pos, t_ = [], awal, t0
+    titik = ([lewat] if lewat else []) + [CELAH, JALAN_S, (x_akhir, z_jalan)]
+    for q in titik:
+        d = math.hypot(q[0] - pos[0], q[1] - pos[1])
+        if d < 0.05:
+            continue
+        t1 = round(t_ + d / 5.0, 2)
+        tahap.append(dict(aksi="lari", dari=pos, ke=list(q), t0=round(t_, 2), t1=t1, hadap=arah(pos, q),
+                          ekspresi="datar" if t == "dodi" else "tegang"))
+        pos, t_ = q, t1
+    return tahap
+D10A = 2.6
+t_raka = keluar("raka", RAKA9, 0.25, 4.0, -48.6)
+t_dodi = keluar("dodi", SEMBUNYI["dodi"], 0.45, 4.6, -49.3)
+t_nara = keluar("nara", NARA9, 0.4, 5.4, -48.2, lewat=(15.9, -43.0))
+t_mochi = keluar("mochi", MOCHI9, 0.62, 6.0, -49.0, lewat=(15.7, -42.8))
+akt10a = []
+for t, th in (("raka", t_raka), ("dodi", t_dodi), ("nara", t_nara), ("mochi", t_mochi)):
+    akt10a += rangkai(t, th)
+kel10a = [aktor("kelabu", KEL9_ATAP, "diam", "sakti", 180, y=3.45, putarKe={"detik": 0.5, "hadap": -95}, tampil=[0, 1.0]),
+          aktor("kelabu", KEL9_ATAP, "terbang", "sakti", -95, y=3.45, yKe=3.0, ke=[4.0, -48.4], tunda=1.0, selesai=3.6,
+                hadapAwal=-95, tampil=[1.0, 99])]
+zomb10a = lanjut_gerombolan(zomb9, D9, D10A)
+KELUAR10 = {"dari": [12.6, 5.0, -54.9], "ke": [12.4, 4.9, -54.6], "lihat": [16.4, 2.2, -46.4], "lihatKe": [15.6, 2.2, -46.8]}
+cek("keluar10-raka", KELUAR10, aktor("raka", JALAN_S, "lari", "tegang", -95, y=0), [])
+adegan("keluar-gang", D10A, KELUAR10, akt10a + kel10a + zomb10a, gang=True, mulutGang=True, musik="tegang", ekor=0.2,
+       sfx=langkah([x for x in akt10a if x["tokoh"] in ("raka", "nara")], 0.36) + kepak(kel10a[1], 0, 2.0, 0.3))
+
+# ================= ADEGAN 10b — LARI MENUJU JEMBATAN =================
+# Lokasi baru: jembatan berkabut, lampu rumah sakit di ujung. Establishing tinggi dari belakang rombongan, lalu lari.
+NARASI.update({"lari-ke-jembatan": "Jembatan itu *satu-satunya jalan* ke rumah sakit."})
+KOLOM = {"nara": -1.0, "dodi": 0.3, "raka": 1.6, "mochi": 0.9}     # urutan barat->timur di jembatan: Nara, Dodi, Raka
+Z0_10B = {"raka": 8.0, "nara": 8.6, "dodi": 9.2, "mochi": 10.2}
+D10B = 5.5
+LAJU = 5.4
+Z1_10B = {t: round(z - LAJU * D10B, 2) for t, z in Z0_10B.items()}
+akt10b = [aktor(t, (KOLOM[t], Z0_10B[t]), "lari", "datar" if t == "dodi" else "tegang", 180, y=0,
+                ke=[KOLOM[t], Z1_10B[t]], tunda=0, selesai=D10B) for t in KOLOM]
+KEL_X, KEL_Y = -0.2, 3.3
+kel10b = aktor("kelabu", (KEL_X, 9.0), "terbang", "sakti", 180, y=KEL_Y, yKe=KEL_Y, ke=[KEL_X, round(9.0 - LAJU * D10B, 2)],
+               tunda=0, selesai=D10B)
+JEMBATAN_LEBAR = {"dari": [2.6, 7.2, 19.5], "ke": [2.2, 6.6, 15.5], "lihat": [0.4, 3.0, -16.0], "lihatKe": [0.4, 3.0, -24.0]}
+# Lari dari depan (kamera mundur di depan rombongan): wajah tegang Raka & Nara, Dodi datar
+LARI10_DEPAN = {"dari": [1.9, 3.7, -14.5], "ke": [1.7, 3.6, -30.0], "lihat": [0.4, 2.6, -6.0], "lihatKe": [0.4, 2.6, -21.7]}
+adegan("lari-ke-jembatan", D10B, JEMBATAN_LEBAR, akt10b + [kel10b], latar="jembatan", musik="tegang", transisi="gelap",
+       narasiMulai=round(D10B - durasi_suara("narasi-lari-ke-jembatan") - 0.3, 2), ekor=0.3,
+       sfx=langkah([a for a in akt10b if a["tokoh"] in ("raka", "dodi")], 0.36) + kepak(kel10b, 0, D10B, 0.32) + [{"detik": 0.1, "jenis": "angin"}],
+       shot=[{"detik": 2.6, "kamera": LARI10_DEPAN}])
+
+# ================= ADEGAN 11 — RAKA DAN IBU =================
+# Di tengah jembatan Raka memperlambat langkah, menatap cahaya rumah sakit (kamera dari depan): "Sedikit lagi, Bu."
+# Ketiganya berhenti sebaris (Nara - Dodi - Raka). Kamera beralih ke belakang mereka; rumah sakit di ujung kabut. Narasi.
+NARASI.update({"jembatan": "Sedikit lagi. Itu yang *terus kukatakan* pada diriku sendiri."})
+HENTI_J = {"raka": -37.5, "dodi": -37.6, "nara": -37.4, "mochi": -36.4}
+LAMBAT11 = 1.9
+SD11 = 2.5
+d_jb = durasi_suara("jembatan")
+STOP11 = 4.3
+N11 = round(SD11 + d_jb + 0.45, 2)
+D11 = round(N11 + durasi_suara("narasi-jembatan") + 0.5, 1)
+akt11 = []
+for t in KOLOM:
+    z0 = Z1_10B[t]
+    z_l = round(z0 - LAJU * LAMBAT11, 2)
+    eks = "datar" if t == "dodi" else ("sedih" if t == "raka" else "tegang")
+    tahap = [dict(aksi="lari", dari=(KOLOM[t], z0), ke=[KOLOM[t], z_l], t0=0, t1=LAMBAT11, hadap=180, ekspresi=eks),
+             dict(aksi="jalan", dari=(KOLOM[t], z_l), ke=[KOLOM[t], HENTI_J[t]], t0=LAMBAT11, t1=STOP11, hadap=180, ekspresi=eks)]
+    tahap.append(dict(aksi="diam", dari=(KOLOM[t], HENTI_J[t]), t0=STOP11, hadap=180, ekspresi=eks, **({"bicara": True} if t == "raka" else {})))
+    akt11 += rangkai(t, tahap)
+    if t == "raka":
+        akt11[-2]["bicara"] = True
+KEL_J = (4.75, -37.0)
+kel11 = [aktor("kelabu", (KEL_X, round(9.0 - LAJU * D10B, 2)), "terbang", "sakti", 180, y=KEL_Y, yKe=1.5, ke=list(KEL_J),
+               lewat=[2.6, -30.0], tunda=0, selesai=3.4, tampil=[0, 3.43]),
+         aktor("kelabu", KEL_J, "diam", "sakti", 200, y=1.5, tampil=[3.43, 99])]
+_r11 = aktor("raka", (KOLOM["raka"], HENTI_J["raka"]), "diam", "sedih", 180, y=0)
+_s11 = [_r11] + [aktor(t, (KOLOM[t], HENTI_J[t]), "diam", "datar", 180, y=0) for t in ("nara", "dodi", "mochi")] + [aktor("kelabu", KEL_J, "diam", "sakti", 200, y=1.5)]
+# Dari depan (kamera diam): Raka mendekat lalu berhenti, wajah menatap cahaya di belakang kamera
+DEPAN11 = cari_grid([_r11], _s11, [2.4, 2.8, 2.0], [3.6, 3.9], [-45.5, -46.2, -44.8], [[1.5, 3.0, -37.5]])
+# Dari belakang: barisan Nara-Dodi-Raka, rumah sakit di ujung kabut
+BELAKANG11 = {"dari": [0.5, 3.2, -29.6], "ke": [0.5, 3.3, -30.6], "lihat": [0.4, 4.6, -120.0]}
+adegan("jembatan", D11, DEPAN11, akt11 + kel11, teks="Sedikit lagi, *Bu.*", pembicara="RAKA", suaraDetik=SD11, latar="jembatan",
+       musik="misteri", narasiMulai=N11, ekor=0.5, teksSampai=round(SD11 + d_jb + 0.25, 2),
+       sfx=langkah([a for a in akt11 if a["tokoh"] in ("raka", "nara") and a["aksi"] in ("lari", "jalan")], 0.4) + kepak(kel11[0], 0, 3.4, 0.3),
+       shot=[{"detik": round(N11 - 0.2, 2), "kamera": BELAKANG11}])
+
+
+# ================= ADEGAN 12 — SOSOK KEDUA MUNCUL =================
+# Lampu jembatan (LAMPU_SOSOK x 3,9 z -58) berkedip; di bawahnya seseorang berdiri membelakangi rombongan, kepala tertunduk.
+# Kamera pelan mendekat dari belakang sosok (rombongan kecil di kejauhan) -> wajah Raka: "Siapa itu?" -> sosok mengangkat
+# kepala & menoleh, mata merah redup sesaat -> rombongan: Dodi masih di antara Raka dan Nara. Narasi.
+# Garis aksi rombongan-sosok = sumbu z; semua kamera di sisi timur sumbu (x >= 0,4) supaya arah layar konsisten.
+NARASI.update({"sosok-muncul": "Tapi... Dodi *ada di sini.* Bersama kami."})
+FIG0 = (2.9, -60.5)                         # di tepi cahaya lampu, membelakangi rombongan
+FIG1 = (2.5, -57.0)                         # tepat di bawah cahaya (adegan 13)
+POS_J = {t: (KOLOM[t], HENTI_J[t]) for t in KOLOM}
+KEDIP12 = 0.35
+SD12 = 3.45
+d_sm = durasi_suara("sosok-muncul")
+ANGKAT12 = round(SD12 + d_sm + 0.15, 2)
+TOLEH12 = round(ANGKAT12 + 0.7, 2)
+MERAH12 = (round(TOLEH12 + 0.55, 2), round(TOLEH12 + 1.55, 2))
+N12 = round(MERAH12[1] + 0.25, 2)
+D12 = round(N12 + durasi_suara("narasi-sosok-muncul") + 0.5, 1)
+H_FIG = arah(FIG0, POS_J["raka"])
+sosok12 = aktor("dodi2", FIG0, "angkatKepala", "datar", 180, y=0, tunda=ANGKAT12,
+                putarKe={"detik": TOLEH12, "hadap": 180 + 150}, mataMerah=[MERAH12[0], MERAH12[1]], mataKuat=0.6)
+sosok12["ganti"] = {"detik": ANGKAT12, "ekspresi": "datar", "aksi": "angkatKepala"}
+def tegak(t, eks, **kw):
+    return aktor(t, POS_J[t], "diam", eks, 180, y=0, **kw)
+raka12 = tegak("raka", "sedih", bicara=True, ganti={"detik": KEDIP12 + 0.9, "ekspresi": "kaget"})
+nara12 = tegak("nara", "tegang", ganti={"detik": KEDIP12 + 1.1, "ekspresi": "takut"})
+dodi12 = tegak("dodi", "datar")
+mochi12 = tegak("mochi", "takut")
+kel12 = aktor("kelabu", KEL_J, "diam", "sakti", 200, y=1.5, putarKe={"detik": KEDIP12 + 0.6, "hadap": 185})
+akt12 = [sosok12, raka12, nara12, dodi12, mochi12, kel12]
+_s12 = [aktor("raka", POS_J["raka"], "diam", "kaget", 180, y=0), aktor("nara", POS_J["nara"], "diam", "takut", 180, y=0),
+        aktor("dodi", POS_J["dodi"], "diam", "datar", 180, y=0), aktor("mochi", POS_J["mochi"], "diam", "takut", 180, y=0),
+        aktor("kelabu", KEL_J, "diam", "sakti", 185, y=1.5)]
+_f12 = aktor("dodi2", FIG0, "diam", "datar", 330 - 360, y=0)
+# A. Dari belakang rombongan: lampu berkedip, sosok tampak di bawahnya (jauh, di tengah kabut)
+POV12 = {"dari": [3.7, 4.4, -30.4], "ke": [3.65, 4.3, -31.2], "lihat": [2.9, 2.6, -60.5]}
+# B. Kamera pelan mendekati punggung sosok (dari arah rombongan): wajah belum terlihat
+BELAKANG_SOSOK = {"dari": [4.2, 4.6, -49.5], "ke": [3.9, 4.2, -53.0], "lihat": [2.9, 2.8, -60.5]}
+# C. Raka 3/4 dari depan (antara rombongan & sosok, sisi timur)
+RAKA12_CAM = cari_grid([_s12[0]], _s12, [2.6, 3.0, 2.2], [3.7, 4.0], [-44.6, -45.2, -44.0], [[1.6, 3.1, -37.5]])
+# D. Sosok: dari arah rombongan, saat mengangkat kepala & menoleh
+SOSOK12_CAM = {"dari": [2.3, 3.6, -50.4], "ke": [2.35, 3.55, -51.2], "lihat": [2.9, 3.1, -60.5]}
+# E. Rombongan dari depan: Raka - Dodi - Nara, Dodi di tengah, datar
+ROMBONGAN12 = cari_grid(_s12[:3], _s12, [0.6, 0.9, 0.3], [3.8, 4.2, 3.4], [-46.4, -47.0, -45.8], [[0.3, 2.7, -37.5]])
+adegan("sosok-muncul", D12, POV12, akt12, teks="Siapa itu?", pembicara="RAKA", suaraDetik=SD12, latar="jembatan", lampuKedip=[KEDIP12],
+       musik="tegang", narasiMulai=N12, ekor=0.5, teksSampai=round(SD12 + d_sm + 0.3, 2),
+       sfx=[{"detik": KEDIP12, "jenis": "dengung"}, {"detik": round(KEDIP12 + 0.45, 2), "jenis": "dengung"},
+            {"detik": 1.8, "jenis": "detak"}, {"detik": round(MERAH12[0] - 0.05, 2), "jenis": "riser"}],
+       shot=[{"detik": 1.75, "kamera": BELAKANG_SOSOK},
+             {"detik": round(SD12 - 0.25, 2), "kamera": RAKA12_CAM},
+             {"detik": round(ANGKAT12 - 0.1, 2), "kamera": SOSOK12_CAM},
+             {"detik": round(MERAH12[1] + 0.05, 2), "kamera": ROMBONGAN12}])
+
+# ================= ADEGAN 13 — SOSOK MELANGKAH KE CAHAYA =================
+# Sosok melangkah ke bawah cahaya: Dodi, kaos hijau kotor & sobek. Lebar: dua Dodi dalam satu bingkai (>= 2 dtk).
+# Mochi bersembunyi di belakang kaki Raka; Nara menjauh dari Dodi di sampingnya. Close-up bergantian: Dodi kedua, Dodi
+# pertama (diam, datar, tidak terkejut). Narasi.
+NARASI.update({"sosok-maju": "Dua wajah yang sama. Dan hanya *satu* yang bisa jadi Dodi."})
+H_FIG1 = arah(FIG1, POS_J["raka"])
+MAJU13 = (0.2, 2.6)
+LEBAR13 = 2.6
+REAKSI13 = round(LEBAR13 + 2.2, 2)
+N13 = round(REAKSI13 + 0.3, 2)
+D13 = round(N13 + durasi_suara("narasi-sosok-maju") + 0.5, 1)
+MOCHI13 = (1.85, -36.6)                     # di balik kaki Raka (dari arah sosok)
+NARA13 = (-2.05, -36.9)                     # menjauh dari Dodi
+sosok13 = rangkai("dodi2", [
+    dict(aksi="diam", dari=FIG0, t0=0, hadap=330 - 360, ekspresi="datar"),
+    dict(aksi="jalan", dari=FIG0, ke=list(FIG1), t0=MAJU13[0], t1=MAJU13[1], hadap=arah(FIG0, FIG1), ekspresi="datar"),
+    dict(aksi="diam", dari=FIG1, t0=MAJU13[1], hadap=H_FIG1, ekspresi="sedih")])
+mochi13 = rangkai("mochi", [
+    dict(aksi="diam", dari=POS_J["mochi"], t0=0, hadap=180, ekspresi="takut"),
+    dict(aksi="jalan", dari=POS_J["mochi"], ke=list(MOCHI13), t0=LEBAR13 + 0.3, t1=LEBAR13 + 1.1, hadap=arah(POS_J["mochi"], MOCHI13), ekspresi="takut"),
+    dict(aksi="diam", dari=MOCHI13, t0=LEBAR13 + 1.1, hadap=190, ekspresi="takut")])
+nara13 = rangkai("nara", [
+    dict(aksi="diam", dari=POS_J["nara"], t0=0, hadap=180, ekspresi="takut"),
+    dict(aksi="jalan", dari=POS_J["nara"], ke=list(NARA13), t0=LEBAR13 + 0.6, t1=LEBAR13 + 1.5, hadap=180, ekspresi="takut"),
+    dict(aksi="diam", dari=NARA13, t0=LEBAR13 + 1.5, hadap=160, ekspresi="takut")])
+akt13 = sosok13 + mochi13 + nara13 + [tegak("raka", "kaget"), tegak("dodi", "datar"),
+                                       aktor("kelabu", KEL_J, "diam", "sakti", 185, y=1.5)]
+_f13 = aktor("dodi2", FIG1, "diam", "sedih", H_FIG1, y=0)
+_s13 = [_f13, aktor("raka", POS_J["raka"], "diam", "kaget", 180, y=0), aktor("dodi", POS_J["dodi"], "diam", "datar", 180, y=0),
+        aktor("nara", NARA13, "diam", "takut", 160, y=0), aktor("mochi", MOCHI13, "diam", "takut", 190, y=0),
+        aktor("kelabu", KEL_J, "diam", "sakti", 185, y=1.5)]
+SOSOK13_CAM = {"dari": [1.9, 3.6, -49.2], "ke": [1.95, 3.55, -49.8], "lihat": [2.6, 3.0, -58.0], "lihatKe": [2.5, 3.0, -57.0]}
+# Lebar dua Dodi: dari belakang rombongan, tinggi; Dodi pertama (kaos hijau, tengah) & Dodi kedua di bawah lampu
+DUA_DODI = {"dari": [-1.6, 5.6, -29.0], "ke": [-1.4, 5.4, -29.8], "lihat": [1.3, 2.2, -50.0]}
+REAKSI13_CAM = cari_grid(_s13[1:4], _s13, [0.4, 0.8, 0.0], [3.9, 4.3], [-46.6, -47.2, -46.0], [[0.0, 2.6, -37.3]])
+SOSOK13_DEKAT = cari_grid([_f13], _s13, [1.5, 1.2, 1.8], [3.5, 3.8], [-51.6, -52.2, -51.0], [[2.5, 3.1, -57.0]])
+DODI13_DEKAT = cari_grid([_s13[2]], _s13, [-0.6, -0.3, -0.9], [3.6, 3.9], [-43.2, -43.8, -42.6], [[0.3, 3.1, -37.6]])
+adegan("sosok-maju", D13, SOSOK13_CAM, akt13, latar="jembatan", musik="tegang", narasiMulai=N13, ekor=0.5,
+       sfx=[{"detik": round(MAJU13[0] + 0.25 + k * 0.62, 2), "jenis": "langkah" if k % 2 else "langkah2"} for k in range(4)]
+           + [{"detik": round(LEBAR13 + 0.1, 2), "jenis": "detak"}, {"detik": round(LEBAR13 + 1.1, 2), "jenis": "detak"}],
+       shot=[{"detik": LEBAR13, "kamera": DUA_DODI},
+             {"detik": REAKSI13, "kamera": REAKSI13_CAM},
+             {"detik": round(N13 + 1.6, 2), "kamera": SOSOK13_DEKAT},
+             {"detik": round(N13 + 2.9, 2), "kamera": DODI13_DEKAT}])
+
+# ================= ADEGAN 14 — CLIFFHANGER =================
+# Close-up Dodi kedua 3/4, menatap Raka: "Raka... yang bersamamu itu bukan aku." -> potong 0,8 dtk ke Dodi di samping
+# Raka (datar, mata TIDAK merah) -> potong keras ke hitam. Tanpa narasi.
+SD14 = 0.35
+d_ch = durasi_suara("cliffhanger")
+POTONG14 = round(SD14 + d_ch + 0.1, 2)
+D14 = round(POTONG14 + 0.8, 2)
+akt14 = [aktor("dodi2", FIG1, "diam", "sedih", H_FIG1, y=0, bicara=True), tegak("raka", "kaget"), tegak("dodi", "datar"),
+         aktor("nara", NARA13, "diam", "takut", 160, y=0), aktor("mochi", MOCHI13, "diam", "takut", 190, y=0),
+         aktor("kelabu", KEL_J, "diam", "sakti", 185, y=1.5)]
+SOSOK14 = cari_grid([_f13], _s13, [3.4, 3.1, 3.7], [3.4, 3.6], [-52.6, -52.2, -53.0], [[2.5, 3.2, -57.0]])
+DODI14 = cari_grid([_s13[2]], _s13, [-0.4, -0.7], [3.5, 3.7], [-42.4, -42.0], [[0.3, 3.2, -37.6]])
+adegan("cliffhanger", D14, SOSOK14, akt14, teks="Raka... yang bersamamu itu *bukan aku.*", pembicara="???", suaraDetik=SD14,
+       latar="jembatan", musik="diam", teksSampai=POTONG14, sfx=[{"detik": round(POTONG14, 2), "jenis": "detak"}],
+       shot=[{"detik": POTONG14, "kamera": DODI14}])
+
+# ================= ADEGAN 15 — PENUTUP =================
+adegan("bersambung", 5.0, SOSOK14, akt14[1:], latar="jembatan", musik="tegang", akhir=True, transisi="potong", hitamDetik=0,
+       tanya="Jika ada *dua Dodi*...\nsiapa yang *sebenarnya* bersama Raka?", sfx=[{"detik": 0.0, "jenis": "hit"}, {"detik": 1.2, "jenis": "ding"}])
+
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 4, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8, "adegan": A}
 with open("src/serial/episode4.json", "w") as f:
     f.write(json.dumps(ep, ensure_ascii=False, indent=2) + "\n")

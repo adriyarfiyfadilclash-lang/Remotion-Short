@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--min-mirip", type=float, default=0.78)
     ap.add_argument("--ulang", action="store_true")
     ap.add_argument("--hanya", nargs="*", help="hanya id ini")
+    ap.add_argument("--seed", nargs="*", type=int, help="daftar seed pengganti (mis. untuk mencoba ulang baris yang belum lolos)")
     args = ap.parse_args()
 
     import torch
@@ -87,7 +88,7 @@ def main():
         kw = dict(reference_wav_path=f"{REF_DIR}/{nama}.wav", prompt_wav_path=f"{REF_DIR}/{nama}-prompt.wav",
                   prompt_text=open(f"{REF_DIR}/{nama}-prompt.txt").read().strip())
         terbaik = None
-        for seed in SEED:
+        for seed in (args.seed or SEED):
             t0 = time.time()
             torch.manual_seed(seed)
             w = model.generate(text=b["teks"], cfg_value=2.0, inference_timesteps=args.langkah, **kw)

@@ -200,10 +200,10 @@
   "teks": "Sedikit lagi. Itu yang terus kukatakan pada diriku sendiri."
  },
  "sosok-muncul": {
-  "seed": 123,
+  "seed": 2119,
   "jelas": 1.0,
-  "mirip": 0.7962889075279236,
-  "nilai": 0.9185155630111694,
+  "mirip": 0.8371005058288574,
+  "nilai": 0.934840202331543,
   "transkrip": "siapa itu?",
   "lolos": false,
   "suara": "rian",

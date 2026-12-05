@@ -383,3 +383,172 @@ export const Atap: React.FC<{ tandon?: boolean; tandonBuka?: boolean | number; t
     </mesh>
   </group>
 );
+
+// ---------- Mulut gang: mobil boks terbengkalai + jalan melintang tempat gerombolan lewat (Part 4) ----------
+// Jendela berderet pada dinding yang menghadap sumbu z (arahZ = +1 menghadap utara / -1 selatan), menyala acak
+const DindingJendelaZ: React.FC<{ z: number; x0: number; x1: number; y1: number; arahZ: number; benih: number }> = ({ z, x0, x1, y1, arahZ, benih }) => {
+  const isi: React.ReactNode[] = [];
+  let k = 0;
+  for (let y = 1.6; y < y1 - 0.8; y += 1.7) {
+    for (let x = x0 + 0.8; x < x1 - 0.5; x += 1.3) {
+      k++;
+      const nyala = (k * 7 + benih * 3) % 11 === 0;
+      isi.push(<K key={`${y}${x}`} u={[0.45, 0.6, 0.08]} p={[x, y, z + arahZ * 0.05]} w="#1d2436" nyala={nyala ? "#d9b45f" : undefined} />);
+    }
+  }
+  return <>{isi}</>;
+};
+
+export const MOBIL = { x: 14.95, z: -45.6, panjang: 3.4, lebar: 2.0, tinggi: 3.4 }; // mobil boks melintang di mulut gang
+
+export const MulutGang: React.FC = () => {
+  const m = MOBIL;
+  const selatan = [
+    { x0: 12, x1: 22, h: 8.6, w: "#4f5560" },
+    { x0: 22, x1: 31, h: 10.2, w: "#5b5458" },
+    { x0: 31, x1: 44, h: 7.6, w: "#4a5652" },
+  ];
+  return (
+    <group>
+      {/* Jalan melintang (barat-timur) di ujung selatan gang */}
+      <K u={[40, 0.05, 7.6]} p={[31, 0.025, -51]} w="#3d4048" />
+      <K u={[40, 0.2, 1.2]} p={[31, 0.1, -47.0]} w="#8f8a80" />
+      <K u={[40, 0.2, 1.2]} p={[31, 0.1, -55.0]} w="#8f8a80" />
+      {[16, 22, 28, 34, 40].map((x) => (
+        <K key={`g${x}`} u={[2.2, 0.06, 0.22]} p={[x, 0.05, -51]} w="#d8d4c8" />
+      ))}
+      {/* Gedung di seberang jalan (sisi selatan) dan di sisi utara sebelah timur gedung gang */}
+      {selatan.map((g, i) => (
+        <group key={`s${i}`}>
+          <K u={[g.x1 - g.x0, g.h, 8]} p={[(g.x0 + g.x1) / 2, g.h / 2, -59.6]} w={g.w} />
+          <DindingJendelaZ z={-55.6} x0={g.x0} x1={g.x1} y1={g.h} arahZ={1} benih={i + 4} />
+        </group>
+      ))}
+      <K u={[20, 8.2, 8]} p={[33.6, 4.1, -42.3]} w="#565a66" />
+      <DindingJendelaZ z={-46.3} x0={23.6} x1={43.6} y1={8.2} arahZ={-1} benih={13} />
+      {/* Lampu jalan di seberang, cahaya kuning redup di atas jalan */}
+      {[15.8, 30].map((x) => (
+        <group key={`lj${x}`}>
+          <K u={[0.18, 5.6, 0.18]} p={[x, 2.8, -55.2]} w="#4a4d55" />
+          <K u={[0.5, 0.2, 1.2]} p={[x, 5.6, -54.7]} w="#fff1c4" nyala="#ffe2a0" />
+          <pointLight position={[x, 5.2, -53.6]} intensity={3.2} distance={13} color="#ffd998" />
+        </group>
+      ))}
+      {/* Mobil boks terbengkalai: kusam, ban kempis, kaca gelap; kolong ±0,45 unit (kaki zombie terlihat dari baliknya) */}
+      <group position={[m.x, 0, m.z]}>
+        <K u={[m.panjang, m.tinggi - 0.5, m.lebar]} p={[0, 0.5 + (m.tinggi - 0.5) / 2, 0]} w="#5d6b78" />
+        <K u={[m.panjang + 0.02, 0.12, m.lebar + 0.02]} p={[0, 1.5, 0]} w="#4a5560" />
+        <K u={[0.06, 0.9, 1.5]} p={[m.panjang / 2 + 0.01, 2.6, 0]} w="#1c2430" />
+        <K u={[m.panjang - 0.3, 0.06, m.lebar - 0.3]} p={[0, m.tinggi + 0.02, 0]} w="#6b7885" />
+        {[-1, 1].map((sx) =>
+          [-1, 1].map((sz) => <K key={`${sx}${sz}`} u={[0.7, 0.42, 0.3]} p={[sx * (m.panjang / 2 - 0.6), 0.21, sz * (m.lebar / 2 - 0.1)]} w="#1d1d1f" />),
+        )}
+        <K u={[0.08, 0.3, 0.5]} p={[m.panjang / 2 + 0.03, 1.0, 0.6]} w="#c9b26a" />
+      </group>
+    </group>
+  );
+};
+
+// ---------- Jembatan kota berkabut menuju rumah sakit (Part 4) ----------
+// Dek membentang ke selatan (-z) dari z 10 sampai -150. Lampu tiap 12 unit di kedua sisi.
+// `kedip`: detik-detik awal lampu khusus (LAMPU_SOSOK) berkedip 3 kali lalu stabil.
+export const LAMPU_SOSOK = { x: 3.9, z: -58 };
+const nyalaKedip = (f: number, kedip: number[], fps = 30) => {
+  let k = 1;
+  for (const d of kedip) {
+    const t = f - d * fps;
+    if (t < 0 || t > 26) continue;
+    // tiga kedipan (mati 3 frame) yang makin rapat, lalu stabil
+    if ((t >= 0 && t < 3) || (t >= 9 && t < 12) || (t >= 17 && t < 19)) k = 0.08;
+    else if (t < 26) k = Math.min(k, 0.85);
+  }
+  return k;
+};
+
+export const Jembatan: React.FC<{ kedip?: number[] }> = ({ kedip = [] }) => {
+  const f = useCurrentFrame();
+  const kk = nyalaKedip(f, kedip);
+  const lampu: { x: number; z: number; sisi: number }[] = [];
+  for (let z = 2; z > -146; z -= 12) {
+    lampu.push({ x: -3.9, z: z - 6, sisi: -1 });
+    lampu.push({ x: 3.9, z, sisi: 1 });
+  }
+  return (
+    <group>
+      {/* Sungai gelap jauh di bawah */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -9, -60]}>
+        <planeGeometry args={[400, 400]} />
+        <meshLambertMaterial color="#0c1424" />
+      </mesh>
+      {/* Dek jembatan: jalan + trotoar + pagar */}
+      <K u={[7, 0.6, 160]} p={[0, -0.3, -70]} w="#3e424b" />
+      <K u={[1.3, 0.8, 160]} p={[-4.15, -0.2, -70]} w="#7d7a73" />
+      <K u={[1.3, 0.8, 160]} p={[4.15, -0.2, -70]} w="#7d7a73" />
+      {Array.from({ length: 27 }).map((_, i) => (
+        <K key={`m${i}`} u={[0.22, 0.04, 2.4]} p={[0, 0.01, 8 - i * 6]} w="#d8d4c8" />
+      ))}
+      {[-1, 1].map((s) => (
+        <group key={`p${s}`}>
+          <K u={[0.14, 0.14, 160]} p={[s * 4.75, 1.4, -70]} w="#8b9099" />
+          <K u={[0.1, 0.1, 160]} p={[s * 4.75, 0.75, -70]} w="#8b9099" />
+          {Array.from({ length: 81 }).map((_, i) => (
+            <K key={`t${i}`} u={[0.12, 1.4, 0.12]} p={[s * 4.75, 0.7, 10 - i * 2]} w="#8b9099" />
+          ))}
+        </group>
+      ))}
+      {/* Tiang penyangga di bawah dek */}
+      {[-10, -40, -70, -100, -130].map((z) => (
+        <K key={`k${z}`} u={[8, 9, 2]} p={[0, -5, z]} w="#4b4f57" />
+      ))}
+      {/* Tiang lampu: kepala lampu kuning; cahaya hanya pada lampu yang dekat area cerita supaya render ringan */}
+      {lampu.map((l, i) => {
+        const khusus = l.x === LAMPU_SOSOK.x && l.z === LAMPU_SOSOK.z;
+        const k = khusus ? kk : 1;
+        const dekat = l.z <= 0 && l.z >= -80;
+        return (
+          <group key={`l${i}`}>
+            <K u={[0.2, 6.2, 0.2]} p={[l.x + l.sisi * 0.6, 3.1, l.z]} w="#5a5e66" />
+            <K u={[1.3, 0.16, 0.2]} p={[l.x, 6.2, l.z]} w="#5a5e66" />
+            <mesh position={[l.x - l.sisi * 0.1, 6.0, l.z]}>
+              <boxGeometry args={[0.6, 0.22, 0.6]} />
+              <meshBasicMaterial color={k > 0.5 ? "#ffe2a0" : "#3a3426"} />
+            </mesh>
+            {dekat && <pointLight position={[l.x - l.sisi * 0.2, 5.6, l.z]} intensity={(khusus ? 5.5 : 2.6) * k} distance={khusus ? 11 : 9} color="#ffd998" />}
+          </group>
+        );
+      })}
+      {/* Siluet kota di kedua tepi sungai (jauh, tertutup kabut) */}
+      {Array.from({ length: 12 }).map((_, i) => (
+        <React.Fragment key={`k${i}`}>
+          <K u={[10, 14 + ((i * 7) % 9), 10]} p={[-30 - (i % 3) * 6, 2 + ((i * 7) % 9) / 2, 10 - i * 14]} w="#1b2236" />
+          <K u={[10, 12 + ((i * 5) % 11), 10]} p={[30 + (i % 2) * 7, 1 + ((i * 5) % 11) / 2, 4 - i * 14]} w="#1b2236" />
+        </React.Fragment>
+      ))}
+      {/* Rumah sakit di ujung jembatan: jendela & salib merah menembus kabut */}
+      <group position={[0, 0, -150]}>
+        <K u={[30, 22, 10]} p={[0, 11, 0]} w="#2a3346" />
+        {[0, 1, 2, 3, 4].map((b) =>
+          [-12, -8, -4, 0, 4, 8, 12].map((k) => (
+            <mesh key={`${b}${k}`} position={[k, 3 + b * 3.8, 5.1]}>
+              <boxGeometry args={[2, 1.6, 0.1]} />
+              <meshBasicMaterial color={(b + k / 4) % 3 === 0 ? "#3b4a66" : "#ffe9a8"} fog={false} transparent opacity={0.55} />
+            </mesh>
+          )),
+        )}
+        <mesh position={[0, 25.5, 5.1]}>
+          <boxGeometry args={[1.6, 5, 0.2]} />
+          <meshBasicMaterial color="#ff4d4d" fog={false} transparent opacity={0.75} />
+        </mesh>
+        <mesh position={[0, 25.5, 5.1]}>
+          <boxGeometry args={[5, 1.6, 0.2]} />
+          <meshBasicMaterial color="#ff4d4d" fog={false} transparent opacity={0.75} />
+        </mesh>
+      </group>
+      {/* Bulan */}
+      <mesh position={[-30, 34, -120]}>
+        <boxGeometry args={[6, 6, 1]} />
+        <meshBasicMaterial color="#fff6d8" fog={false} transparent opacity={0.5} />
+      </mesh>
+    </group>
+  );
+};

@@ -17,7 +17,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/LilitaOne";
 import { BurungHantuBlok, Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
-import { Atap, Gang, Jalan, Kamar, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
+import { Atap, Gang, Jalan, Jembatan, Kamar, MulutGang, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
 
 const { fontFamily: FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -41,6 +41,7 @@ export type Aktor = {
   pegang?: string; // benda di tangan kanan (mis. "roti")
   pegangDetik?: [number, number]; // detik [mulai, selesai] benda dipegang (bawaan: sepanjang adegan)
   mataMerah?: [number, number];
+  mataKuat?: number; // pengali nyala mata merah (mis. 0,45 = redup & stabil)
   kepalaTetap?: boolean; // putarKepala + putarKe: arah kepala di dunia tetap saat badan berbalik
   putarKe?: { detik: number; hadap: number } | { detik: number; hadap: number }[]; // badan berbalik pelan ke arah `hadap` (derajat) mulai detik ini (boleh beberapa kali)
   diangkut?: boolean; // bertengger di tokoh yang berjalan (mis. Kelabu di bahu Nara): ikut jalurnya, tanpa gerak kaki
@@ -53,7 +54,10 @@ export type Aktor = {
 export type Adegan = {
   id: string;
   detik: number;
-  latar: "kamar" | "jalan" | "toko" | "atap";
+  latar: "kamar" | "jalan" | "toko" | "atap" | "jembatan";
+  mulutGang?: boolean; // mobil boks di mulut gang + jalan melintang (Part 4)
+  lampuKedip?: number[]; // jembatan: detik lampu sosok mulai berkedip
+  hitamDetik?: number; // potong keras ke layar hitam mulai detik ini (cliffhanger)
   gelap?: boolean; // lampu toko mati
   // Tambahan latar atap (Part 2)
   tandon?: boolean;
@@ -140,7 +144,7 @@ const Kamera: React.FC<{ a: Adegan; durasi: number; fps: number; malam: boolean 
 
 // ---------- Tokoh yang bergerak sesuai data ----------
 const KECEPATAN: Record<string, number> = { jalan: 0.24, lari: 0.5, zombie: 0.13, panik: 0.3 };
-const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong", "putarKepala", "tepuk"];
+const DIAM = ["diam", "napas", "colek", "lihatAtas", "raih", "jongkok", "elus", "berdiri", "paling", "digendong", "putarKepala", "tepuk", "angkatTangan", "endus", "angguk", "angkatKepala"];
 
 // Angka acak tetap per tokoh supaya gerakan tiap tokoh tidak seragam
 const benih = (a: Aktor) => {
@@ -239,7 +243,7 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
   // Ekspresi bisa berganti di tengah adegan (reaksi)
   const ekspresiDasar: Ekspresi = g2 ? g2.ekspresi : a.ganti && f >= a.ganti.detik * fps ? a.ganti.ekspresi : a.ekspresi;
   const reaksiDetik = g2 ? g2.detik : a.ganti ? a.ganti.detik : 0;
-  const merah = a.mataMerah ? interpolate(f, [a.mataMerah[0] * fps, a.mataMerah[0] * fps + 6, a.mataMerah[1] * fps - 6, a.mataMerah[1] * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const merah = (a.mataKuat ?? 1) * (a.mataMerah ? interpolate(f, [a.mataMerah[0] * fps, a.mataMerah[0] * fps + 6, a.mataMerah[1] * fps - 6, a.mataMerah[1] * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0);
   const ekspresi: Ekspresi = merah > 0.5 ? "merah" : ekspresiDasar;  // pupil merah di tekstur + pendar di atasnya
   const fReaksi = f - reaksiDetik * fps;
 
@@ -402,6 +406,27 @@ const TokohAnim: React.FC<{ a: Aktor; durasi: number; fps: number; suara: InfoSu
     const tepuk = interpolate(r, [12, 36], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     pose.gerakTangan = angkat * (1.0 + 0.07 * Math.sin(tepuk * Math.PI * 4)); // tangan setinggi bahu lawan (bukan kepala)
     pose.condong = 0.05 * angkat;
+  } else if (a.aksi === "angkatTangan") {
+    // Isyarat "berhenti/sembunyi": antisipasi turun sedikit -> tangan kanan naik tegak cepat -> ditahan
+    const r = Math.max(0, fReaksi);
+    pose.gerakTangan = interpolate(r, [0, 3, 9, 13], [0, -0.15, 2.65, 2.5], { extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
+    pose.condong = 0.06;
+  } else if (a.aksi === "endus") {
+    // Zombie mengendus: kepala maju-mundur pelan 2 kali (±0,8 dtk sekali), lalu kepala miring ±20° dan bertahan
+    const r = Math.max(0, fReaksi);
+    const maju = r < 50 ? Math.max(0, Math.sin((r / 25) * Math.PI)) : 0;
+    pose.condong = 0.1 + 0.12 * maju;
+    pose.kepalaAngguk = -0.12 + 0.22 * maju;
+    pose.kepalaMiring = 0.35 * Easing.inOut(Easing.quad)(interpolate(r, [56, 74], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    pose.lenganDepan = 0.55;
+  } else if (a.aksi === "angguk") {
+    // Mengangguk pelan dua kali (Mochi)
+    const r = Math.max(0, fReaksi);
+    pose.kepalaAngguk = r < 40 ? 0.28 * Math.max(0, Math.sin((r / 20) * Math.PI)) : 0;
+  } else if (a.aksi === "angkatKepala") {
+    // Kepala tertunduk lalu perlahan terangkat (±1,2 dtk) mulai saat `ganti`
+    const r = Math.max(0, fReaksi);
+    pose.kepalaAngguk = 0.42 * (1 - Easing.inOut(Easing.sin)(interpolate(r, [0, 36], [0, 1], { extrapolateRight: "clamp" })));
   } else if (a.aksi === "putarKepala") {
     // Burung hantu: kepala berputar pelan (±1,3 detik) tanpa badan ikut berputar, lalu bertahan
     const p = Easing.inOut(Easing.sin)(interpolate(Math.max(0, fReaksi), [0, 40], [0, 1], { extrapolateRight: "clamp" }));
@@ -610,7 +635,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       style={{ position: "absolute", inset: 0 }}
     >
       <color attach="background" args={[dalam ? (a.latar === "toko" ? "#1b2030" : "#cfe3f0") : s.langit]} />
-      {!dalam && <fog attach="fog" args={[s.kabut, 22, 75]} />}
+      {!dalam && (a.latar === "jembatan" ? <fog attach="fog" args={["#1c2438", 12, 62]} /> : <fog attach="fog" args={[s.kabut, 22, 75]} />)}
       <Kamera a={a} durasi={durasi} fps={fps} malam={a.waktu === "malam" && !dalam} />
       <ambientLight intensity={a.latar === "toko" ? (a.gelap ? 0.1 : 0.35) : dalam ? 0.85 : s.ambient} />
       <hemisphereLight args={[s.langit, "#556b2f", a.latar === "toko" ? 0.25 : 0.45]} />
@@ -620,6 +645,8 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
       {a.gang && <Gang />}
+      {a.mulutGang && <MulutGang />}
+      {a.latar === "jembatan" && <Jembatan kedip={a.lampuKedip} />}
       {a.latar === "atap" && <Atap tandon={a.tandon} tandonBuka={a.tandonBuka} tandonGoyang={a.tandonGoyang} papan={a.papan} papanGoyang={a.papanGoyang} mataMerah={a.mataMerahDetik ? undefined : a.mataMerah} />}
       {a.mataMerah && a.mataMerahDetik && <MataBerkala p={a.mataMerah} detik={a.mataMerahDetik} fps={fps} />}
       {/* Saat gelap, mata Mochi yang menyala menjadi satu-satunya cahaya */}
@@ -860,6 +887,8 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       <Adegan3D a={a} durasi={durasi} lebar={ep.lebar} tinggi={ep.tinggi} fps={ep.fps} />
       {/* Vinyet agar teks lebih terbaca */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
+      {/* Potong keras ke layar hitam (cliffhanger / layar penutup) */}
+      {a.hitamDetik !== undefined && f >= Math.round(a.hitamDetik * ep.fps) && <AbsoluteFill style={{ background: "#000" }} />}
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
       {a.judul && !sisa && (a.judulSampai !== undefined ? f < a.judulSampai * ep.fps : !a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
       {a.teks && !a.narasi && !sisa && (
