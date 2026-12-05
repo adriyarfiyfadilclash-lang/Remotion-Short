@@ -301,7 +301,8 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
             a["narasi"]["halaman"] = [{"teks": t, "detik": round(m + d, 2)} for t, d in NARASI_HAL[id_]]
         a["detik"] = round(m + dn + ekor, 1)
     for i, bl in enumerate(a.get("balas", [])):  # subtitle balasan tampil sampai balasan berikutnya / narasi / akhir adegan
-        nxt = a["balas"][i + 1]["detik"] if i + 1 < len(a["balas"]) else a["narasi"]["detik"] if "narasi" in a else a["detik"]
+        lanjut = [x for x in a["balas"][i + 1:] if x["suara"] != bl["suara"]]  # baris serempak (suara sama) tidak memotong
+        nxt = lanjut[0]["detik"] if lanjut else a["narasi"]["detik"] if "narasi" in a else a["detik"]
         bl["sampai"] = round(min(nxt - 0.05, bl["detik"] + durasi_suara(bl["suara"].split("/")[-1][:-4]) + 0.35), 2)
     for sh in a.get("shot", []):
         if isinstance(sh["detik"], str):
@@ -427,6 +428,69 @@ def cari_grid(targets, semua, xs, ys, zs, lihat_list, dorong=0.35):
     return k
 
 
+X_RENTANG = (-4.0, 4.0)   # di jembatan: kamera tetap di atas lantai jembatan (tidak di luar pagar)
+
+
+def _sudut_beda(a, b):
+    return abs((a - b + 180) % 360 - 180)
+
+
+def bingkai_ok(k, t, wajah=True, maks_sudut=70):
+    """Wajah `t` menghadap kamera (<= maks_sudut), kepala di dalam layar dan di atas area subtitle."""
+    from kamera import UKURAN, UKURAN_ORANG
+    lw, h = UKURAN.get(t["tokoh"], UKURAN_ORANG)
+    y0 = t.get("y", Y)
+    for cam in (k["dari"], k.get("ke", k["dari"])):
+        if wajah:
+            ke_kam = math.degrees(math.atan2(cam[0] - t["dari"][0], cam[2] - t["dari"][1]))
+            if _sudut_beda(ke_kam, t.get("hadap", 0)) > maks_sudut:
+                return False
+        from kamera import _proyeksi
+        P = np.array([(t["dari"][0], y0 + h, t["dari"][1]), (t["dari"][0], y0 + h * 0.82, t["dari"][1])], float)
+        xs, ys, zc = _proyeksi(P, np.array(cam, float), np.array(k["lihat"], float))
+        if zc.min() < 1.5 or abs(xs).max() > 0.8 or ys[0] > 0.84 or ys[1] < -0.3:
+            return False
+    return True
+
+
+def cari_wajah(wajah, semua, terlihat=(), r_list=None, y_list=None, off_list=(0, 20, -20, 35, -35, 50, -50, 65, -65),
+               lihat_y=None, dasar=None, dorong=0.3, x_rentang=None, maks_sudut=70):
+    """Medium shot yang wajah semua tokoh `wajah` menghadap kamera & tidak terhalang; tokoh `terlihat` cukup tidak terhalang.
+    Kamera dicari melingkari titik tengah para tokoh, mulai dari arah hadap rata-rata mereka."""
+    from kamera import UKURAN, UKURAN_ORANG
+    target = list(wajah) + list(terlihat)
+    if x_rentang is None:
+        x_rentang = X_RENTANG
+    cx = sum(t["dari"][0] for t in target) / len(target)
+    cz = sum(t["dari"][1] for t in target) / len(target)
+    kecil = all(t["tokoh"] in UKURAN for t in target)
+    if dasar is None:
+        vx = sum(math.sin(math.radians(t.get("hadap", 0))) for t in wajah) + 1e-9
+        vz = sum(math.cos(math.radians(t.get("hadap", 0))) for t in wajah)
+        dasar = math.degrees(math.atan2(vx, vz))
+    r_list = r_list or ((3.6, 4.4, 5.4, 6.5) if kecil else (5.5, 6.5, 7.8, 9.0))
+    y_list = y_list or ((1.8, 2.4, 3.0) if kecil else (3.4, 3.9, 4.6))
+    if lihat_y is None:
+        lihat_y = sum(t.get("y", Y) + UKURAN.get(t["tokoh"], UKURAN_ORANG)[1] * (0.55 if kecil else 0.66) for t in target) / len(target)
+    lain = lambda t: [o for o in semua if o is not t and o not in target] + [o for o in target if o is not t]
+    for off in off_list:
+        for r in r_list:
+            for y in y_list:
+                sd = math.radians(dasar + off)
+                c = [round(cx + math.sin(sd) * r, 2), y, round(cz + math.cos(sd) * r, 2)]
+                if x_rentang and not x_rentang[0] <= c[0] <= x_rentang[1]:
+                    continue
+                k = {"dari": c, "ke": [round(c[0] - math.sin(sd) * dorong, 2), round(y - 0.05, 2), round(c[2] - math.cos(sd) * dorong, 2)],
+                     "lihat": [round(cx, 2), round(lihat_y, 2), round(cz, 2)]}
+                if any(math.hypot(c[0] - o["dari"][0], c[2] - o["dari"][1]) < 1.6 for o in semua):
+                    continue
+                if all(bingkai_ok(k, t, t in wajah, maks_sudut) and not _terhalang(k, t, lain(t), True) and
+                       not _terhalang(k | {"dari": k["ke"]}, t, lain(t), True) for t in target):
+                    return k
+    print("PERINGATAN: shot terhalang/wajah tidak terlihat di adegan ke-", len(A) + 1, [t["tokoh"] for t in target])
+    return k
+
+
 # ================= POSISI AKHIR PART 4 (= posisi awal Part 5) =================
 KOLOM = {"nara": -1.0, "dodi": 0.3, "raka": 1.6, "mochi": 0.9}
 HENTI_J = {"raka": -37.5, "dodi": -37.6, "nara": -37.4, "mochi": -36.4}
@@ -471,7 +535,7 @@ adegan("rekap-dodi2", 3, SOSOK_CU, [dodi2_r] + akt0[1:], teks="Raka... yang bers
 # Dodi (pertama) berbalik ke Raka dan maju setengah langkah: "Raka... jangan dengerin dia. Kamu kenal aku."
 # Dodi kedua berjalan ke tepi cahaya (lebih dekat), lalu menunjuk Dodi pertama. Raka menoleh bergantian.
 NARASI.update({"saling-tuduh": "Dua suara yang sama. *Dua-duanya memanggil namaku.*"})
-D1_MAJU = (0.55, -38.3)
+D1_MAJU = (3.0, -39.4)     # maju ke kanan-depan Raka (2,4 unit, B2); sisi kiri Raka terbuka untuk Nara
 FIG_TEPI = (2.2, -46.2)                     # tepi cahaya lampu (3,9, -46)
 H_D1_RAKA = arah(D1_MAJU, POS_J["raka"])
 SD1 = 0.6
@@ -497,9 +561,9 @@ _d1 = aktor("dodi", D1_MAJU, "diam", "sedih", H_D1_RAKA, y=0)
 _d2 = aktor("dodi2", FIG_TEPI, "diam", "marah", arah(FIG_TEPI, D1_MAJU), y=0)
 _r1 = aktor("raka", POS_J["raka"], "diam", "sedih", arah(POS_J["raka"], D1_MAJU), y=0)
 _s1 = [_d1, _d2, _r1, P1["nara"], P1["mochi"], P1["kelabu"]]
-DODI1_CAM = cari_grid([_d1], _s1, [2.4, 2.8, 2.0, 3.2], [3.6, 3.9], [-41.0, -41.6, -40.4, -42.2], [[0.55, 3.1, -38.3]])
-DODI2_CAM = cari_grid([_d2], _s1, [0.6, 0.2, 1.0, -0.2], [3.6, 3.9], [-40.6, -41.2, -40.0], [[2.2, 3.1, -46.2]])
-TIGA1 = {"dari": [4.1, 5.6, -30.5], "ke": [3.9, 5.4, -31.2], "lihat": [1.3, 2.2, -43.0]}
+DODI1_CAM = cari_wajah([_d1], _s1)
+DODI2_CAM = cari_wajah([_d2], _s1)
+TIGA1 = cari_wajah([], _s1, terlihat=_s1[:3], dasar=10, r_list=(9.0, 11.0, 13.0), y_list=(5.0, 6.0), lihat_y=2.2, off_list=(0, -10, -20, 10, 20, -30))
 adegan("saling-tuduh", 6, DODI1_CAM, akt1, teks="Raka... jangan dengerin dia. *Kamu kenal aku.*", pembicara="DODI", suaraDetik=SD1,
        musik="tegang", ekor=0.6,
        balas=[{"tokoh": "dodi2", "pembicara": "???", "sid": "saling-tuduh-balas",
@@ -520,6 +584,9 @@ def statis(a, t=99, **ubah):
     b = {k: v for k, v in a.items() if k not in ("ke", "lewat", "tunda", "selesai", "tampil", "putarKe", "ganti", "ganti2")}
     b["dari"] = [round(p[0], 2), round(p[1], 2)]
     b["aksi"] = "diam"
+    pk = a.get("putarKe")
+    if pk:
+        b["hadap"] = (pk[-1] if isinstance(pk, list) else pk)["hadap"]
     b.update(ubah)
     return b
 
@@ -529,9 +596,10 @@ def statis(a, t=99, **ubah):
 # ia kembali bersembunyi di samping kaki Raka. Kelabu di pagar memiringkan kepala lalu menjawab.
 H_D1_R = arah(D1_MAJU, POS_J["raka"])
 H_D2_R = arah(FIG_TEPI, POS_J["raka"])
-M_LEWAT = (2.9, -37.6)
-M_ENDUS = (1.45, -39.2)
-M_RAKA = (2.6, -37.35)   # di samping kaki kanan Raka
+M_LEWAT = (2.9, -37.9)
+M_LEWAT2 = (2.2, -38.6)
+M_ENDUS = (2.0, -40.1)
+M_RAKA = (1.2, -38.6)   # di depan kaki kiri Raka (sisi yang terbuka ke kamera)
 H_M_DODI = arah(M_RAKA, (1.4, -42.0))
 SD2 = 4.4
 d2 = ak("dodi", D1_MAJU, "diam", "sedih", H_D1_D2 := arah(D1_MAJU, FIG_TEPI), putarKe={"detik": 0.6, "hadap": H_D1_R})
@@ -544,7 +612,7 @@ mochi2 = rangkai("mochi", [
     dict(aksi="jalan", dari=MOCHI13, lewat=list(M_LEWAT), ke=list(M_ENDUS), t0=0.2, t1=1.6, ekspresi="curiga"),
     dict(aksi="endus", dari=M_ENDUS, t0=1.6, hadap=arah(M_ENDUS, D1_MAJU), ekspresi="curiga",
          putarKe={"detik": 2.5, "hadap": arah(M_ENDUS, FIG_TEPI)}),
-    dict(aksi="jalan", dari=M_ENDUS, lewat=list(M_LEWAT), ke=list(M_RAKA), t0=3.2, t1=4.2, ekspresi="takut"),
+    dict(aksi="jalan", dari=M_ENDUS, ke=list(M_RAKA), t0=3.2, t1=4.2, ekspresi="takut"),
     dict(aksi="diam", dari=M_RAKA, t0=4.2, hadap=H_M_DODI, ekspresi="takut", bicara=True)])
 kel2 = ak("kelabu", KEL_J, "diam", "sakti", 185, y=1.5, ganti={"detik": 3.0, "ekspresi": "curiga", "aksi": "putarKepala"},
           ganti2={"detik": 5.6, "ekspresi": "curiga", "aksi": "diam"})
@@ -554,9 +622,11 @@ _m2e = ak("mochi", M_ENDUS, "diam", "curiga", arah(M_ENDUS, D1_MAJU))
 _m2 = ak("mochi", M_RAKA, "diam", "takut", H_M_DODI)
 _d2s = ak("dodi", D1_MAJU, "diam", "sedih", H_D1_R)
 _s2 = [_d2s, statis(d2b), statis(r2), P2["nara"], kel2]
-ENDUS_CAM = cari_grid([_m2e, _d2s], _s2, [4.0, 3.6, 4.2], [1.9, 2.4], [-41.4, -40.8, -42.0], [[1.1, 1.3, -38.8]])
-MOCHI2_CAM = cari_grid([_m2], [statis(r2, hadap=180)] + _s2[:1] + _s2[1:2] + [P2["nara"]], [4.0, 4.5], [1.3, 1.6], [-40.0, -39.5, -40.5], [[2.6, 1.0, -37.35]])
-KEL2_CAM = cari_grid([kel2], [_m2, statis(r2, hadap=180)] + _s2[:2] + [P2["nara"]], [-0.5, 0.0, -1.0], [2.8, 3.4, 2.2], [-41.5, -42.0], [[4.75, 2.0, -37.0]])
+# Mengendus = menghadap Dodi: dibingkai dari samping (profil Mochi & Dodi), Mochi tidak bicara di shot ini
+ENDUS_CAM = cari_wajah([_m2e], _s2, r_list=(3.6, 4.2, 5.0), y_list=(1.2, 1.6, 2.0), lihat_y=0.9,
+                       off_list=(90, -90, 75, -75, 105, -105, 60, -60, 45, -45), maks_sudut=110)
+MOCHI2_CAM = cari_wajah([_m2], [statis(r2, hadap=180)] + _s2[:2] + [P2["nara"], kel2])
+KEL2_CAM = cari_wajah([kel2], [_m2, statis(r2, hadap=180)] + _s2[:2] + [P2["nara"]], x_rentang=(-99, 99))
 BALAS2 = round(SD2 + durasi_suara("bau-sama") + 0.45, 2)
 adegan("bau-sama", 6, ENDUS_CAM, akt2, teks="Raka... baunya *sama.* Dua-duanya.", pembicara="MOCHI", suaraDetik=SD2, musik="misteri", ekor=0.5,
        balas=[{"tokoh": "kelabu", "pembicara": "KELABU", "sid": "bau-sama-balas", "teks": "Bau obat. *Bau rumah sakit.*", "detik": BALAS2}],
@@ -566,13 +636,13 @@ adegan("bau-sama", 6, ENDUS_CAM, akt2, teks="Raka... baunya *sama.* Dua-duanya."
 
 # ================= ADEGAN 3 — USUL NARA =================
 # Nara mendekat ke samping Raka dan berbisik tanpa melepas pandangan dari kedua Dodi. Raka menoleh, lalu berpikir.
-NARA_R = (0.45, -36.4)
+NARA_R = (-0.2, -37.3)
 SD3 = 1.3
 d_un = durasi_suara("usul-nara")
 nara3 = rangkai("nara", [
     dict(aksi="diam", dari=NARA13, t0=0, hadap=160, ekspresi="takut"),
     dict(aksi="jalan", dari=NARA13, ke=list(NARA_R), t0=0.15, t1=1.15, ekspresi="takut"),
-    dict(aksi="diam", dari=NARA_R, t0=1.15, hadap=150, ekspresi="curiga", bicara=True)])
+    dict(aksi="diam", dari=NARA_R, t0=1.15, hadap=160, ekspresi="curiga", bicara=True)])
 r3 = ak("raka", POS_J["raka"], "diam", "takut", 180,
         putarKe=[{"detik": 1.0, "hadap": arah(POS_J["raka"], NARA_R)}, {"detik": round(SD3 + d_un + 0.3, 2), "hadap": 180}],
         ganti={"detik": round(SD3 + d_un + 0.4, 2), "ekspresi": "curiga"})
@@ -581,9 +651,9 @@ d3b = ak("dodi2", FIG_TEPI, "diam", "datar", H_D2_R)
 m3 = ak("mochi", M_RAKA, "diam", "takut", H_M_DODI)
 kel3 = ak("kelabu", KEL_J, "diam", "curiga", 185, y=1.5)
 akt3 = nara3 + [r3, d3, d3b, m3, kel3]
-_n3 = ak("nara", NARA_R, "diam", "curiga", 150)
+_n3 = ak("nara", NARA_R, "diam", "curiga", 160)
 _r3 = ak("raka", POS_J["raka"], "diam", "takut", arah(POS_J["raka"], NARA_R))
-DUA3 = cari_grid([_n3, _r3], [d3, d3b, m3, kel3], [4.6, 5.0, 5.4], [3.4, 3.8], [-40.0, -40.5, -39.5], [[1.0, 2.6, -36.9]])
+DUA3 = cari_wajah([_n3], [d3, d3b, m3, kel3], terlihat=[_r3])
 adegan("usul-nara", round(SD3 + d_un + 1.6, 1), DUA3, akt3, teks="Raka, *tanya sesuatu.* Yang cuma Dodi asli yang tahu.", pembicara="NARA",
        suaraDetik=SD3, musik="misteri", sfx=langkah(nara3, 0.4), **J)
 
@@ -596,7 +666,7 @@ d_uj = durasi_suara("ujian")
 JAWAB = round(SD4 + d_uj + 0.9, 2)
 d_jw = durasi_suara("ujian-balas")
 REAK4 = round(JAWAB + d_jw + 0.15, 2)
-NARA_MUNDUR = (0.15, -35.5)
+NARA_MUNDUR = (-0.6, -36.2)
 r4 = ak("raka", POS_J["raka"], "diam", "curiga", 180,
         putarKe=[{"detik": 0.9, "hadap": arah(POS_J["raka"], D1_MAJU)}, {"detik": round(SD4 + d_uj * 0.5, 2), "hadap": arah(POS_J["raka"], FIG_TEPI)},
                  {"detik": round(JAWAB - 0.3, 2), "hadap": 185}],
@@ -604,10 +674,10 @@ r4 = ak("raka", POS_J["raka"], "diam", "curiga", 180,
 d4 = ak("dodi", D1_MAJU, "diam", "sedih", H_D1_R, ganti={"detik": JAWAB - 0.2, "ekspresi": "datar"})
 d4b = ak("dodi2", FIG_TEPI, "diam", "datar", H_D2_R)
 nara4 = rangkai("nara", [
-    dict(aksi="diam", dari=NARA_R, t0=0, hadap=150, ekspresi="curiga"),
+    dict(aksi="diam", dari=NARA_R, t0=0, hadap=160, ekspresi="curiga"),
     dict(aksi="jalan", dari=NARA_R, ke=list(NARA_MUNDUR), t0=REAK4 + 0.1, t1=REAK4 + 0.75, hadap=150, ekspresi="takut"),
     dict(aksi="diam", dari=NARA_MUNDUR, t0=REAK4 + 0.75, hadap=150, ekspresi="takut")])
-M_SEMBUNYI = (2.4, -36.95)   # setengah langkah ke balik kaki Raka
+M_SEMBUNYI = (0.85, -37.2)   # mundur ke balik kaki Raka
 mochi4 = rangkai("mochi", [
     dict(aksi="diam", dari=M_RAKA, t0=0, hadap=H_M_DODI, ekspresi="takut"),
     dict(aksi="jalan", dari=M_RAKA, ke=list(M_SEMBUNYI), t0=REAK4 + 0.3, t1=REAK4 + 0.8, hadap=H_M_DODI, ekspresi="takut"),
@@ -615,14 +685,13 @@ mochi4 = rangkai("mochi", [
 kel4 = ak("kelabu", KEL_J, "diam", "curiga", 185, y=1.5)
 akt4 = [r4, d4, d4b, kel4] + nara4 + mochi4
 _s4 = [statis(r4, hadap=180), d4, d4b, kel4, _n3, _m2]
-RAKA4 = cari_grid([_s4[0]], _s4, [3.2, 2.8, 3.6, 0.4], [3.4, 3.7], [-40.8, -41.4, -40.2], [[1.6, 3.0, -37.5]])
-DUA_DODI4 = cari_grid([d4, d4b], _s4, [-1.8, -2.4, -1.2, -3.0, 4.0, 4.4], [4.0, 4.5], [-33.6, -33.0, -34.2], [[1.4, 2.4, -42.0]])
-REAKSI4 = cari_grid([ak("nara", NARA_MUNDUR, "diam", "takut", 150), statis(r4, hadap=185)],
-                    [d4, d4b, kel4, ak("mochi", M_SEMBUNYI, "diam", "takut", H_M_DODI)],
-                    [4.6, 5.0, 5.4], [3.4, 3.8], [-40.0, -40.5, -39.5, -41.0], [[0.9, 2.6, -36.5]])
+# Raka menoleh dari Dodi pertama (±144°) ke Dodi kedua (±176°) selama bertanya: bidik arah tengahnya dengan sudut wajah ketat
+RAKA4 = {"dari": [-0.1, 3.2, -43.2], "ke": [0.05, 3.15, -42.7], "lihat": [1.55, 2.8, -37.5]}
+DUA_DODI4 = cari_wajah([d4, d4b], _s4, r_list=(10.0, 12.0, 14.0, 16.0), y_list=(4.6, 5.4, 6.4), lihat_y=2.4)
+REAKSI4 = cari_wajah([ak("nara", NARA_MUNDUR, "diam", "takut", 150)], [d4, d4b, kel4, ak("mochi", M_SEMBUNYI, "diam", "takut", H_M_DODI)], terlihat=[statis(r4, hadap=185)])
 adegan("ujian", 8, RAKA4, akt4, teks="Kelas lima. Kamu jatuh dari pohon. *Siapa yang gendong kamu ke UKS?*", pembicara="RAKA",
        suaraDetik=SD4, musik="tegang", ekor=0.6,
-       balas=[{"tokoh": "dodi", "pembicara": "DODI & ???", "sid": "ujian-balas", "teks": "Kamu, Raka. *Kamu yang gendong aku.*", "detik": JAWAB},
+       balas=[{"tokoh": "dodi", "pembicara": "DODI & ???", "sid": "ujian-balas", "teks": "Kamu, Raka. *Kamu yang gendong aku ke UKS.*", "detik": JAWAB},
               {"tokoh": "dodi2", "pembicara": "", "sid": "ujian-balas", "teks": "", "detik": round(JAWAB + 0.04, 2)}],
        sfx=[{"detik": round(REAK4, 2), "jenis": "detak"}],
        shot=[{"detik": round(JAWAB - 0.45, 2), "kamera": DUA_DODI4}, {"detik": "n+0.3", "kamera": REAKSI4}], **J)
@@ -654,11 +723,28 @@ _d5b = ak("dodi2", FIG_TEPI, "diam", "datar", arah(FIG_TEPI, KEL_G))
 _d5 = ak("dodi", D1_MAJU, "diam", "takut", H_D1_D2)
 _s5 = [_k5, _d5b, _d5, statis(r5), n5, m5]
 TERBANG5 = {"dari": [0.2, 4.2, -49.5], "ke": [0.4, 4.0, -49.0], "lihat": [3.6, 2.2, -42.0]}
-KEL5_CAM = cari_grid([_k5, _d5b], _s5, [3.2, 2.6, 3.8, 1.8], [2.6, 3.0], [-49.6, -50.2, -49.0], [[3.6, 2.2, -45.8]])
+KEL5_CAM = cari_wajah([_k5], _s5, terlihat=[_d5b], r_list=(4.5, 5.5, 6.5, 8.0), y_list=(2.6, 3.2, 3.8), x_rentang=(-99, 99))
+def kamera_gelang(a, jarak=2.6, turun=False):
+    """Close-up gelang di lengan kiri tokoh (sisi -x lokal).
+    turun=False: pose lihatTangan (lengan 1,09 rad ke depan); turun=True: lengan lurus di samping badan.
+    Titik pandang di bawah gelang agar gelang berada di sepertiga atas frame, jauh dari area subtitle."""
+    th = math.radians(a["hadap"])
+    ke_dunia = lambda lx, lz: (a["dari"][0] + lx * math.cos(th) + lz * math.sin(th), a["dari"][1] - lx * math.sin(th) + lz * math.cos(th))
+    lx0, ly0, lz0 = (-0.86, 1.38, 0.3) if turun else (-0.86, 1.91, 0.87)
+    gx, gz = ke_dunia(lx0, lz0)
+    gy = a.get("y", 0) + ly0
+    vx, vy, vz = (-0.75, 0.3, 0.6) if turun else (-0.45, 0.35, 0.82)
+    n = math.sqrt(vx ** 2 + vy ** 2 + vz ** 2)
+    cx, cz = ke_dunia(lx0 + vx / n * jarak, lz0 + vz / n * jarak)
+    cy = gy + vy / n * jarak
+    return {"dari": [round(cx, 2), round(cy, 2), round(cz, 2)], "ke": [round(cx + (gx - cx) * 0.15, 2), round(cy + (gy - cy) * 0.15, 2), round(cz + (gz - cz) * 0.15, 2)],
+            "lihat": [round(gx, 2), round(gy - 0.35, 2), round(gz, 2)]}
+
+
 # Close-up pergelangan Dodi kedua (tangan terangkat di depan dada)
-GELANG2 = keliling(_d5b, 0, 2.3, -1.0, dorong=0.06, lihat_y=1.9)
-TOLEH5_CAM = cari_grid([n5, statis(r5, hadap=arah(POS_J["raka"], D1_MAJU))], [_d5, _d5b, m5, _k5], [4.6, 5.0, 5.4, -2.6, -3.2], [3.4, 3.8], [-40.0, -40.5, -39.5, -41.0], [[0.6, 2.6, -36.8]])
-GELANG1 = keliling(_d5, 0, 2.3, -1.0, dorong=0.06, lihat_y=1.9)
+GELANG2 = kamera_gelang(_d5b)
+TOLEH5_CAM = cari_wajah([statis(r5, hadap=arah(POS_J["raka"], D1_MAJU))], [_d5, _d5b, m5, _k5], terlihat=[n5 | {"hadap": arah(NARA_MUNDUR, D1_MAJU)}])
+GELANG1 = kamera_gelang(_d5, turun=True)
 adegan("gelang", 7, KEL5_CAM, akt5, teks="Itu... *gelang pasien.*", pembicara="KELABU", suaraDetik=SD5, musik="misteri", ekor=0.6,
        teksSampai=round(SD5 + d_gl + 0.4, 2),
        sfx=kepak(kel5, 0, 1.8, 0.25) + [{"detik": round(SD5 + d_gl + 0.15, 2), "jenis": "detak"}],
@@ -697,7 +783,7 @@ akt6 = [ak("dodi2", FIG_TEPI, "lihatTangan", "datar", arah(FIG_TEPI, KEL_G), gan
 _s6 = [statis(x) for x in akt6[:6]]
 _s6[3]["hadap"] = 175
 KOTA6 = {"dari": [-2.6, 3.4, -49.5], "ke": [-2.5, 3.35, -48.9], "lihat": [0.5, 2.0, -15.0]}
-NARA6 = cari_grid([_s6[3]], _s6, [-2.6, -3.2, -2.0, 3.6, 4.2, 4.8], [3.4, 3.8], [-39.5, -40.0, -40.5, -41.0], [[0.15, 3.0, -35.5]])
+NARA6 = cari_wajah([_s6[3]], _s6)
 adegan("mereka-datang", D6, KOTA6, akt6, teks="Mereka datang! *Ke rumah sakit, sekarang!*", pembicara="NARA", suaraDetik=SD6, musik="tegang",
        sfx=[{"detik": 0.1, "jenis": "erang2"}, {"detik": 0.6, "jenis": "gerombolan"}, {"detik": round(D6 - 0.6, 2), "jenis": "erang"}],
        shot=[{"detik": round(SD6 - 0.25, 2), "kamera": NARA6}], **J)
@@ -722,8 +808,8 @@ akt7 = [ak("raka", POS_J["raka"], "diam", "takut", arah(POS_J["raka"], KOTA), pu
         ak("mochi", M_SEMBUNYI, "diam", "takut", arah(M_SEMBUNYI, KOTA), putarKe={"detik": 0.7, "hadap": H_M_DODI}),
         ak("kelabu", KEL_G, "diam", "curiga", arah(KEL_G, KOTA), y=1.5, putarKe={"detik": 0.8, "hadap": arah(KEL_G, POS_J["raka"])})] + zombi(D6, D7_EST)
 _s7 = [statis(x) for x in akt7[:6]]
-RAKA7 = cari_grid([_s7[0]], _s7, [3.2, 2.8, 3.6, 0.4], [3.4, 3.7], [-40.8, -41.4, -40.2], [[1.6, 3.0, -37.5]])
-DUA_DODI7 = cari_grid(_s7[1:3], _s7, [-1.8, -2.4, -1.2, -3.0, 4.0, 4.4], [4.0, 4.5], [-33.6, -33.0, -34.2], [[1.4, 2.4, -42.0]])
+RAKA7 = cari_wajah([_s7[0]], _s7)
+DUA_DODI7 = cari_wajah(_s7[1:3], _s7, r_list=(10.0, 12.0, 14.0, 16.0), y_list=(4.6, 5.4, 6.4), lihat_y=2.4)
 adegan("keputusan", 6, RAKA7, akt7, teks="Dua-duanya ikut. *Jalan di depan,* biar aku bisa lihat kalian.", pembicara="RAKA", suaraDetik=SD7,
        musik="tegang", sfx=[{"detik": round(N7 + 1.2, 2), "jenis": "erang3"}],
        shot=[{"detik": round(ANGGUK - 0.3, 2), "kamera": DUA_DODI7}, {"detik": "n+2.1", "kamera": KOTA6}], **J)
@@ -760,13 +846,13 @@ n8 = ak("nara", NARA_MUNDUR, "lari", "takut", ke=[-0.6, -70.6], tunda=1.0, seles
 m8 = ak("mochi", M_SEMBUNYI, "lari", "takut", ke=[2.9, -71.2], tunda=1.1, selesai=D8 - 0.2)
 k8 = ak("kelabu", KEL_G, "terbang", "datar", y=1.5, ke=[3.8, -74.0], tunda=0.6, selesai=D8 - 0.1)
 akt8 += [r8, n8, m8, k8] + zombi(D6 + D7, D8)
-SAMPING8 = {"dari": [4.3, 3.2, -51.0], "ke": [4.2, 3.2, -50.4], "lihat": [1.2, 2.0, -42.0]}
+SAMPING8 = {"dari": [3.8, 3.8, -56.5], "ke": [3.7, 3.8, -56.0], "lihat": [1.4, 2.0, -43.5]}
 T_B, T_C, T_D = SERENTAK, 5.0, 6.6
 lacak = lambda t0, t1, maju, y, ly, x=1.3: {"dari": [x, y, round(z_lari(t0) - maju, 2)], "ke": [x, y, round(z_lari(t1) - maju, 2)],
                                            "lihat": [x, ly, round(z_lari(t0), 2)], "lihatKe": [x, ly, round(z_lari(t1), 2)], "linier": True}
 DEPAN8 = lacak(T_B, T_C, 9.5, 3.4, 2.4)
-KAKI8 = lacak(T_C, T_D, 4.4, 0.95, 0.55)
-ATAS8 = {"dari": [0.6, 7.5, round(z_lari(T_D) + 9.0, 2)], "ke": [0.6, 7.5, round(z_lari(T_D) + 6.0, 2)], "lihat": [1.3, 1.5, round(z_lari(T_D) - 14, 2)]}
+KAKI8 = lacak(T_C, T_D, 13.0, 0.8, 2.0)  # tracking sudut rendah, seluruh badan masuk frame
+ATAS8 = {"dari": [0.6, 9.5, round(z_lari(T_D) + 14.0, 2)], "ke": [0.6, 9.5, round(z_lari(T_D) + 11.0, 2)], "lihat": [1.3, 1.5, round(z_lari(T_D) - 12, 2)]}
 adegan("lari-ujung", D8, SAMPING8, akt8, musik="tegang", keluarGelap=0.5,
        sfx=langkah(akt8[1:3] + akt8[4:5] + [r8, n8], 0.36) + [{"detik": 3.0, "jenis": "erang2"}],
        shot=[{"detik": T_B, "kamera": DEPAN8}, {"detik": T_C, "kamera": KAKI8}, {"detik": T_D, "kamera": ATAS8}], **J)
@@ -775,6 +861,7 @@ adegan("lari-ujung", D8, SAMPING8, akt8, musik="tegang", keluarGelap=0.5,
 # ================= ADEGAN 9 — GERBANG RUMAH SAKIT (latar baru: rumahsakit) =================
 # Koordinat latar rumah sakit: ujung jembatan z > 2, pagar & gerbang di z -4, halaman, lobi di z -24.
 RSL = dict(latar="rumahsakit")
+X_RENTANG = (-30.0, 30.0)
 NARASI.update({"gerbang-rs": "Rumah sakit kota. Lampunya masih menyala. *Tapi tidak ada siapa-siapa.*"})
 NARASI_HAL.update({"gerbang-rs": [("Rumah sakit kota. *Lampunya masih menyala.*", 0), ("Tapi tidak ada *siapa-siapa.*", 2.6)]})
 G9 = {"dodi": (-0.1, 0.6), "dodi2": (1.7, 0.6), "raka": (0.8, 2.6), "nara": (-1.0, 2.9), "mochi": (2.1, 2.2)}
@@ -790,15 +877,15 @@ for t, (z0, t0, t1) in D9_JALAN.items():
 k9 = ak("kelabu", (3.0, 12.0), "terbang", "datar", y=2.8, ke=list(POS_K), tunda=0.5, selesai=3.8, hadap=180)
 akt9.append(k9)
 _s9 = [ak(t, G9[t], "diam", "datar", 180) for t in G9] + [ak("kelabu", POS_K, "diam", "datar", 180, y=2.8)]
-RS9 = {"dari": [3.2, 1.3, 17.5], "ke": [3.0, 1.5, 16.6], "lihat": [0.0, 7.5, -24.0]}
-DALAM9 = cari_grid(_s9[:2], _s9, [0.9, 0.6, 1.2], [2.9, 3.3], [-7.5, -8.0, -7.0], [[0.8, 2.8, 1.6]])
+RS9 = {"dari": [0.4, 2.0, 21.0], "ke": [0.4, 2.1, 20.2], "lihat": [0.0, 7.0, -24.0]}
+DALAM9 = cari_wajah(_s9[:2], _s9, r_list=(7.5, 8.5), y_list=(2.9, 3.4))
 adegan("gerbang-rs", 5, RS9, akt9, musik="misteri", transisi="gelap", narasiMulai=1.0, ekor=0.6,
        sfx=langkah(akt9, 0.42) + kepak(k9, 0, 3.8, 0.3), shot=[{"detik": "n+2.5", "kamera": DALAM9}], **RSL)
 
 
 # ================= ADEGAN 10 — POSTER =================
 POSTER = (-4.3, -3.9)
-N_POS = (-3.3, -2.7)
+N_POS = (-2.7, -2.9)
 R10 = (-1.9, -1.2)
 SD10 = 4.6
 d_ps = durasi_suara("poster")
@@ -826,9 +913,9 @@ _m10 = ak("mochi", G9["mochi"], "diam", "takut", arah(G9["mochi"], R10))
 _s10 = [_n10, _r10] + _d10 + [_m10]
 POSTER10 = {"dari": [-4.3, 1.62, -1.55], "ke": [-4.3, 1.6, -1.75], "lihat": [-4.3, 1.55, -3.91]}
 LEBAR10 = {"dari": [1.2, 3.6, 7.5], "ke": [1.0, 3.5, 6.9], "lihat": [-2.0, 2.0, -2.4]}
-NARA10 = cari_grid([_n10], _s10, [-0.4, 0.2, -1.0, 0.8], [3.3, 3.6], [-3.4, -3.0, -3.8], [[-3.3, 3.0, -2.7]])
-RAKA10 = cari_grid([_r10], _s10, [-4.4, -4.8, -4.0, -3.6], [3.3, 3.6], [0.6, 1.2, 0.0, 1.8], [[-1.9, 3.0, -1.2]])
-DODI10 = cari_grid(_d10, _s10, [-1.0, -0.5, -1.5], [3.6, 3.0], [-3.5], [[0.8, 2.6, 0.6]])
+NARA10 = cari_wajah([_n10], _s10)
+RAKA10 = cari_wajah([_r10], _s10)
+DODI10 = cari_wajah(_d10, _s10)
 adegan("poster", 8, LEBAR10, akt10, teks="Dua belas hari... *sebelum semua ini mulai.*", pembicara="NARA", suaraDetik=SD10, musik="misteri", ekor=0.5,
        balas=[{"tokoh": "raka", "pembicara": "RAKA", "sid": "poster-balas", "teks": "Nggak mungkin. *Minggu lalu dia masih masuk sekolah.*", "detik": BALAS10}],
        sfx=langkah(nara10 + raka10, 0.42) + [{"detik": 2.4, "jenis": "detak"}],
@@ -846,7 +933,7 @@ PUNGUT = 5.55
 BERDIRI = 5.85
 SD11 = 6.6
 d_ki = durasi_suara("kartu-ibu")
-D_K = {"dodi": (0.2, -11.6), "dodi2": (2.8, -11.8)}
+D_K = {"dodi": (-0.6, -11.0), "dodi2": (3.9, -11.2)}
 N_K = (-1.0, -10.4)
 M_K = (2.75, -13.9)
 raka11 = rangkai("raka", [
@@ -874,9 +961,9 @@ _r11 = ak("raka", K_R, "diam", "sedih", 180)
 _s11 = [_r11, ak("nara", N_K, "diam", "takut", arah(N_K, K_R)), ak("mochi", M_K, "diam", "takut", arah(M_K, K_R))] + \
        [ak(t, D_K[t], "diam", "datar", arah(D_K[t], K_R)) for t in D_K]
 MASUK11 = {"dari": [1.1, 2.5, -19.8], "ke": [1.15, 2.5, -19.3], "lihat": [0.6, 2.1, -4.0]}
-PUNGUT11 = cari_grid([ak("raka", K_R, "jongkok", "kaget", 180)], _s11[1:], [2.4, 0.8, 3.0], [1.8, 2.2], [-18.6, -19.0], [[1.6, 1.3, -14.9]])
-RAKA11 = cari_grid([_r11], _s11, [2.6, 0.6, 3.2], [3.2, 3.5], [-18.0, -18.5], [[1.6, 3.0, -14.7]])
-LOBI11 = cari_grid([_r11], _s11[1:], [-2.4, -2.8, 4.0, 4.4], [3.8, 4.2], [-8.4, -8.0, -9.0], [[0.6, 2.6, -28.0]])
+PUNGUT11 = cari_wajah([ak("raka", K_R, "jongkok", "kaget", 180)], _s11[1:], y_list=(2.4, 3.0), lihat_y=1.5)
+RAKA11 = cari_wajah([_r11], _s11)
+LOBI11 = {"dari": [1.6, 4.6, -7.6], "ke": [1.55, 4.5, -8.3], "lihat": [0.9, 2.6, -26.0]}   # dari belakang rombongan ke pintu lobi
 adegan("kartu-ibu", 9, MASUK11, akt11, teks="Ini kartu Ibu... *Bu? Ibu di mana?*", pembicara="RAKA", suaraDetik=SD11, musik="misteri", kartuSampai=PUNGUT,
        sfx=langkah(akt11, 0.4) + [{"detik": round(TIBA - 0.05, 2), "jenis": "tick"}],
        shot=[{"detik": round(TIBA - 0.3, 2), "kamera": PUNGUT11}, {"detik": round(SD11 - 0.2, 2), "kamera": RAKA11}, {"detik": "n+0.1", "kamera": LOBI11}], **RSL)
@@ -886,7 +973,7 @@ adegan("kartu-ibu", 9, MASUK11, akt11, teks="Ini kartu Ibu... *Bu? Ibu di mana?*
 # Papan lobi menyala & berkedip: "KAMAR 13 — 2 PASIEN". Kedua Dodi menoleh ke pintu bersamaan dan melangkah masuk.
 NYALA = 0.6
 TOLEH12 = 3.2
-MAJU12 = (3.6, 6.8)
+MAJU12 = (3.6, 7.6)
 SD12 = 4.6
 d_cf = durasi_suara("cliffhanger")
 HITAM = round(SD12 + d_cf + 0.15, 2)
@@ -898,9 +985,10 @@ akt12 = [ak("raka", K_R, "diam", "sedih", 180, pegang="kartu", ganti={"detik": 0
 for t in ("dodi", "dodi2"):
     x, z = D_K[t]
     akt12 += rangkai(t, [dict(aksi="diam", dari=D_K[t], t0=0, hadap=arah(D_K[t], K_R), ekspresi="datar", putarKe={"detik": TOLEH12, "hadap": 180}),
-                         dict(aksi="jalan", dari=D_K[t], ke=[x, -21.6], t0=MAJU12[0], t1=MAJU12[1], ekspresi="datar", fase0=0)])
+                         dict(aksi="jalan", dari=D_K[t], ke=[x, -18.6], t0=MAJU12[0], t1=MAJU12[1], ekspresi="datar", fase0=0)])
 PAPAN12 = {"dari": [0.0, 2.9, -22.3], "ke": [0.0, 2.9, -22.75], "lihat": [0.0, 2.9, -31.85]}
-TOLEH12_CAM = {"dari": [6.6, 3.4, -13.4], "ke": [6.4, 3.4, -13.6], "lihat": [1.5, 2.3, -14.0]}
+TOLEH12_CAM = cari_wajah([ak(t, D_K[t], "diam", "datar", 180) for t in D_K], [ak("raka", K_R, "diam", "kaget", 180), ak("nara", N_K, "diam", "kaget", 180),
+                          ak("mochi", M_K, "diam", "takut", 185)], r_list=(9.0, 10.5, 12.0), y_list=(3.6, 4.2), lihat_y=2.6)
 TERIAK12 = {"dari": [1.6, 3.3, -20.4], "ke": [1.6, 3.3, -20.9], "lihat": [1.6, 2.9, -14.7]}
 adegan("cliffhanger", round(HITAM + 0.4, 1), LOBI11, akt12, teks="Dodi! Tunggu, *jangan masuk!*", pembicara="RAKA", suaraDetik=SD12,
        musik="tegang", papanNyala=NYALA, hitamDetik=HITAM, teksSampai=HITAM,

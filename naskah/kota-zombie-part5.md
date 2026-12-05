@@ -74,7 +74,7 @@ ADEGAN 4 — UJIAN
 (Raka menatap keduanya bergantian.)
 Raka: Kelas lima. Kamu jatuh dari pohon. Siapa yang gendong kamu ke UKS?
 (Hening sejenak. Kedua Dodi membuka mulut pada saat yang sama.)
-Dodi & Dodi kedua (serempak): Kamu, Raka. Kamu yang gendong aku.
+Dodi & Dodi kedua (serempak): Kamu, Raka. Kamu yang gendong aku ke UKS.
 (Nara mundur selangkah. Mochi menyembunyikan kepala di balik kaki Raka.)
 Narator: Jawabannya sama. Detiknya sama. Seperti... satu orang.
 
@@ -167,7 +167,7 @@ perkiraan hasil akhir **±2:45–2:50**.
 | KELABU (`keling`) | 2 | Bau obat. Bau rumah sakit. | Pelan, tajam |
 | NARA (`mila`) | 3 | Raka, tanya sesuatu. Yang cuma Dodi asli yang tahu. | Bisikan cepat |
 | RAKA (`rian`) | 4 | Kelas lima. Kamu jatuh dari pohon. Siapa yang gendong kamu ke UKS? | Pelan, menguji, menahan takut |
-| DODI + DODI KEDUA (`virman`, satu file) | 4 | Kamu, Raka. Kamu yang gendong aku. | Datar, serempak |
+| DODI + DODI KEDUA (`virman`, satu file) | 4 | Kamu, Raka. Kamu yang gendong aku ke UKS. | Datar, serempak |
 | KELABU | 5 | Itu... gelang pasien. | Singkat, berat |
 | NARA | 6 | Mereka datang! Ke rumah sakit, sekarang! | Panik, tegas |
 | RAKA | 7 | Dua-duanya ikut. Jalan di depan, biar aku bisa lihat kalian. | Tegas, memutuskan |

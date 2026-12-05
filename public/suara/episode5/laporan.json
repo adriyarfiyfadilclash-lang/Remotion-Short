@@ -1,0 +1,222 @@
+{
+ "narasi-rekap": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9273684024810791,
+  "nilai": 0.9709473609924316,
+  "transkrip": "Sebelumnya di tengah jembatan, kami bertemu dodi kedua dan dia bilang",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Sebelumnya... di tengah jembatan, kami bertemu Dodi kedua. Dan dia bilang..."
+ },
+ "saling-tuduh": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8973382115364075,
+  "nilai": 0.958935284614563,
+  "transkrip": "Raka, jangan dengerin dia. Kamu kenal aku.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Raka... jangan dengerin dia. Kamu kenal aku."
+ },
+ "saling-tuduh-balas": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8665241599082947,
+  "nilai": 0.9466096639633179,
+  "transkrip": "dia keluar dari tandon. Kan? Aku gak pernah masuk tandon.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Dia keluar dari tandon, kan? Aku nggak pernah masuk tandon!"
+ },
+ "narasi-saling-tuduh": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8763182163238525,
+  "nilai": 0.950527286529541,
+  "transkrip": "Dua suara yang sama, dua-duanya memanggil namaku.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dua suara yang sama. Dua-duanya memanggil namaku."
+ },
+ "bau-sama": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9308550357818604,
+  "nilai": 0.9723420143127441,
+  "transkrip": "Raka, baunya sama, dua-duanya.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Raka... baunya sama. Dua-duanya."
+ },
+ "bau-sama-balas": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9227879047393799,
+  "nilai": 0.969115161895752,
+  "transkrip": "Bau obat.  Bau rumah sakit.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Bau obat. Bau rumah sakit."
+ },
+ "usul-nara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.916232705116272,
+  "nilai": 0.9664930820465087,
+  "transkrip": "Raka tanya sesuatu yang cuma Dodi Asli yang tahu.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Raka, tanya sesuatu. Yang cuma Dodi asli yang tahu."
+ },
+ "ujian": {
+  "seed": 42,
+  "jelas": 0.959349593495935,
+  "mirip": 0.9695466160774231,
+  "nilai": 0.9634284025285302,
+  "transkrip": "kelas 5, kamu jatuh dari pohon. Siapa yang gendong kamu ke UKS?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Kelas lima. Kamu jatuh dari pohon. Siapa yang gendong kamu ke UKS?"
+ },
+ "ujian-balas": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8862472772598267,
+  "nilai": 0.9544989109039307,
+  "transkrip": "Kamu Raka. Kamu yang gendong aku ke UKS.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Kamu, Raka. Kamu yang gendong aku ke UKS."
+ },
+ "narasi-ujian": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9529855251312256,
+  "nilai": 0.9811942100524902,
+  "transkrip": "Jawabannya sama, detiknya sama, seperti satu orang.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Jawabannya sama. Detiknya sama. Seperti... satu orang."
+ },
+ "gelang": {
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.8647377490997314,
+  "nilai": 0.9458950996398926,
+  "transkrip": "itu gelang pasien.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Itu... gelang pasien."
+ },
+ "narasi-gelang": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9373331069946289,
+  "nilai": 0.9749332427978515,
+  "transkrip": "Yang satu memakai gelang rumah sakit, yang satu lagi pernah memakainya.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Yang satu memakai gelang rumah sakit. Yang satu lagi... pernah memakainya."
+ },
+ "mereka-datang": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9127142429351807,
+  "nilai": 0.9650856971740722,
+  "transkrip": "Mereka datang ke rumah sakit sekarang.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Mereka datang! Ke rumah sakit, sekarang!"
+ },
+ "keputusan": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9571326971054077,
+  "nilai": 0.9828530788421631,
+  "transkrip": "dua-duanya ikut, jalan di depan biar aku bisa lihat kalian",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dua-duanya ikut. Jalan di depan, biar aku bisa lihat kalian."
+ },
+ "narasi-keputusan": {
+  "seed": 7,
+  "jelas": 0.9928057553956835,
+  "mirip": 0.9451650381088257,
+  "nilai": 0.9737494684809405,
+  "transkrip": "Aku tidak tahu yang mana temanku, jadi aku tidak meninggalkan siapapun.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Aku tidak tahu yang mana temanku. Jadi aku tidak meninggalkan siapa pun."
+ },
+ "narasi-gerbang-rs": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9496161937713623,
+  "nilai": 0.9798464775085449,
+  "transkrip": "Rumah sakit kota, lampunya masih menyala, tapi tidak ada siapa-siapa.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Rumah sakit kota. Lampunya masih menyala. Tapi tidak ada siapa-siapa."
+ },
+ "poster": {
+  "seed": 7,
+  "jelas": 0.8405797101449275,
+  "mirip": 0.8946934342384338,
+  "nilai": 0.86222519978233,
+  "transkrip": "12 hari sebelum semua ini mulai",
+  "lolos": false,
+  "suara": "mila",
+  "teks": "Dua belas hari... sebelum semua ini mulai."
+ },
+ "poster-balas": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9241123199462891,
+  "nilai": 0.9696449279785156,
+  "transkrip": "Nggak mungkin, minggu lalu dia masih masuk sekolah.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Nggak mungkin. Minggu lalu dia masih masuk sekolah."
+ },
+ "kartu-ibu": {
+  "seed": 42,
+  "jelas": 0.9642857142857143,
+  "mirip": 0.8579424619674683,
+  "nilai": 0.9217484133584158,
+  "transkrip": "ini kartu ibu, ibu, ibu dimana?",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Ini kartu Ibu... Bu? Ibu di mana?"
+ },
+ "narasi-kartu-ibu": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9301406741142273,
+  "nilai": 0.9720562696456909,
+  "transkrip": "Ibu ada di sini atau pernah ada di sini?",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ibu ada di sini. Atau... pernah ada di sini."
+ },
+ "cliffhanger": {
+  "seed": 2024,
+  "jelas": 1.0,
+  "mirip": 0.8514267206192017,
+  "nilai": 0.9405706882476806,
+  "transkrip": "Dodi, tunggu jangan masuk",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dodi! Tunggu, jangan masuk!"
+ },
+ "bersambung": {
+  "seed": 42,
+  "jelas": 0.9361702127659575,
+  "mirip": 0.9425029158592224,
+  "nilai": 0.9387032940032635,
+  "transkrip": "Dua Dodi, satu kamar, siapa yang sebenarnya keluar dari kamar 13, tulis tebakanmu di komentar",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dua Dodi. Satu kamar. Siapa yang sebenarnya keluar dari kamar tiga belas? Tulis tebakanmu di komentar!"
+ }
+}
