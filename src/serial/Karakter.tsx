@@ -383,6 +383,13 @@ export const OrangBlok: React.FC<{
             <Kotak ukuran={[0.05, 0.5, 0.06]} warna="#2f6fd6" posisi={[0, -0.86, 0.32]} />
           </>
         )}
+        {pegang === "pel" && (
+          <>
+            {/* Gagang pel (kayu) digenggam tegak, kepala pel biru di bawah */}
+            <Kotak ukuran={[0.1, 2.6, 0.1]} warna="#c78b3c" posisi={[0, -0.95, 0.24]} />
+            <Kotak ukuran={[0.4, 0.3, 0.25]} warna="#3e7fd6" posisi={[0, -2.2, 0.24]} />
+          </>
+        )}
         {pegang === "roti" && (
           <>
             {/* Roti tawar utuh di genggaman */}

@@ -633,7 +633,7 @@ const PapanNama: React.FC = () => {
   );
 };
 
-const PapanLobi: React.FC<{ nyala?: number }> = ({ nyala }) => {
+const PapanLobi: React.FC<{ nyala?: number; pz?: number; py?: number }> = ({ nyala, pz, py }) => {
   const f = useCurrentFrame();
   const tex = React.useMemo(
     () =>
@@ -656,7 +656,7 @@ const PapanLobi: React.FC<{ nyala?: number }> = ({ nyala }) => {
     if (t >= 0) k = t < 18 ? ([0, 1, 2, 7, 8, 12].includes(t) || t >= 14 ? 1 : 0.06) : 0.92 + Math.sin(f * 0.9) * 0.04;
   }
   return (
-    <group position={[0, RS.papan.y, RS.papan.z]}>
+    <group position={[0, py ?? RS.papan.y, pz ?? RS.papan.z]}>
       <K u={[3.9, 1.5, 0.12]} p={[0, 0, -0.08]} w="#22262e" />
       <mesh position={[0, 0, 0.0]}>
         <planeGeometry args={[3.6, 1.2]} />
@@ -771,7 +771,8 @@ export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: numb
           <pointLight position={[0, 3.6, RS.fasadZ - 4]} intensity={2.4} distance={10} color="#dff3ff" />
         </>
       )}
-      <PapanLobi nyala={papanNyala} />
+      {/* interior Part 6: lobi lebih luas, papan pindah ke dinding belakang */}
+      <PapanLobi nyala={papanNyala} pz={dalam ? -41.75 : undefined} py={dalam ? 4.4 : undefined} />
       {/* Kaca depan lobi + kusen */}
       {!dalam && (
         <mesh position={[0, 2.0, RS.fasadZ + 0.02]}>
@@ -800,8 +801,8 @@ export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: numb
         <K key={`x${i}`} u={[0.42, 0.02, 0.32]} p={[k.x + Math.sin(f * 0.02 + k.r) * 0.08, 0.07, k.z]} r={[0, k.r + Math.sin(f * 0.03 + i) * 0.06, 0]} w="#e9e6dc" />
       ))}
       {(kartuSampai === undefined || f < kartuSampai * 30) && <KartuTanah />}
-      {/* Gedung kota di kejauhan */}
-      {Array.from({ length: 8 }).map((_, i) => (
+      {/* Gedung kota di kejauhan (disembunyikan di interior Part 6: kotaknya menembus ruang tangga) */}
+      {!dalam && Array.from({ length: 8 }).map((_, i) => (
         <React.Fragment key={`c${i}`}>
           <K u={[10, 14 + ((i * 7) % 9), 10]} p={[-30 - (i % 3) * 6, 6, -10 - i * 12]} w="#1b2236" />
           <K u={[10, 12 + ((i * 5) % 11), 10]} p={[30 + (i % 2) * 7, 6, -6 - i * 12]} w="#1b2236" />

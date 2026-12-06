@@ -8,13 +8,13 @@ import { K, RS, teksTekstur } from "./Latar";
 export type AreaRS = "lobi" | "A" | "B" | "lt2";
 
 export const RSD = {
-  langit: 5.4,
-  lobi: { x: 8, z0: -24, z1: -32 },
+  langit: 6.8,
+  lobi: { x: 11, z0: -24, z1: -42 },
   koridor: { z0: -25.5, z1: -30.5, zc: -28 },
   daruratX: 15,
   tangga: { x0: 23.5, x1: 29.5, y: 3.0 }, // anak tangga dari x0 (lantai) ke x1 (bordes, tinggi y); cermin untuk tangga B
   lt2: { z0: -98, z1: -103, x: 18, kamar: { x: 6, z1: -112 } },
-  meja: { x: -2.4, z: -29.2 },
+  meja: { x: -2.4, z: -35.0 },
   papanTulis: { y: 3.3, z: -111.85 },
 };
 
@@ -295,15 +295,20 @@ const PintuDarurat: React.FC<{ tutup?: number }> = ({ tutup }) => {
     // engsel di dinding (z0 untuk s=1, z1 untuk s=-1); terbuka = sejajar dinding (ke arah +x)
     <group position={[RSD.daruratX, 0, s === 1 ? z0 : z1]} rotation={[0, (s === 1 ? -1 : 1) * (Math.PI / 2) * (1 - u), 0]}>
       <group position={[0, 0, -s * lebar / 2]}>
-        <K u={[0.14, 4.6, lebar]} p={[0, 2.3, 0]} w="#b2382f" />
+        {/* daun berlubang jendela (y 2,7-4,2, lebar 1,2) supaya tokoh di balik pintu terlihat */}
+        <K u={[0.14, 2.7, lebar]} p={[0, 1.35, 0]} w="#b2382f" />
+        <K u={[0.14, 0.4, lebar]} p={[0, 4.4, 0]} w="#b2382f" />
+        {[-1, 1].map((q) => (
+          <K key={q} u={[0.14, 1.5, (lebar - 1.2) / 2]} p={[0, 3.45, q * (0.6 + (lebar - 1.2) / 4)]} w="#b2382f" />
+        ))}
         {/* jendela kecil berkawat */}
-        <mesh position={[0.08, 3.15, 0]} rotation={[0, Math.PI / 2, 0]}>
-          <planeGeometry args={[0.9, 1.3]} />
-          <meshLambertMaterial color="#9fc8e6" transparent opacity={0.35} depthWrite={false} />
+        <mesh position={[0.08, 3.45, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[1.2, 1.5]} />
+          <meshLambertMaterial color="#9fc8e6" transparent opacity={0.16} depthWrite={false} />
         </mesh>
-        <mesh position={[-0.08, 3.15, 0]} rotation={[0, -Math.PI / 2, 0]}>
-          <planeGeometry args={[0.9, 1.3]} />
-          <meshLambertMaterial color="#9fc8e6" transparent opacity={0.35} depthWrite={false} />
+        <mesh position={[-0.08, 3.45, 0]} rotation={[0, -Math.PI / 2, 0]}>
+          <planeGeometry args={[1.2, 1.5]} />
+          <meshLambertMaterial color="#9fc8e6" transparent opacity={0.16} depthWrite={false} />
         </mesh>
         <K u={[0.2, 0.08, lebar * 0.8]} p={[0, 2.0, 0]} w="#d9d9d9" />
       </group>
@@ -327,7 +332,7 @@ const Alarm: React.FC<{ mulai?: number; p: [number, number, number] }> = ({ mula
   return (
     <group position={p}>
       <K u={[0.4, 0.3, 0.4]} p={[0, 0, 0]} w="#5a1a1a" nyala={aktif && k > 0.3 ? "#ff3030" : undefined} />
-      {aktif && <pointLight intensity={3.5 * k} distance={14} color="#ff2a2a" />}
+      {aktif && <pointLight intensity={1.3 * k} distance={9} color="#ff2a2a" />}
     </group>
   );
 };
@@ -368,11 +373,13 @@ export const RumahSakitDalam: React.FC<{
   area: AreaRS;
   pintuKaca?: number; // detik pintu kaca lobi mulai menutup
   pel?: number; // detik gagang pel terpasang di pegangan pintu
+  pelAmbil?: number; // detik gagang pel diambil dari dinding (dibawa tokoh, pegang="pel")
   retak?: number; // detik kaca lobi retak
   daruratTutup?: number; // detik pintu darurat koridor A menutup
   alarm?: number; // detik alarm berbunyi (lampu merah berdenyut)
   lampuKedip?: boolean; // satu neon koridor berkedip pelan
-}> = ({ area, pintuKaca, pel, retak, daruratTutup, alarm, lampuKedip }) => {
+  darurat?: number; // detik lampu putih lantai 2 mati, hanya lampu darurat merah (redup, tetap) yang menyala
+}> = ({ area, pintuKaca, pel, pelAmbil, retak, daruratTutup, alarm, lampuKedip, darurat }) => {
   const f = useCurrentFrame();
   const L = RSD.langit;
   const { x: lx, z0: lz0, z1: lz1 } = RSD.lobi;
@@ -382,11 +389,13 @@ export const RumahSakitDalam: React.FC<{
   // kedip neon: padam sebentar tiap ±2,7 detik (bukan osilasi cepat)
   const kedipMati = lampuKedip && f % 81 > 70 && f % 81 < 76;
   const panjangKoridor = 32;
+  const merah = darurat !== undefined && f >= darurat * 30;
   return (
     <group>
       {/* ===== LANTAI 1: lantai & langit-langit ===== */}
       <K u={[2 * panjangKoridor, 0.1, 9.4]} p={[0, 0, -28.3]} w={LANTAI} />
-      <K u={[2 * 22, 0.1, 8]} p={[0, L + 0.05, -28]} w="#c4ccd4" />
+      <K u={[2 * lx, 0.1, lz0 - lz1]} p={[0, L + 0.05, (lz0 + lz1) / 2]} w="#c4ccd4" />
+      <K u={[2 * lx, 0.1, lz0 - lz1]} p={[0, 0.0, (lz0 + lz1) / 2]} w={LANTAI} />
       {/* lobi: dinding depan (kiri/kanan kaca & di atas kaca), belakang, samping dengan bukaan ke koridor */}
       {[-1, 1].map((s) => (
         <group key={`ld${s}`}>
@@ -430,8 +439,12 @@ export const RumahSakitDalam: React.FC<{
         </group>
       ) : (
         <group position={[-5.6, 0, RS.fasadZ - 0.6]}>
-          <K u={[0.1, 3.0, 0.1]} p={[0, 1.55, 0]} w="#c78b3c" r={[0, 0, 0.12]} />
-          <K u={[0.5, 0.35, 0.3]} p={[-0.15, 0.2, 0]} w="#3e7fd6" />
+          {(pelAmbil === undefined || f < pelAmbil * 30) && (
+            <>
+              <K u={[0.1, 3.0, 0.1]} p={[0, 1.55, 0]} w="#c78b3c" r={[0, 0, 0.12]} />
+              <K u={[0.5, 0.35, 0.3]} p={[-0.15, 0.2, 0]} w="#3e7fd6" />
+            </>
+          )}
           <K u={[0.7, 0.6, 0.6]} p={[0.5, 0.3, 0]} w="#ffd400" />
         </group>
       )}
@@ -449,9 +462,9 @@ export const RumahSakitDalam: React.FC<{
       ))}
       <PapanArah p={[lx - 0.17, 4.98, zc]} r={-Math.PI / 2} teks={["TANGGA A →"]} lebar={2.2} />
       <PapanArah p={[-lx + 0.17, 4.98, zc]} r={Math.PI / 2} teks={["← TANGGA B"]} lebar={2.2} />
-      {[-4.5, 0, 4.5].map((x) => (
-        <Neon key={`nl${x}`} x={x} z={-28} />
-      ))}
+      {[-6, 0, 6].map((x) =>
+        [-28, -34, -39].map((z) => <Neon key={`nl${x}${z}`} x={x} z={z} />),
+      )}
       {/* ===== KORIDOR A (kanan) & B (kiri) ===== */}
       {[-1, 1].map((s) => (
         <group key={`kor${s}`}>
@@ -461,7 +474,7 @@ export const RumahSakitDalam: React.FC<{
           <K u={[RSD.tangga.x0 - lx - 1, 0.1, kz0 - kz1]} p={[s * (lx + (RSD.tangga.x0 - lx - 1) / 2), L + 0.05, zc]} w="#c4ccd4" />
           {/* garis pemandu di lantai & pintu-pintu ruang tertutup */}
           <K u={[panjangKoridor - lx, 0.02, 0.15]} p={[s * (lx + (panjangKoridor - lx) / 2), 0.11, zc + 0.9]} w="#3e8f5c" />
-          {[11.5, 19].map((x) => (
+          {[12.8, 19.5].map((x) => (
             <group key={`pr${x}`}>
               <K u={[2.0, 4.4, 0.1]} p={[s * x, 2.2, kz1 + 0.02]} w="#9db0c2" />
               <K u={[0.5, 0.7, 0.12]} p={[s * x, 3.4, kz1 + 0.03]} w="#2b3547" />
@@ -471,44 +484,54 @@ export const RumahSakitDalam: React.FC<{
           {/* langit-langit ruang tangga (tinggi) + lampu dinding */}
           <K u={[panjangKoridor - RSD.tangga.x0 + 1, 0.2, kz0 - kz1 + 0.6]} p={[s * (RSD.tangga.x0 - 1 + (panjangKoridor - RSD.tangga.x0 + 1) / 2), 9, zc]} w="#a9b2bc" />
           <K u={[1.6, 0.4, 0.12]} p={[s * 26.5, 6.6, kz0 - 0.02]} w="#ffffff" nyala="#eef8ff" />
-          <Neon x={s * 11.5} z={zc} mati={s === 1 && kedipMati} />
+          <Neon x={s * 12.8} z={zc} mati={s === 1 && kedipMati} />
           <Neon x={s * 18.5} z={zc} />
         </group>
       ))}
-      <PapanArah p={[-13.5, 4.3, kz1 + 0.04]} teks={["← TANGGA B", "LT.2 ISOLASI ↑"]} lebar={2.4} />
-      <PapanArah p={[13.5, 4.3, kz1 + 0.04]} teks={["TANGGA A →"]} lebar={2.2} />
+      <PapanArah p={[-16.6, 5.0, kz1 + 0.04]} teks={["← TANGGA B", "LT.2 ISOLASI ↑"]} lebar={2.4} />
+      <PapanArah p={[16.6, 5.0, kz1 + 0.04]} teks={["TANGGA A →"]} lebar={2.2} />
       <PintuDarurat tutup={daruratTutup} />
       <Alarm mulai={alarm} p={[RSD.daruratX - 0.6, L - 0.3, kz1 + 0.35]} />
       {/* ===== LANTAI 2 ===== */}
-      <Lantai2 />
+      <Lantai2 mati={merah} />
+      {/* lampu darurat kamar 13 (kotak merah di atas pintu, sisi dalam) */}
+      <K u={[0.6, 0.25, 0.2]} p={[0, 4.75, RSD.lt2.z1 - 0.45]} w="#5a1a1a" nyala={merah ? "#ff3a2a" : undefined} />
       {/* ===== Lampu per area ===== */}
       {area === "lobi" && (
         <>
-          <pointLight position={[0, 4.6, -28]} intensity={2.6} distance={13} color="#e6f6ff" />
-          <pointLight position={[5, 4.6, -27]} intensity={1.2} distance={9} color="#e6f6ff" />
+          <pointLight position={[0, 6.0, -28]} intensity={2.4} distance={15} color="#e6f6ff" />
+          <pointLight position={[-4, 6.0, -36]} intensity={2.2} distance={15} color="#e6f6ff" />
+          <pointLight position={[6, 6.0, -36]} intensity={1.6} distance={13} color="#e6f6ff" />
         </>
       )}
       {(area === "A" || area === "B") && (
         <>
-          <pointLight position={[(area === "A" ? 1 : -1) * 11.5, 4.8, zc]} intensity={kedipMati ? 0.3 : 2.2} distance={11} color="#e6f6ff" />
-          <pointLight position={[(area === "A" ? 1 : -1) * 18.5, 4.8, zc]} intensity={2.0} distance={11} color="#e6f6ff" />
-          <pointLight position={[(area === "A" ? 1 : -1) * 26.5, 6.2, zc + 1.2]} intensity={3.2} distance={15} color="#dfeaff" />
-          <pointLight position={[0, 4.6, -28]} intensity={1.6} distance={12} color="#e6f6ff" />
+          <pointLight position={[(area === "A" ? 1 : -1) * 12.8, 6.2, zc]} intensity={kedipMati ? 0.3 : 2.2} distance={11} color="#e6f6ff" />
+          <pointLight position={[(area === "A" ? 1 : -1) * 18.5, 6.2, zc]} intensity={2.0} distance={11} color="#e6f6ff" />
+          <pointLight position={[(area === "A" ? 1 : -1) * 25.0, 7.6, zc]} intensity={14} distance={16} color="#dfeaff" />
+          <pointLight position={[(area === "A" ? 1 : -1) * 30.5, 7.6, zc]} intensity={12} distance={14} color="#dfeaff" />
+          <pointLight position={[0, 6.0, -30]} intensity={1.6} distance={14} color="#e6f6ff" />
         </>
       )}
-      {area === "lt2" && (
+      {area === "lt2" && merah && (
         <>
-          <pointLight position={[-11, 4.8, -100.5]} intensity={1.8} distance={11} color="#e6fff0" />
-          <pointLight position={[11, 4.8, -100.5]} intensity={1.8} distance={11} color="#e6fff0" />
-          <pointLight position={[0, 4.8, -100.5]} intensity={1.4} distance={9} color="#e6fff0" />
-          <pointLight position={[0, 4.9, -107.5]} intensity={2.4} distance={11} color="#f0f7ff" />
+          <pointLight position={[0, 4.4, -104.2]} intensity={2.6} distance={13} color="#ff3a28" />
+          <pointLight position={[0, 4.6, -100.5]} intensity={0.8} distance={9} color="#ff3a28" />
+        </>
+      )}
+      {area === "lt2" && !merah && (
+        <>
+          <pointLight position={[-11, 6.2, -100.5]} intensity={1.8} distance={11} color="#e6fff0" />
+          <pointLight position={[11, 6.2, -100.5]} intensity={1.8} distance={11} color="#e6fff0" />
+          <pointLight position={[0, 6.2, -100.5]} intensity={1.4} distance={9} color="#e6fff0" />
+          <pointLight position={[0, 6.3, -107.5]} intensity={2.4} distance={11} color="#f0f7ff" />
         </>
       )}
     </group>
   );
 };
 
-const Lantai2: React.FC = () => {
+const Lantai2: React.FC<{ mati?: boolean }> = ({ mati }) => {
   const L = RSD.langit;
   const { z0, z1, x } = RSD.lt2;
   const zc = (z0 + z1) / 2;
@@ -535,7 +558,7 @@ const Lantai2: React.FC = () => {
         </group>
       ))}
       {[-11, 0, 11].map((nx) => (
-        <Neon key={nx} x={nx} z={zc} />
+        <Neon key={nx} x={nx} z={zc} mati={mati} />
       ))}
       <K u={[2 * x, L - 4.6, 0.3]} p={[0, 4.6 + (L - 4.6) / 2, z1 - 0.15]} w={DINDING_LT2} />
       <PintuKamar13 />
@@ -545,7 +568,7 @@ const Lantai2: React.FC = () => {
       ))}
       <K u={[2 * km.x, L, 0.3]} p={[0, L / 2, km.z1 - 0.15]} w="#e7ecef" />
       <K u={[2 * km.x, 0.1, z1 - km.z1]} p={[0, L + 0.05, (z1 + km.z1) / 2]} w="#c4ccd4" />
-      <Neon x={0} z={-107.5} />
+      <Neon x={0} z={-107.5} mati={mati} />
       <Ranjang x={-3.3} />
       <Ranjang x={3.3} berantakan />
       <PapanTulis />

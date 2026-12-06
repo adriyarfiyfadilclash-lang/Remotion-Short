@@ -65,6 +65,8 @@ export type Adegan = {
   retak?: number; // detik kaca lobi retak
   daruratTutup?: number; // detik pintu darurat menutup sendiri
   alarm?: number; // detik alarm mulai
+  pelAmbil?: number; // detik gagang pel diambil tokoh dari dinding lobi
+  darurat?: number; // detik lantai 2 hanya diterangi lampu darurat merah
   neonKedip?: boolean; // satu neon koridor A padam sesaat tiap ±2,7 detik
   padam?: [number, number]; // detik [mulai, selesai] semua lampu padam (layar gelap total, didahului kedip singkat)
   papanNyala?: number; // detik papan lobi rumah sakit menyala (Part 5)
@@ -652,6 +654,8 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
     const m = Math.round(b.detik * fps);
     return [{ ...ak, bicara: true }, { mulai: m, amplop: b.mulut, adaSuara: true, batas: Math.min(durasi - 6, m + (b.mulut?.length ?? 30) + 4) }];
   };
+  // lampu darurat (rsdalam): cahaya umum diredupkan supaya cahaya merah dominan
+  const redup = a.darurat !== undefined && f >= Math.round(a.darurat * fps) ? 0.3 : 1;
   return (
     <ThreeCanvas
       width={lebar}
@@ -663,16 +667,16 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       <color attach="background" args={[dalam ? (a.latar === "toko" ? "#1b2030" : "#cfe3f0") : s.langit]} />
       {!dalam && (a.latar === "jembatan" || a.latar === "rumahsakit" || a.latar === "rsdalam" ? <fog attach="fog" args={["#1c2438", 12, 62]} /> : <fog attach="fog" args={[s.kabut, 22, 75]} />)}
       <Kamera a={a} durasi={durasi} fps={fps} malam={a.waktu === "malam" && !dalam} />
-      <ambientLight intensity={a.latar === "toko" ? (a.gelap ? 0.1 : 0.35) : dalam ? 0.85 : s.ambient} />
-      <hemisphereLight args={[s.langit, "#556b2f", a.latar === "toko" ? 0.25 : 0.45]} />
-      <directionalLight position={[6, 12, 8]} intensity={a.latar === "toko" ? (a.gelap ? 0.12 : 0.5) : s.matahari} color={s.warnaMatahari} />
-      <directionalLight position={[-6, 4, -4]} intensity={0.35} color="#bcd4ff" />
+      <ambientLight intensity={(a.latar === "toko" ? (a.gelap ? 0.1 : 0.35) : dalam ? 0.85 : s.ambient) * redup} />
+      <hemisphereLight args={[s.langit, "#556b2f", (a.latar === "toko" ? 0.25 : 0.45) * redup]} />
+      <directionalLight position={[6, 12, 8]} intensity={(a.latar === "toko" ? (a.gelap ? 0.12 : 0.5) : s.matahari) * redup} color={s.warnaMatahari} />
+      <directionalLight position={[-6, 4, -4]} intensity={0.35 * redup} color="#bcd4ff" />
       {a.latar === "kamar" && <Kamar />}
       {a.latar === "rumahsakit" && <RumahSakitDepan papanNyala={a.papanNyala} kartuSampai={a.kartuSampai} />}
       {a.latar === "rsdalam" && (
         <>
           <RumahSakitDepan papanNyala={0} kartuSampai={0} dalam />
-          <RumahSakitDalam area={a.rsArea ?? "lobi"} pintuKaca={a.pintuKaca} pel={a.pel} retak={a.retak} daruratTutup={a.daruratTutup} alarm={a.alarm} lampuKedip={a.neonKedip} />
+          <RumahSakitDalam area={a.rsArea ?? "lobi"} pintuKaca={a.pintuKaca} pel={a.pel} pelAmbil={a.pelAmbil} retak={a.retak} daruratTutup={a.daruratTutup} alarm={a.alarm} lampuKedip={a.neonKedip} darurat={a.darurat} />
         </>
       )}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}

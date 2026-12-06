@@ -1,0 +1,205 @@
+{
+ "narasi-rekap": {
+  "seed": 42,
+  "jelas": 0.9142857142857143,
+  "mirip": 0.9585760831832886,
+  "nilai": 0.4320018618447439,
+  "transkrip": "Sebelumnya, dua Dodi berjalan masuk ke rumah sakit ke arah kamar 13.",
+  "lolos": false,
+  "suara": "walrman",
+  "teks": "Sebelumnya... dua Dodi berjalan masuk ke rumah sakit. Ke arah kamar tiga belas.",
+  "catatan": "diterima manual: transkrip menulis \"tiga belas\" sebagai angka 13 (positif palsu); kata lengkap, ujung meluruh wajar, mirip >= 0.92"
+ },
+ "lobi-dodi2": {
+  "seed": 42,
+  "jelas": 0.9894736842105263,
+  "mirip": 0.8866898417472839,
+  "nilai": 0.9483601472252293,
+  "transkrip": "Aku pernah disini, aku masih ingat bau lantainya.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Aku pernah di sini. Aku... masih ingat bau lantainya."
+ },
+ "lobi-raka": {
+  "seed": 42,
+  "jelas": 0.9782608695652174,
+  "mirip": 0.9212458729743958,
+  "nilai": 0.9554548709288887,
+  "transkrip": "Dot, tangan kamu dingin banget. Kamu gak apa-apa.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dod, tangan kamu dingin banget. Kamu nggak apa-apa?"
+ },
+ "narasi-lobi": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9544482231140137,
+  "nilai": 0.9817792892456054,
+  "transkrip": "Rumah sakit ini sunyi, tapi Dodi berjalan seperti orang yang pulang.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Rumah sakit ini sunyi. Tapi Dodi berjalan seperti... orang yang pulang."
+ },
+ "pintu-nara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9093835353851318,
+  "nilai": 0.9637534141540527,
+  "transkrip": "Tutup pintunya, cepat ganjal pakai apa aja.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Tutup pintunya! Cepat, ganjal pakai apa aja!"
+ },
+ "buku-raka": {
+  "seed": 777,
+  "jelas": 0.9896907216494846,
+  "mirip": 0.915520429611206,
+  "nilai": 0.9600226048341731,
+  "transkrip": "Ini tulisan Ibu. Aku hafal cara Ibu nulis hurufka.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Ini tulisan Ibu. Aku hafal cara Ibu nulis huruf ka."
+ },
+ "narasi-buku": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9244099855422974,
+  "nilai": 0.969763994216919,
+  "transkrip": "Ibu menulis nama Dodi dua kali, di kamar yang sama dengan tanggal yang berbeda.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ibu menulis nama Dodi dua kali. Di kamar yang sama, dengan tanggal yang berbeda."
+ },
+ "lorong-mochi": {
+  "seed": 42,
+  "jelas": 0.9873417721518988,
+  "mirip": 0.9269944429397583,
+  "nilai": 0.9632028404670426,
+  "transkrip": "Raka, bau-nya makin kuat dari lantai atas.",
+  "lolos": true,
+  "suara": "yono",
+  "teks": "Raka... baunya makin kuat. Dari lantai atas."
+ },
+ "terpisah-nara": {
+  "seed": 1001,
+  "jelas": 0.8604651162790697,
+  "mirip": 0.9230680465698242,
+  "nilai": 0.8855062883953716,
+  "transkrip": "Raka, ketemu di kamar 13. Jangan berhenti.",
+  "lolos": false,
+  "suara": "mila",
+  "teks": "Raka! Ketemu di kamar tiga belas! Jangan berhenti!",
+  "catatan": "diterima manual: transkrip menulis \"tiga belas\" sebagai angka 13 (positif palsu); kata lengkap, ujung meluruh wajar, mirip >= 0.92"
+ },
+ "narasi-terpisah": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8867915272712708,
+  "nilai": 0.9547166109085083,
+  "transkrip": "Satu pintu menutup dan dua dodi ada di dua sisi.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Satu pintu menutup. Dan dua Dodi... ada di dua sisi."
+ },
+ "jalur-raka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9368966817855835,
+  "nilai": 0.9747586727142334,
+  "transkrip": "bekas gelang di tangan kamu itu, kamu pernah dirawat di sini",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Bekas gelang di tangan kamu itu... kamu pernah dirawat di sini?"
+ },
+ "jalur-raka-balas": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8937293291091919,
+  "nilai": 0.9574917316436767,
+  "transkrip": "Aku gak ingat pernah dirawat, yang aku ingat cuma suara ibu kamu.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Aku nggak ingat pernah dirawat. Yang aku ingat... cuma suara ibu kamu."
+ },
+ "jalur-nara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9199419021606445,
+  "nilai": 0.9679767608642578,
+  "transkrip": "Kamu gak baca papan arahnya, kok kamu tahu jalannya?",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Kamu nggak baca papan arahnya. Kok kamu tahu jalannya?"
+ },
+ "jalur-nara-balas": {
+  "seed": 42,
+  "jelas": 0.8823529411764706,
+  "mirip": 0.9097518920898438,
+  "nilai": 0.8933125215418198,
+  "transkrip": "12 hari aku sendirian disini. Aku hafal semuanya.",
+  "lolos": true,
+  "suara": "virman",
+  "teks": "Dua belas hari aku sendirian di sini. Aku hafal semuanya."
+ },
+ "bertemu-kelabu": {
+  "seed": 42,
+  "jelas": 0.9859154929577465,
+  "mirip": 0.9331412315368652,
+  "nilai": 0.964805788389394,
+  "transkrip": "Isolasi. Mereka di kunci di kamar ini.",
+  "lolos": true,
+  "suara": "keling",
+  "teks": "Isolasi. Mereka dikunci di kamar ini."
+ },
+ "narasi-kamar": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9078640937805176,
+  "nilai": 0.963145637512207,
+  "transkrip": "Dua ranjang, yang satu rapi, yang satu lagi, talinya putus.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Dua ranjang. Yang satu rapi. Yang satu lagi... talinya putus."
+ },
+ "papan-nara": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8597731590270996,
+  "nilai": 0.9439092636108398,
+  "transkrip": "Tiga belas B jangan dibuka. Ini tulisan ibu kamu raka.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Tiga belas B... jangan dibuka. Ini tulisan ibu kamu, Raka."
+ },
+ "narasi-papan": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8831135034561157,
+  "nilai": 0.9532454013824463,
+  "transkrip": "Satu boleh pulang, satu lagi tidak boleh keluar.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Satu boleh pulang. Satu lagi... tidak boleh keluar."
+ },
+ "cliffhanger": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9029117822647095,
+  "nilai": 0.9611647129058838,
+  "transkrip": "Dodi, kamu yang mana?  Jawab aku.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Dodi... kamu yang mana? Jawab aku!"
+ },
+ "bersambung": {
+  "seed": 777,
+  "jelas": 0.8354430379746836,
+  "mirip": 0.9377560019493103,
+  "nilai": 0.8763682235645343,
+  "transkrip": "Satu dodi hilang. Yang tersisa 13a atau 13b. Tulis tebakanmu di komentar.",
+  "lolos": false,
+  "suara": "walrman",
+  "teks": "Satu Dodi hilang. Yang tersisa... tiga belas A, atau tiga belas B? Tulis tebakanmu di komentar!",
+  "catatan": "diterima manual: transkrip menulis \"tiga belas\" sebagai angka 13 (positif palsu); kata lengkap, ujung meluruh wajar, mirip >= 0.92"
+ }
+}

@@ -18,5 +18,9 @@
  {"id": "papan-nara", "suara": "mila", "teks": "Tiga belas B... jangan dibuka. Ini tulisan ibu kamu, Raka."},
  {"id": "narasi-papan", "suara": "walrman", "teks": "Satu boleh pulang. Satu lagi... tidak boleh keluar."},
  {"id": "cliffhanger", "suara": "rian", "teks": "Dodi... kamu yang mana? Jawab aku!"},
- {"id": "bersambung", "suara": "walrman", "teks": "Satu Dodi hilang. Yang tersisa... tiga belas A, atau tiga belas B? Tulis tebakanmu di komentar!"}
+ {"id": "bersambung", "suara": "walrman", "teks": "Satu Dodi hilang. Yang tersisa... tiga belas A, atau tiga belas B? Tulis tebakanmu di komentar!"},
+ {"id": "narasi-pintu", "suara": "walrman", "teks": "Pintu itu satu-satunya jalan keluar. Dan malam itu... kami menguncinya sendiri."},
+ {"id": "narasi-jalur-raka", "suara": "walrman", "teks": "Untuk pertama kalinya malam itu... suara Dodi terdengar takut."},
+ {"id": "narasi-jalur-nara", "suara": "walrman", "teks": "Nara bilang, sejak saat itu... dia tidak berani berjalan di depan Dodi."},
+ {"id": "narasi-bertemu", "suara": "walrman", "teks": "Kamar tiga belas. Dan pintunya... sudah terbuka."}
 ]
