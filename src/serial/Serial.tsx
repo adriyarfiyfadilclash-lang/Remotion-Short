@@ -98,6 +98,9 @@ export type Adegan = {
   judulSampai?: number; // detik judul pembuka berhenti tampil, boleh menumpuk narasi (bawaan: sampai narasi mulai)
   pembicara?: string;
   teks?: string;
+  teksHal?: { teks: string; detik: number }[]; // dialog panjang dipecah per halaman (maks 2 baris), detik = awal halaman dalam adegan
+  lokasi?: string; // label lokasi kecil di bawah lencana (mis. "TANGGA A · Raka, Mochi, Dodi")
+  lokasiSampai?: number; // detik label lokasi hilang (bawaan 3,5)
   akhir?: boolean;
   suara?: string; // file dialog (VoxCPM2/ElevenLabs) di folder public/
   suaraDetik?: number; // detik mulai suara dalam adegan (bawaan 0,1)
@@ -106,7 +109,7 @@ export type Adegan = {
   tanya?: string; // pertanyaan di layar "Bersambung" untuk memancing komentar
   // Balasan dialog dalam adegan yang sama (tokoh lain menjawab): suara, subtitle & gerak mulut sendiri.
   // detik = mulai suara; sampai = subtitle berhenti (detik dalam adegan)
-  balas?: { tokoh: string; pembicara: string; teks: string; suara: string; detik: number; sampai: number; mulut?: string }[];
+  balas?: { tokoh: string; pembicara: string; teks: string; suara: string; detik: number; sampai: number; mulut?: string; halaman?: { teks: string; detik: number }[] }[];
   sfx: { detik: number; jenis: string }[];
 };
 export type Episode = {
@@ -713,7 +716,7 @@ const Sorot: React.FC<{ teks: string; warna?: string }> = ({ teks, warna = "#ffd
   <>
     {teks.split("*").map((b, i) => (
       <span key={i} style={{ color: i % 2 ? warna : undefined }}>
-        {b}
+        {b.split(/(\S+-\S+)/).map((k, j) => (j % 2 ? <span key={j} style={{ whiteSpace: "nowrap" }}>{k}</span> : k))}
       </span>
     ))}
   </>
@@ -803,6 +806,17 @@ const Lencana: React.FC<{ judul: string; part: number }> = ({ judul, part }) => 
     {judul} <span style={{ color: "#7fff5b" }}>· PART {part}</span>
   </div>
 );
+
+const Lokasi: React.FC<{ teks: string; durasi: number }> = ({ teks, durasi }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [0, 8, durasi - 8, durasi], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", top: 262, left: 60, opacity: o, fontFamily: FONT, fontSize: 38, color: "#111", background: "#ffd23f",
+      border: "4px solid #111", borderRadius: 14, padding: "6px 20px", transform: `translateX(${(1 - o) * -30}px)` }}>
+      <Sorot teks={teks} warna="#b3261e" />
+    </div>
+  );
+};
 
 const Bersambung: React.FC<{ part: number; tanya?: string }> = ({ part, tanya }) => {
   const f = useCurrentFrame();
@@ -916,6 +930,20 @@ export const SerialEpisode: React.FC<{ ep: Episode; musik?: boolean }> = ({ ep, 
   );
 };
 
+// Subtitle dialog; bila ada `hal`, dipecah per halaman (detik dalam adegan) agar tiap halaman maks 2 baris
+const halSub = (pembicara: string | undefined, teks: string, hal: { teks: string; detik: number }[] | undefined, dari: number, sampai: number, fps: number, kunci: string) => {
+  const hs = hal?.length ? hal.map((h, i) => ({ teks: h.teks, dari: i === 0 ? dari : Math.round(h.detik * fps) })) : [{ teks, dari }];
+  return hs.map((h, i) => {
+    const akhir = i + 1 < hs.length ? hs[i + 1].dari : sampai;
+    if (akhir <= h.dari) return null;
+    return (
+      <Sequence key={`${kunci}${i}`} from={h.dari} durationInFrames={akhir - h.dari} layout="none">
+        <Subjudul pembicara={pembicara} teks={h.teks} durasi={akhir - h.dari} />
+      </Sequence>
+    );
+  });
+};
+
 const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?: boolean }> = ({ a, durasi, ep, silang }) => {
   const f = useCurrentFrame();
   const muncul = silang ? interpolate(f, [0, SILANG], [0, 1], { extrapolateRight: "clamp" }) : 1;
@@ -944,18 +972,15 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       })()}
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
       {a.judul && !sisa && (a.judulSampai !== undefined ? f < a.judulSampai * ep.fps : !a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
-      {a.teks && !a.narasi && !sisa && (
-        <Sequence from={mulaiTeks} durationInFrames={(teksSampai ? Math.round(teksSampai * ep.fps) : durasi) - mulaiTeks} layout="none">
-          <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={(teksSampai ? Math.round(teksSampai * ep.fps) : durasi) - mulaiTeks} />
+      {a.lokasi && !sisa && f < Math.round((a.lokasiSampai ?? 3.5) * ep.fps) && (
+        <Sequence from={0} durationInFrames={Math.round((a.lokasiSampai ?? 3.5) * ep.fps)} layout="none">
+          <Lokasi teks={a.lokasi} durasi={Math.round((a.lokasiSampai ?? 3.5) * ep.fps)} />
         </Sequence>
       )}
+      {a.teks && !a.narasi && !sisa && halSub(a.pembicara, a.teks, a.teksHal, mulaiTeks, teksSampai ? Math.round(teksSampai * ep.fps) : durasi, ep.fps, "t")}
       {a.narasi && (
         <>
-          {a.teks && (
-            <Sequence from={mulaiTeks} durationInFrames={Math.round(Math.min(teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} layout="none">
-              <Subjudul pembicara={a.pembicara} teks={a.teks} durasi={Math.round(Math.min(teksSampai ?? 999, a.narasi.detik) * ep.fps) - mulaiTeks} />
-            </Sequence>
-          )}
+          {a.teks && halSub(a.pembicara, a.teks, a.teksHal, mulaiTeks, Math.round(Math.min(teksSampai ?? 999, a.narasi.detik) * ep.fps), ep.fps, "t")}
           {(a.narasi.halaman ?? [{ teks: a.narasi.teks, detik: a.narasi.detik }]).map((h, i, hs) => {
             const dari = Math.round(h.detik * ep.fps);
             const lama = (i + 1 < hs.length ? Math.round(hs[i + 1].detik * ep.fps) : durasi) - dari;
@@ -972,11 +997,7 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
           const dari = Math.round(b.detik * ep.fps);
           const lama = Math.min(durasi, Math.round(b.sampai * ep.fps)) - dari;
           if (!b.teks) return null; // suara serempak: satu subtitle cukup
-          return (
-            <Sequence key={`bt${j}`} from={dari} durationInFrames={lama} layout="none">
-              <Subjudul pembicara={b.pembicara} teks={b.teks} durasi={lama} />
-            </Sequence>
-          );
+          return <React.Fragment key={`bt${j}`}>{halSub(b.pembicara, b.teks, b.halaman, dari, dari + lama, ep.fps, `b${j}`)}</React.Fragment>;
         })}
       {a.akhir && <Bersambung part={ep.part} tanya={a.tanya} />}
       {kilat > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: kilat }} />}

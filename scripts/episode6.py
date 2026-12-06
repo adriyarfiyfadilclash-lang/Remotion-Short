@@ -20,7 +20,7 @@ SUARA = "public/suara/episode6"
 Y = 8  # tinggi lantai atap
 
 
-_BARIS = {b["id"]: b["teks"] for b in json.load(open("naskah/part6-baris.json"))}
+_BARIS = {b["id"]: b["teks"] for f in ("naskah/part6-baris.json", "naskah/part6-v2-baris.json") for b in json.load(open(f))}
 
 
 def durasi_suara(id_):
@@ -248,12 +248,47 @@ def cari(akt_, nama):
 # Narasi pembawa cerita setelah dialog tiap adegan (suara: public/suara/episode6/narasi-<id>.wav)
 NARASI = {}  # diisi di bawah
 NARASI_HAL = {}  # narasi panjang dipecah per halaman (maks 2 baris): [(teks, detik sejak narasi mulai)]
-JEDA_NARASI = 0.35
+JEDA_NARASI = 0.3
 
 
 def mulai_narasi(id_, suara_detik=0.1):
     """Detik mulai narasi pembawa cerita: sesudah dialog selesai + jeda singkat."""
     return round(suara_detik + durasi_suara(id_) + JEDA_NARASI, 1)
+
+
+MAKS_DIALOG, MAKS_NARASI = 40, 50   # batas huruf per halaman subtitle (font dialog 76 px / narasi 64 px: +-2 baris)
+
+
+def pecah(teks, maks):
+    """Pecah subtitle panjang menjadi halaman <= maks huruf (tanpa '*'). Utamakan potong di akhir kalimat (. ! ? ...),
+    lalu koma, lalu spasi; halaman seimbang. Hasil: [(teks_halaman, porsi_mulai 0..1)]. Penanda '*' tetap berpasangan."""
+    polos = teks.replace("*", "")
+    if len(polos) <= maks:
+        return [(teks, 0.0)]
+    kata = teks.split(" ")
+    panjang = lambda ks: len(" ".join(ks).replace("*", ""))
+
+    def mutu(i):
+        akhir = kata[i - 1].replace("*", "")[-1:]
+        kelas = 0 if akhir in ".!?" else 1 if akhir == "," else 2
+        a, b = panjang(kata[:i]), panjang(kata[i:])
+        return (min(a, b) < 10, max(a, b) > maks, kelas, abs(a - b))
+
+    i = min(range(1, len(kata)), key=mutu)
+    a, b = " ".join(kata[:i]), " ".join(kata[i:])
+    if a.count("*") % 2:
+        a, b = a + "*", "*" + b
+    porsi = len(a.replace("*", "")) / len(polos)
+    depan = [(t, q * porsi) for t, q in pecah(a, maks)]
+    return depan + [(t, porsi + q * (1 - porsi)) for t, q in pecah(b, maks)]
+
+
+def halaman(teks, mulai, durasi, maks):
+    """[{teks, detik}] untuk subtitle berhalaman; None bila cukup satu halaman."""
+    h = pecah(teks, maks)
+    if len(h) < 2:
+        return None
+    return [{"teks": t, "detik": round(mulai + q * durasi, 2)} for t, q in h]
 
 
 def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musik="misteri", ekor=0.45, **kw):
@@ -278,6 +313,10 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
         akhir_suara = a.get("suaraDetik", 0.1) + d
         if any(x.get("bicara") for x in aktor_):
             a["mulut"] = amplop(sid)
+        if teks:
+            hl = halaman(teks, a.get("suaraDetik", 0.1), d, MAKS_DIALOG)
+            if hl:
+                a["teksHal"] = hl
     if balas:
         a["balas"] = []
         for b in balas:
@@ -286,6 +325,9 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
             assert db, f"suara balasan {b['sid']} belum ada"
             a["balas"].append({"tokoh": b["tokoh"], "pembicara": b["pembicara"], "teks": b["teks"],
                                "suara": f"suara/episode6/{b['sid']}.wav", "detik": mulai, "mulut": amplop(b["sid"])})
+            hl = halaman(b["teks"], mulai, db, MAKS_DIALOG)
+            if hl:
+                a["balas"][-1]["halaman"] = hl
             akhir_suara = mulai + db
         a["detik"] = max(a["detik"], round(akhir_suara + 0.7, 1))
     dn = durasi_suara(nid)
@@ -300,6 +342,10 @@ def adegan(id_, detik, kamera, aktor_, teks=None, pembicara=None, sfx=None, musi
         a["narasi"] = {"teks": NARASI[id_], "detik": m, "suara": f"suara/episode6/{nid}.wav"}
         if id_ in NARASI_HAL:
             a["narasi"]["halaman"] = [{"teks": t, "detik": round(m + d, 2)} for t, d in NARASI_HAL[id_]]
+        else:
+            hl = halaman(NARASI[id_], m, dn, MAKS_NARASI)
+            if hl:
+                a["narasi"]["halaman"] = hl
         a["detik"] = round(m + dn + ekor, 1)
     for i, bl in enumerate(a.get("balas", [])):  # subtitle balasan tampil sampai balasan berikutnya / narasi / akhir adegan
         lanjut = [x for x in a["balas"][i + 1:] if x["suara"] != bl["suara"]]  # baris serempak (suara sama) tidak memotong
@@ -496,6 +542,39 @@ def cari_wajah(wajah, semua, terlihat=(), r_list=None, y_list=None, off_list=(0,
 
 
 
+def cari_bebas(t, lain, xs, zs, ys, maks=60, jarak=(3.2, 7.5), lihat_turun=0.4, dorong=0.25):
+    """Kamera manual hasil pencarian grid: wajah t menghadap kamera (<= maks derajat), tidak terhalang, jarak wajar.
+    Dipilih yang paling menghadap wajah, lalu jarak terdekat ke 4,8."""
+    from kamera import UKURAN, UKURAN_ORANG
+    lw, h = UKURAN.get(t["tokoh"], UKURAN_ORANG)
+    wy = t.get("y", 0) + h * 0.8
+    terbaik = None
+    for x in xs:
+        for z in zs:
+            r = math.hypot(x - t["dari"][0], z - t["dari"][1])
+            if not jarak[0] <= r <= jarak[1] or any(math.hypot(x - o["dari"][0], z - o["dari"][1]) < 1.4 for o in lain):
+                continue
+            sd = _sudut_beda(math.degrees(math.atan2(x - t["dari"][0], z - t["dari"][1])), t.get("hadap", 0))
+            if sd > maks:
+                continue
+            for y in ys:
+                ux, uz = (t["dari"][0] - x) / r, (t["dari"][1] - z) / r
+                k = {"dari": [round(x, 2), y, round(z, 2)], "ke": [round(x + ux * dorong, 2), round(y - 0.03, 2), round(z + uz * dorong, 2)],
+                     "lihat": [t["dari"][0], round(wy - lihat_turun, 2), t["dari"][1]]}
+                if all(bingkai_ok(c, t, True, maks + 5) and not _terhalang(c, t, lain, True) for c in (k, k | {"dari": k["ke"]})):
+                    skor = (round(sd / 10), abs(r - 4.8), y)
+                    if terbaik is None or skor < terbaik[0]:
+                        terbaik = (skor, k)
+    if terbaik is None:
+        print("PERINGATAN: shot terhalang/wajah tidak terlihat (cari_bebas):", t["tokoh"], "adegan ke-", len(A) + 1)
+        return bingkai([t], t.get("hadap", 0), miring=20)
+    return terbaik[1]
+
+
+def rentang(a, b, n):
+    return [round(a + (b - a) * i / (n - 1), 2) for i in range(n)]
+
+
 def ak(tokoh, pos, aksi="diam", ekspresi="datar", hadap=None, **kw):
     """Aktor di lantai (y = 0)."""
     return aktor(tokoh, pos, aksi, ekspresi, hadap, y=kw.pop("y", 0), **kw)
@@ -562,7 +641,7 @@ NARASI.update({"lobi": "Rumah sakit ini sunyi. Tapi Dodi berjalan seperti... *or
 NARASI_HAL.update({"lobi": [("Rumah sakit ini sunyi.", 0), ("Tapi Dodi berjalan seperti... *orang yang pulang.*", 1.9)]})
 R_L, N_L, M_L = (-1.5, -31.2), (-3.6, -29.4), (3.6, -29.6)
 d_ld = durasi_suara("lobi-dodi2")
-SD1 = 4.4
+SD1 = 3.9
 BALAS1 = round(SD1 + d_ld + 0.45, 2)
 H_LORONG = 100
 akt1 = []
@@ -678,92 +757,126 @@ adegan("pintu", D2, NARA2, akt2 + zomb2, teks="Tutup pintunya! *Cepat, ganjal pa
 assert A[-1]["detik"] >= PASANG + 1.5, A[-1]["detik"]
 D2 = A[-1]["detik"]
 
-# ================= ADEGAN 3 — BUKU JAGA =================
-# Nara menemukan buku jaga di meja. Insert: dua baris "Kmr 13 · DODI". Raka mengenali tulisan Ibu. Zombie menggedor kaca.
-NARASI.update({"buku": "Ibu menulis nama Dodi *dua kali.* Di kamar yang sama, dengan tanggal yang berbeda."})
-NARASI_HAL.update({"buku": [("Ibu menulis nama Dodi *dua kali.*", 0), ("Di kamar yang sama, dengan tanggal yang berbeda.", 2.2)]})
+# ================= ADEGAN 3 — BUKU JAGA (v2: Nara menemukan buku dulu, Raka dipanggil lalu membaca) =================
+# Nara ke meja jaga dan melihat buku. Ia menoleh ke Raka (masih di pintu kaca): "Raka, sini! Ada nama Dodi..."
+# Raka berjalan ke meja, insert buku (dua baris "Kmr 13 · DODI"), lalu Raka mengenali tulisan Ibu.
+NARASI.update({"buku": "Ibu menulis nama Dodi *dua kali.* Dua-duanya pasien *kamar tiga belas,* di lantai dua."})
+NARASI_HAL.update({"buku": [("Ibu menulis nama Dodi *dua kali.*", 0), ("Dua-duanya pasien *kamar tiga belas,* di lantai dua.", 2.3)]})
 BUKU = (-1.5, -34.95)
 N_B = (-2.9, -33.6)
 R_B = (-5.0, -32.7)
-SD3 = 4.6
+SDN3 = 2.6                       # Nara memanggil Raka (segera setelah melihat buku)
+d_bn = durasi_suara("buku-nara")
+R3_JALAN = round(SDN3 + 0.6, 2)  # Raka mulai berjalan saat namanya dipanggil
+R3_TIBA = round(R3_JALAN + 2.6, 2)
+INSERT3 = round(max(R3_TIBA, SDN3 + d_bn + 0.2), 2)   # insert buku setelah Nara selesai bicara & Raka tiba
+SD3 = round(INSERT3 + 0.4, 2)    # Raka membaca (suaranya mulai di atas insert buku)
 nara3 = rangkai("nara", [dict(aksi="diam", dari=N_PEL, t0=0, hadap=170, ekspresi="takut"),
-                         dict(aksi="jalan", dari=N_PEL, ke=list(N_B), t0=0.2, t1=2.7, ekspresi="curiga"),
-                         dict(aksi="lihatTangan", dari=N_B, t0=2.7, hadap=180, ekspresi="curiga", putarKe={"detik": SD3 + 0.2, "hadap": arah(N_B, R_B)},
-                              ganti={"detik": SD3 + 0.2, "aksi": "diam", "ekspresi": "kaget"})])
-raka3 = rangkai("raka", [dict(aksi="diam", dari=R_PINTU2, t0=0, hadap=arah(R_PINTU2, PEL_DINDING), ekspresi="takut", pegang="kartu"),
-                         dict(aksi="jalan", dari=R_PINTU2, lewat=[-1.6, -28.0], ke=list(R_B), t0=0.9, t1=3.4, ekspresi="curiga", pegang="kartu"),
-                         dict(aksi="lihatTangan", dari=R_B, t0=3.4, hadap=arah(R_B, BUKU), ekspresi="sedih", pegang="kartu",
-                              ganti={"detik": SD3 + 0.6, "aksi": "diam", "ekspresi": "sedih"}, bicara=True)])
-d3 = [ak(t, D_IN[t], "diam", "datar", arah(D_IN[t], (0.0, -24.0)), putarKe={"detik": 2.2 + 0.4 * i, "hadap": arah(D_IN[t], BUKU)}) for i, t in enumerate(("dodi", "dodi2"))]
-akt3 = nara3 + raka3 + d3 + [ak("mochi", M_L, "diam", "takut", 20, putarKe={"detik": 1.5, "hadap": arah(M_L, N_B)}),
+                         dict(aksi="jalan", dari=N_PEL, ke=list(N_B), t0=0.2, t1=2.4, ekspresi="curiga"),
+                         dict(aksi="lihatTangan", dari=N_B, t0=2.4, hadap=180, ekspresi="curiga",
+                              putarKe=[{"detik": round(SDN3 - 0.3, 2), "hadap": arah(N_B, R_PINTU2)}, {"detik": round(max(R3_TIBA - 0.3, SDN3 + d_bn + 0.15), 2), "hadap": arah(N_B, R_B)}],
+                              ganti={"detik": round(SDN3 - 0.3, 2), "aksi": "diam", "ekspresi": "kaget"}, bicara=True)])
+raka3 = rangkai("raka", [dict(aksi="diam", dari=R_PINTU2, t0=0, hadap=arah(R_PINTU2, PEL_DINDING), ekspresi="takut", pegang="kartu",
+                              putarKe={"detik": round(SDN3 + 0.4, 2), "hadap": arah(R_PINTU2, N_B)}),
+                         dict(aksi="jalan", dari=R_PINTU2, lewat=[-1.6, -28.0], ke=list(R_B), t0=R3_JALAN, t1=R3_TIBA, ekspresi="curiga", pegang="kartu"),
+                         dict(aksi="lihatTangan", dari=R_B, t0=R3_TIBA, hadap=arah(R_B, BUKU), ekspresi="sedih", pegang="kartu",
+                              ganti={"detik": round(SD3 + 0.6, 2), "aksi": "diam", "ekspresi": "sedih"}, bicara=True)])
+d3 = [ak(t, D_IN[t], "diam", "datar", arah(D_IN[t], (0.0, -24.0)), putarKe={"detik": round(SDN3 + 0.5 + 0.4 * i, 2), "hadap": arah(D_IN[t], BUKU)}) for i, t in enumerate(("dodi", "dodi2"))]
+akt3 = nara3 + raka3 + d3 + [ak("mochi", M_L, "diam", "takut", 20, putarKe={"detik": round(SDN3 + 0.3, 2), "hadap": arah(M_L, N_B)}),
                             ak("kelabu", KEL_MEJA, "diam", "takut", arah(KEL_MEJA, (0, -24)), y=1.15, putarKe={"detik": 1.8, "hadap": arah(KEL_MEJA, N_B)})]
-zomb3 = zombi_rs(D2, 16)
+zomb3 = zombi_rs(D2, 22)
 _r3 = ak("raka", R_B, "diam", "sedih", arah(R_B, BUKU))
-_n3 = ak("nara", N_B, "diam", "kaget", arah(N_B, R_B))
+_n3 = ak("nara", N_B, "diam", "kaget", arah(N_B, R_PINTU2))
 _s3 = [_r3, _n3] + [statis(x) for x in d3] + [ak("mochi", M_L, "diam", "takut", arah(M_L, N_B)), ak("kelabu", KEL_MEJA, "diam", "takut", 90, y=1.15)]
+NARA3 = cari_wajah([_n3], [x for x in _s3 if x is not _r3] + [ak("raka", R_PINTU2, "diam", "takut", arah(R_PINTU2, N_B))],
+                   r_list=(4.4, 5.2, 6.0), y_list=(3.4, 3.8), x_rentang=LOBI_X, z_rentang=LOBI_Z)
 BUKU_CAM = {"dari": [-1.0, 2.8, -33.95], "ke": [-1.0, 2.75, -34.05], "lihat": [-1.4, 1.2, -35.0]}
 # Dari balik meja jaga (kamera rendah di atas meja): wajah Raka menunduk ke buku, Nara di sebelahnya
-RAKA3 = {"dari": [-0.2, 4.3, -37.8], "ke": [-0.35, 4.25, -37.6], "lihat": [-3.8, 2.9, -33.1]}
+_n3b = ak("nara", N_B, "diam", "kaget", arah(N_B, R_B))
+RAKA3 = cari_bebas(_r3, [_n3b] + _s3[2:], rentang(-10, 10, 41), rentang(-41, -25, 33), (3.6, 4.0, 4.4), maks=50, jarak=(4.8, 7.5))
 # Kedua Dodi menoleh ke buku saat narasi; kamera dari balik ujung meja
 DODI3 = {"dari": [-0.2, 4.1, -37.8], "ke": [-0.1, 4.05, -37.5], "lihat": [1.6, 3.0, -32.6]}
 LOBI3 = {"dari": [6.4, 5.4, -25.4], "ke": [6.0, 5.3, -25.9], "lihat": [-2.4, 1.8, -34.0]}
-adegan("buku", 12, LOBI3, akt3 + zomb3, teks="Ini tulisan Ibu. *Aku hafal cara Ibu nulis huruf ka.*", pembicara="RAKA", sid="buku-raka", suaraDetik=SD3,
+adegan("buku", 12, LOBI3, akt3 + zomb3, teks="Raka, sini! Ada nama Dodi di buku jaga ini. *Dua kali!*", pembicara="NARA", sid="buku-nara", suaraDetik=SDN3,
        musik="misteri", ekor=0.5,
-       sfx=langkah(nara3 + raka3, 0.42) + [{"detik": 2.9, "jenis": "detak"}, {"detik": 1.6, "jenis": "gedor"}, {"detik": 6.3, "jenis": "gedor"}],
-       shot=[{"detik": 2.8, "kamera": BUKU_CAM}, {"detik": round(SD3 - 0.3, 2), "kamera": RAKA3}, {"detik": "n+0.1", "kamera": BUKU_CAM},
-             {"detik": "n+3.0", "kamera": DODI3}], **dlm("lobi"))
+       balas=[{"tokoh": "raka", "pembicara": "RAKA", "sid": "buku-raka", "teks": "Ini tulisan Ibu. *Aku hafal cara Ibu nulis huruf ka.*", "detik": SD3}],
+       sfx=langkah(nara3 + raka3, 0.42) + [{"detik": round(INSERT3 + 0.1, 2), "jenis": "detak"}, {"detik": 1.6, "jenis": "gedor"}, {"detik": round(SD3 + 2.2, 2), "jenis": "gedor"}],
+       shot=[{"detik": round(SDN3 - 0.3, 2), "kamera": NARA3}, {"detik": INSERT3, "kamera": BUKU_CAM}, {"detik": round(SD3 + 0.9, 2), "kamera": RAKA3},
+             {"detik": "n+0.1", "kamera": BUKU_CAM}, {"detik": "n+3.0", "kamera": DODI3}], nid="narasi-buku2", **dlm("lobi"))
 D3 = A[-1]["detik"]
 
-# ================= ADEGAN 4 — TERPISAH (koridor A, pintu darurat) =================
-# Mochi mengendus di depan: "baunya makin kuat, dari lantai atas". Kaca lobi pecah, alarm berbunyi, pintu darurat
-# menutup sendiri: Raka + Mochi + Dodi pertama di sisi tangga, Nara + Kelabu + Dodi kedua di sisi lobi.
-NARASI.update({"terpisah": "Satu pintu menutup. Dan dua Dodi... *ada di dua sisi.*"})
+# ================= ADEGAN 4a — JALAN (v2: rombongan berjalan bersama menuju tangga) =================
+# Tujuan jelas dulu (lantai 2, tangga di ujung koridor A), baru kemudian terpisah.
+NARASI.update({"jalan": "Kami harus naik ke *lantai dua.* Satu-satunya jalan... *tangga di ujung koridor ini.*"})
+NARASI_HAL.update({"jalan": [("Kami harus naik ke *lantai dua.*", 0), ("Satu-satunya jalan... *tangga di ujung koridor ini.*", 2.0)]})
 KOR_X, KOR_Z = (9.0, 31.5), (-30.1, -25.9)
 A4 = {"raka": (18.2, -28.4), "dodi": (19.6, -27.0), "mochi": (21.4, -29.3), "nara": (13.0, -29.4), "dodi2": (11.8, -27.6)}
 KEL4 = (11.4, -29.4)
 R_DOOR, N_DOOR = (16.1, -26.9), (14.0, -29.5)
-SD4 = 6.9
+mochi4a = rangkai("mochi", [dict(aksi="lari", dari=M_L, lewat=[10.0, -28.4], ke=list(A4["mochi"]), t0=0.2, t1=4.2, ekspresi="curiga"),
+                            dict(aksi="endus", dari=A4["mochi"], t0=4.2, hadap=90, ekspresi="curiga")])
+raka4a = rangkai("raka", [dict(aksi="jalan", dari=R_B, lewat=[9.6, -28.4], ke=list(A4["raka"]), t0=0.3, t1=6.5, ekspresi="curiga", pegang="kartu"),
+                          dict(aksi="diam", dari=A4["raka"], t0=6.5, hadap=arah(A4["raka"], A4["mochi"]), ekspresi="curiga", pegang="kartu")])
+dodi4a = rangkai("dodi", [dict(aksi="jalan", dari=D_IN["dodi"], lewat=[10.0, -27.6], ke=list(A4["dodi"]), t0=0.4, t1=6.2, ekspresi="datar", fase0=0),
+                          dict(aksi="diam", dari=A4["dodi"], t0=6.2, hadap=arah(A4["dodi"], A4["mochi"]), ekspresi="datar")])
+nara4a = rangkai("nara", [dict(aksi="jalan", dari=N_B, lewat=[9.4, -28.6], ke=list(A4["nara"]), t0=0.8, t1=5.8, ekspresi="takut"),
+                          dict(aksi="diam", dari=A4["nara"], t0=5.8, hadap=90, ekspresi="takut")])
+dodi24a = rangkai("dodi2", [dict(aksi="jalan", dari=D_IN["dodi2"], lewat=[9.8, -27.2], ke=list(A4["dodi2"]), t0=0.9, t1=5.6, ekspresi="datar", fase0=0),
+                            dict(aksi="diam", dari=A4["dodi2"], t0=5.6, hadap=90, ekspresi="datar")])
+kel4a = rangkai("kelabu", [dict(aksi="terbang", dari=KEL_MEJA, lewat=[8.0, -29.0], ke=list(KEL4), t0=0.6, t1=5.2, y=1.15, yKe=3.4, ekspresi="curiga"),
+                           dict(aksi="terbang", dari=KEL4, t0=5.2, y=3.4, hadap=90, ekspresi="curiga")])
+akt4a = mochi4a + raka4a + dodi4a + nara4a + dodi24a + kel4a
+KOR4 = {"dari": [25.2, 5.6, -27.2], "ke": [24.6, 5.5, -27.3], "lihat": [8.0, 2.2, -28.6]}
+# dari belakang rombongan: arah tujuan (ujung koridor, pintu tangga) terlihat
+BELAKANG4 = {"dari": [3.0, 6.6, -27.9], "ke": [3.8, 6.55, -27.9], "lihat": [26.0, 3.2, -28.2]}
+adegan("jalan", 7.0, KOR4, akt4a, musik="misteri", narasiMulai=1.2, ekor=0.5, lokasi="KORIDOR A · menuju *tangga*", lokasiSampai=3.2,
+       sfx=langkah(raka4a + dodi4a + nara4a + dodi24a, 0.4) + [{"detik": 4.4, "jenis": "endus"}],
+       shot=[{"detik": 4.6, "kamera": BELAKANG4}], **dlm("A"))
+D4A = A[-1]["detik"]
+assert D4A >= 6.4, D4A
+
+# ================= ADEGAN 4b — TERPISAH (koridor A, pintu darurat) =================
+# Mochi (sudah di depan): "baunya makin kuat, dari lantai atas". Kaca lobi pecah, alarm berbunyi, pintu darurat
+# menutup sendiri: Raka + Mochi + Dodi pertama di sisi tangga, Nara + Kelabu + Dodi kedua di sisi lobi.
+NARASI.update({"terpisah": "Kami terpisah. Raka, Mochi, dan Dodi naik lewat *tangga.* Nara, Kelabu, dan Dodi kedua memutar lewat *koridor B.*"})
+d_ntp = durasi_suara("narasi-terpisah2")
+NARASI_HAL.update({"terpisah": [("Kami terpisah.", 0), ("Raka, Mochi, dan Dodi naik lewat *tangga.*", round(d_ntp * 0.13, 2)),
+                                ("Nara, Kelabu, dan Dodi kedua memutar lewat *koridor B.*", round(d_ntp * 0.5, 2))]})
+SD4 = 0.5
 d_lm = durasi_suara("lorong-mochi")
 T_RETAK = round(SD4 + d_lm + 0.5, 2)
 T_TUTUP = round(T_RETAK + 0.8, 2)
-SDN4 = round(T_TUTUP + 2.0, 2)
-mochi4 = rangkai("mochi", [dict(aksi="lari", dari=M_L, lewat=[10.0, -28.4], ke=list(A4["mochi"]), t0=0.2, t1=4.2, ekspresi="curiga"),
-                           dict(aksi="endus", dari=A4["mochi"], t0=4.2, hadap=90, ekspresi="curiga",
+SDN4 = round(T_TUTUP + 1.55, 2)
+mochi4 = rangkai("mochi", [dict(aksi="endus", dari=A4["mochi"], t0=0, hadap=90, ekspresi="curiga",
                                 ganti={"detik": round(SD4 - 0.2, 2), "aksi": "diam", "ekspresi": "takut"}, putarKe={"detik": round(SD4 - 0.2, 2), "hadap": arah(A4["mochi"], A4["raka"])}, bicara=True)])
-raka4 = rangkai("raka", [dict(aksi="jalan", dari=R_B, lewat=[9.6, -28.4], ke=list(A4["raka"]), t0=0.3, t1=6.5, ekspresi="curiga", pegang="kartu"),
-                         dict(aksi="diam", dari=A4["raka"], t0=6.5, hadap=arah(A4["raka"], A4["mochi"]), ekspresi="curiga", pegang="kartu",
+raka4 = rangkai("raka", [dict(aksi="diam", dari=A4["raka"], t0=0, hadap=arah(A4["raka"], A4["mochi"]), ekspresi="curiga", pegang="kartu",
                               putarKe={"detik": round(T_RETAK + 0.2, 2), "hadap": -90}, ganti={"detik": round(T_RETAK + 0.1, 2), "ekspresi": "kaget"}),
                          dict(aksi="lari", dari=A4["raka"], ke=list(R_DOOR), t0=round(T_TUTUP + 0.8, 2), t1=round(T_TUTUP + 1.4, 2), ekspresi="takut", pegang="kartu"),
                          dict(aksi="raih", dari=R_DOOR, t0=round(T_TUTUP + 1.4, 2), hadap=-90, ekspresi="takut", pegang="kartu")])
-dodi4 = rangkai("dodi", [dict(aksi="jalan", dari=D_IN["dodi"], lewat=[10.0, -27.6], ke=list(A4["dodi"]), t0=0.4, t1=6.2, ekspresi="datar", fase0=0),
-                         dict(aksi="diam", dari=A4["dodi"], t0=6.2, hadap=arah(A4["dodi"], A4["mochi"]), ekspresi="datar",
+dodi4 = rangkai("dodi", [dict(aksi="diam", dari=A4["dodi"], t0=0, hadap=arah(A4["dodi"], A4["mochi"]), ekspresi="datar",
                               putarKe={"detik": round(T_RETAK + 0.5, 2), "hadap": -95})])
-nara4 = rangkai("nara", [dict(aksi="jalan", dari=N_B, lewat=[9.4, -28.6], ke=list(A4["nara"]), t0=0.8, t1=5.8, ekspresi="takut"),
-                         dict(aksi="diam", dari=A4["nara"], t0=5.8, hadap=90, ekspresi="takut", putarKe={"detik": round(T_RETAK + 0.15, 2), "hadap": -90},
+nara4 = rangkai("nara", [dict(aksi="diam", dari=A4["nara"], t0=0, hadap=90, ekspresi="takut", putarKe={"detik": round(T_RETAK + 0.15, 2), "hadap": -90},
                               ganti={"detik": round(T_RETAK + 0.1, 2), "ekspresi": "kaget"}),
                          dict(aksi="lari", dari=A4["nara"], ke=list(N_DOOR), t0=round(T_TUTUP + 0.6, 2), t1=round(T_TUTUP + 1.2, 2), ekspresi="takut"),
                          dict(aksi="raih", dari=N_DOOR, t0=round(T_TUTUP + 1.2, 2), hadap=90, ekspresi="takut",
                               ganti={"detik": round(SDN4 - 0.1, 2), "aksi": "diam", "ekspresi": "takut"}, bicara=True)])
-dodi24 = rangkai("dodi2", [dict(aksi="jalan", dari=D_IN["dodi2"], lewat=[9.8, -27.2], ke=list(A4["dodi2"]), t0=0.9, t1=5.6, ekspresi="datar", fase0=0),
-                           dict(aksi="diam", dari=A4["dodi2"], t0=5.6, hadap=90, ekspresi="datar", putarKe=[{"detik": round(T_RETAK + 0.3, 2), "hadap": -90},
+dodi24 = rangkai("dodi2", [dict(aksi="diam", dari=A4["dodi2"], t0=0, hadap=90, ekspresi="datar", putarKe=[{"detik": round(T_RETAK + 0.3, 2), "hadap": -90},
                                 {"detik": round(T_TUTUP + 0.9, 2), "hadap": arah(A4["dodi2"], (15.0, -28.0))}])])
-kel4 = rangkai("kelabu", [dict(aksi="terbang", dari=KEL_MEJA, lewat=[8.0, -29.0], ke=list(KEL4), t0=0.6, t1=5.2, y=1.15, yKe=3.4, ekspresi="curiga"),
-                          dict(aksi="terbang", dari=KEL4, t0=5.2, y=3.4, hadap=90, ekspresi="curiga", putarKe={"detik": round(T_RETAK + 0.3, 2), "hadap": -90})])
+kel4 = rangkai("kelabu", [dict(aksi="terbang", dari=KEL4, t0=0, y=3.4, hadap=90, ekspresi="curiga", putarKe={"detik": round(T_RETAK + 0.3, 2), "hadap": -90})])
 akt4 = mochi4 + raka4 + dodi4 + nara4 + dodi24 + kel4
-_m4 = ak("mochi", A4["mochi"], "diam", "takut", arah(A4["mochi"], A4["raka"]))
-_s4 = [_m4, ak("raka", A4["raka"], "diam", "curiga", arah(A4["raka"], A4["mochi"])), ak("dodi", A4["dodi"], "diam", "datar", 120)]
-KOR4 = {"dari": [25.2, 5.6, -27.2], "ke": [24.6, 5.5, -27.3], "lihat": [8.0, 2.2, -28.6]}
-MOCHI4 = {"dari": [18.6, 2.3, -30.15], "ke": [18.75, 2.25, -30.1], "lihat": [21.4, 1.3, -29.3]}   # rendah, setinggi Mochi   # rendah, dari sisi Raka
+MOCHI4 = {"dari": [18.6, 2.3, -30.15], "ke": [18.75, 2.25, -30.1], "lihat": [21.4, 1.3, -29.3]}   # rendah, dari sisi Raka
 PINTU4 = {"dari": [11.6, 6.3, -25.95], "ke": [11.9, 6.25, -26.0], "lihat": [17.5, 1.8, -28.4]}
 NARA4 = {"dari": [18.7, 3.9, -29.2], "ke": [18.3, 3.85, -29.25], "lihat": [14.0, 3.4, -29.5]}     # dari sisi Raka, lewat jendela pintu
-RAKA4 = {"dari": [11.0, 3.5, -25.95], "ke": [11.3, 3.45, -26.0], "lihat": [16.1, 3.2, -26.9]}   # dari sisi Nara, lewat jendela     # dari sisi Nara
-adegan("terpisah", 14, KOR4, akt4, teks="Raka... baunya *makin kuat.* Dari lantai atas.", pembicara="MOCHI", sid="lorong-mochi", suaraDetik=SD4,
+RAKA4 = {"dari": [11.0, 3.5, -25.95], "ke": [11.3, 3.45, -26.0], "lihat": [16.1, 3.2, -26.9]}   # dari sisi Nara, lewat jendela
+adegan("terpisah", 14, MOCHI4, akt4, teks="Raka... baunya *makin kuat.* Dari lantai atas.", pembicara="MOCHI", sid="lorong-mochi", suaraDetik=SD4,
        musik="tegang", neonKedip=True, retak=T_RETAK, alarm=round(T_RETAK + 0.3, 2), daruratTutup=T_TUTUP, teksSampai=round(SD4 + d_lm + 0.3, 2),
-       balas=[{"tokoh": "nara", "pembicara": "NARA", "sid": "terpisah-nara", "teks": "Raka! Ketemu di *kamar tiga belas!* Jangan berhenti!", "detik": SDN4}],
-       sfx=langkah(raka4 + dodi4 + nara4 + dodi24, 0.4) + [{"detik": 4.4, "jenis": "endus"}, {"detik": T_RETAK, "jenis": "pecah"},
-            {"detik": round(T_RETAK + 0.3, 2), "jenis": "dengung"}, {"detik": round(T_TUTUP + 0.7, 2), "jenis": "gedor"}, {"detik": round(T_TUTUP + 2.6, 2), "jenis": "erang"}],
-       shot=[{"detik": round(SD4 - 0.3, 2), "kamera": MOCHI4}, {"detik": round(T_RETAK - 0.1, 2), "kamera": PINTU4},
-             {"detik": round(SDN4 - 0.3, 2), "kamera": NARA4}, {"detik": "n", "kamera": RAKA4}], **dlm("A"))
+       balas=[{"tokoh": "nara", "pembicara": "NARA", "sid": "terpisah-nara2", "teks": "Raka, naik duluan! Kami cari jalan lain. *Ketemu di kamar tiga belas!*", "detik": SDN4}],
+       sfx=[{"detik": T_RETAK, "jenis": "pecah"},
+            {"detik": round(T_RETAK + 0.3, 2), "jenis": "dengung"}, {"detik": round(T_TUTUP + 0.7, 2), "jenis": "gedor"}, {"detik": round(T_TUTUP + 2.6, 2), "jenis": "erang"}]
+           + langkah(raka4 + nara4, 0.3),
+       shot=[{"detik": round(T_RETAK - 0.1, 2), "kamera": PINTU4},
+             {"detik": round(SDN4 - 0.3, 2), "kamera": NARA4}, {"detik": "n", "kamera": RAKA4}, {"detik": f"n+{round(d_ntp * 0.5 - 0.1, 2)}", "kamera": NARA4}],
+       nid="narasi-terpisah2", **dlm("A"))
 D4 = A[-1]["detik"]
 
 # ================= ADEGAN 5 — JALUR RAKA (tangga A) =================
@@ -776,7 +889,7 @@ def ty(x):
 M5 = (30.8, -26.4)  # bordes, sisi dalam: tidak di jalur kamera RAKA5
 D5 = (28.2, -27.4)
 R5 = (26.2, -28.8)
-SD5 = 4.4
+SD5 = 3.9
 d_jr = durasi_suara("jalur-raka")
 BALAS5 = round(SD5 + d_jr + 0.4, 2)
 mochi5 = rangkai("mochi", [dict(aksi="lari", dari=A4["mochi"], ke=[TX0 - 0.2, -28.6], t0=0.1, t1=0.9, ekspresi="curiga"),
@@ -812,7 +925,7 @@ def cek_manual(nama, k, t, lain, maks=75):
 cek_manual("RAKA5", RAKA5, _r5, [_d5, _m5])
 cek_manual("DODI5", DODI5, _d5, [_r5, _m5])
 adegan("jalur-raka", 10, TANGGA5, akt5, teks="Bekas gelang di tangan kamu itu... *kamu pernah dirawat di sini?*", pembicara="RAKA", sid="jalur-raka",
-       suaraDetik=SD5, musik="misteri",
+       suaraDetik=SD5, musik="misteri", lokasi="TANGGA A · *Raka, Mochi, Dodi*",
        balas=[{"tokoh": "dodi", "pembicara": "DODI", "sid": "jalur-raka-balas", "teks": "Aku nggak ingat pernah dirawat. Yang aku ingat... *cuma suara ibu kamu.*", "detik": BALAS5}],
        sfx=langkah(dodi5 + raka5, 0.4) + [{"detik": 0.2, "jenis": "dengung"}],
        shot=[{"detik": round(SD5 - 0.3, 2), "kamera": RAKA5}, {"detik": round(BALAS5 - 0.2, 2), "kamera": DODI5}], **dlm("A", alarm=0.0))
@@ -823,7 +936,7 @@ NARASI.update({"jalur-nara": "Nara bilang, sejak saat itu... *dia tidak berani b
 NARASI_HAL.update({"jalur-nara": [("Nara bilang, sejak saat itu...", 0), ("*dia tidak berani berjalan di depan Dodi.*", 2.0)]})
 N6_0, D6_0, K6_0 = (-11.4, -28.9), (-13.6, -27.4), (-10.6, -29.6)
 N6, D6, K6 = (-17.2, -28.9), (-20.2, -27.4), (-15.8, -29.7)
-SD6 = 3.0
+SD6 = 2.6
 d_jn = durasi_suara("jalur-nara")
 BALAS6 = round(SD6 + d_jn + 0.4, 2)
 nara6 = rangkai("nara", [dict(aksi="jalan", dari=N6_0, ke=list(N6), t0=0.0, t1=2.4, ekspresi="curiga"),
@@ -843,54 +956,110 @@ _k6 = ak("kelabu", K6, "terbang", "curiga", arah(K6, D6), y=3.4)
 cek_manual("NARA6", NARA6, _n6, [_d6, _k6])
 cek_manual("DODI6", DODI6, _d6, [_n6, _k6])
 adegan("jalur-nara", 10, KOR6, akt6, teks="Kamu nggak baca papan arahnya. *Kok kamu tahu jalannya?*", pembicara="NARA", sid="jalur-nara",
-       suaraDetik=SD6, musik="misteri",
+       suaraDetik=SD6, musik="misteri", lokasi="KORIDOR B · *Nara, Kelabu, Dodi kedua*",
        balas=[{"tokoh": "dodi2", "pembicara": "DODI KEDUA", "sid": "jalur-nara-balas", "teks": "Dua belas hari aku sendirian di sini. *Aku hafal semuanya.*", "detik": BALAS6}],
        sfx=langkah(nara6 + dodi26, 0.42) + kepak(kel6[0], 0, 2.5, 0.3),
        shot=[{"detik": round(SD6 - 0.3, 2), "kamera": NARA6}, {"detik": round(BALAS6 - 0.2, 2), "kamera": DODI6}, {"detik": "n+0.2", "kamera": KOR6}],
        **dlm("B", alarm=0.0))
 
-# ================= ADEGAN 7 — BERTEMU (lorong lantai 2) =================
-NARASI.update({"bertemu": "Kamar tiga belas. Dan pintunya... *sudah terbuka.*"})
-B7 = {"raka": (2.6, -100.4), "dodi": (5.0, -99.4), "mochi": (3.6, -101.9), "nara": (-3.2, -99.4), "dodi2": (-5.4, -100.8)}
-K7 = (-2.4, -102.1)  # di samping pintu: tidak menutupi pintu pada shot PINTU7
-MASUK7 = {"raka": (17.6, -100.6), "dodi": (17.6, -99.4), "mochi": (17.6, -101.6), "nara": (-17.6, -100.8), "dodi2": (-17.6, -99.6)}
-T7 = {"mochi": (0.0, 3.6), "dodi": (0.3, 4.4), "raka": (0.6, 4.6), "nara": (0.2, 4.4), "dodi2": (0.0, 4.6)}
-SD7 = 5.6
+# ================= ADEGAN 7a — BERTEMU (v2: dua jalan berujung di lorong yang sama, reuni) =================
+# Kedua kelompok masuk dari dua ujung lorong lantai 2, saling melihat, berhenti, lalu Raka & Nara berlari bertemu.
+NARASI.update({"bertemu": "Dua jalan yang berbeda... ternyata berujung di lorong yang sama. *Lorong kamar tiga belas.*"})
+NARASI_HAL.update({"bertemu": [("Dua jalan yang berbeda... ternyata berujung", 0), ("di lorong yang sama. *Lorong kamar tiga belas.*", 2.6)]})
+LT2_X, LT2_Z = (-17.0, 17.0), (-102.7, -98.3)
+B7 = {"raka": (1.2, -100.5), "nara": (-1.2, -100.5), "dodi": (4.6, -99.3), "mochi": (-2.4, -101.9), "dodi2": (-4.8, -99.3)}
+K7 = (4.2, -102.3)  # antara pintu dan stiker (Kelabu membaca stiker): tidak di jalur kamera wajah Raka
+MASUK7 = {"raka": (16.5, -100.6), "dodi": (17.4, -99.4), "mochi": (16.0, -101.8), "nara": (-16.5, -100.6), "dodi2": (-17.4, -99.6)}
+LIHAT7 = {"raka": (9.5, -100.6), "dodi": (11.2, -99.4), "mochi": (8.6, -101.9), "nara": (-9.5, -100.5), "dodi2": (-11.2, -99.6)}
+T_LIHAT, T_LARI, T_TIBA = 2.3, 2.9, 4.3
+SD7 = 3.5
+d_bn7 = durasi_suara("bertemu-nara")
+BALAS7 = round(SD7 + d_bn7 + 0.35, 2)
+NM7 = round(SD7 + d_bn7 + JEDA_NARASI, 1)
+PINTU13 = (-0.4, -103.0)
 akt7 = []
-for t in B7:
-    akt7 += rangkai(t, [dict(aksi="jalan", dari=MASUK7[t], ke=list(B7[t]), t0=T7[t][0], t1=T7[t][1], ekspresi="takut" if t in ("raka", "nara", "mochi") else "datar",
-                             **({"pegang": "kartu"} if t == "raka" else {})),
-                        dict(aksi="diam", dari=B7[t], t0=T7[t][1], hadap=180, ekspresi="takut" if t in ("raka", "nara", "mochi") else "datar",
-                             putarKe={"detik": T7[t][1] + 0.1, "hadap": arah(B7[t], (0.0, -100.5))} if t in ("raka", "nara") else {"detik": T7[t][1] + 0.6, "hadap": 180},
+for t in ("raka", "nara"):
+    h_lawan = -90 if t == "raka" else 90
+    akt7 += rangkai(t, [dict(aksi="jalan", dari=MASUK7[t], ke=list(LIHAT7[t]), t0=0.0, t1=T_LIHAT, ekspresi="takut", **({"pegang": "kartu"} if t == "raka" else {})),
+                        dict(aksi="diam", dari=LIHAT7[t], t0=T_LIHAT, hadap=h_lawan, ekspresi="kaget", **({"pegang": "kartu"} if t == "raka" else {})),
+                        dict(aksi="lari", dari=LIHAT7[t], ke=list(B7[t]), t0=T_LARI, t1=T_TIBA, ekspresi="kaget", **({"pegang": "kartu"} if t == "raka" else {})),
+                        dict(aksi="diam", dari=B7[t], t0=T_TIBA, hadap=h_lawan, ekspresi="senang", bicara=True,
+                             putarKe={"detik": round(NM7 + 1.6, 2), "hadap": arah(B7[t], PINTU13)}, ganti={"detik": round(NM7 + 1.6, 2), "ekspresi": "takut"},
                              **({"pegang": "kartu"} if t == "raka" else {}))])
-for x in akt7:
-    if x["tokoh"] in ("raka", "nara") and x["aksi"] == "diam":
-        x["putarKe"] = [x["putarKe"], {"detik": T7[x["tokoh"]][1] + 1.0, "hadap": 180}]
-kel7 = rangkai("kelabu", [dict(aksi="terbang", dari=(-16.6, -101.4), ke=list(K7), t0=0.0, t1=4.6, y=1.8, yKe=1.8, ekspresi="curiga"),
-                          dict(aksi="terbang", dari=K7, t0=4.6, y=1.8, hadap=40, ekspresi="curiga", bicara=True)])
+for t in ("dodi", "mochi", "dodi2"):
+    h_lawan = -90 if t in ("dodi", "mochi") else 90
+    akt7 += rangkai(t, [dict(aksi="jalan" if t != "mochi" else "lari", dari=MASUK7[t], ke=list(LIHAT7[t]), t0=0.0, t1=T_LIHAT + (0.2 if t != "mochi" else 0),
+                             ekspresi="takut" if t == "mochi" else "datar", **({"fase0": 0} if t != "mochi" else {})),
+                        dict(aksi="jalan", dari=LIHAT7[t], ke=list(B7[t]), t0=T_LARI + 0.3, t1=T_TIBA + 1.3, ekspresi="takut" if t == "mochi" else "datar"),
+                        dict(aksi="diam", dari=B7[t], t0=T_TIBA + 1.3, hadap=arah(B7[t], (0.0, -100.5)), ekspresi="takut" if t == "mochi" else "datar")])
+kel7 = rangkai("kelabu", [dict(aksi="terbang", dari=(-16.6, -101.4), ke=[-9.0, -101.6], t0=0.0, t1=T_LIHAT, y=1.8, yKe=1.8, ekspresi="curiga"),
+                          dict(aksi="terbang", dari=(-9.0, -101.6), ke=list(K7), t0=T_LARI, t1=T_TIBA + 0.8, y=1.8, yKe=1.8, ekspresi="curiga"),
+                          dict(aksi="terbang", dari=K7, t0=T_TIBA + 0.8, y=1.8, hadap=20, ekspresi="curiga")])
 akt7 += kel7
 LORONG7 = {"dari": [-1.0, 6.3, -98.4], "ke": [-0.6, 6.25, -98.45], "lihat": [11.0, 2.2, -101.0]}
 LORONG7B = {"dari": [1.0, 6.3, -98.4], "ke": [0.6, 6.25, -98.45], "lihat": [-11.0, 2.2, -101.0]}
-KEL7 = {"dari": [0.4, 4.9, -98.6], "ke": [0.25, 4.87, -98.75], "lihat": [-2.4, 4.3, -102.1]}  # Kelabu melayang naik-turun: sisakan ruang di atas kepala
-cek_manual("KEL7", KEL7, ak("kelabu", K7, "terbang", "curiga", 40, y=2.6),  # y efektif: terbang di tempat melayang +-0,8 (lihat still)
-           [ak(t, B7[t], hadap=180) for t in B7])
-STIKER7 = {"dari": [2.6, 3.3, -100.2], "ke": [2.65, 3.3, -100.4], "lihat": [2.9, 3.1, -103.0]}
-PINTU7 = {"dari": [0.3, 4.6, -98.4], "ke": [0.3, 4.5, -98.9], "lihat": [0.0, 2.2, -107.0]}
-adegan("bertemu", 8, LORONG7, akt7, teks="Isolasi. *Mereka dikunci di kamar ini.*", pembicara="KELABU", sid="bertemu-kelabu", suaraDetik=SD7,
-       musik="misteri", sfx=langkah(akt7, 0.42) + kepak(kel7[0], 0, 4.6, 0.3) + [{"detik": round(SD7 - 1.0, 2), "jenis": "detak"}],
-       shot=[{"detik": 2.5, "kamera": LORONG7B}, {"detik": round(SD7 - 1.1, 2), "kamera": STIKER7}, {"detik": round(SD7 - 0.1, 2), "kamera": KEL7}, {"detik": "n", "kamera": PINTU7}],
+_s7 = {t: ak(t, B7[t], "diam", "sedih", -90 if t in ("raka", "dodi", "mochi") else 90) for t in B7}
+_s7["kelabu"] = ak("kelabu", K7, "terbang", "curiga", 20, y=2.6)
+_l7 = list(_s7.values())
+GX, GZ, GY = rentang(-12, 12, 49), rentang(-102.6, -98.4, 8), (4.0, 4.4, 4.8, 5.2)
+NARA7 = cari_bebas(_s7["nara"], [o for o in _l7 if o is not _s7["nara"]], GX, GZ, GY)
+RAKA7 = cari_bebas(_s7["raka"], [o for o in _l7 if o is not _s7["raka"]], GX, GZ, GY)
+LEBAR7 = {"dari": [-6.5, 5.4, -100.8], "ke": [-6.2, 5.35, -100.9], "lihat": [0.2, 2.6, -103.0]}  # di atas kepala rombongan, pintu 13 di tengah
+adegan("bertemu", 10, LORONG7, akt7, teks="Raka! Syukurlah... *kalian semua selamat!*", pembicara="NARA", sid="bertemu-nara", suaraDetik=SD7,
+       musik="misteri",
+       sfx=langkah(akt7, 0.42) + kepak(kel7[0], 0, T_LIHAT, 0.3) + [{"detik": round(T_LIHAT + 0.05, 2), "jenis": "detak"}],
+       shot=[{"detik": 1.2, "kamera": LORONG7B}, {"detik": T_LIHAT, "kamera": LORONG7}, {"detik": round(SD7 - 0.2, 2), "kamera": NARA7},
+             {"detik": "n", "kamera": LEBAR7}],
+       nid="narasi-bertemu2", lokasi="LANTAI 2 · lorong *kamar 13*", lokasiSampai=2.2, **dlm("lt2"))
+
+# ================= ADEGAN 7b — PINTU 13 (v2: alasan masuk) =================
+# Stiker 13A | 13B & ISOLASI. Kelabu membaca. Raka: Ibu yang menulis nama Dodi di kamar ini, ia harus melihat ke dalam.
+# Narasi: pintunya sudah terbuka. Raka melangkah ke ambang pintu lebih dulu.
+AMBANG = (-0.4, -102.3)
+SDK = 1.1
+d_bk = durasi_suara("bertemu-kelabu")
+BALAS7B = round(SDK + d_bk + 0.4, 2)
+d_pr = durasi_suara("pintu13-raka")
+NM7B = round(BALAS7B + d_pr + 0.1, 1)   # Raka melangkah ke ambang pintu (tanpa narasi: lanjutan narasi lorong)
+raka7b = rangkai("raka", [dict(aksi="diam", dari=B7["raka"], t0=0, hadap=arah(B7["raka"], PINTU13), ekspresi="takut", pegang="kartu",
+                               putarKe={"detik": round(SDK + 0.2, 2), "hadap": arah(B7["raka"], K7)},   # menjawab Kelabu (Nara tepat di arah -x: wajah tak terbingkai)
+                               ganti={"detik": round(BALAS7B - 0.3, 2), "ekspresi": "curiga"}, bicara=True),
+                          dict(aksi="jalan", dari=B7["raka"], ke=list(AMBANG), t0=round(NM7B + 0.2, 2), t1=round(NM7B + 1.6, 2), ekspresi="curiga", pegang="kartu"),
+                          dict(aksi="diam", dari=AMBANG, t0=round(NM7B + 1.6, 2), hadap=180, ekspresi="curiga", pegang="kartu")])
+akt7b = raka7b + [
+    ak("nara", B7["nara"], "diam", "takut", arah(B7["nara"], PINTU13), putarKe=[{"detik": round(SDK + 0.3, 2), "hadap": arah(B7["nara"], K7)}, {"detik": round(BALAS7B, 2), "hadap": 90},
+                                                       {"detik": round(NM7B + 0.6, 2), "hadap": 180}]),
+    ak("dodi", B7["dodi"], "diam", "datar", arah(B7["dodi"], (0.0, -100.5)), putarKe={"detik": round(NM7B + 0.9, 2), "hadap": arah(B7["dodi"], AMBANG)}),
+    ak("dodi2", B7["dodi2"], "diam", "datar", arah(B7["dodi2"], (0.0, -100.5)), putarKe={"detik": round(NM7B + 1.1, 2), "hadap": arah(B7["dodi2"], AMBANG)}),
+    ak("mochi", B7["mochi"], "endus", "curiga", arah(B7["mochi"], (0.0, -103.0))),
+    ak("kelabu", K7, "terbang", "curiga", 20, y=1.8, bicara=True)]
+STIKER7 = {"dari": [2.6, 3.4, -100.0], "ke": [2.65, 3.4, -100.3], "lihat": [2.9, 3.1, -103.0]}
+_sk = {x["tokoh"]: x for x in [statis(a, 0) for a in akt7b if a.get("tampil", [0])[0] == 0]}
+_sk["kelabu"]["y"] = 2.6
+_sk["raka"]["hadap"] = arah(B7["raka"], K7)
+KEL7 = cari_bebas(_sk["kelabu"], [o for o in _sk.values() if o is not _sk["kelabu"]], GX, GZ, (4.4, 4.8, 5.2), jarak=(3.8, 6.5), lihat_turun=0.2)
+RAKA7B = {"dari": [6.0, 3.7, -101.2], "ke": [5.8, 3.68, -101.17], "lihat": [1.2, 2.7, -100.5]}
+cek_manual("RAKA7B", RAKA7B, _sk["raka"], [o for o in _sk.values() if o is not _sk["raka"]])
+PINTU7 = {"dari": [-6.5, 5.6, -100.7], "ke": [-6.2, 5.55, -100.85], "lihat": [-0.3, 2.0, -103.6]}
+adegan("pintu13", 8, STIKER7, akt7b, teks="Isolasi. *Mereka dikunci di kamar ini.*", pembicara="KELABU", sid="bertemu-kelabu", suaraDetik=SDK,
+       musik="misteri", balas=[{"tokoh": "raka", "pembicara": "RAKA", "sid": "pintu13-raka", "teks": "Ibu yang nulis nama Dodi di kamar ini. *Aku harus lihat ke dalam.*", "detik": BALAS7B}],
+       sfx=[{"detik": 0.3, "jenis": "detak"}, {"detik": 0.8, "jenis": "endus"}] + langkah(raka7b, 0.42),
+       shot=[{"detik": round(SDK - 0.2, 2), "kamera": KEL7}, {"detik": round(BALAS7B - 0.2, 2), "kamera": RAKA7B}, {"detik": round(NM7B + 0.1, 2), "kamera": PINTU7}],
        **dlm("lt2"))
+assert A[-1]["detik"] < NM7B + 1.6, "adegan pintu13 lebih panjang dari langkah Raka"
+A[-1]["detik"] = round(NM7B + 1.6, 1)
 
 # ================= ADEGAN 8 — KAMAR 13 =================
 NARASI.update({"kamar": "Dua ranjang. Yang satu rapi. Yang satu lagi... *talinya putus.*"})
 NARASI_HAL.update({"kamar": [("Dua ranjang. Yang satu rapi.", 0), ("Yang satu lagi... *talinya putus.*", 2.0)]})
 K8 = {"raka": (0.4, -106.0), "nara": (2.6, -105.7), "dodi": (1.0, -104.3), "dodi2": (-0.5, -104.0), "mochi": (-1.9, -106.8)}  # kedua Dodi rapat: muat di shot lebar DUA9
 KEL8 = (-3.7, -110.7)  # ujung ranjang kiri (kepala ranjang): di belakang Raka, bukan latar depan shot RAKA10/PUTUS8
-LEWAT8 = {"raka": [0.6, -103.0], "nara": [0.8, -103.0], "dodi": [1.0, -103.0], "dodi2": [0.0, -103.0], "mochi": [0.2, -103.0]}
-T8 = {"mochi": (0.1, 1.7), "raka": (0.2, 2.3), "nara": (0.6, 2.8), "dodi": (1.0, 3.3), "dodi2": (1.2, 3.6)}
+LEWAT8 = {"raka": [0.0, -103.2], "nara": [0.8, -103.0], "dodi": [1.0, -103.0], "dodi2": [0.0, -103.0], "mochi": [0.2, -103.0]}
+T8 = {"raka": (0.1, 1.6), "mochi": (0.3, 2.0), "nara": (0.6, 2.8), "dodi": (1.0, 3.3), "dodi2": (1.2, 3.6)}
+AWAL8 = dict(B7, raka=AMBANG)
 akt8 = []
 for t in K8:
-    akt8 += rangkai(t, [dict(aksi="jalan", dari=B7[t], lewat=LEWAT8[t], ke=list(K8[t]), t0=T8[t][0], t1=T8[t][1],
+    akt8 += rangkai(t, [dict(aksi="jalan", dari=AWAL8[t], lewat=LEWAT8[t], ke=list(K8[t]), t0=T8[t][0], t1=T8[t][1],
                              ekspresi="takut" if t in ("raka", "nara", "mochi") else "datar", **({"pegang": "kartu"} if t == "raka" else {})),
                         dict(aksi="diam", dari=K8[t], t0=T8[t][1], hadap=180 if t != "mochi" else 160, ekspresi="takut" if t in ("raka", "nara", "mochi") else "datar",
                              **({"pegang": "kartu"} if t == "raka" else {}))])
@@ -900,16 +1069,17 @@ akt8 += kel8
 KAMAR8 = {"dari": [5.2, 6.3, -111.4], "ke": [4.95, 6.25, -111.1], "lihat": [-0.5, 2.4, -104.6]}  # sudut kanan: daun pintu (engsel kiri) tidak menutupi yang masuk
 RAPI8 = {"dari": [-0.4, 4.3, -110.9], "ke": [-0.45, 4.28, -110.7], "lihat": [-3.3, 1.3, -109.3]}
 PUTUS8 = {"dari": [1.3, 3.2, -106.9], "ke": [1.4, 3.15, -107.1], "lihat": [3.6, 1.2, -109.6]}
-adegan("kamar", 6, KAMAR8, akt8, musik="misteri", narasiMulai=2.4, ekor=0.8,
+adegan("kamar", 6, KAMAR8, akt8, musik="misteri", narasiMulai=2.0, ekor=0.5,
        sfx=langkah(akt8, 0.42) + [{"detik": 4.4, "jenis": "detak"}],
        shot=[{"detik": "n+0.1", "kamera": RAPI8}, {"detik": "n+2.0", "kamera": PUTUS8}], **dlm("lt2"))
 
 # ================= ADEGAN 9 — PAPAN TULIS =================
-NARASI.update({"papan": "Satu boleh pulang. Satu lagi... *tidak boleh keluar.*"})
+NARASI.update({"papan": "Tulisan Ibu. Dua pasien bernama Dodi... dan malam ini, *dua-duanya ada di kamar ini.*"})
+NARASI_HAL.update({"papan": [("Tulisan Ibu. Dua pasien bernama Dodi...", 0), ("dan malam ini, *dua-duanya ada di kamar ini.*", round(durasi_suara("narasi-papan2") * 0.5, 2))]})
 R9 = (-1.6, -110.0)  # tidak menempel tepi ranjang kiri (x -2.25)
 N9 = (2.4, -107.0)
-SD9 = 3.6
-d_pn = durasi_suara("papan-nara")
+SD9 = 2.6
+d_pn = durasi_suara("papan-nara2")
 raka9 = rangkai("raka", [dict(aksi="jalan", dari=K8["raka"], ke=list(R9), t0=0.2, t1=1.8, ekspresi="curiga", pegang="kartu"),
                          dict(aksi="lihatAtas", dari=R9, t0=1.8, hadap=180, ekspresi="kaget", pegang="kartu")])
 nara9 = rangkai("nara", [dict(aksi="jalan", dari=K8["nara"], ke=list(N9), t0=0.6, t1=1.9, ekspresi="curiga"),
@@ -924,8 +1094,8 @@ NARA9 = {"dari": [1.6, 4.4, -111.3], "ke": [1.62, 4.38, -111.1], "lihat": [2.4, 
 DUA9 = {"dari": [0.2, 6.4, -111.5], "ke": [0.2, 6.35, -111.2], "lihat": [0.25, 2.8, -104.2]}
 for _t in d9:
     cek_manual("DUA9", DUA9, _t, [x for x in akt9 if x is not _t and x["aksi"] == "diam"] + [ak("raka", R9), ak("nara", N9)])
-adegan("papan", 8, PAPAN9, akt9, teks="Tiga belas B... *jangan dibuka.* Ini tulisan ibu kamu, Raka.", pembicara="NARA", sid="papan-nara", suaraDetik=SD9,
-       musik="misteri", ekor=0.7, sfx=langkah(raka9 + nara9, 0.42) + [{"detik": 2.0, "jenis": "detak"}],
+adegan("papan", 8, PAPAN9, akt9, teks="Tiga belas A... boleh pulang. Tiga belas B... *jangan dibuka.*", pembicara="NARA", sid="papan-nara2", suaraDetik=SD9, nid="narasi-papan2",
+       musik="misteri", ekor=0.45, sfx=langkah(raka9 + nara9, 0.42) + [{"detik": 2.0, "jenis": "detak"}],
        shot=[{"detik": round(SD9 - 0.3, 2), "kamera": NARA9}, {"detik": "n+0.2", "kamera": DUA9}], **dlm("lt2"))
 
 # ================= ADEGAN 10 — CLIFFHANGER (lampu padam, tinggal satu Dodi) =================
@@ -933,7 +1103,7 @@ adegan("papan", 8, PAPAN9, akt9, teks="Tiga belas B... *jangan dibuka.* Ini tuli
 # dekat pintu (gelang tidak terlihat dalam cahaya merah). Mochi menggeram ke arah pintu. Raka: "Dodi... kamu yang mana?"
 P0, P1 = 1.4, 3.6
 SISA = (0.0, -104.1)
-SD10 = 5.6
+SD10 = 5.2
 d_cf = durasi_suara("cliffhanger")
 HITAM10 = round(SD10 + d_cf + 0.2, 2)
 akt10 = [ak("raka", R9, "lihatAtas", "kaget", 180, pegang="kartu", ganti={"detik": P0, "aksi": "diam", "ekspresi": "takut"},
@@ -956,9 +1126,10 @@ adegan("cliffhanger", round(HITAM10 + 0.4, 1), LEBAR10, akt10, teks="Dodi... *ka
        shot=[{"detik": round(SD10 - 0.3, 2), "kamera": RAKA10}], **dlm("lt2", darurat=P1))
 
 # ================= ADEGAN 11 — PENUTUP (CTA bersuara) =================
-adegan("bersambung", 6.0, RAKA10, akt10[:4], musik="tegang", akhir=True, transisi="potong", hitamDetik=0, suaraDetik=0.3,
-       tanya="Satu Dodi *hilang.*\nYang tersisa... *13A* atau *13B?*\nTulis tebakanmu di *komentar!*",
+adegan("bersambung", 6.0, RAKA10, akt10[:4], musik="tegang", akhir=True, transisi="potong", hitamDetik=0, suaraDetik=0.3, sid="bersambung2",
+       tanya="Satu Dodi *hilang dalam gelap.*\nYang tersisa: *13A* boleh pulang...\natau *13B* yang tidak boleh keluar?\nTulis tebakanmu di *komentar!*",
        sfx=[{"detik": 1.2, "jenis": "ding"}], **dlm("lt2", darurat=0))
+A[-1]["detik"] = round(0.3 + durasi_suara("bersambung2") + 0.45, 1)   # layar penutup berakhir tak lama setelah CTA selesai
 
 # ===== KELUARAN =====
 ep = {"judulSerial": "KOTA ZOMBIE", "part": 6, "lebar": 1080, "tinggi": 1920, "fps": 30, "ambien": "angin", "musikSilang": 0.8,

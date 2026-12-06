@@ -242,5 +242,117 @@
   "suara": "walrman",
   "teks": "Kamar tiga belas. Dan pintunya... sudah terbuka.",
   "catatan": "diterima manual: transkrip menulis \"tiga belas\" sebagai angka 13 (positif palsu); kata lengkap"
+ },
+ "buku-nara": {
+  "seed": 42,
+  "jelas": 0.98989898989899,
+  "mirip": 0.877271294593811,
+  "nilai": 0.9448479117769184,
+  "transkrip": "Raka, sini, ada nama Dodie di Buku Jaga ini, dua kali.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Raka, sini! Ada nama Dodi di buku jaga ini. Dua kali!"
+ },
+ "narasi-buku2": {
+  "seed": 123,
+  "jelas": 1.0,
+  "mirip": 0.9321709871292114,
+  "nilai": 0.9728683948516845,
+  "transkrip": "Ibu menulis nama Dodi dua kali, dua-duanya pasien kamar tiga belas di lantai dua.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Ibu menulis nama Dodi dua kali. Dua-duanya pasien kamar tiga belas, di lantai dua."
+ },
+ "narasi-jalan": {
+  "seed": 42,
+  "jelas": 0.9733333333333334,
+  "mirip": 0.9601398706436157,
+  "nilai": 0.9680559482574462,
+  "transkrip": "Kami harus naik ke lantai 2, satu-satunya jalan tangga di ujung koridor ini.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami harus naik ke lantai dua. Satu-satunya jalan... tangga di ujung koridor ini."
+ },
+ "terpisah-nara2": {
+  "seed": 42,
+  "jelas": 0.9,
+  "mirip": 0.9489471912384033,
+  "nilai": 0.4195788764953614,
+  "transkrip": "Raka naik duluan, kami cari jalan lain, ketemu di kamar 13",
+  "lolos": false,
+  "suara": "mila",
+  "teks": "Raka, naik duluan! Kami cari jalan lain. Ketemu di kamar tiga belas!",
+  "catatan": "Diterima manual (v2): ASR menulis 'tiga belas' sebagai '13' (kejelasan turun palsu); tanda ujung-terpotong keliru, ekor suara meluruh wajar +-0,3 dtk; kalimat utuh sampai 'kamar 13'."
+ },
+ "narasi-terpisah2": {
+  "seed": 42,
+  "jelas": 0.9951219512195122,
+  "mirip": 0.9371849298477173,
+  "nilai": 0.9719471426707942,
+  "transkrip": "Kami terpisah. Raka, Mochi dan Dodin naik lewat tangga.  Nara, kelabu, dan Dodi kedua memutar lewat koridor B.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Kami terpisah. Raka, Mochi, dan Dodi naik lewat tangga. Nara, Kelabu, dan Dodi kedua memutar lewat koridor B."
+ },
+ "bertemu-nara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.8824710249900818,
+  "nilai": 0.9529884099960327,
+  "transkrip": "Raka, syukurlah, kalian semua selamat!",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Raka! Syukurlah... kalian semua selamat!"
+ },
+ "narasi-bertemu2": {
+  "seed": 55,
+  "jelas": 0.925,
+  "mirip": 0.9426652193069458,
+  "nilai": 0.43206608772277844,
+  "transkrip": "Dua jalan yang berbeda ternyata berujung di lorong yang sama, lorong kamar 13.",
+  "lolos": false,
+  "suara": "walrman",
+  "teks": "Dua jalan yang berbeda... ternyata berujung di lorong yang sama. Lorong kamar tiga belas.",
+  "catatan": "Diterima manual (v2): ASR menulis 'tiga belas' sebagai '13'; tanda ujung-terpotong muncul di 10 seed (pola sama dengan v1 untuk akhir 'tiga belas'); ekor meluruh wajar; transkrip utuh."
+ },
+ "pintu13-raka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9447882175445557,
+  "nilai": 0.9779152870178223,
+  "transkrip": "Ibu yang nulis nama Dodi di kamar ini, aku harus lihat ke dalam.",
+  "lolos": true,
+  "suara": "rian",
+  "teks": "Ibu yang nulis nama Dodi di kamar ini. Aku harus lihat ke dalam."
+ },
+ "papan-nara2": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.8656249046325684,
+  "nilai": 0.9462499618530273,
+  "transkrip": "Tiga belas A boleh pulang, tiga belas B jangan dibuka.",
+  "lolos": true,
+  "suara": "mila",
+  "teks": "Tiga belas A... boleh pulang. Tiga belas B... jangan dibuka."
+ },
+ "narasi-papan2": {
+  "seed": 7,
+  "jelas": 1.0,
+  "mirip": 0.9383417367935181,
+  "nilai": 0.9753366947174072,
+  "transkrip": "Tulisan Ibu, dua pasien bernama Dodi dan malam ini dua-duanya ada di kamar ini.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Tulisan Ibu. Dua pasien bernama Dodi... dan malam ini, dua-duanya ada di kamar ini."
+ },
+ "bersambung2": {
+  "seed": 42,
+  "jelas": 0.8879310344827587,
+  "mirip": 0.9186429977416992,
+  "nilai": 0.9002158197863349,
+  "transkrip": "Satu dodi hilang dalam gelap, yang tersisa boleh pulang atau tidak boleh keluar, tulis tebakanmu 13a atau 13b",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Satu Dodi hilang dalam gelap. Yang tersisa... boleh pulang, atau tidak boleh keluar? Tulis tebakanmu: tiga belas A, atau tiga belas B?"
  }
 }

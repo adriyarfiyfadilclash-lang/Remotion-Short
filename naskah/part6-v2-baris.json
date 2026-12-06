@@ -1,0 +1,13 @@
+[
+ {"id": "buku-nara", "suara": "mila", "teks": "Raka, sini! Ada nama Dodi di buku jaga ini. Dua kali!"},
+ {"id": "narasi-buku2", "suara": "walrman", "teks": "Ibu menulis nama Dodi dua kali. Dua-duanya pasien kamar tiga belas, di lantai dua."},
+ {"id": "narasi-jalan", "suara": "walrman", "teks": "Kami harus naik ke lantai dua. Satu-satunya jalan... tangga di ujung koridor ini."},
+ {"id": "terpisah-nara2", "suara": "mila", "teks": "Raka, naik duluan! Kami cari jalan lain. Ketemu di kamar tiga belas!"},
+ {"id": "narasi-terpisah2", "suara": "walrman", "teks": "Kami terpisah. Raka, Mochi, dan Dodi naik lewat tangga. Nara, Kelabu, dan Dodi kedua memutar lewat koridor B."},
+ {"id": "bertemu-nara", "suara": "mila", "teks": "Raka! Syukurlah... kalian semua selamat!"},
+ {"id": "narasi-bertemu2", "suara": "walrman", "teks": "Dua jalan yang berbeda... ternyata berujung di lorong yang sama. Lorong kamar tiga belas."},
+ {"id": "pintu13-raka", "suara": "rian", "teks": "Ibu yang nulis nama Dodi di kamar ini. Aku harus lihat ke dalam."},
+ {"id": "papan-nara2", "suara": "mila", "teks": "Tiga belas A... boleh pulang. Tiga belas B... jangan dibuka."},
+ {"id": "narasi-papan2", "suara": "walrman", "teks": "Tulisan Ibu. Dua pasien bernama Dodi... dan malam ini, dua-duanya ada di kamar ini."},
+ {"id": "bersambung2", "suara": "walrman", "teks": "Satu Dodi hilang dalam gelap. Yang tersisa... boleh pulang, atau tidak boleh keluar? Tulis tebakanmu: tiga belas A, atau tiga belas B?"}
+]
