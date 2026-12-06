@@ -18,6 +18,7 @@ import {
 import { loadFont } from "@remotion/google-fonts/LilitaOne";
 import { BurungHantuBlok, Ekspresi, KucingBlok, OrangBlok, Pose, TOKOH } from "./Karakter";
 import { Atap, Gang, Jalan, Jembatan, Kamar, MulutGang, RumahSakitDepan, SUASANA_WAKTU, Toko, Waktu } from "./Latar";
+import { AreaRS, RumahSakitDalam } from "./LatarRS";
 
 const { fontFamily: FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -56,7 +57,16 @@ export type Aktor = {
 export type Adegan = {
   id: string;
   detik: number;
-  latar: "kamar" | "jalan" | "toko" | "atap" | "jembatan" | "rumahsakit";
+  latar: "kamar" | "jalan" | "toko" | "atap" | "jembatan" | "rumahsakit" | "rsdalam";
+  // Interior rumah sakit (Part 6)
+  rsArea?: AreaRS; // area yang lampunya dinyalakan
+  pintuKaca?: number; // detik pintu kaca lobi menutup
+  pel?: number; // detik gagang pel terpasang di pintu
+  retak?: number; // detik kaca lobi retak
+  daruratTutup?: number; // detik pintu darurat menutup sendiri
+  alarm?: number; // detik alarm mulai
+  neonKedip?: boolean; // satu neon koridor A padam sesaat tiap ±2,7 detik
+  padam?: [number, number]; // detik [mulai, selesai] semua lampu padam (layar gelap total, didahului kedip singkat)
   papanNyala?: number; // detik papan lobi rumah sakit menyala (Part 5)
   kartuSampai?: number; // detik kartu di tanah dipungut (hilang dari tanah)
   mulutGang?: boolean; // mobil boks di mulut gang + jalan melintang (Part 4)
@@ -651,7 +661,7 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       style={{ position: "absolute", inset: 0 }}
     >
       <color attach="background" args={[dalam ? (a.latar === "toko" ? "#1b2030" : "#cfe3f0") : s.langit]} />
-      {!dalam && (a.latar === "jembatan" || a.latar === "rumahsakit" ? <fog attach="fog" args={["#1c2438", 12, 62]} /> : <fog attach="fog" args={[s.kabut, 22, 75]} />)}
+      {!dalam && (a.latar === "jembatan" || a.latar === "rumahsakit" || a.latar === "rsdalam" ? <fog attach="fog" args={["#1c2438", 12, 62]} /> : <fog attach="fog" args={[s.kabut, 22, 75]} />)}
       <Kamera a={a} durasi={durasi} fps={fps} malam={a.waktu === "malam" && !dalam} />
       <ambientLight intensity={a.latar === "toko" ? (a.gelap ? 0.1 : 0.35) : dalam ? 0.85 : s.ambient} />
       <hemisphereLight args={[s.langit, "#556b2f", a.latar === "toko" ? 0.25 : 0.45]} />
@@ -659,6 +669,12 @@ export const Adegan3D: React.FC<{ a: Adegan; durasi: number; lebar: number; ting
       <directionalLight position={[-6, 4, -4]} intensity={0.35} color="#bcd4ff" />
       {a.latar === "kamar" && <Kamar />}
       {a.latar === "rumahsakit" && <RumahSakitDepan papanNyala={a.papanNyala} kartuSampai={a.kartuSampai} />}
+      {a.latar === "rsdalam" && (
+        <>
+          <RumahSakitDepan papanNyala={0} kartuSampai={0} dalam />
+          <RumahSakitDalam area={a.rsArea ?? "lobi"} pintuKaca={a.pintuKaca} pel={a.pel} retak={a.retak} daruratTutup={a.daruratTutup} alarm={a.alarm} lampuKedip={a.neonKedip} />
+        </>
+      )}
       {a.latar === "jalan" && <Jalan waktu={a.waktu} />}
       {a.latar === "toko" && <Toko gelap={a.gelap} />}
       {a.gang && <Gang />}
@@ -915,6 +931,13 @@ const AdeganLengkap: React.FC<{ a: Adegan; durasi: number; ep: Episode; silang?:
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       {/* Potong keras ke layar hitam (cliffhanger / layar penutup) */}
       {a.hitamDetik !== undefined && f >= Math.round(a.hitamDetik * ep.fps) && <AbsoluteFill style={{ background: "#000" }} />}
+      {/* Lampu padam: dua kedip singkat lalu gelap total sampai lampu menyala lagi */}
+      {a.padam && (() => {
+        const p0 = Math.round(a.padam[0] * ep.fps), p1 = Math.round(a.padam[1] * ep.fps);
+        const kedip = [p0 - 9, p0 - 8, p0 - 4].includes(f);
+        if (!(kedip || (f >= p0 && f < p1))) return null;
+        return <AbsoluteFill style={{ background: "#000", opacity: kedip ? 0.85 : 1 }} />;
+      })()}
       {!a.akhir && <Lencana judul={ep.judulSerial} part={ep.part} />}
       {a.judul && !sisa && (a.judulSampai !== undefined ? f < a.judulSampai * ep.fps : !a.narasi || f < a.narasi.detik * ep.fps) && <JudulHook teks={a.judul} />}
       {a.teks && !a.narasi && !sisa && (

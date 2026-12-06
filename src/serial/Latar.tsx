@@ -11,7 +11,7 @@ export const SUASANA_WAKTU: Record<Waktu, { langit: string; kabut: string; ambie
   malam: { langit: "#121a33", kabut: "#141c36", ambient: 0.32, matahari: 0.45, warnaMatahari: "#9db4ff" },
 };
 
-const K: React.FC<{ u: [number, number, number]; p: [number, number, number]; w: string; r?: [number, number, number]; nyala?: string }> = ({
+export const K: React.FC<{ u: [number, number, number]; p: [number, number, number]; w: string; r?: [number, number, number]; nyala?: string }> = ({
   u,
   p,
   w,
@@ -559,7 +559,7 @@ export const Jembatan: React.FC<{ kedip?: number[] }> = ({ kedip = [] }) => {
 // lobi (kaca) x -5..5 masuk sampai z -32. Fasad terang (sama dengan gedung rumah sakit di Part 1-3) dengan
 // jendela kecil menyala acak (tidak berpasangan seperti mata).
 
-const teksTekstur = (lebar: number, tinggi: number, gambar: (c: CanvasRenderingContext2D) => void) => {
+export const teksTekstur = (lebar: number, tinggi: number, gambar: (c: CanvasRenderingContext2D) => void) => {
   const kanvas = document.createElement("canvas");
   kanvas.width = lebar;
   kanvas.height = tinggi;
@@ -675,7 +675,7 @@ const KartuTanah: React.FC = () => (
   </group>
 );
 
-export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: number }> = ({ papanNyala, kartuSampai }) => {
+export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: number; dalam?: boolean }> = ({ papanNyala, kartuSampai, dalam = false }) => {
   const f = useCurrentFrame();
   const kertas = Array.from({ length: 14 }).map((_, i) => ({
     x: ((i * 37) % 26) - 13 + (i % 3) * 0.4,
@@ -742,10 +742,14 @@ export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: numb
         ))}
       </group>
       <Poster />
-      {/* Gedung: kiri & kanan lobi, bagian atas lobi */}
-      <K u={[13, 20, 12]} p={[-11.5, 10, RS.fasadZ - 6]} w="#c9d1db" />
-      <K u={[13, 20, 12]} p={[11.5, 10, RS.fasadZ - 6]} w="#c9d1db" />
-      <K u={[10, 15.5, 12]} p={[0, 12.25, RS.fasadZ - 6]} w="#c9d1db" />
+      {/* Gedung: kiri & kanan lobi, bagian atas lobi (Part 6: diganti interior bila `dalam`) */}
+      {!dalam && (
+        <>
+          <K u={[13, 20, 12]} p={[-11.5, 10, RS.fasadZ - 6]} w="#c9d1db" />
+          <K u={[13, 20, 12]} p={[11.5, 10, RS.fasadZ - 6]} w="#c9d1db" />
+          <K u={[10, 15.5, 12]} p={[0, 12.25, RS.fasadZ - 6]} w="#c9d1db" />
+        </>
+      )}
       {jendela}
       {/* Salib merah & papan nama */}
       <K u={[1.3, 4.0, 0.25]} p={[0, 21.6, RS.fasadZ + 0.1]} w="#e53935" nyala="#ff4d4d" />
@@ -756,19 +760,25 @@ export const RumahSakitDepan: React.FC<{ papanNyala?: number; kartuSampai?: numb
       {[-4.4, 4.4].map((x) => (
         <K key={x} u={[0.35, 4.4, 0.35]} p={[x, 2.2, RS.fasadZ + 4.1]} w="#b8c0ca" />
       ))}
-      {/* Lobi: lantai, dinding dalam yang terang, meja resepsionis */}
-      <K u={[10, 0.1, 8]} p={[0, 0.05, RS.fasadZ - 4]} w="#cfd6de" />
-      <K u={[10, 4.5, 0.2]} p={[0, 2.25, RS.fasadZ - 8]} w="#e6edf2" />
-      <K u={[0.2, 4.5, 8]} p={[-4.9, 2.25, RS.fasadZ - 4]} w="#dde5ec" />
-      <K u={[0.2, 4.5, 8]} p={[4.9, 2.25, RS.fasadZ - 4]} w="#dde5ec" />
-      <K u={[4.2, 1.1, 1.0]} p={[-2.4, 0.55, RS.fasadZ - 5.2]} w="#8c9aab" />
+      {/* Lobi: lantai, dinding dalam yang terang, meja resepsionis (Part 6: lobi dalam di LatarRS.tsx) */}
+      {!dalam && (
+        <>
+          <K u={[10, 0.1, 8]} p={[0, 0.05, RS.fasadZ - 4]} w="#cfd6de" />
+          <K u={[10, 4.5, 0.2]} p={[0, 2.25, RS.fasadZ - 8]} w="#e6edf2" />
+          <K u={[0.2, 4.5, 8]} p={[-4.9, 2.25, RS.fasadZ - 4]} w="#dde5ec" />
+          <K u={[0.2, 4.5, 8]} p={[4.9, 2.25, RS.fasadZ - 4]} w="#dde5ec" />
+          <K u={[4.2, 1.1, 1.0]} p={[-2.4, 0.55, RS.fasadZ - 5.2]} w="#8c9aab" />
+          <pointLight position={[0, 3.6, RS.fasadZ - 4]} intensity={2.4} distance={10} color="#dff3ff" />
+        </>
+      )}
       <PapanLobi nyala={papanNyala} />
-      <pointLight position={[0, 3.6, RS.fasadZ - 4]} intensity={2.4} distance={10} color="#dff3ff" />
       {/* Kaca depan lobi + kusen */}
-      <mesh position={[0, 2.0, RS.fasadZ + 0.02]}>
-        <planeGeometry args={[9.6, 4.0]} />
-        <meshLambertMaterial color="#9fc8e6" transparent opacity={0.22} depthWrite={false} />
-      </mesh>
+      {!dalam && (
+        <mesh position={[0, 2.0, RS.fasadZ + 0.02]}>
+          <planeGeometry args={[9.6, 4.0]} />
+          <meshLambertMaterial color="#9fc8e6" transparent opacity={0.22} depthWrite={false} />
+        </mesh>
+      )}
       {[-4.8, -1.6, 1.6, 4.8].map((x) => (
         <K key={`k${x}`} u={[0.12, 4.1, 0.12]} p={[x, 2.05, RS.fasadZ + 0.03]} w="#5f6670" />
       ))}
