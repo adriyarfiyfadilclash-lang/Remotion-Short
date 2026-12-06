@@ -666,14 +666,14 @@ _s2 = [_n2, ak("raka", R_L, "diam", "takut", 20), ak("mochi", M_L, "diam", "taku
 NARA2 = cari_wajah([_n2], _s2, r_list=(4.4, 5.2, 6.0), y_list=(3.4, 3.8), x_rentang=LOBI_X, z_rentang=LOBI_Z, off_list=(0, -15, 15, -30, 30))
 D2 = 10.0
 zomb2 = zombi_rs(0, D2)
-TUTUP_CAM = {"dari": [-5.6, 4.6, -35.6], "ke": [-5.4, 4.5, -35.0], "lihat": [0.3, 2.6, -24.0]}
+TUTUP_CAM = {"dari": [-6.2, 5.4, -38.8], "ke": [-6.0, 5.3, -38.3], "lihat": [0.0, 2.4, -24.0]}  # cukup jauh dari meja: Kelabu mendarat di dalam bingkai, bukan di depan lensa
 PEL_CAM = {"dari": [-0.8, 3.9, -30.8], "ke": [-0.9, 3.85, -30.5], "lihat": [-4.6, 2.3, -25.0]}
 PASANG_CAM = {"dari": [-0.6, 3.6, -17.4], "ke": [-0.55, 3.55, -17.9], "lihat": [0.0, 2.4, -24.3]}   # dari luar kaca
 adegan("pintu", D2, NARA2, akt2 + zomb2, teks="Tutup pintunya! *Cepat, ganjal pakai apa aja!*", pembicara="NARA", sid="pintu-nara", suaraDetik=SD2,
        musik="tegang", pintuKaca=TUTUP, pelAmbil=AMBIL, pel=PASANG,
        sfx=[{"detik": 0.05, "jenis": "erang2"}, {"detik": 0.9, "jenis": "gerombolan"}, {"detik": round(TUTUP + 0.75, 2), "jenis": "hit"},
             {"detik": round(PASANG, 2), "jenis": "tick"}] + kepak(kel2[1], 0, 2.4, 0.25) + langkah(nara2 + raka2, 0.36),
-       shot=[{"detik": round(TUTUP - 0.5, 2), "kamera": TUTUP_CAM}, {"detik": 4.4, "kamera": PEL_CAM}, {"detik": round(PASANG - 0.6, 2), "kamera": PASANG_CAM}],
+       shot=[{"detik": 1.35, "kamera": TUTUP_CAM}, {"detik": 3.0, "kamera": PEL_CAM}, {"detik": round(PASANG - 0.6, 2), "kamera": PASANG_CAM}],
        **dlm("lobi"))
 assert A[-1]["detik"] >= PASANG + 1.5, A[-1]["detik"]
 D2 = A[-1]["detik"]

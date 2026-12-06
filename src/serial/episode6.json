@@ -779,7 +779,7 @@
     },
     {
       "id": "pintu",
-      "detik": 11.2,
+      "detik": 9.7,
       "latar": "rsdalam",
       "waktu": "malam",
       "musik": "tegang",
@@ -1412,27 +1412,27 @@
       "pel": 7.3,
       "shot": [
         {
-          "detik": 2.2,
+          "detik": 1.35,
           "kamera": {
             "dari": [
-              -5.6,
-              4.6,
-              -35.6
+              -6.2,
+              5.4,
+              -38.8
             ],
             "ke": [
-              -5.4,
-              4.5,
-              -35.0
+              -6.0,
+              5.3,
+              -38.3
             ],
             "lihat": [
-              0.3,
-              2.6,
+              0.0,
+              2.4,
               -24.0
             ]
           }
         },
         {
-          "detik": 4.4,
+          "detik": 3.0,
           "kamera": {
             "dari": [
               -0.8,
@@ -1707,7 +1707,7 @@
           "tokoh": "zombie1",
           "dari": [
             -1.2,
-            -17.24
+            -15.06
           ],
           "aksi": "zombie",
           "ekspresi": "zombie",
@@ -1718,13 +1718,13 @@
             -22.9
           ],
           "tunda": 0,
-          "selesai": 3.9
+          "selesai": 5.4
         },
         {
           "tokoh": "zombie3",
           "dari": [
             1.4,
-            -15.74
+            -13.56
           ],
           "aksi": "zombie",
           "ekspresi": "zombie",
@@ -1735,13 +1735,13 @@
             -23.15
           ],
           "tunda": 0,
-          "selesai": 4.94
+          "selesai": 6.44
         },
         {
           "tokoh": "zombie2",
           "dari": [
             -3.0,
-            -14.24
+            -12.06
           ],
           "aksi": "zombie",
           "ekspresi": "zombie",
@@ -1752,13 +1752,13 @@
             -22.9
           ],
           "tunda": 0,
-          "selesai": 5.97
+          "selesai": 7.47
         },
         {
           "tokoh": "zombie4",
           "dari": [
             2.9,
-            -13.04
+            -10.86
           ],
           "aksi": "zombie",
           "ekspresi": "zombie",
@@ -1769,13 +1769,13 @@
             -23.15
           ],
           "tunda": 0,
-          "selesai": 6.8
+          "selesai": 8.3
         },
         {
           "tokoh": "zombie5",
           "dari": [
             0.2,
-            -11.74
+            -9.56
           ],
           "aksi": "zombie",
           "ekspresi": "zombie",
@@ -1786,7 +1786,7 @@
             -22.9
           ],
           "tunda": 0,
-          "selesai": 7.7
+          "selesai": 9.2
         }
       ],
       "sfx": [
@@ -2718,7 +2718,7 @@
     },
     {
       "id": "jalur-raka",
-      "detik": 18.6,
+      "detik": 17.3,
       "latar": "rsdalam",
       "waktu": "malam",
       "musik": "misteri",
@@ -3108,7 +3108,7 @@
     },
     {
       "id": "jalur-nara",
-      "detik": 16.8,
+      "detik": 15.2,
       "latar": "rsdalam",
       "waktu": "malam",
       "musik": "misteri",
@@ -3437,7 +3437,7 @@
     },
     {
       "id": "bertemu",
-      "detik": 13.4,
+      "detik": 14.2,
       "latar": "rsdalam",
       "waktu": "malam",
       "musik": "misteri",

@@ -201,5 +201,46 @@
   "suara": "walrman",
   "teks": "Satu Dodi hilang. Yang tersisa... tiga belas A, atau tiga belas B? Tulis tebakanmu di komentar!",
   "catatan": "diterima manual: transkrip menulis \"tiga belas\" sebagai angka 13 (positif palsu); kata lengkap, ujung meluruh wajar, mirip >= 0.92"
+ },
+ "narasi-pintu": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9540250301361084,
+  "nilai": 0.9816100120544433,
+  "transkrip": "Pintu itu satu-satunya jalan keluar, dan malam itu kami menguncinya sendiri.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Pintu itu satu-satunya jalan keluar. Dan malam itu... kami menguncinya sendiri."
+ },
+ "narasi-jalur-raka": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9248071908950806,
+  "nilai": 0.9699228763580322,
+  "transkrip": "Untuk pertama kalinya malam itu suara Dodi terdengar takut.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Untuk pertama kalinya malam itu... suara Dodi terdengar takut."
+ },
+ "narasi-jalur-nara": {
+  "seed": 42,
+  "jelas": 1.0,
+  "mirip": 0.9159678220748901,
+  "nilai": 0.966387128829956,
+  "transkrip": "Nara bilang, sejak saat itu, dia tidak berani berjalan di depan Dodi.",
+  "lolos": true,
+  "suara": "walrman",
+  "teks": "Nara bilang, sejak saat itu... dia tidak berani berjalan di depan Dodi."
+ },
+ "narasi-bertemu": {
+  "seed": 8888,
+  "jelas": 0.8461538461538461,
+  "mirip": 0.9281383752822876,
+  "nilai": 0.8789476578052227,
+  "transkrip": "Kamar 13 dan pintunya sudah terbuka.",
+  "lolos": false,
+  "suara": "walrman",
+  "teks": "Kamar tiga belas. Dan pintunya... sudah terbuka.",
+  "catatan": "diterima manual: transkrip menulis \"tiga belas\" sebagai angka 13 (positif palsu); kata lengkap"
  }
 }
