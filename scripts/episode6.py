@@ -871,8 +871,9 @@ kel7 = rangkai("kelabu", [dict(aksi="terbang", dari=(-16.6, -101.4), ke=list(K7)
 akt7 += kel7
 LORONG7 = {"dari": [-1.0, 6.3, -98.4], "ke": [-0.6, 6.25, -98.45], "lihat": [11.0, 2.2, -101.0]}
 LORONG7B = {"dari": [1.0, 6.3, -98.4], "ke": [0.6, 6.25, -98.45], "lihat": [-11.0, 2.2, -101.0]}
-KEL7 = {"dari": [0.4, 4.6, -98.6], "ke": [0.25, 4.57, -98.75], "lihat": [-2.4, 3.4, -102.1]}
-cek_manual("KEL7", KEL7, ak("kelabu", K7, "terbang", "curiga", 40, y=1.8), [ak(t, B7[t], hadap=180) for t in B7])
+KEL7 = {"dari": [0.4, 4.9, -98.6], "ke": [0.25, 4.87, -98.75], "lihat": [-2.4, 4.3, -102.1]}  # Kelabu melayang naik-turun: sisakan ruang di atas kepala
+cek_manual("KEL7", KEL7, ak("kelabu", K7, "terbang", "curiga", 40, y=2.6),  # y efektif: terbang di tempat melayang +-0,8 (lihat still)
+           [ak(t, B7[t], hadap=180) for t in B7])
 STIKER7 = {"dari": [2.6, 3.3, -100.2], "ke": [2.65, 3.3, -100.4], "lihat": [2.9, 3.1, -103.0]}
 PINTU7 = {"dari": [0.3, 4.6, -98.4], "ke": [0.3, 4.5, -98.9], "lihat": [0.0, 2.2, -107.0]}
 adegan("bertemu", 8, LORONG7, akt7, teks="Isolasi. *Mereka dikunci di kamar ini.*", pembicara="KELABU", sid="bertemu-kelabu", suaraDetik=SD7,
