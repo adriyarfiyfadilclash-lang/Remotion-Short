@@ -1008,7 +1008,7 @@ LEBAR7 = {"dari": [-6.5, 5.4, -100.8], "ke": [-6.2, 5.35, -100.9], "lihat": [0.2
 adegan("bertemu", 10, LORONG7, akt7, teks="Raka! Syukurlah... *kalian semua selamat!*", pembicara="NARA", sid="bertemu-nara", suaraDetik=SD7,
        musik="misteri",
        sfx=langkah(akt7, 0.42) + kepak(kel7[0], 0, T_LIHAT, 0.3) + [{"detik": round(T_LIHAT + 0.05, 2), "jenis": "detak"}],
-       shot=[{"detik": 1.2, "kamera": LORONG7B}, {"detik": T_LIHAT, "kamera": LORONG7}, {"detik": round(SD7 - 0.2, 2), "kamera": NARA7},
+       shot=[{"detik": 1.2, "kamera": LORONG7B}, {"detik": T_LIHAT, "kamera": LORONG7}, {"detik": round(T_TIBA - 0.25, 2), "kamera": NARA7},
              {"detik": "n", "kamera": LEBAR7}],
        nid="narasi-bertemu2", lokasi="LANTAI 2 · lorong *kamar 13*", lokasiSampai=2.2, **dlm("lt2"))
 
