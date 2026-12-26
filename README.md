@@ -19,3 +19,7 @@
 - Setelah kalimat diubah, cukup jalankan **Render Video** seperti biasa. Suara yang berubah dibuat ulang otomatis untuk video itu.
 - Kalau narasi lebih panjang dari adegannya, adegan ikut memanjang. Total video tetap harus 2:00-2:58.
 - Suara dibuat AI. Sebaiknya beri label konten AI saat mengunggah.
+- `"profil"` di `"narator"` memilih suara tiruan dari `suara/pribadi/<nama>.wav` (hanya dengan izin pemilik suara). Kosongkan untuk narator bawaan. Rekamannya tidak disimpan di repo ini, jadi narasi dengan profil dibuat oleh Claude, bukan oleh GitHub Actions.
+
+### Bedah video contoh (rea-video)
+Kirim video ke Claude dan minta "bedah video ini". Claude memakai [rea-video](https://github.com/JuneYaooo/rea-video) untuk membaca adegan, ritme, teks, dan suaranya, lalu bisa membuat versi Remotion yang baru. Langkahnya ada di `.claude/skills/bedah-video/SKILL.md`.

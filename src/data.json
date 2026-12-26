@@ -6,6 +6,7 @@
   "fps": 30,
   "detakFrame": 25,
   "narator": {
+    "profil": "",
     "suara": "Suara pria muda Indonesia, hangat, jelas, penuh semangat, seperti narator video edukasi",
     "seed": 42,
     "jedaAwal": 0.4,

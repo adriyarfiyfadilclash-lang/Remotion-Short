@@ -5,11 +5,11 @@ import { readFileSync, existsSync } from "node:fs";
 const data = JSON.parse(readFileSync(new URL("../src/data.json", import.meta.url), "utf8"));
 const fps = data.fps;
 const narasi = JSON.parse(readFileSync(new URL("../src/narasi.json", import.meta.url), "utf8"));
-const { suara, seed, jedaAwal, jedaAkhir } = data.narator;
+const { suara, profil, seed, jedaAwal, jedaAkhir } = data.narator;
 
 // Harus sama dengan fungsi kunci di scripts/buat-narasi.py
 const kunci = (...bagian) => createHash("sha256").update(bagian.join("|")).digest("hex").slice(0, 16);
-const kunciSuara = kunci(suara, String(seed));
+const kunciSuara = kunci(profil || suara, String(seed));
 const bernarasi = data.adegan.filter((a) => a.narasi?.trim());
 const usang = bernarasi.filter((a) => narasi.adegan[a.id]?.kunci !== kunci(kunciSuara, a.narasi.trim()));
 if (usang.length) {

@@ -16,6 +16,8 @@ AKAR = Path(__file__).resolve().parent.parent
 FOLDER = AKAR / "public" / "narasi"
 INDEKS = AKAR / "src" / "narasi.json"
 CONTOH_SUARA = AKAR / "suara" / "narator.wav"
+# Rekaman orang asli: tidak ikut di-commit karena repo ini publik
+SUARA_PRIBADI = AKAR / "suara" / "pribadi"
 
 MODEL = "openbmb/VoxCPM2"
 # Versi model dikunci supaya suara tidak berubah sendiri
@@ -48,10 +50,12 @@ def main():
     lama = json.loads(INDEKS.read_text("utf8")) if INDEKS.exists() else {}
     narator = data["narator"]
     seed = int(narator["seed"])
-    kunci_suara = kunci(narator["suara"], str(seed))
+    profil = narator.get("profil", "")
+    contoh = SUARA_PRIBADI / f"{profil}.wav" if profil else CONTOH_SUARA
+    kunci_suara = kunci(profil or narator["suara"], str(seed))
     teks = {a["id"]: a["narasi"].strip() for a in data["adegan"] if a.get("narasi", "").strip()}
 
-    suara_baru = lama.get("suara") != kunci_suara or not CONTOH_SUARA.exists()
+    suara_baru = lama.get("suara") != kunci_suara or not (profil or contoh.exists())
     adegan_lama = lama.get("adegan", {})
     perlu = [
         i
@@ -73,6 +77,9 @@ def main():
     def simpan():
         urut = {i: hasil[i] for i in teks if i in hasil}
         INDEKS.write_text(json.dumps({"suara": kunci_suara, "adegan": urut}, indent=2) + "\n", "utf8")
+
+    if perlu and profil and not contoh.exists():
+        raise SystemExit(f"GAGAL: rekaman suara {profil} tidak ada di suara/pribadi/. Minta Claude membuat ulang narasinya.")
 
     if perlu:
         import soundfile as sf
@@ -98,13 +105,13 @@ def main():
             raise SystemExit(f"GAGAL: narasi tidak wajar setelah {PERCOBAAN} kali: {kalimat}")
 
         # Satu contoh suara dipakai untuk semua adegan supaya naratornya selalu sama
-        if suara_baru:
+        if suara_baru and not profil:
             CONTOH_SUARA.parent.mkdir(exist_ok=True)
             sf.write(CONTOH_SUARA, ucapkan(KALIMAT_CONTOH, f"({narator['suara']})"), sr)
 
         FOLDER.mkdir(parents=True, exist_ok=True)
         for i in perlu:
-            wav = ucapkan(teks[i], reference_wav_path=str(CONTOH_SUARA))
+            wav = ucapkan(teks[i], reference_wav_path=str(contoh))
             sf.write(FOLDER / f"{i}.mp3", wav, sr, format="MP3")
             hasil[i] = {"detik": round(len(wav) / sr, 2), "kunci": kunci(kunci_suara, teks[i])}
             simpan()
