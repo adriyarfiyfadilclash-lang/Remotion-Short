@@ -126,6 +126,47 @@ def gelembung():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.16) ** 2
 
 
+# Suasana (bisa diulang mulus)
+def mulus(x, n):
+    x = x.copy()
+    x[:n] = x[:n] * np.linspace(0, 1, n) + x[-n:] * np.linspace(1, 0, n)
+    return x[:-n]
+
+
+def angin():
+    r = np.random.default_rng(21)
+    tt = t(9.0)
+    kuat = 0.55 + 0.3 * np.sin(2 * np.pi * tt / 8) + 0.15 * np.sin(2 * np.pi * tt / 2.67 + 1)
+    x = lowpass(lowpass(r.standard_normal(len(tt)), 0.03 + 0.05 * kuat), 0.12)
+    return mulus((x - lowpass(x, 0.004)) * kuat, SR)
+
+
+def burung():
+    r = np.random.default_rng(22)
+    x = np.zeros(int(9 * SR))
+    for _ in range(11):
+        mulai, dasar = r.uniform(0.2, 7.6), r.uniform(2600, 4300)
+        for k in range(r.integers(2, 6)):
+            d = r.uniform(0.06, 0.13)
+            tt = t(d)
+            f = dasar * (1 + 0.18 * np.sin(np.pi * tt / d * r.uniform(1, 2.5)) - 0.1 * tt / d)
+            c = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 2 * r.uniform(0.3, 1)
+            s = int((mulai + k * r.uniform(0.13, 0.17)) * SR)
+            e = min(len(c), len(x) - s)
+            x[s : s + e] += c[:e]
+    return x
+
+
+def jangkrik():
+    tt = t(8.0)
+    x = np.zeros_like(tt)
+    for f, laju, fase, v in [(4300, 2.0, 0.0, 1.0), (4750, 1.5, 0.4, 0.6), (3900, 1.25, 0.7, 0.4)]:
+        p = (tt * laju + fase) % 1
+        gerbang = np.clip(np.sin(np.pi * np.clip(p / 0.42, 0, 1)), 0, 1) ** 0.5
+        x += v * np.sin(2 * np.pi * f * tt) * gerbang * (0.5 + 0.5 * np.sin(2 * np.pi * 32 * tt)) ** 2
+    return x
+
+
 # Musik latar: pad lembut A minor - F - C - G, 24 detik, bisa diulang mulus
 def musik():
     dur = 24.0
@@ -172,5 +213,8 @@ if __name__ == "__main__":
     simpan("sfx/hit.wav", hit())
     simpan("sfx/zap.wav", zap(), 0.75)
     simpan("sfx/gelembung.wav", gelembung(), 0.7)
+    simpan("sfx/angin.wav", angin(), 0.7)
+    simpan("sfx/burung.wav", burung(), 0.6)
+    simpan("sfx/jangkrik.wav", jangkrik(), 0.45)
     simpan("musik/latar.wav", musik(), 0.8)
     print("Selesai: SFX dan musik dibuat di public/")

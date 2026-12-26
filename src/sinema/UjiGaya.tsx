@@ -1,7 +1,6 @@
 // Uji gaya: cerita pendek satu dunia 3D, kamera menyambar, teks per kata mengikuti narator.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ThreeCanvas } from "@remotion/three";
-import { NoToneMapping } from "three";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { KolamDunia, Kunci, kameraPada } from "./KolamDunia";
 import uji from "./uji.json";
@@ -46,10 +45,9 @@ const Bunyi: React.FC<{ f: number; jenis: string; v: number }> = ({ f, jenis, v 
   <Sequence from={Math.max(0, f)} durationInFrames={70} layout="none"><Audio src={staticFile(`sfx/${jenis}.wav`)} volume={v} /></Sequence>
 );
 
-export const UjiGaya: React.FC<{ suara: boolean }> = ({ suara }) => {
-  useFont();
+/** Menahan pengambilan gambar sampai dunia 3D selesai digambar untuk frame ini. */
+export const useTungguDunia = () => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
   // Tahan pengambilan gambar sampai dunia 3D selesai digambar untuk frame ini
   const tunggu = useRef<{ f: number; h: number } | null>(null);
   const sudah = useRef(-1);
@@ -63,6 +61,14 @@ export const UjiGaya: React.FC<{ suara: boolean }> = ({ suara }) => {
     sudah.current = f;
     if (tunggu.current && tunggu.current.f === f) { continueRender(tunggu.current.h); tunggu.current = null; }
   }, []);
+  return selesai;
+};
+
+export const UjiGaya: React.FC<{ suara: boolean }> = ({ suara }) => {
+  useFont();
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const selesai = useTungguDunia();
   // Kabur gerak: seberapa cepat arah pandang kamera berubah di frame ini
   const kabur = useMemo(() => {
     const arah = (f: number) => { const k = kameraPada(f, KUNCI); const d = k.ke.map((v, i) => v - k.dari[i]); const n = Math.hypot(...d); return [Math.atan2(d[0], -d[2]), Math.asin(d[1] / n)]; };
@@ -73,7 +79,7 @@ export const UjiGaya: React.FC<{ suara: boolean }> = ({ suara }) => {
     <AbsoluteFill style={{ background: "#cfe9f5" }}>
       <svg width="0" height="0" style={{ position: "absolute" }}><filter id="kabur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${kabur[0].toFixed(1)} ${kabur[1].toFixed(1)}`} edgeMode="duplicate" /></filter></svg>
       <AbsoluteFill style={{ filter: kabur[0] + kabur[1] > 1.5 ? "url(#kabur)" : undefined }}>
-        <ThreeCanvas width={width} height={height} shadows frameloop="never" camera={{ fov: 40, near: 0.1, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true, toneMapping: NoToneMapping }}>
+        <ThreeCanvas width={width} height={height} shadows frameloop="never" camera={{ fov: 40, near: 0.1, far: 200 }} gl={{ antialias: true, preserveDrawingBuffer: true }}>
           <KolamDunia selesai={selesai} kunci={KUNCI} aksi={{ bicaraBram: frame >= B2.mulai && frame < B2.mulai + B2.frame * 0.5, tunjuk: B3.mulai + 20, setrum: B4.mulai - 14, akhir: uji.total }} />
         </ThreeCanvas>
       </AbsoluteFill>

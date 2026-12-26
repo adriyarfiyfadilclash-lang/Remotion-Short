@@ -3,6 +3,7 @@ import React, { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { useCurrentFrame, interpolate, Easing } from "remotion";
 import * as THREE from "three";
+import { arahDominan, bahanTokoh, perbaruiTokoh, Cuaca, lampu, Pencahayaan, useCahaya, warna as keWarna } from "../LightingSystem";
 import { gambarTokoh, Lengan, Mulut, RASIO, Rupa, Wajah } from "./tokoh";
 
 type V3 = [number, number, number];
@@ -92,6 +93,8 @@ const GambarSekali: React.FC<{ selesai: (f: number) => void }> = ({ selesai }) =
   return null;
 };
 
+const LAMPU_UTAMA: V3 = [1.7, 3.36, 3.0];
+
 /* ---------- Tokoh ---------- */
 export const Tokoh: React.FC<{
   pos: V3; rupa: Rupa; wajah: Wajah; lengan?: Lengan; bicara?: boolean; tinggi?: number; muncul?: number; kunci: Kunci[]; benih?: number;
@@ -103,21 +106,28 @@ export const Tokoh: React.FC<{
   const napas = 1 + Math.sin(frame / 11 + benih * 2) * 0.008 + (bicara ? Math.abs(Math.sin(frame / 3.4)) * 0.016 : 0);
   const kam = kameraPada(frame, kunci).dari;
   const arah = Math.atan2(kam[0] - pos[0], kam[2] - pos[2]);
-  const kedalaman = useMemo(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }), []);
-  kedalaman.map = tex;
+  const cahaya = useCahaya();
+  const bahan = useMemo(() => bahanTokoh(tex, RASIO), []);
+  const sinar = arahDominan(cahaya, pos, { pos: LAMPU_UTAMA, nyala: lampu(cahaya, 1) });
+  perbaruiTokoh(bahan, tex, sinar, cahaya);
   return (
-    <mesh scale={[1, napas, 1]} position={[pos[0], pos[1] + (tinggi * napas) / 2 - tinggi * 0.022, pos[2]]} rotation={[0, arah * 0.85, Math.sin(frame / 15 + benih) * 0.012]} castShadow>
+    <>
+    {/* Pembuat bayangan: gambar yang sama, menghadap lampu, tidak terlihat kamera. Tanpa ini bayangan jadi garis tipis saat lampu dari samping. */}
+    <mesh scale={[1, napas, 1]} position={[pos[0], pos[1] + (tinggi * napas) / 2 - tinggi * 0.022, pos[2]]} rotation={[0, Math.atan2(sinar[0], sinar[2]), 0]} castShadow>
       <planeGeometry args={[tinggi * RASIO, tinggi]} />
-      <meshBasicMaterial map={tex} alphaTest={0.5} side={THREE.DoubleSide} toneMapped={false} />
-      <primitive object={kedalaman} attach="customDepthMaterial" />
+      <meshBasicMaterial map={tex} alphaTest={0.5} colorWrite={false} depthWrite={false} side={THREE.DoubleSide} />
     </mesh>
+    <mesh scale={[1, napas, 1]} position={[pos[0], pos[1] + (tinggi * napas) / 2 - tinggi * 0.022, pos[2]]} rotation={[0, arah * 0.85, Math.sin(frame / 15 + benih) * 0.012]} material={bahan} receiveShadow>
+      <planeGeometry args={[tinggi * RASIO, tinggi]} />
+    </mesh>
+    </>
   );
 };
 
 /* ---------- Air ---------- */
 const AIR_V = `varying vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const AIR_F = `
-varying vec3 vP; uniform float t;
+varying vec3 vP; uniform float t; uniform vec3 terang,pantul;
 vec2 h(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }
 float sel(vec2 p){ vec2 n=floor(p),f=fract(p); float a=8.,b=8.;
   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=vec2(float(i),float(j)); vec2 o=h(n+g); o=.5+.42*sin(t+6.28*o); float d=length(g+o-f); if(d<a){b=a;a=d;}else if(d<b)b=d; }
@@ -128,12 +138,18 @@ void main(){
   float jauh=clamp((2.-vP.z)/14.,0.,1.);
   vec3 c=mix(vec3(.10,.72,.80),vec3(.05,.52,.74),jauh);
   c+=vec3(.55,.75,.72)*g*.55+vec3(.4)*g2*.22;
+  vec3 v=normalize(cameraPosition-vP); float fr=pow(1.-max(v.y,0.),3.)*.75;
+  c=mix(c*terang,pantul,fr);
   gl_FragColor=vec4(c,.70+.25*g);
+  #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 const Air: React.FC<{ y: number }> = ({ y }) => {
   const frame = useCurrentFrame();
-  const m = useMemo(() => new THREE.ShaderMaterial({ vertexShader: AIR_V, fragmentShader: AIR_F, transparent: true, uniforms: { t: { value: 0 } } }), []);
+  const m = useMemo(() => new THREE.ShaderMaterial({ vertexShader: AIR_V, fragmentShader: AIR_F, transparent: true, uniforms: { t: { value: 0 }, terang: { value: new THREE.Color() }, pantul: { value: new THREE.Color() } } }), []);
+  const k = useCahaya();
+  m.uniforms.terang.value.copy(keWarna(k.langit.warna)).multiplyScalar(k.langit.kuat * 0.42).add(keWarna(k.utama.warna).multiplyScalar(k.utama.kuat * 0.17 * Math.min(1, k.utama.arah[1] * 1.6 + 0.2)));
+  m.uniforms.pantul.value.copy(keWarna(k.tengah));
   m.uniforms.t.value = frame / 17;
   return (
     <mesh position={[0, y, -5]} rotation={[-Math.PI / 2, 0, 0]} material={m}>
@@ -159,26 +175,57 @@ const Pipa: React.FC<{ titik: V3[]; r: number; warna: string }> = ({ titik, r, w
     </mesh>
   );
 };
-const Pohon: React.FC<{ pos: V3; s: number }> = ({ pos, s }) => (
-  <group position={pos} scale={s}>
-    <mesh position={[0, 1.1, 0]} castShadow><cylinderGeometry args={[0.16, 0.24, 2.2, 8]} /><meshStandardMaterial color="#6d4a30" /></mesh>
-    {([[0, 2.9, 0, 1.15], [0.8, 2.5, 0.2, 0.8], [-0.8, 2.6, -0.1, 0.85], [0.1, 3.6, 0.1, 0.8], [0.2, 2.5, 0.8, 0.75]] as number[][]).map((b, i) => (
-      <mesh key={i} position={[b[0], b[1], b[2]]} rotation={[i, i * 2, 0]} castShadow receiveShadow>
-        <icosahedronGeometry args={[b[3], 1]} />
-        <meshStandardMaterial color={["#4f9e3a", "#5fb044", "#458f35", "#6dbb4d", "#529f3d"][i]} flatShading roughness={1} />
-      </mesh>
-    ))}
-  </group>
-);
-const Rumah: React.FC<{ pos: V3; warna: string; rot?: number }> = ({ pos, warna, rot = 0 }) => (
-  <group position={pos} rotation={[0, rot, 0]}>
-    <Kotak pos={[0, 1.3, 0]} uk={[4.4, 2.6, 3.4]} warna={warna} />
-    <mesh position={[0, 3.25, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.8]} castShadow><coneGeometry args={[3.9, 1.5, 4]} /><meshStandardMaterial color="#c4533a" flatShading /></mesh>
-    <Kotak pos={[-1.2, 1.5, 1.72]} uk={[0.9, 0.9, 0.08]} warna="#4d7f9c" />
-    <Kotak pos={[1.2, 1.5, 1.72]} uk={[0.9, 0.9, 0.08]} warna="#4d7f9c" />
-    <Kotak pos={[0, 0.9, 1.72]} uk={[0.8, 1.8, 0.08]} warna="#7a4c2c" />
-  </group>
-);
+const Pohon: React.FC<{ pos: V3; s: number }> = ({ pos, s }) => {
+  const f = useCurrentFrame() / 30;
+  // Angin datang bergelombang; tajuk bergoyang lebih cepat daripada batang
+  const angin = 0.6 + 0.4 * Math.sin(f * 0.7 + pos[0] * 0.2);
+  return (
+    <group position={pos} scale={s} rotation={[0, 0, Math.sin(f * 1.1 + pos[0]) * 0.012 * angin]}>
+      <mesh position={[0, 1.1, 0]} castShadow receiveShadow><cylinderGeometry args={[0.16, 0.24, 2.2, 8]} /><meshStandardMaterial color="#6d4a30" /></mesh>
+      {([[0, 2.9, 0, 1.15], [0.8, 2.5, 0.2, 0.8], [-0.8, 2.6, -0.1, 0.85], [0.1, 3.6, 0.1, 0.8], [0.2, 2.5, 0.8, 0.75]] as number[][]).map((b, i) => (
+        <mesh key={i} position={[b[0] + Math.sin(f * 1.9 + i * 1.3 + pos[2]) * 0.05 * angin, b[1] + Math.sin(f * 2.3 + i) * 0.02 * angin, b[2]]} rotation={[i, i * 2, Math.sin(f * 1.6 + i) * 0.05 * angin]} castShadow receiveShadow>
+          <icosahedronGeometry args={[b[3], 1]} />
+          <meshStandardMaterial color={["#4a7a38", "#587f3c", "#41702f", "#648a48", "#4c7836"][i]} flatShading roughness={1} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+const Rumah: React.FC<{ pos: V3; warna: string; rot?: number }> = ({ pos, warna, rot = 0 }) => {
+  const k = useCahaya();
+  return (
+    <group position={pos} rotation={[0, rot, 0]}>
+      <Kotak pos={[0, 1.3, 0]} uk={[4.4, 2.6, 3.4]} warna={warna} />
+      <mesh position={[0, 3.25, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.8]} castShadow receiveShadow><coneGeometry args={[3.9, 1.5, 4]} /><meshStandardMaterial color="#a9513a" flatShading /></mesh>
+      {[-1.2, 1.2].map((x) => {
+        const n = lampu(k, pos[0] * 3 + x, x > 0 && pos[0] > 0);
+        return (
+          <mesh key={x} position={[x, 1.5, 1.72]}>
+            <boxGeometry args={[0.9, 0.9, 0.08]} />
+            <meshStandardMaterial color="#3f6078" roughness={0.25} emissive="#ffb45c" emissiveIntensity={n * 1.7} />
+          </mesh>
+        );
+      })}
+      <Kotak pos={[0, 0.9, 1.72]} uk={[0.8, 1.8, 0.08]} warna="#7a4c2c" />
+    </group>
+  );
+};
+/* Lampu taman: menyala sendiri saat gelap. Lampu pertama membuat bayangan. */
+const LampuTaman: React.FC<{ pos: V3; benih: number; bayangan?: boolean }> = ({ pos, benih, bayangan = false }) => {
+  const n = lampu(useCahaya(), benih);
+  return (
+    <group position={pos}>
+      <mesh position={[0, 1.65, 0]} castShadow><cylinderGeometry args={[0.045, 0.07, 3.3, 10]} /><meshStandardMaterial color="#39434a" metalness={0.6} roughness={0.45} /></mesh>
+      <mesh position={[0, 3.52, 0]}><coneGeometry args={[0.3, 0.16, 16]} /><meshStandardMaterial color="#39434a" metalness={0.6} roughness={0.45} /></mesh>
+      <mesh position={[0, 3.38, 0]}><sphereGeometry args={[0.15, 16, 12]} /><meshStandardMaterial color="#e9e4d6" emissive="#ffc777" emissiveIntensity={n * 4} /></mesh>
+      {bayangan ? (
+        <spotLight position={[0, 3.36, 0]} ref={(l) => { if (l) { l.target.position.set(pos[0], 0, pos[2]); l.target.updateMatrixWorld(); } }} angle={1.25} penumbra={0.7} color="#ffc070" intensity={n * 38} distance={15} decay={1.7} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} shadow-normalBias={0.05} />
+      ) : (
+        <pointLight position={[0, 3.2, 0]} color="#ffc070" intensity={n * 22} distance={14} decay={1.7} />
+      )}
+    </group>
+  );
+};
 const Umbul: React.FC<{ a: V3; b: V3; n: number }> = ({ a, b, n }) => {
   const frame = useCurrentFrame();
   const seg = useMemo(() => {
@@ -254,6 +301,8 @@ const Listrik: React.FC<{ mulai: number }> = ({ mulai }) => {
   );
 };
 
+const SELANG: V3[] = [[-1.9, 0.5, 3.35], [-1.35, 0.5, 3.1], [-1.2, 0.2, 2.5], [-1.2, 0.22, 2.0], [-1.25, -0.5, 1.6], [-1.3, -1.4, 1.2]];
+
 /* ---------- Dunia ---------- */
 export type Aksi = { bicaraBram: boolean; tunjuk: number; setrum: number; akhir: number };
 const UJO: Rupa = { kulit: "#c98f5e", baju: "#2b9c8f", celana: "#5a4a3c", rambut: "#8f8a88", topi: "caping", kumis: true, tanda: "nama" };
@@ -265,7 +314,7 @@ const ANAK: Rupa[] = [
   { kulit: "#b97b4d", baju: "#f2a63a", celana: "#444", rambut: "#222", topi: "renang", warnaTopi: "#8d5bd0", tanda: "garis" },
 ];
 
-export const KolamDunia: React.FC<{ kunci: Kunci[]; aksi: Aksi; selesai: (f: number) => void }> = ({ kunci, aksi, selesai }) => {
+export const KolamDunia: React.FC<{ kunci: Kunci[]; aksi: Aksi; selesai: (f: number) => void; jam?: number; cuaca?: Cuaca; hanyut?: number; hanyaUjo?: boolean }> = ({ kunci, aksi, selesai, jam = 9.5, cuaca = "cerah", hanyut = 1, hanyaUjo = false }) => {
   const frame = useCurrentFrame();
   const t = useMemo(() => ({
     dek: ubin("#e6bd84", "#b98a55", 12, 12),
@@ -274,22 +323,12 @@ export const KolamDunia: React.FC<{ kunci: Kunci[]; aksi: Aksi; selesai: (f: num
     spanduk: papan([{ teks: "LOMBA RENANG", ukuran: 122, warna: "#fff" }, { teks: "ANTAR KAMPUNG · HARI INI", ukuran: 58, warna: "#ffe169" }], "#1f62b8"),
     papan: papan([{ teks: "KOLAM TIRTA", ukuran: 92, warna: "#fff" }, { teks: "AMAN & BERSIH*", ukuran: 74, warna: "#ffe169" }, { teks: "*kata panitia", ukuran: 40, warna: "#fff" }], "#d2453b", 760, 400),
     pompa: papan([{ teks: "POMPA", ukuran: 150, warna: "#241a1c" }], "#ffcf3f", 640, 256),
-    langit: kanvas(16, 512, (c) => { const g = c.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#2f86dc"); g.addColorStop(0.36, "#6fb9f0"); g.addColorStop(0.52, "#dff2fb"); g.addColorStop(1, "#dff2fb"); c.fillStyle = g; c.fillRect(0, 0, 16, 512); }),
-    awan: kanvas(512, 256, (c) => { for (let i = 0; i < 26; i++) { const x = 100 + (i / 25) * 312, y = 165 - acak(i + 40) * 95 * Math.sin((i / 25) * Math.PI), r = 34 + acak(i + 80) * 34; const g = c.createRadialGradient(x, y - 8, r * 0.3, x, y, r); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }),
   }), []);
   const air = interpolate(frame, [0, aksi.akhir], [-0.5, -1.5], { extrapolateRight: "clamp" });
   const kaget = frame >= aksi.setrum;
   return (
-    <>
+    <Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut}>
       <Kamera kunci={kunci} />
-      <fog attach="fog" args={["#cfe8f7", 45, 130]} />
-      <hemisphereLight args={["#cfe6ff", "#a98a62", 1.35]} />
-      <directionalLight position={[9, 15, 9]} intensity={2.35} color="#ffe2b0" castShadow shadow-mapSize={[1536, 1536]} shadow-bias={-0.0006} shadow-normalBias={0.03}
-        shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={16} shadow-camera-bottom={-14} shadow-camera-far={50} />
-      <mesh><sphereGeometry args={[90, 24, 24]} /><meshBasicMaterial map={t.langit} side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>
-      {([[-16, 17, -50, 26], [15, 21, -55, 32], [2, 13, -60, 24], [32, 14, -45, 24], [-36, 23, -48, 30]] as number[][]).map((a, i) => (
-        <mesh key={i} position={[a[0] + frame * 0.012, a[1], a[2]]}><planeGeometry args={[a[3], a[3] / 2]} /><meshBasicMaterial map={t.awan} transparent fog={false} depthWrite={false} toneMapped={false} /></mesh>
-      ))}
       {/* Tanah dan dek di sekeliling kolam */}
       <mesh position={[0, -0.32, -10]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[14, 90, 48]} /><meshStandardMaterial color="#86bf57" /></mesh>
       <Kotak pos={[0, -0.15, 6.5]} uk={[24, 0.3, 9]} map={t.dek} />
@@ -333,15 +372,19 @@ export const KolamDunia: React.FC<{ kunci: Kunci[]; aksi: Aksi; selesai: (f: num
         <Kotak pos={[0, 2.4, 0]} uk={[2.9, 1.6, 0.12]} warna="#8b2a24" />
         <mesh position={[0, 2.4, 0.07]}><planeGeometry args={[2.75, 1.46]} /><meshStandardMaterial map={t.papan} /></mesh>
       </group>
-      {/* Pompa, selang, dan semburan */}
+      {!hanyaUjo && (
       <group position={[-2.35, 0, 3.35]}>
         <Kotak pos={[0, 0.45, 0]} uk={[0.95, 0.62, 0.62]} warna="#ffcf3f" />
         <mesh position={[0, 0.45, 0.32]}><planeGeometry args={[0.85, 0.36]} /><meshStandardMaterial map={t.pompa} /></mesh>
         <mesh position={[0, 0.92, 0]} castShadow><cylinderGeometry args={[0.2, 0.24, 0.34, 14]} /><meshStandardMaterial color="#c43f35" /></mesh>
         {[-0.32, 0.32].map((x) => <mesh key={x} position={[x, 0.13, 0.3]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.1, 14]} /><meshStandardMaterial color={TINTA} /></mesh>)}
       </group>
-      <Pipa titik={useMemo<V3[]>(() => [[-1.9, 0.5, 3.35], [-1.35, 0.5, 3.1], [-1.2, 0.2, 2.5], [-1.2, 0.22, 2.0], [-1.25, -0.5, 1.6], [-1.3, -1.4, 1.2]], [])} r={0.1} warna="#3f6fd0" />
-      <Semburan />
+      )}
+      {!hanyaUjo && <Pipa titik={SELANG} r={0.1} warna="#3f6fd0" />}
+      {!hanyaUjo && <Semburan />}
+      <LampuTaman pos={[LAMPU_UTAMA[0], 0, LAMPU_UTAMA[2]]} benih={1} bayangan />
+      <LampuTaman pos={[-5.3, 0, -5.5]} benih={4} />
+      <LampuTaman pos={[5.3, 0, -8]} benih={7} />
       {/* Umbul-umbul */}
       <Umbul a={[-4.6, 4.1, -14.4]} b={[-7, 3.6, 2]} n={26} />
       <Umbul a={[4.6, 4.1, -14.4]} b={[8.4, 3.9, 0.6]} n={24} />
@@ -355,9 +398,9 @@ export const KolamDunia: React.FC<{ kunci: Kunci[]; aksi: Aksi; selesai: (f: num
       {([[-24, -48, 17], [6, -54, 21], [32, -46, 18]] as number[][]).map((b, i) => <mesh key={i} position={[b[0], -4, b[1]]} scale={[1.6, 0.62, 1]}><sphereGeometry args={[b[2], 24, 16]} /><meshStandardMaterial color={["#7fb25d", "#6aa253", "#8abb66"][i]} /></mesh>)}
       {/* Tokoh */}
       <Tokoh kunci={kunci} pos={[-0.75, 0, 3.5]} rupa={UJO} wajah="datar" lengan={frame >= aksi.tunjuk ? "tunjukKanan" : "turun"} tinggi={2.25} />
-      <Tokoh kunci={kunci} pos={[6.35, 0, 1.0]} rupa={BRAM} wajah={kaget ? "kaget" : aksi.bicaraBram ? "marah" : frame < 45 ? "kaget" : "marah"} lengan={aksi.bicaraBram ? "angkat" : "turun"} bicara={aksi.bicaraBram} tinggi={2.35} benih={1} />
-      {ANAK.map((r, i) => <Tokoh key={i} kunci={kunci} pos={[[5.35, 4.72, 5.75, 5.2][i], 0, [0.5, -0.35, -0.9, -1.7][i]]} rupa={r} wajah={kaget || i % 2 === 0 ? "kaget" : "sedih"} tinggi={1.5 + (i % 3) * 0.1} benih={i + 2} />)}
+      {!hanyaUjo && <Tokoh kunci={kunci} pos={[6.35, 0, 1.0]} rupa={BRAM} wajah={kaget ? "kaget" : aksi.bicaraBram ? "marah" : frame < 45 ? "kaget" : "marah"} lengan={aksi.bicaraBram ? "angkat" : "turun"} bicara={aksi.bicaraBram} tinggi={2.35} benih={1} />}
+      {!hanyaUjo && ANAK.map((r, i) => <Tokoh key={i} kunci={kunci} pos={[[5.35, 4.72, 5.75, 5.2][i], 0, [0.5, -0.35, -0.9, -1.7][i]]} rupa={r} wajah={kaget || i % 2 === 0 ? "kaget" : "sedih"} tinggi={1.5 + (i % 3) * 0.1} benih={i + 2} />)}
       <GambarSekali selesai={selesai} />
-    </>
+    </Pencahayaan>
   );
 };

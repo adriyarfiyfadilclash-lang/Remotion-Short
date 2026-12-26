@@ -31,3 +31,7 @@ Kirim video ke Claude dan minta "bedah video ini". Claude memakai [rea-video](ht
 Klip ±15 detik: satu dunia 3D, tokoh kartun bergaris tebal, kamera menyambar, teks per kata.
 Pintu masuknya terpisah dari video utama: `npx remotion render src/sinema/index.tsx UjiGaya out/uji.mp4`.
 Suaranya tidak disimpan di sini karena dibuat dari rekaman orang asli; tanpa file itu klip tetap jalan dengan efek suara saja.
+
+### Uji pencahayaan siang-malam
+
+Satu hari penuh di tempat yang sama: `npx remotion render src/sinema/index.tsx UjiCahaya out/cahaya.mp4`. Sistemnya ada di `src/LightingSystem`.
