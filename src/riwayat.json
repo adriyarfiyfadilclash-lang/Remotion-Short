@@ -1,0 +1,17 @@
+{
+  "video": [
+    { "id": "jantung", "judul": "Cara Kerja Jantung: 100.000 Detak Sehari", "tema": "cara kerja jantung manusia" },
+    { "id": "kolam", "judul": "Kolam Dikuras 5 Menit Sebelum Lomba", "tema": "penjaga kolam menguras kolam karena kabel lampu bocor listrik", "catatan": "baru klip uji 15 detik" }
+  ],
+  "contohJanganDitiru": [
+    "awak kapal membuang pelampung",
+    "kakek menggergaji tiang jembatan baru",
+    "satpam menggembok gerbang sekolah",
+    "petugas stasiun menarik kursi roda",
+    "mobil tetangga menghalangi gerbang rumah",
+    "mobil damkar merobohkan tenda nikahan",
+    "karyawan menepis kopi bos",
+    "pengontrak membongkar isi rumah kontrakan",
+    "tukang cuci menguliti stiker mobil pelanggan"
+  ]
+}

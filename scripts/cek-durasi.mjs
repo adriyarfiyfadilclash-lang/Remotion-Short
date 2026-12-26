@@ -1,4 +1,4 @@
-// Cek durasi video sebelum render: harus 120-178 detik (2:00-2:58)
+// Cek aturan video sebelum render (lihat CLAUDE.md): rasio 9:16, durasi 1:00-2:55, jeda, judul/tema baru, SFX
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 
@@ -39,12 +39,44 @@ if (hilang.length) {
   console.error(`GAGAL: file suara tidak ditemukan di folder public/: ${hilang.join(", ")}`);
   process.exit(1);
 }
-if (detik < 120) {
-  console.error(`GAGAL: durasi ${mm}:${ss} terlalu pendek. Minimal 2:00. Tambah "detik" di src/data.json.`);
+const gagal = [];
+const saran = [];
+
+// 1. Rasio 9:16
+if (data.lebar * 16 !== data.tinggi * 9) gagal.push(`rasio ${data.lebar}x${data.tinggi} bukan 9:16`);
+
+// 2. Durasi dan ruang napas
+if (detik < 60) gagal.push(`durasi ${mm}:${ss} terlalu pendek, minimal 1:00`);
+if (detik > 175) gagal.push(`durasi ${mm}:${ss} terlalu panjang, maksimal 2:55`);
+if ((detik >= 60 && detik < 70) || (detik > 165 && detik <= 175)) saran.push(`durasi ${mm}:${ss} mepet batas, incar 1:10-2:45`);
+const bicara = bernarasi.reduce((t, a) => t + narasi.adegan[a.id].detik, 0);
+const porsi = Math.round((bicara / detik) * 100);
+if (porsi > 90) gagal.push(`narator bicara ${porsi}% dari video, cerita terlalu mepet (maksimal 90%)`);
+const akhir = data.adegan[data.adegan.length - 1];
+if (akhir.narasi?.trim()) {
+  const sisa = Math.max(akhir.detik - narasi.adegan[akhir.id].detik, jedaAwal + jedaAkhir) - jedaAwal;
+  if (sisa < 1) gagal.push(`penutup hanya menyisakan ${sisa.toFixed(1)} detik setelah kalimat terakhir, minimal 1 detik`);
+}
+
+// 3. Judul dan tema belum pernah dipakai
+const riwayat = JSON.parse(readFileSync(new URL("../src/riwayat.json", import.meta.url), "utf8"));
+const rapi = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+if (!riwayat.video.some((v) => rapi(v.judul) === rapi(data.judulVideo))) gagal.push(`judul "${data.judulVideo}" belum dicatat di src/riwayat.json`);
+for (const bidang of ["judul", "tema"]) {
+  const lihat = new Set(bidang === "tema" ? riwayat.contohJanganDitiru.map(rapi) : []);
+  for (const v of riwayat.video) {
+    if (lihat.has(rapi(v[bidang]))) gagal.push(`${bidang} "${v[bidang]}" sudah pernah dipakai`);
+    lihat.add(rapi(v[bidang]));
+  }
+}
+
+// 4. Setiap adegan punya SFX (detak jantung juga dihitung)
+const sepi = data.adegan.filter((a) => !a.sfx.length && !a.detak).map((a) => a.id);
+if (sepi.length) gagal.push(`adegan tanpa SFX: ${sepi.join(", ")}`);
+
+saran.forEach((s) => console.warn(`SARAN: ${s}.`));
+if (gagal.length) {
+  gagal.forEach((g) => console.error(`GAGAL: ${g}.`));
   process.exit(1);
 }
-if (detik > 178) {
-  console.error(`GAGAL: durasi ${mm}:${ss} terlalu panjang. Maksimal 2:58. Kurangi "detik" di src/data.json.`);
-  process.exit(1);
-}
-console.log(`LOLOS: durasi ${mm}:${ss} (${detik} detik, ${frame} frame, ${data.adegan.length} adegan).`);
+console.log(`LOLOS: 9:16, durasi ${mm}:${ss} (${frame} frame, ${data.adegan.length} adegan), narator bicara ${porsi}%, judul dan tema baru, SFX lengkap.`);

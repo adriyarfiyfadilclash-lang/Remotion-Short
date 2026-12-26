@@ -1,5 +1,7 @@
 # Remotion-Short
 
+Aturan semua video (rasio, durasi, tema baru, SFX) ada di `CLAUDE.md`. Daftar video yang sudah dibuat ada di `src/riwayat.json`.
+
 ## Video: Cara Kerja Jantung (gaya ADRIY Anatomical 3D)
 
 - Ukuran: 1080×1920 (9:16), 30 fps, durasi 2:35
@@ -17,7 +19,7 @@
 - Kalimat narator ada di kolom `"narasi"` tiap adegan di `src/data.json`. Tulis angka dengan huruf ("seratus ribu") supaya dibaca benar.
 - Karakter suaranya diatur di `"narator"` di file yang sama.
 - Setelah kalimat diubah, cukup jalankan **Render Video** seperti biasa. Suara yang berubah dibuat ulang otomatis untuk video itu.
-- Kalau narasi lebih panjang dari adegannya, adegan ikut memanjang. Total video tetap harus 2:00-2:58.
+- Kalau narasi lebih panjang dari adegannya, adegan ikut memanjang. Total video tetap harus 1:00-2:55.
 - Suara dibuat AI. Sebaiknya beri label konten AI saat mengunggah.
 - `"profil"` di `"narator"` memilih suara tiruan dari `suara/pribadi/<nama>.wav` (hanya dengan izin pemilik suara). Kosongkan untuk narator bawaan. Rekamannya tidak disimpan di repo ini, jadi narasi dengan profil dibuat oleh Claude, bukan oleh GitHub Actions.
 
