@@ -23,3 +23,9 @@
 
 ### Bedah video contoh (rea-video)
 Kirim video ke Claude dan minta "bedah video ini". Claude memakai [rea-video](https://github.com/JuneYaooo/rea-video) untuk membaca adegan, ritme, teks, dan suaranya, lalu bisa membuat versi Remotion yang baru. Langkahnya ada di `.claude/skills/bedah-video/SKILL.md`.
+
+## Uji gaya video cerita (`src/sinema`)
+
+Klip ±15 detik: satu dunia 3D, tokoh kartun bergaris tebal, kamera menyambar, teks per kata.
+Pintu masuknya terpisah dari video utama: `npx remotion render src/sinema/index.tsx UjiGaya out/uji.mp4`.
+Suaranya tidak disimpan di sini karena dibuat dari rekaman orang asli; tanpa file itu klip tetap jalan dengan efek suara saja.

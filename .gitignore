@@ -3,3 +3,6 @@ out
 .DS_Store
 suara/pribadi
 __pycache__
+
+# Suara uji dari rekaman orang asli: jangan masuk repo publik
+public/uji
