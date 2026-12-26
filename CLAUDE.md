@@ -7,4 +7,16 @@ Berlaku untuk semua video baru di repo ini. Bila berbeda dari skill mana pun (mi
 3. **Judul dan tema harus berbeda dari semua video sebelumnya.** Baca `src/riwayat.json` sebelum memilih ide, lalu catat video baru di sana. Tema video contoh yang dibedah juga tidak boleh ditiru.
 4. **SFX harus sesuai kejadian di layar** dan tepat waktunya. Buat sendiri lewat `scripts/buat-sfx.py`; bila bunyi yang cocok belum ada (air, mesin, langkah kaki), tambahkan, jangan memakai bunyi asal.
 
+## Standar produksi animasi
+
+Semua video baru mengikuti `docs/STANDAR-PRODUKSI.md` (dokumen pemilik repo, isinya jangan diubah tanpa permintaan). Baca utuh sebelum membuat atau mengubah adegan, dan jalankan daftar periksa poin 24 sebelum render final.
+
+- Prinsip yang tidak boleh dilanggar: karakter 2D bergaris hitam tebal di dunia 3D low-poly yang hidup.
+- Durasi memakai aturan 2 di atas (1:00-2:55). Angka 2:55-2:57 di poin 23 tidak dipakai, karena melewati batas maksimal dan poin itu sendiri berbunyi "kecuali ditentukan berbeda".
+- Setiap video punya CTA. Cuplikan episode berikutnya hanya untuk cerita bersambung.
+- Semua gerak dihitung dari nomor frame dengan acak berbenih. `Math.random` dan jam sistem dilarang di `src/`.
+- Bila ada poin standar yang belum terpenuhi, sebutkan ke pemilik repo saat menyerahkan video.
+
+## Pemeriksaan
+
 Jalankan `npm run cek` sebelum render. Pemeriksa itu mengecek rasio, durasi, jeda, judul/tema yang sama persis, dan keberadaan SFX. Kemiripan tema dan kecocokan SFX tetap harus dinilai sendiri dengan menonton dan mendengar hasilnya.

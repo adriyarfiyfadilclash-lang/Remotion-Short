@@ -1,6 +1,6 @@
 // Cek aturan video sebelum render (lihat CLAUDE.md): rasio 9:16, durasi 1:00-2:55, jeda, judul/tema baru, SFX
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const data = JSON.parse(readFileSync(new URL("../src/data.json", import.meta.url), "utf8"));
 const fps = data.fps;
@@ -42,8 +42,15 @@ if (hilang.length) {
 const gagal = [];
 const saran = [];
 
-// 1. Rasio 9:16
-if (data.lebar * 16 !== data.tinggi * 9) gagal.push(`rasio ${data.lebar}x${data.tinggi} bukan 9:16`);
+// 1. Rasio 9:16, 1080x1920, 30 fps
+if (data.lebar !== 1080 || data.tinggi !== 1920) gagal.push(`ukuran ${data.lebar}x${data.tinggi}, harus 1080x1920 (9:16)`);
+if (fps !== 30) gagal.push(`${fps} fps, harus 30`);
+
+// Acak tanpa benih dan jam sistem membuat hasil render berkedip
+const src = new URL("../src/", import.meta.url);
+for (const f of readdirSync(src, { recursive: true }).filter((n) => /\.tsx?$/.test(n))) {
+  if (/Math\.random|Date\.now|new Date\(|performance\.now/.test(readFileSync(new URL(f, src), "utf8"))) gagal.push(`src/${f} memakai acak tanpa benih atau jam sistem`);
+}
 
 // 2. Durasi dan ruang napas
 if (detik < 60) gagal.push(`durasi ${mm}:${ss} terlalu pendek, minimal 1:00`);
