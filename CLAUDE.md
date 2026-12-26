@@ -11,7 +11,9 @@ Berlaku untuk semua video baru di repo ini. Bila berbeda dari skill mana pun (mi
 
 Semua video baru mengikuti `docs/STANDAR-PRODUKSI.md` (dokumen pemilik repo, isinya jangan diubah tanpa permintaan). Baca utuh sebelum membuat atau mengubah adegan, dan jalankan daftar periksa poin 24 sebelum render final.
 
-- Prinsip yang tidak boleh dilanggar: karakter 2D bergaris hitam tebal di dunia 3D low-poly yang hidup.
+- Gaya visual: **karakter kartun 2D + lingkungan 3D semi-realistis**. Baca juga `docs/GAYA-LINGKUNGAN.md` secara utuh. Dokumen itu lebih baru, jadi untuk lingkungan, warna, material, dan cahaya ia menggantikan "stylized low-poly" dan "warna cerah" di `docs/STANDAR-PRODUKSI.md`. Aturan karakter tidak berubah.
+- Prinsip yang tidak boleh dilanggar: karakter tetap 2D, kepala besar, bergaris hitam tebal, dan terlihat menyatu dengan dunia 3D yang hidup.
+- Aset luar hanya yang lisensinya membolehkan (Poly Haven dan ambientCG: CC0). Simpan salinannya di `public/`, jangan memuat dari internet saat render, dan catat sumbernya.
 - Durasi memakai aturan 2 di atas (1:00-2:55). Angka 2:55-2:57 di poin 23 tidak dipakai, karena melewati batas maksimal dan poin itu sendiri berbunyi "kecuali ditentukan berbeda".
 - Setiap video punya CTA. Cuplikan episode berikutnya hanya untuk cerita bersambung.
 - Semua gerak dihitung dari nomor frame dengan acak berbenih. `Math.random` dan jam sistem dilarang di `src/`.
