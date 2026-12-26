@@ -15,11 +15,17 @@ Semua video baru mengikuti `docs/STANDAR-PRODUKSI.md` (dokumen pemilik repo, isi
 - Prinsip yang tidak boleh dilanggar: karakter tetap 2D, kepala besar, bergaris hitam tebal, dan terlihat menyatu dengan dunia 3D yang hidup.
 - Pencahayaan mengikuti `docs/PENCAHAYAAN.md` (baca utuh). Semua adegan luar ruangan memakai `src/LightingSystem` lewat `<Pencahayaan jam cuaca>`; jangan memasang matahari, langit, atau kabut sendiri di adegan. Penonton harus bisa menebak waktu dari cahayanya saja.
 - Belum ada di `src/LightingSystem`: hujan/badai/basah, cahaya dalam ruangan, pantulan antarpermukaan, berkas cahaya, bloom, lampu kendaraan/HP. Tambahkan di sana saat cerita membutuhkannya.
+- Benda dan kejadian mengikuti `docs/DUNIA-INTERAKTIF.md` (baca utuh) dan memakai `src/WorldSystem`: tulis kejadian pemicu, biarkan akibatnya lahir dari aturan sebab-akibat, dan baca kondisi benda lewat `kondisi(...)` supaya yang pecah tetap pecah. Contoh logika: `src/sinema/ruangTamuCerita.ts` (gambarnya belum dibuat).
+- Belum ada di `src/WorldSystem`: IK/pegangan tangan karakter, hujan dan permukaan basah, riak dan percikan air, kerusakan bertingkat, suara menurut jarak dan ruangan, penyimpanan kondisi antarepisode.
 - Aset luar hanya yang lisensinya membolehkan (Poly Haven dan ambientCG: CC0). Simpan salinannya di `public/`, jangan memuat dari internet saat render, dan catat sumbernya.
 - Durasi memakai aturan 2 di atas (1:00-2:55). Angka 2:55-2:57 di poin 23 tidak dipakai, karena melewati batas maksimal dan poin itu sendiri berbunyi "kecuali ditentukan berbeda".
 - Setiap video punya CTA. Cuplikan episode berikutnya hanya untuk cerita bersambung.
 - Semua gerak dihitung dari nomor frame dengan acak berbenih. `Math.random` dan jam sistem dilarang di `src/`.
 - Bila ada poin standar yang belum terpenuhi, sebutkan ke pemilik repo saat menyerahkan video.
+
+## Izin render
+
+**Jangan merender apa pun (video, potongan, atau gambar uji) sampai pemilik repo menyuruh di percakapan itu.** Pemeriksaan tanpa render (`npm run cek`, `tsc`, uji logika) tetap boleh.
 
 ## Pemeriksaan
 
