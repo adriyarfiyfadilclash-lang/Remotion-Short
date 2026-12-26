@@ -1,0 +1,235 @@
+"""Membuat satu berkas suara adegan (48 kHz stereo) dari jalur kejadian. Dipanggil oleh scripts/audio.mjs.
+Semua bunyi disintesis di sini, bebas hak cipta. Pakai: python3 scripts/buat-audio.py jalur.json hasil.wav
+"""
+import json
+import sys
+import wave
+import zlib
+
+import numpy as np
+
+SR = 48000
+F = SR // 30
+db = lambda x: 10 ** (np.asarray(x) / 20)
+
+
+def saring(x, bawah=0, atas=1e9):
+    s = np.fft.rfft(x, axis=0)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    g = 1 / np.sqrt(1 + (f / atas) ** 4) * (1 / np.sqrt(1 + (bawah / np.maximum(f, 1e-3)) ** 4) if bawah else 1)
+    return np.fft.irfft(s * (g if x.ndim == 1 else g[:, None]), len(x), axis=0)
+
+
+# Bahan: daftar (frekuensi, lama getar dtk, kuat), lalu porsi derau kontak dan batas atasnya
+BAHAN = {
+    "kayu": ([(165, .09, 1), (310, .07, .8), (520, .05, .6), (890, .035, .4), (1500, .02, .2)], .5, 3500),
+    "tembok": ([(62, .11, 1), (98, .09, .8), (150, .05, .4)], .6, 1400),
+    "kaca": ([(2350, .16, .8), (3720, .13, 1), (5480, .09, .7), (7900, .05, .4)], .25, 12000),
+    "keramik": ([(980, .03, .5), (1850, .025, .5), (3300, .015, .3)], .5, 7000),
+    "besi": ([(540, .30, .5), (1430, .26, .8), (2690, .2, .8), (4310, .13, .5), (6100, .08, .3)], .3, 9000),
+    "beton": ([(120, .03, .7), (260, .02, .4)], .9, 2600),
+    "plastik": ([(620, .03, .8), (1180, .022, .6), (2300, .012, .3)], .5, 5000),
+    "karet": ([(110, .05, 1), (190, .03, .4)], .3, 900),
+    "tanah": ([(85, .035, .8)], .9, 700),
+    "rumput": ([(80, .02, .2)], 1, 3000),
+    "kain": ([(90, .02, .1)], 1, 1800),
+    "pasir": ([(75, .03, .5)], 1, 1500),
+    "kertas": ([(700, .008, .1)], 1, 6000),
+    "air": ([(420, .05, .3), (760, .04, .2)], 1, 4500),
+}
+ALAS = {"sandal": "karet", "sepatu-olahraga": "karet", "boot": "karet", "sepatu-formal": "kayu", "hak-tinggi": "plastik", "telanjang": "kain"}
+TERANG = {"ringan": .35, "lanjutan": .5, "sedang": .7, "berat": 1.15, "pecah": 1.3}
+
+
+def benih(*a):
+    return np.random.default_rng(zlib.crc32("|".join(map(str, a)).encode()))
+
+
+def bentur(a, b, tingkat, r):
+    """Benturan dua bahan. Makin kuat: nada tinggi lebih banyak, derau lebih panjang, ada dentum rendah."""
+    kuat = TERANG[tingkat]
+    n = int(SR * 1.0)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for nama, porsi in ((a, 1.0), (b, .75)):
+        ragam, derau, atas = BAHAN[nama]
+        for i, (f, lama, v) in enumerate(ragam):
+            f *= r.uniform(.96, 1.04)
+            x += porsi * v * kuat ** (i * .8) * np.sin(2 * np.pi * f * t + r.uniform(0, .5)) * np.exp(-t / (lama * r.uniform(.85, 1.2) * (.8 + .4 * kuat)))
+        d = saring(r.standard_normal(n), 40, atas * (.5 + .5 * kuat))
+        x += porsi * derau * 2 * d / (np.abs(d[:4800]).max()) * np.exp(-t / (.004 + .012 * kuat))
+    if tingkat == "berat":
+        d = saring(r.standard_normal(n), 250, 4200)  # tamparan daun pintu/benda besar
+        x += 2.2 * d / np.abs(d[:4800]).max() * np.exp(-t / .022)
+        x += 1.5 * np.sin(2 * np.pi * (48 * t + 1.1 * (1 - np.exp(-t * 28)))) * np.exp(-t / .13)
+    x *= np.minimum(1, t / .0008)  # serangan < 1 ms: puncak awal tepat di frame kontak
+    return x / np.abs(x).max()
+
+
+def pecah(r):
+    n = int(SR * 1.5)
+    x = np.zeros(n)
+    for i in range(70):
+        mulai = 0 if i < 14 else int(SR * min(.5, r.exponential(.09)))
+        f = r.uniform(1900, 9500)
+        t = np.arange(n - mulai) / SR
+        x[mulai:] += r.uniform(.2, 1) * (1 if i < 14 else .4) * np.sin(2 * np.pi * f * t) * np.exp(-t / r.uniform(.012, .11))
+    t = np.arange(n) / SR
+    d = saring(r.standard_normal(n), 1500, 14000)
+    x += 9 * d * np.exp(-t / .03) + .3 * bentur("kaca", "keramik", "sedang", r)[0] * 0
+    x[:SR] += 2.5 * bentur("kaca", "keramik", "berat", r)[:SR]
+    return x / np.abs(x).max()
+
+
+def sesaat(s):
+    r = benih(s["aset"], s["variasi"])
+    jenis, _, isi = s["aset"].partition(":")
+    if jenis == "pecah":
+        return pecah(r)
+    if jenis == "bentur":
+        a, b = isi.split("+")
+        return bentur(a, b, s["tingkat"], r)
+    if jenis == "langkah":
+        alas, tanah = isi.split("+")
+        x = bentur(ALAS[alas], tanah, s["tingkat"], r)
+        g = int(SR * r.uniform(.045, .07))  # tumit lalu ujung kaki
+        y = x.copy()
+        y[g:] += .45 * bentur(ALAS[alas], tanah, "ringan", r)[:-g]
+        return y / np.abs(y).max()
+    if s["aset"] == "tumpah:air":
+        n = SR
+        t = np.arange(n) / SR
+        x = saring(r.standard_normal(n), 500, 5000) * np.exp(-t / .1) * 3
+        for _ in range(26):
+            m = int(SR * r.uniform(0, .55)); tt = np.arange(n - m) / SR
+            f0 = r.uniform(500, 1500)
+            x[m:] += r.uniform(.05, .35) * np.sin(2 * np.pi * (f0 * tt + f0 * 6 * tt ** 2)) * np.exp(-tt / .018)
+        x *= np.minimum(1, t / .001)
+        return x / np.abs(x).max()
+    if s["aset"] == "detik-jam":
+        t = np.arange(int(SR * .06)) / SR
+        f = 2700 if s["jenis"] == "tik" else 2150
+        x = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.83 * t) + .4 * r.standard_normal(len(t)) * np.exp(-t * 900)) * np.exp(-t / .006) * np.minimum(1, t / .0005)
+        return x / np.abs(x).max()
+    raise SystemExit(f"GAGAL: belum ada bunyi untuk aset {s['aset']}")
+
+
+def kontinu(nama, n):
+    """Bahan bunyi terus-menerus sepanjang n sampel (tanpa sambungan loop, jadi tidak pernah terputus)."""
+    r = benih(nama)
+    t = np.arange(n) / SR
+    d = r.standard_normal(n)
+    pelan = lambda hz: np.interp(np.arange(n), np.arange(0, n + SR, SR / hz), r.standard_normal(len(np.arange(0, n + SR, SR / hz))))
+    if nama == "angin":
+        x = saring(d, 90, 520) + .25 * saring(r.standard_normal(n), 600, 1500) * np.clip(1 + .8 * pelan(1.5), 0, 3)
+    elif nama == "kipas":
+        bilah = .5 + .5 * np.sin(2 * np.pi * 10.35 * t)  # 5 bilah x 2,07 putaran/dtk
+        a = saring(d, 120, 900)
+        x = a / a.std() * (.45 + .55 * bilah ** 2) + .5 * np.sin(2 * np.pi * 100 * t) + .2 * np.sin(2 * np.pi * 200 * t + 1)
+    elif nama == "dengung-listrik":
+        x = np.sin(2 * np.pi * 100 * t) + .6 * np.sin(2 * np.pi * 200 * t) + .35 * np.sin(2 * np.pi * 300 * t) + .2 * np.sin(2 * np.pi * 500 * t)
+    elif nama == "engsel":
+        # Gesek-lepas: denyut tak teratur yang membunyikan rongga kayu
+        laju = 95 * (1 + .25 * pelan(9))
+        fase = np.cumsum(laju) / SR
+        denyut = np.diff(np.floor(fase), prepend=0) * (1 + .4 * r.standard_normal(n))
+        x = sum(v * saring(denyut, f * .93, f * 1.07) for f, v in ((620, 1), (1150, 1.2), (1890, .8), (2900, .4)))
+    elif nama == "gulir-kaca":
+        x = saring(d * np.clip(1 + pelan(24), 0, 3), 900, 3800) + .5 * saring(d, 150, 500)
+    elif nama == "kertas":
+        x = saring(d * np.clip(pelan(38), 0, 3) ** 2, 1500, 9000)
+    elif nama == "burung-sore":
+        x = np.zeros(n)
+        for _ in range(int(n / SR * 1.1)):
+            m, f0 = r.uniform(0, n / SR - 1), r.uniform(2500, 3900)
+            for k in range(r.integers(2, 6)):
+                L = r.uniform(.06, .12); tt = np.arange(int(L * SR)) / SR
+                i = int((m + k * .15) * SR)
+                c = np.sin(2 * np.pi * np.cumsum(f0 * (1 + .16 * np.sin(np.pi * tt / L * 1.7))) / SR) * np.sin(np.pi * tt / L) ** 2
+                e = min(len(c), n - i); x[i:i + e] += c[:e] * r.uniform(.4, 1)
+        return x / (np.abs(x).max() or 1)
+    else:
+        raise SystemExit(f"GAGAL: belum ada bunyi untuk aset {nama}")
+    return x / (np.percentile(np.abs(x), 99.5) or 1)
+
+
+RUANG = {"ruang-tamu": (.45, .16), "kamar-mandi": (.9, .34), "lorong": (1.5, .32), "ruang-kosong": (1.2, .3), "luar": (.25, .03)}  # lama gema, porsi
+
+
+def pan2(p):
+    s = (np.asarray(p) + 1) * np.pi / 4
+    return np.stack([np.cos(s), np.sin(s)], -1)
+
+
+def tutup(x, h, bebas=16000):
+    """Halangan 0-1: makin tertutup makin pelan dan makin hilang nada tingginya."""
+    teredam = saring(x, 0, 420) * .5
+    return saring(x, 0, bebas) * (1 - h) + teredam * h
+
+
+def buat(j):
+    n = j["total"] * F
+    ekor = SR * 2
+    kering = np.zeros((n + ekor, 2))
+    posisi = np.arange(n + ekor) / F
+    fr = np.arange(j["total"] + 1)
+    for k in j["kontinu"]:
+        kurva = {a: np.interp(posisi, fr, k[a]) for a in ("kuat", "nada", "pan", "redamDb", "halangan")}
+        kurva["kuat"][n:] *= np.linspace(1, 0, ekor) ** 4
+        baca = np.cumsum(kurva["nada"]); baca -= baca[0]
+        dasar = kontinu(k["aset"], int(baca[-1]) + SR)
+        x = np.interp(baca, np.arange(len(dasar)), dasar)
+        x = tutup(x, kurva["halangan"]) * kurva["kuat"] * db(k["volumeDb"] + kurva["redamDb"])
+        kering += x[:, None] * pan2(kurva["pan"])
+    mulai = {}
+    for s in j["sesaat"]:
+        x = sesaat(s)
+        x = np.interp(np.arange(0, len(x) - 1, s["pitch"]), np.arange(len(x)), x)
+        x = tutup(x, s["halangan"], 22000 / (1 + max(0, s["jarak"] - 4) * .12))
+        # Buang hening di awal supaya puncak awal tepat di frame kontak
+        awal = int(np.argmax(np.abs(x) > .1 * np.abs(x).max())); mulai[s["id"]] = awal / F
+        i = s["f"] * F; e = min(len(x), len(kering) - i)
+        kering[i:i + e] += x[:e, None] * db(s["volumeDb"]) * pan2(s["pan"])
+    # Gema ruangan
+    lama, porsi = RUANG[j["akustik"]]
+    r = benih("gema", j["akustik"])
+    m = int(SR * lama)
+    ir = r.standard_normal((m, 2)) * np.exp(-6.9 * np.arange(m) / m)[:, None]
+    ir[: int(.008 * SR)] = 0
+    ir = saring(ir, 150, 5200); ir /= np.sqrt((ir ** 2).sum(0))
+    L = 1 << int(np.ceil(np.log2(len(kering) + m)))
+    basah = np.fft.irfft(np.fft.rfft(kering, L, axis=0) * np.fft.rfft(ir, L, axis=0), L, axis=0)[: len(kering)]
+    x = kering + basah * porsi
+    # Dialog: suara lain turun 8 dB secara halus
+    ucap = np.zeros(len(x)); bicara = np.zeros((len(x), 1))
+    for d in j["dialog"]:
+        a, b = d["f"] * F, (d["f"] + d["durasi"]) * F
+        ucap = np.maximum(ucap, np.interp(np.arange(len(x)), [a - .12 * SR, a, b, b + .35 * SR], [0, 1, 1, 0]))
+        if d.get("berkas"):
+            import subprocess
+            v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", d["berkas"], "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+            e = min(len(v), len(x) - a); bicara[a:a + e, 0] += v[:e]
+    x = x * db(-8 * ucap)[:, None] + bicara * .71
+    x = x[:n]; g = int(.03 * SR); x[-g:] *= np.linspace(1, 0, g)[:, None]
+    # Pembatas puncak dengan pandangan ke depan 5 ms: tidak ada distorsi
+    batas = db(-1.6); q = 48
+    p = np.abs(x).max(1); p = np.pad(p, (0, -len(p) % q)).reshape(-1, q).max(1)
+    turun = np.minimum(1, batas / np.maximum(p, 1e-9))
+    lebar = np.stack([np.roll(np.pad(turun, 8, constant_values=1), k) for k in range(-6, 7)]).min(0)
+    halus = np.convolve(np.pad(lebar, 6, mode="edge"), np.ones(11) / 11, "same")[6:-6][8:-8]
+    x = x * np.interp(np.arange(n), np.arange(len(halus)) * q + q / 2, halus)[:, None]
+    return x, mulai
+
+
+if __name__ == "__main__":
+    j = json.load(open(sys.argv[1]))
+    x, mulai = buat(j)
+    with wave.open(sys.argv[2], "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+    telat = max(mulai.values(), default=0)
+    mono = x.mean(1); rms = lambda v: 20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9)
+    turun = rms(np.sqrt((x ** 2).mean(1))) - rms(mono)
+    print(f"puncak {20*np.log10(np.abs(x).max()):.1f} dBFS, awal bunyi paling telat {telat:.3f} frame, di satu speaker turun {turun:.1f} dB")
+    if telat > 1 or np.abs(x).max() >= db(-.9) or turun > 3:
+        raise SystemExit("GAGAL: suara tidak lolos pemeriksaan sinkron, puncak, atau mono")
