@@ -5,7 +5,7 @@
   "description": "Video Remotion 9:16 gaya ADRIY Anatomical 3D: cara kerja jantung",
   "scripts": {
     "start": "remotion studio",
-    "cek": "node scripts/cek-durasi.mjs && node scripts/audio.mjs --cek",
+    "cek": "node scripts/cek-durasi.mjs && node scripts/audio.mjs --cek && node scripts/cek-kontak.mjs",
     "audio": "node scripts/audio.mjs",
     "narasi": "python3 scripts/buat-narasi.py",
     "render": "remotion render Video1 out/video.mp4",
