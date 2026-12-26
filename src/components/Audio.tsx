@@ -1,12 +1,20 @@
-// Musik latar + SFX tepat waktu + bunyi detak yang sinkron dengan animasi jantung.
+// Narasi VoxCPM2 + musik latar + SFX tepat waktu + bunyi detak yang sinkron dengan animasi jantung.
 import React from "react";
 import { Audio, Sequence, interpolate, staticFile } from "remotion";
 import data from "../data.json";
-import { ADEGAN, AWAL, FPS, PANJANG, TOTAL } from "../lib/waktu";
+import { ADEGAN, AWAL, FPS, PANJANG, TOTAL, narasiAdegan } from "../lib/waktu";
 
 const VOLUME: Record<string, number> = {
   hit: 0.55, whoosh: 0.35, pop: 0.4, ding: 0.4, tick: 0.3, riser: 0.35, zap: 0.4, gelembung: 0.35,
 };
+
+const JEDA = Math.round(data.narator.jedaAwal * FPS);
+
+// Rentang frame saat narator bicara, dipakai untuk mengecilkan musik
+const BICARA = ADEGAN.map((a, i) => ({ awal: AWAL[i] + JEDA, akhir: AWAL[i] + JEDA + Math.ceil(narasiAdegan(a) * FPS) })).filter((b) => b.akhir > b.awal);
+
+const kecilkan = (f: number): number =>
+  BICARA.reduce((v, b) => Math.min(v, interpolate(f, [b.awal - 10, b.awal, b.akhir, b.akhir + 10], [1, 0.45, 0.45, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })), 1);
 
 export const SuaraVideo: React.FC = () => {
   const D = data.detakFrame;
@@ -17,12 +25,17 @@ export const SuaraVideo: React.FC = () => {
         src={staticFile("musik/latar.wav")}
         loop
         volume={(f) =>
-          0.14 * interpolate(f, [0, 30, TOTAL - 60, TOTAL], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+          0.14 * kecilkan(f) * interpolate(f, [0, 30, TOTAL - 60, TOTAL], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
         }
       />
 
       {ADEGAN.map((a, i) => (
         <React.Fragment key={a.id}>
+          {narasiAdegan(a) > 0 && (
+            <Sequence from={AWAL[i] + JEDA} durationInFrames={PANJANG[i] - JEDA} layout="none">
+              <Audio src={staticFile(`narasi/${a.id}.mp3`)} volume={1} />
+            </Sequence>
+          )}
           {a.sfx.map((s, j) => (
             <Sequence key={j} from={AWAL[i] + Math.round(s.detik * FPS)} durationInFrames={Math.round(2.5 * FPS)} layout="none">
               <Audio src={staticFile(`sfx/${s.jenis}.wav`)} volume={VOLUME[s.jenis] ?? 0.4} />

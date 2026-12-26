@@ -6,6 +6,7 @@
   "scripts": {
     "start": "remotion studio",
     "cek": "node scripts/cek-durasi.mjs",
+    "narasi": "python3 scripts/buat-narasi.py",
     "render": "remotion render Video1 out/video.mp4",
     "typecheck": "tsc --noEmit"
   },

@@ -11,6 +11,18 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Cek apakah ada narasi yang berubah
+        id: narasi
+        run: python3 scripts/buat-narasi.py --cek
+      - uses: actions/setup-python@v5
+        if: steps.narasi.outputs.perlu == 'true'
+        with:
+          python-version: "3.13"
+      - name: Buat narasi dengan VoxCPM2 (tanpa GPU, bisa belasan menit)
+        if: steps.narasi.outputs.perlu == 'true'
+        run: |
+          pip install -r scripts/requirements-narasi.txt
+          python scripts/buat-narasi.py
       - run: npm run cek
       - name: Render video (3D memakai renderer perangkat lunak)
         run: npx remotion render Video1 out/video.mp4 --gl=swangle --timeout=120000

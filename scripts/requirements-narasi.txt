@@ -1,0 +1,6 @@
+# VoxCPM 2.0.3 memakai torch.jit.script yang sudah dihapus di PyTorch terbaru, jadi versinya dikunci
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torchaudio==2.8.0+cpu
+voxcpm==2.0.3
+soundfile==0.14.0

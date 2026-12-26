@@ -12,3 +12,10 @@
 1. Buka tab **Actions** di repo ini
 2. Pilih **Render Video**, lalu ketuk **Run workflow** dua kali
 3. Tunggu tanda hijau, lalu unduh **video** di bagian **Artifacts**
+
+### Suara narator (VoxCPM2)
+- Kalimat narator ada di kolom `"narasi"` tiap adegan di `src/data.json`. Tulis angka dengan huruf ("seratus ribu") supaya dibaca benar.
+- Karakter suaranya diatur di `"narator"` di file yang sama.
+- Setelah kalimat diubah, cukup jalankan **Render Video** seperti biasa. Suara yang berubah dibuat ulang otomatis untuk video itu.
+- Kalau narasi lebih panjang dari adegannya, adegan ikut memanjang. Total video tetap harus 2:00-2:58.
+- Suara dibuat AI. Sebaiknya beri label konten AI saat mengunggah.

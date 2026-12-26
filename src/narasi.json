@@ -1,0 +1,73 @@
+{
+  "suara": "bec5b4e0d66aabb1",
+  "adegan": {
+    "hook": {
+      "detik": 3.04,
+      "kunci": "01b5eb04902b9635"
+    },
+    "tanya": {
+      "detik": 6.24,
+      "kunci": "e0d23e1d3f1bdb4f"
+    },
+    "ukuran": {
+      "detik": 6.37,
+      "kunci": "be2b6e360ca6b8b7"
+    },
+    "letak": {
+      "detik": 6.08,
+      "kunci": "6caca838935cff0b"
+    },
+    "ruang": {
+      "detik": 5.12,
+      "kunci": "719ef8fb1997e137"
+    },
+    "atrium": {
+      "detik": 4.48,
+      "kunci": "d2690c5939db6ab1"
+    },
+    "ventrikel": {
+      "detik": 5.28,
+      "kunci": "8251c98bfeea5a45"
+    },
+    "kanan": {
+      "detik": 5.12,
+      "kunci": "7fd472a859edf840"
+    },
+    "kiri": {
+      "detik": 6.72,
+      "kunci": "18f851066e945b1e"
+    },
+    "katup": {
+      "detik": 8.64,
+      "kunci": "e8ef589c729a1d9b"
+    },
+    "bunyi": {
+      "detik": 5.75,
+      "kunci": "7c86a0aeddec8c73"
+    },
+    "listrik": {
+      "detik": 8.48,
+      "kunci": "ebacb75f7caafd1d"
+    },
+    "mitos": {
+      "detik": 4.96,
+      "kunci": "01660235f8124b52"
+    },
+    "liter": {
+      "detik": 5.92,
+      "kunci": "7ab8220fd07e4135"
+    },
+    "bumi": {
+      "detik": 7.02,
+      "kunci": "75dd7e5b8a540e54"
+    },
+    "ringkas": {
+      "detik": 6.56,
+      "kunci": "76c972d376c44af9"
+    },
+    "ajakan": {
+      "detik": 5.44,
+      "kunci": "7daa7d915b93331b"
+    }
+  }
+}

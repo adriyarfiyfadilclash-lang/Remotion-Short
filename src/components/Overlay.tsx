@@ -264,7 +264,7 @@ const Ekg: React.FC<Props> = ({ terang, awal }) => {
 // ---------- Mitos vs fakta ----------
 const Mitos: React.FC<Props> = ({ terang }) => {
   const { masuk, hilang, f } = useMasukKeluar(20);
-  const balik = interpolate(f, [120, 136], [0, 1], klem);
+  const balik = interpolate(f, [80, 96], [0, 1], klem);
   const fakta = balik > 0.5;
   const sisi = fakta ? 1 - balik : balik;
   return (

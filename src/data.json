@@ -5,12 +5,19 @@
   "tinggi": 1920,
   "fps": 30,
   "detakFrame": 25,
+  "narator": {
+    "suara": "Suara pria muda Indonesia, hangat, jelas, penuh semangat, seperti narator video edukasi",
+    "seed": 42,
+    "jedaAwal": 0.4,
+    "jedaAkhir": 0.5
+  },
   "bagian": ["Kenalan", "Ruang", "Aliran", "Katup", "Listrik", "Angka", "Ringkas"],
   "sumber": "Sumber: NHLBI (NIH), Cleveland Clinic, Merck Manual",
   "catatan": "Ilustrasi 3D edukasi, bukan model atau saran medis",
   "adegan": [
     {
       "id": "hook",
+      "narasi": "Jantungmu berdetak sekitar seratus ribu kali setiap hari!",
       "detik": 6,
       "bagian": 0,
       "suasana": "studio-navy",
@@ -23,6 +30,7 @@
     },
     {
       "id": "tanya",
+      "narasi": "Kok bisa, tidak pernah capek? Tonton sampai habis. Jawabannya mengejutkan.",
       "detik": 7,
       "bagian": 0,
       "suasana": "studio-teal",
@@ -35,6 +43,7 @@
     },
     {
       "id": "ukuran",
+      "narasi": "Padahal ukurannya cuma sebesar kepalan tanganmu. Kecil, tapi kerjanya luar biasa.",
       "detik": 8,
       "bagian": 0,
       "suasana": "klinik-terang",
@@ -46,6 +55,7 @@
     },
     {
       "id": "letak",
+      "narasi": "Letaknya di tengah dada, sedikit ke kiri. Bukan jauh di sebelah kiri, seperti yang sering dikira.",
       "detik": 9,
       "bagian": 0,
       "suasana": "klinik-terang",
@@ -57,6 +67,7 @@
     },
     {
       "id": "ruang",
+      "narasi": "Kalau kita buka, di dalamnya ada empat ruang. Dua di atas, dan dua di bawah.",
       "detik": 10,
       "bagian": 1,
       "suasana": "studio-navy",
@@ -68,6 +79,7 @@
     },
     {
       "id": "atrium",
+      "narasi": "Ruang atas namanya atrium. Tugasnya menampung darah yang masuk ke jantung.",
       "detik": 10,
       "bagian": 1,
       "suasana": "studio-teal",
@@ -79,6 +91,7 @@
     },
     {
       "id": "ventrikel",
+      "narasi": "Ruang bawah namanya ventrikel. Inilah ruang pompa yang mendorong darah keluar dari jantung.",
       "detik": 10,
       "bagian": 1,
       "suasana": "studio-navy",
@@ -90,6 +103,7 @@
     },
     {
       "id": "kanan",
+      "narasi": "Sisi kanan mengirim darah ke paru-paru. Di sana, darah mengambil oksigen.",
       "detik": 10,
       "bagian": 2,
       "suasana": "paru-biru",
@@ -102,6 +116,7 @@
     },
     {
       "id": "kiri",
+      "narasi": "Sisi kiri mengirim darah kaya oksigen ke seluruh tubuh. Ke otot, otak, dan organ lainnya.",
       "detik": 10,
       "bagian": 2,
       "suasana": "tubuh-merah",
@@ -113,6 +128,7 @@
     },
     {
       "id": "katup",
+      "narasi": "Supaya tidak salah arah, ada empat katup. Mereka seperti pintu satu arah, jadi darah tidak berbalik.",
       "detik": 10,
       "bagian": 3,
       "suasana": "studio-teal",
@@ -124,6 +140,7 @@
     },
     {
       "id": "bunyi",
+      "narasi": "Bunyi dug-dug itu berasal dari katup. Itulah yang didengar dokter lewat stetoskop.",
       "detik": 8,
       "bagian": 3,
       "suasana": "studio-navy",
@@ -136,6 +153,7 @@
     },
     {
       "id": "listrik",
+      "narasi": "Lalu, apa rahasianya? Jawabannya, listrik! Simpul es a, alat pacu alami jantung, memicu setiap detak.",
       "detik": 11,
       "bagian": 4,
       "suasana": "listrik",
@@ -147,6 +165,7 @@
     },
     {
       "id": "mitos",
+      "narasi": "Mitos: jantung berdetak karena diperintah otak. Faktanya, jantung punya pemicu listriknya sendiri.",
       "detik": 9,
       "bagian": 4,
       "suasana": "klinik-terang",
@@ -155,10 +174,11 @@
       "maskot": "kaget",
       "judul": "Mitos atau fakta?",
       "sub": "",
-      "sfx": [{ "detik": 0, "jenis": "whoosh" }, { "detik": 0.9, "jenis": "pop" }, { "detik": 4.2, "jenis": "ding" }]
+      "sfx": [{ "detik": 0, "jenis": "whoosh" }, { "detik": 0.9, "jenis": "pop" }, { "detik": 2.9, "jenis": "ding" }]
     },
     {
       "id": "liter",
+      "narasi": "Setiap menit, jantungmu memompa sekitar lima koma tujuh liter darah. Banyak sekali, kan?",
       "detik": 10,
       "bagian": 5,
       "suasana": "tubuh-merah",
@@ -170,6 +190,7 @@
     },
     {
       "id": "bumi",
+      "narasi": "Pembuluh darahmu sekitar sembilan puluh enam ribu kilometer. Cukup untuk mengelilingi Bumi dua kali!",
       "detik": 8,
       "bagian": 5,
       "suasana": "bumi",
@@ -181,6 +202,7 @@
     },
     {
       "id": "ringkas",
+      "narasi": "Ingat tiga hal ini. Empat ruang, empat katup, dan sinyal listrik yang memicu setiap detak.",
       "detik": 10,
       "bagian": 6,
       "suasana": "studio-teal",
@@ -197,6 +219,7 @@
     },
     {
       "id": "ajakan",
+      "narasi": "Sekarang, coba rasakan detakmu. Berapa kali per menit? Tulis di komentar, ya!",
       "detik": 9,
       "bagian": 6,
       "suasana": "studio-navy",

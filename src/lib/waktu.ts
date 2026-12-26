@@ -1,9 +1,11 @@
 import data from "../data.json";
+import narasi from "../narasi.json";
 
 export type Sfx = { detik: number; jenis: string };
 export type Adegan = {
   id: string;
   detik: number;
+  narasi?: string;
   bagian: number;
   suasana: string;
   mode: string;
@@ -21,8 +23,17 @@ export type Adegan = {
 export const FPS: number = data.fps;
 export const ADEGAN: Adegan[] = data.adegan as Adegan[];
 
-// Panjang tiap adegan dalam frame (dibulatkan sama seperti di Root.tsx)
-export const PANJANG: number[] = ADEGAN.map((a) => Math.round(a.detik * FPS));
+// Panjang suara narasi per adegan (detik), dibuat oleh scripts/buat-narasi.py
+const DETIK_NARASI = narasi.adegan as Record<string, { detik: number } | undefined>;
+export const narasiAdegan = (a: Adegan): number => (a.narasi?.trim() ? DETIK_NARASI[a.id]?.detik ?? 0 : 0);
+
+// Panjang tiap adegan dalam frame. Adegan memanjang otomatis kalau narasinya lebih lama dari "detik".
+// Rumus ini harus sama dengan scripts/cek-durasi.mjs.
+export const PANJANG: number[] = ADEGAN.map((a) => {
+  const n = narasiAdegan(a);
+  const { jedaAwal, jedaAkhir } = data.narator;
+  return Math.round(Math.max(a.detik, n ? jedaAwal + n + jedaAkhir : 0) * FPS);
+});
 
 // Frame awal tiap adegan
 export const AWAL: number[] = PANJANG.reduce<number[]>((arr, p, i) => {
