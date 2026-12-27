@@ -28,8 +28,8 @@ if (antre.length) {
   const serveUrl = await bundle({ entryPoint: path.join(akar, "src/sinema/index.tsx") });
   const total = antre.reduce((a, p) => a + jumlah(p), 0), mulai = Date.now();
   let jadi = 0;
-  // Satu browser hanya memakai sebagian prosesor, jadi tiga dijalankan berdampingan
-  await Promise.all([0, 1, 2].map(async () => {
+  // Satu browser hanya memakai sebagian prosesor, jadi beberapa dijalankan berdampingan (PEKERJA, bawaan 3)
+  await Promise.all(Array.from({ length: Number(process.env.PEKERJA ?? 3) }).map(async () => {
     const puppeteerInstance = await openBrowser("chrome", { chromiumOptions });
     const composition = await selectComposition({ serveUrl, id: KOMPOSISI, puppeteerInstance, timeoutInMilliseconds, chromiumOptions });
     for (let p; (p = antre.shift()); ) {
