@@ -19,9 +19,10 @@ const pilih = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, timeou
 // Dicicil per potongan kecil: bila terputus, potongan yang sudah selesai tidak diulang
 const CICIL = 48;
 const potongan = adegan.flatMap((s) => Array.from({ length: Math.ceil(s.n / CICIL) }, (_, i) => ({ id: s.id, tiap: s.tiap, dari: s.mulai + i * CICIL, sampai: Math.min(s.mulai + s.n, s.mulai + (i + 1) * CICIL) - 1, dir: path.join(kerja, s.id, String(i).padStart(2, "0")) })));
-const jumlah = (p) => Math.ceil((p.sampai - p.dari + 1) / p.tiap);
+// Remotion membulatkan ke bawah untuk potongan ganjil; gambar terakhirnya lalu ditahan satu frame lebih lama
+const jumlah = (p) => Math.max(1, Math.floor((p.sampai - p.dari + 1) / p.tiap));
 const gambar = (p) => (fs.existsSync(p.dir) ? fs.readdirSync(p.dir).filter((x) => x.endsWith(".jpeg")).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((x) => path.join(p.dir, x)) : []);
-const selesai = (p) => fs.existsSync(path.join(p.dir, "selesai")) && gambar(p).length === jumlah(p);
+const selesai = (p) => fs.existsSync(path.join(p.dir, "selesai")) && gambar(p).length >= jumlah(p);
 const antre = potongan.filter((p) => (!pilih.length || pilih.includes(p.id)) && !selesai(p));
 if (antre.length) {
   const serveUrl = await bundle({ entryPoint: path.join(akar, "src/sinema/index.tsx") });
@@ -35,7 +36,7 @@ if (antre.length) {
       fs.rmSync(p.dir, { recursive: true, force: true });
       fs.mkdirSync(p.dir, { recursive: true });
       await renderFrames({ composition, serveUrl, puppeteerInstance, inputProps: {}, frameRange: [p.dari, p.sampai], everyNthFrame: p.tiap, imageFormat: "jpeg", jpegQuality: 95, outputDir: p.dir, concurrency: 1, timeoutInMilliseconds, chromiumOptions, muted: true, onStart: () => undefined, onFrameUpdate: () => undefined });
-      if (gambar(p).length !== jumlah(p)) throw new Error(`${p.dir}: ${gambar(p).length} gambar, seharusnya ${jumlah(p)}`);
+      if (gambar(p).length < jumlah(p)) throw new Error(`${p.dir}: ${gambar(p).length} gambar, seharusnya ${jumlah(p)}`);
       fs.writeFileSync(path.join(p.dir, "selesai"), "");
       jadi += jumlah(p);
       const d = (Date.now() - mulai) / 1000;
@@ -45,7 +46,7 @@ if (antre.length) {
   }));
 }
 if (potongan.every(selesai)) {
-  const daftar = potongan.flatMap((s) => { const g = gambar(s); return Array.from({ length: s.sampai - s.dari + 1 }, (_, f) => `file '${g[Math.floor(f / s.tiap)]}'\nduration 0.0333333`); });
+  const daftar = potongan.flatMap((s) => { const g = gambar(s); return Array.from({ length: s.sampai - s.dari + 1 }, (_, f) => `file '${g[Math.min(g.length - 1, Math.floor(f / s.tiap))]}'\nduration 0.0333333`); });
   fs.writeFileSync(path.join(kerja, "daftar.txt"), daftar.join("\n"));
   execFileSync("ffmpeg", ["-v", "error", "-y", "-r", "30", "-f", "concat", "-safe", "0", "-i", path.join(kerja, "daftar.txt"), "-vf", "settb=1/30,setpts=N,scale=1080:1920:flags=lanczos,unsharp=5:5:0.35", "-r", "30", "-frames:v", String(totalCerita()), "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-g", "15", "-pix_fmt", "yuv420p", path.join(akar, "public/uji/sandal/dunia.mp4")]);
   console.log("dunia.mp4 jadi");
