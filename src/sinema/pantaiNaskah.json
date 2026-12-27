@@ -1,0 +1,174 @@
+{
+  "catatan": "Suara pengganti: rekaman Irsal, Mila, Lala, Damar belum ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Darga",
+    "mila": "Dewi",
+    "damar": "Arga",
+    "lala": ""
+  },
+  "anak": "(Suara anak perempuan Indonesia umur delapan tahun, polos, ceria, jelas)",
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Di pantai ini, ombaknya besar semua. Kecuali satu tempat.",
+      "detik": 3.588
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Airnya paling tenang. Dan cuma di situ, orang dilarang masuk.",
+      "detik": 4.16
+    },
+    {
+      "id": "l1",
+      "siapa": "lala",
+      "teks": "Ibu, lihat! Di sana airnya tenang!",
+      "detik": 3.631
+    },
+    {
+      "id": "m1",
+      "siapa": "mila",
+      "teks": "Nah, itu tempat kita.",
+      "detik": 1.078
+    },
+    {
+      "id": "p1",
+      "siapa": "damar",
+      "teks": "Maaf, Bu. Di sini ditutup.",
+      "detik": 1.92
+    },
+    {
+      "id": "p2",
+      "siapa": "damar",
+      "teks": "Berenangnya di sebelah sana, dekat pos saya.",
+      "detik": 2.4
+    },
+    {
+      "id": "m2",
+      "siapa": "mila",
+      "teks": "Yang ombaknya besar malah boleh? Bapak tidak terbalik?",
+      "detik": 3.511
+    },
+    {
+      "id": "p3",
+      "siapa": "damar",
+      "teks": "Tidak, Bu.",
+      "detik": 1.947
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Ibu Mila langsung curiga. Pasti ada udang di balik batu.",
+      "detik": 2.704
+    },
+    {
+      "id": "m3",
+      "siapa": "mila",
+      "teks": "Oh, saya tahu. Supaya orang sewa payung Bapak, kan?",
+      "detik": 3.952
+    },
+    {
+      "id": "m4",
+      "siapa": "mila",
+      "teks": "Sebentar saja, Pak. Biar bebeknya duluan.",
+      "detik": 2.72
+    },
+    {
+      "id": "p4",
+      "siapa": "damar",
+      "teks": "Bu, jangan!",
+      "detik": 1.6
+    },
+    {
+      "id": "l2",
+      "siapa": "lala",
+      "teks": "Ibu, kok bebeknya jalan sendiri?",
+      "detik": 2.351
+    },
+    {
+      "id": "m5",
+      "siapa": "mila",
+      "teks": "Itu cuma kena angin.",
+      "detik": 1.23
+    },
+    {
+      "id": "l3",
+      "siapa": "lala",
+      "teks": "Tapi anginnya ke arah kita, Bu.",
+      "detik": 1.551
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Bebek itu tidak didorong angin. Ia ditarik laut.",
+      "detik": 2.88
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Setiap ombak mendorong air ke pantai. Air itu harus kembali, dan ia mencari jalur yang paling dalam.",
+      "detik": 5.92
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Di jalur dalam, ombak jarang pecah. Jadi kelihatannya tenang. Namanya, arus balik.",
+      "detik": 6.08
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Yang paling kencang bisa mengalahkan perenang olimpiade.",
+      "detik": 3.04
+    },
+    {
+      "id": "m6",
+      "siapa": "mila",
+      "teks": "Jadi tadi, yang hampir masuk ke situ, Lala?",
+      "detik": 2.88
+    },
+    {
+      "id": "p5",
+      "siapa": "damar",
+      "teks": "Karena itu saya tutup, Bu.",
+      "detik": 1.12
+    },
+    {
+      "id": "l4",
+      "siapa": "lala",
+      "teks": "Kalau sudah terseret, bagaimana, Pak?",
+      "detik": 2.24
+    },
+    {
+      "id": "p6",
+      "siapa": "damar",
+      "teks": "Jangan dilawan. Mengapung, lambaikan tangan, minta tolong.",
+      "detik": 4.16
+    },
+    {
+      "id": "p7",
+      "siapa": "damar",
+      "teks": "Kalau masih kuat, berenang ke samping. Jangan langsung ke pantai.",
+      "detik": 3.52
+    },
+    {
+      "id": "m7",
+      "siapa": "mila",
+      "teks": "Maaf, ya, Pak. Saya kira Bapak cuma mau jualan payung.",
+      "detik": 3.743
+    },
+    {
+      "id": "p8",
+      "siapa": "damar",
+      "teks": "Payungnya memang punya saya, Bu.",
+      "detik": 1.6
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Sekarang lihat lagi. Kalau kamu di sana, kamu pilih yang tenang, atau yang dijaga?",
+      "detik": 4.296
+    }
+  ]
+}

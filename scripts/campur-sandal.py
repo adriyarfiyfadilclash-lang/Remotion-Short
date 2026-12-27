@@ -1,6 +1,7 @@
 """Campuran akhir video sandal: ucapan + SFX + musik karangan sendiri -> out/sandal/suara.wav (tidak ikut repo).
 python scripts/campur-sandal.py waktu.json   (waktu.json: total, dialog[{id,f,n}], adegan[{id,mulai,n}], lepas)"""
 import json
+import os
 import subprocess
 import sys
 import wave
@@ -9,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 SR, F = 48000, 1600
+C = os.environ.get("CERITA", "sandal")
 AKAR = Path(__file__).resolve().parent.parent
 j = json.load(open(sys.argv[1]))
 n = j["total"] * F
@@ -46,44 +48,68 @@ def dengung(a, b, nada, kuat, naik=1.2, turun=1.2):
 
 
 hz = lambda k: 220 * 2 ** (k / 12)  # A3 = 0
-# Curiga: denyut rendah berselang, makin rapat sampai karung kosong; lalu benar-benar hening
-t, b9 = .3, m0["menoleh"]
-pola, i = [0, 3, 0, 5, 0, 3, -2, 0], 0
-while t < b9 - .35:
-    petik(t, hz(pola[i % 8] - 12), .5 + .12 * (i % 4 == 0), 1.2, .4 + .2 * (i % 2))
-    t += .52 if t < m0["tunjuk"] else .36
-    i += 1
-dengung(0, b9, [hz(-24), hz(-17)], .2)
-# Kilas balik sampai akhir: hangat, pentatonis, lambat
-a, t, i = m0["meluap"], m0["meluap"] + .3, 0
-akor = [[-12, 0, 4, 7], [-15, -3, 4, 9], [-19, -7, 0, 5], [-17, -5, 2, 7]]
-while t < akhir - 1.6:
-    k = akor[(i // 8) % 4]
-    petik(t, hz(3 + k[[0, 2, 1, 3, 2, 1, 3, 2][i % 8]]), .42 if i % 8 else .6, 2.2, .3 + .4 * rng.random())
-    if i % 8 == 0:
-        dengung(t, min(akhir - .1, t + 3.5), [hz(3 + q) for q in k[:3]], .13, .7, .9)
-    t += .4
-    i += 1
-for q, v in enumerate([3, 7, 10, 15]):
-    petik(akhir - 1.5 + q * .07, hz(v), .5, 1.5, .5)
+if C == "sandal":
+    # Curiga: denyut rendah berselang, makin rapat sampai karung kosong; lalu benar-benar hening
+    t, b9 = .3, m0["menoleh"]
+    pola, i = [0, 3, 0, 5, 0, 3, -2, 0], 0
+    while t < b9 - .35:
+        petik(t, hz(pola[i % 8] - 12), .5 + .12 * (i % 4 == 0), 1.2, .4 + .2 * (i % 2))
+        t += .52 if t < m0["tunjuk"] else .36
+        i += 1
+    dengung(0, b9, [hz(-24), hz(-17)], .2)
+    # Kilas balik sampai akhir: hangat, pentatonis, lambat
+    a, t, i = m0["meluap"], m0["meluap"] + .3, 0
+    akor = [[-12, 0, 4, 7], [-15, -3, 4, 9], [-19, -7, 0, 5], [-17, -5, 2, 7]]
+    while t < akhir - 1.6:
+        k = akor[(i // 8) % 4]
+        petik(t, hz(3 + k[[0, 2, 1, 3, 2, 1, 3, 2][i % 8]]), .42 if i % 8 else .6, 2.2, .3 + .4 * rng.random())
+        if i % 8 == 0:
+            dengung(t, min(akhir - .1, t + 3.5), [hz(3 + q) for q in k[:3]], .13, .7, .9)
+        t += .4
+        i += 1
+    for q, v in enumerate([3, 7, 10, 15]):
+        petik(akhir - 1.5 + q * .07, hz(v), .5, 1.5, .5)
+else:
+    # Pantai: petikan ringan dan riang; curiga saat berdebat; hening total ketika bebek mulai hanyut; tenang saat penjelasan; riang lagi di akhir
+    def lagu(a, z, langkah, akor, pola, kuat, geser=5):
+        t, i = a, 0
+        while t < z - .15:
+            k = akor[(i // len(pola)) % len(akor)]
+            q = pola[i % len(pola)]
+            if q is not None:
+                petik(t + rng.uniform(-.008, .008), hz(geser + k[q]), kuat * (1.25 if i % len(pola) == 0 else 1) * rng.uniform(.85, 1.1), 1.7, .3 + .4 * rng.random())
+            t += langkah
+            i += 1
+    riang = [[-12, 0, 4, 7], [-7, 0, 5, 9], [-5, 2, 7, 11], [-12, 4, 7, 12]]
+    lagu(.2, m0["tutup"] + .6, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)
+    lagu(m0["curiga"], m0["turun"], .3, [[-9, 3, 6, 10], [-10, 2, 5, 11]], [0, None, 2, 1, None, 3, 2, None], .4, 0)
+    lagu(m0["turun"] + .2, m0["awas"], .2, riang, [0, 2, 3, 2, 1, 3, 2, 3], .42)
+    dengung(m0["sadar"] + .8, m0["atas"] + .4, [hz(-24), hz(-17), hz(-14)], .34, 1.0, 1.0)
+    lembut = [[-7, 0, 5, 9], [-12, 0, 4, 7], [-10, 2, 5, 9], [-5, 2, 7, 11]]
+    lagu(m0["atas"] + .3, m0["peluk"], .4, lembut, [0, 2, 1, 3, 2, None], .36)
+    dengung(m0["peluk"], m0["karena"] + 1, [hz(-19), hz(-12), hz(-7)], .22)
+    lagu(m0["karena"] + .5, m0["maaf"], .42, lembut, [0, 2, 1, 3, 2, None], .34)
+    lagu(m0["pilih"] - .55, akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)
+    for q, v in enumerate([0, 4, 7, 12]):
+        petik(akhir - 1.2 + q * .08, hz(5 + v), .5, 1.2, .5)
 musik = musik[:n]
 musik *= .1 / np.sqrt((musik[musik.any(1)] ** 2).mean())
 
 ucap = np.zeros((n, 2))
 turun = np.zeros(n)
 for d in j["dialog"]:
-    v = baca(AKAR / f"public/uji/sandal/{d['id']}.wav", 1)[:, 0]
+    v = baca(AKAR / f"public/uji/{C}/{d['id']}.wav", 1)[:, 0]
     keras = v[np.abs(v) > .02]
     v *= .13 / np.sqrt((keras ** 2).mean())
     i = d["f"] * F
     e = min(len(v), n - i)
     ucap[i:i + e] += v[:e, None]
     turun = np.maximum(turun, np.interp(np.arange(n), [i - .15 * SR, i, i + e, i + e + .4 * SR], [0, 1, 1, 0]))
-sfx = baca(AKAR / "public/audio/sandal.wav", 2)
+sfx = baca(AKAR / f"public/audio/{C}.wav", 2)
 sfx = np.pad(sfx, ((0, max(0, n - len(sfx))), (0, 0)))[:n]
 x = ucap + sfx * .8 + musik * (db(-13 - 7 * turun))[:, None]
 x[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
-o = AKAR / "out/sandal"
+o = AKAR / f"out/{C}"
 o.mkdir(parents=True, exist_ok=True)
 with wave.open(str(o / "mentah.wav"), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

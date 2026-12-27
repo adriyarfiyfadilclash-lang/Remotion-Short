@@ -5,7 +5,7 @@ import { GLSL_LANGIT, LANGIT } from "./CahayaLangit";
 
 /** Derau yang bisa disambung: R = belang besar, G/B = kemiringan permukaan, A = bintik halus. */
 let derau: THREE.DataTexture | null = null;
-const petaDerau = () => {
+export const petaDerau = () => {
   if (derau) return derau;
   const N = 256, isi = new Uint8Array(N * N * 4);
   const h = (x: number, y: number, s: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };

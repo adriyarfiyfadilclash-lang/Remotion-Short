@@ -1,5 +1,5 @@
 // Merender dunia 3D video sandal per adegan (720x1280), lalu menyusunnya jadi public/uji/sandal/dunia.mp4 30 gambar/detik.
-// node scripts/render-sandal.mjs [id-adegan ...]   Adegan yang gambarnya sudah lengkap dilewati; hapus foldernya di out/sandal/ untuk mengulang.
+// CERITA=pantai node scripts/render-sandal.mjs [id-adegan ...]  (tanpa CERITA: sandal)   Adegan yang gambarnya sudah lengkap dilewati; hapus foldernya di out/sandal/ untuk mengulang.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,12 +8,12 @@ import { bundle } from "@remotion/bundler";
 import { openBrowser, renderFrames, selectComposition } from "@remotion/renderer";
 import esbuild from "esbuild";
 
-const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), kerja = path.join(akar, "out/sandal");
+const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), CERITA = process.env.CERITA ?? "sandal", KOMPOSISI = `Dunia${CERITA[0].toUpperCase()}${CERITA.slice(1)}`, kerja = path.join(akar, "out", CERITA);
 fs.mkdirSync(kerja, { recursive: true });
 const info = path.join(kerja, "cerita.mjs");
-esbuild.buildSync({ entryPoints: [path.join(akar, "src/sinema/sandalCerita.ts")], bundle: true, format: "esm", platform: "node", outfile: info });
+esbuild.buildSync({ entryPoints: [path.join(akar, `src/sinema/${CERITA}Cerita.ts`)], bundle: true, format: "esm", platform: "node", outfile: info });
 const { cerita, dialog, totalCerita } = await import(info);
-const adegan = cerita().map(({ id, mulai, n, tiap }) => ({ id, mulai, n, tiap }));
+const adegan = cerita().map(({ id, mulai, n, tiap = 1 }) => ({ id, mulai, n, tiap }));
 fs.writeFileSync(path.join(kerja, "waktu.json"), JSON.stringify({ total: totalCerita(), dialog: dialog().map(({ id, f, n }) => ({ id, f, n })), adegan }));
 const pilih = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, timeoutInMilliseconds = 300000;
 // Dicicil per potongan kecil: bila terputus, potongan yang sudah selesai tidak diulang
@@ -31,7 +31,7 @@ if (antre.length) {
   // Satu browser hanya memakai sebagian prosesor, jadi tiga dijalankan berdampingan
   await Promise.all([0, 1, 2].map(async () => {
     const puppeteerInstance = await openBrowser("chrome", { chromiumOptions });
-    const composition = await selectComposition({ serveUrl, id: "DuniaSandal", puppeteerInstance, timeoutInMilliseconds, chromiumOptions });
+    const composition = await selectComposition({ serveUrl, id: KOMPOSISI, puppeteerInstance, timeoutInMilliseconds, chromiumOptions });
     for (let p; (p = antre.shift()); ) {
       fs.rmSync(p.dir, { recursive: true, force: true });
       fs.mkdirSync(p.dir, { recursive: true });
@@ -48,7 +48,7 @@ if (antre.length) {
 if (potongan.every(selesai)) {
   const daftar = potongan.flatMap((s) => { const g = gambar(s); return Array.from({ length: s.sampai - s.dari + 1 }, (_, f) => `file '${g[Math.min(g.length - 1, Math.floor(f / s.tiap))]}'\nduration 0.0333333`); });
   fs.writeFileSync(path.join(kerja, "daftar.txt"), daftar.join("\n"));
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-r", "30", "-f", "concat", "-safe", "0", "-i", path.join(kerja, "daftar.txt"), "-vf", "settb=1/30,setpts=N,scale=1080:1920:flags=lanczos,unsharp=5:5:0.35", "-r", "30", "-frames:v", String(totalCerita()), "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-g", "15", "-pix_fmt", "yuv420p", path.join(akar, "public/uji/sandal/dunia.mp4")]);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-r", "30", "-f", "concat", "-safe", "0", "-i", path.join(kerja, "daftar.txt"), "-vf", "settb=1/30,setpts=N,scale=1080:1920:flags=lanczos,unsharp=5:5:0.35", "-r", "30", "-frames:v", String(totalCerita()), "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-g", "15", "-pix_fmt", "yuv420p", path.join(akar, `public/uji/${CERITA}/dunia.mp4`)]);
   console.log("dunia.mp4 jadi");
 }
 process.exit(0);

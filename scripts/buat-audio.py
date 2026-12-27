@@ -121,6 +121,18 @@ def sesaat(s):
         f = 2700 if s["jenis"] == "tik" else 2150
         x = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.83 * t) + .4 * r.standard_normal(len(t)) * np.exp(-t * 900)) * np.exp(-t / .006) * np.minimum(1, t / .0005)
         return x / np.abs(x).max()
+    if s["aset"] == "peluit":
+        # Peluit penjaga: dua tiupan, bijinya bergetar 34 kali per detik
+        t = np.arange(int(SR * .95)) / SR
+        kuat = np.interp(t, [0, .02, .2, .24, .32, .35, .85, .95], [0, 1, .9, 0, 0, 1, .85, 0])
+        getar = np.sin(2 * np.pi * 34 * t)
+        fase = 2 * np.pi * np.cumsum(2850 + 170 * getar + 60 * np.minimum(1, t / .05)) / SR
+        x = (np.sin(fase) + .35 * np.sin(1.063 * fase) + .12 * np.sin(2 * fase)) * (.72 + .28 * getar) * kuat + .05 * saring(r.standard_normal(len(t)), 2000, 7000) * kuat
+        return x / np.abs(x).max()
+    if s["aset"] == "desir":
+        t = np.arange(int(SR * .7)) / SR
+        x = sum(saring(r.standard_normal(len(t)), a, a * 2.4) * np.exp(-((t - m) / .11) ** 2) for a, m in ((320, .14), (700, .24), (1500, .34)))
+        return x / np.abs(x).max()
     if s["aset"] == "sumbat:lepas":
         # Sampah tercabut (sedotan rendah naik nada), lalu air tertahan berhamburan
         n = int(SR * 2.2)
@@ -183,6 +195,31 @@ def kontinu(nama, n):
             f0 = r.uniform(330, 1300)
             c = np.sin(2 * np.pi * (f0 * tt + f0 * 4 * tt ** 2)) * np.sin(np.pi * tt / L) ** 2 * r.uniform(.2, 1.1)
             e = min(len(c), n - m); x[m:m + e] += c[:e]
+    elif nama == "ombak":
+        # Tiap 3,1 detik satu ombak pecah (sama dengan jarak ombak di gambar): gemuruh, pecah, lalu desis surut di pasir
+        x = .22 * saring(d, 70, 700) / .16
+        gemuruh, pecah_, desis = (saring(r.standard_normal(n), a, b) for a, b in ((60, 420), (300, 2600), (1800, 9000)))
+        gemuruh, pecah_, desis = (v / v.std() for v in (gemuruh, pecah_, desis))
+        m = -2.
+        while m < n / SR:
+            q, k = t - m, r.uniform(.55, 1.1)
+            x += k * (.8 * np.exp(-((q - .7) / .55) ** 2) * gemuruh + .62 * np.where(q < .9, np.exp(-((q - .9) / .3) ** 2), np.exp(-(q - .9) / .75)) * pecah_ + .3 * np.where(q < 1.7, np.exp(-((q - 1.7) / .5) ** 2), np.exp(-(q - 1.7) / .8)) * desis)
+            m += 3.125 * r.uniform(.85, 1.15)
+    elif nama == "camar":
+        x = np.zeros(n)
+        m = 1.2
+        while m < n / SR - 2:
+            f0 = r.uniform(1050, 1350)
+            for k in range(r.integers(2, 5)):
+                L = r.uniform(.2, .34); tt = np.arange(int(L * SR)) / SR; i = int((m + k * .38) * SR)
+                fs = np.cumsum(f0 * (1 + .55 * np.sin(np.pi * np.minimum(1, tt / L * 1.25)) - .25 * tt / L)) / SR
+                c = sum(np.sin(2 * np.pi * h * fs) * a for h, a in ((1, .6), (2, 1), (3, .5), (4, .25))) * np.sin(np.pi * tt / L) ** .8 * (.8 + .2 * np.sin(2 * np.pi * 55 * tt))
+                e = min(len(c), n - i); x[i:i + e] += c[:e] * r.uniform(.4, 1)
+            m += r.uniform(4, 8)
+        return x / (np.abs(x).max() or 1)
+    elif nama == "kibar":
+        g = np.maximum(0, np.sin(2 * np.pi * np.cumsum(5.2 * (1 + .25 * pelan(3))) / SR)) ** 6
+        x = saring(d * g, 120, 900) / .1 + .5 * saring(r.standard_normal(n) * g, 900, 4500) / .3
     elif nama == "burung-sore":
         x = np.zeros(n)
         for _ in range(int(n / SR * 1.1)):

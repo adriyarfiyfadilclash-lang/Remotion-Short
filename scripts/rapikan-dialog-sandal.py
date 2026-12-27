@@ -2,6 +2,7 @@
 python scripts/rapikan-dialog-sandal.py FOLDER d1=7 ...  (bawaan benih 42). Butuh faster-whisper."""
 import difflib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -12,10 +13,11 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 AKAR = Path(__file__).resolve().parent.parent
-N = AKAR / "src/sinema/sandalNaskah.json"
+C = os.environ.get("CERITA", "sandal")
+N = AKAR / f"src/sinema/{C}Naskah.json"
 j = json.loads(N.read_text("utf8"))
 pilih = dict(a.split("=") for a in sys.argv[2:])
-keluar = AKAR / "public/uji/sandal"
+keluar = AKAR / f"public/uji/{C}"
 keluar.mkdir(parents=True, exist_ok=True)
 w = WhisperModel("small", compute_type="int8", cpu_threads=4)
 polos = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
@@ -54,5 +56,5 @@ for b in j["baris"]:
     kata[b["id"]] = [[q, round(float(a), 2)] for q, (a, _) in zip(teks, t)]
     print(b["id"], b["detik"], " ".join(f"{q}@{a}" for q, a in kata[b["id"]]), flush=True)
 N.write_text(json.dumps(j, ensure_ascii=False, indent=2) + "\n", "utf8")
-(AKAR / "src/sinema/sandalBicara.json").write_text(json.dumps(mulut) + "\n")
-(AKAR / "src/sinema/sandalKata.json").write_text(json.dumps(kata, ensure_ascii=False) + "\n")
+(AKAR / f"src/sinema/{C}Bicara.json").write_text(json.dumps(mulut) + "\n")
+(AKAR / f"src/sinema/{C}Kata.json").write_text(json.dumps(kata, ensure_ascii=False) + "\n")

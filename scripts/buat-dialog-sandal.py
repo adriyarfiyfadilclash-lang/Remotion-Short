@@ -1,4 +1,4 @@
-"""Membuat calon ucapan video sandal dengan VoxCPM2: python scripts/buat-dialog-sandal.py FOLDER BENIH... (HANYA=d1,r2 untuk sebagian baris)
+"""Membuat calon ucapan video sandal dengan VoxCPM2: python scripts/buat-dialog-sandal.py FOLDER BENIH... (HANYA=d1,r2 untuk sebagian baris; CERITA=pantai untuk naskah lain)
 Hasilnya tidak boleh di-commit (repo publik; sebagian meniru suara orang yang berizin)."""
 import importlib
 import json
@@ -13,10 +13,16 @@ from voxcpm import VoxCPM
 
 sys.path.insert(0, os.path.dirname(__file__))
 bn = importlib.import_module("buat-narasi")
-ANAK = "(Suara anak laki-laki Indonesia umur sembilan tahun, polos, lantang, bersemangat)"
-j = json.loads((bn.AKAR / "src/sinema/sandalNaskah.json").read_text("utf8"))
+CERITA = os.environ.get("CERITA", "sandal")
+j = json.loads((bn.AKAR / f"src/sinema/{CERITA}Naskah.json").read_text("utf8"))
+ANAK = j.get("anak", "(Suara anak laki-laki Indonesia umur sembilan tahun, polos, lantang, bersemangat)")
 m = VoxCPM.from_pretrained(snapshot_download(bn.MODEL, revision=bn.REVISI), load_denoiser=False, optimize=False)
 sr = m.tts_model.sample_rate
+# Suara anak dirancang sekali dari teks, lalu dipakai sebagai acuan semua barisnya supaya tetap satu orang
+acuan = f"{sys.argv[1]}/acuan-anak.wav"
+if "anak" in j and not os.path.exists(acuan):
+    torch.manual_seed(11)
+    sf.write(acuan, bn.rapikan(m.generate(text=ANAK + "Ibu, lihat! Aku mau main di sana. Airnya bagus sekali, ya!", max_len=220), sr), sr)
 for benih in map(int, sys.argv[2:]):
     for b in j["baris"]:
         o = f"{sys.argv[1]}/{b['id']}-{benih}.wav"
@@ -24,7 +30,7 @@ for benih in map(int, sys.argv[2:]):
             continue
         a, n = time.time(), j["suara"][b["siapa"]]
         torch.manual_seed(benih)
-        opsi = dict(reference_wav_path=str(bn.SUARA_PRIBADI / f"{n}.wav")) if n else {}
-        w = bn.rapikan(m.generate(text=("" if n else ANAK) + b["teks"], max_len=40 + 14 * len(b["teks"].split()), **opsi), sr)
+        opsi = dict(reference_wav_path=str(bn.SUARA_PRIBADI / f"{n}.wav") if n else acuan) if n or "anak" in j else {}
+        w = bn.rapikan(m.generate(text=("" if opsi else ANAK) + b["teks"], max_len=40 + 14 * len(b["teks"].split()), **opsi), sr)
         sf.write(o, w, sr)
         print(b["id"], benih, round(len(w) / sr, 2), "dtk, buat", round(time.time() - a), flush=True)
