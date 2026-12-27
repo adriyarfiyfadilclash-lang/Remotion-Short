@@ -3,7 +3,7 @@ import React, { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
-import { Cuaca, kartunkan, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
+import { Cuaca, kartunkan, nyatakan, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
 import { acak, Kabel, Kotak, Model, useBahan, uvDunia, V3 } from "./bahan";
 import { DepanPintu, Gerobak, Jemuran, PosRonda, Spanduk, Tandon, Tiang, Warung } from "./benda";
 import { DASAR_SELOKAN } from "../../WorldSystem";
@@ -26,11 +26,11 @@ const Kamera: React.FC<{ s: Sudut }> = ({ s }) => {
   return null;
 };
 
-const GambarSekali: React.FC<{ selesai: (f: number) => void }> = ({ selesai }) => {
+const GambarSekali: React.FC<{ selesai: (f: number) => void; nyata: boolean }> = ({ selesai, nyata }) => {
   const scene = useThree((s) => s.scene);
   const f = useCurrentFrame();
   const advance = useThree((s) => s.advance);
-  useLayoutEffect(() => { kartunkan(scene); advance(f / 30); selesai(f); });
+  useLayoutEffect(() => { (nyata ? nyatakan : kartunkan)(scene); advance(f / 30); selesai(f); });
   return null;
 };
 
@@ -84,13 +84,13 @@ const Bukit: React.FC = () => {
   return <>{g.map((q, b) => <mesh key={b} geometry={q} position={[b * 10, 0, -88 - b * 22]}><meshBasicMaterial fog={false} toneMapped={false} color={keWarna(k.kabut.warna).lerp(keWarna(k.zenit).multiplyScalar(0.55), b ? 0.24 : 0.4)} /></mesh>)}</>;
 };
 
-export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number; /** Bangku dan kursi di badan jalan disingkirkan, untuk adegan kendaraan. */ lapang?: boolean; /** Rumah pertama di kiri diganti masjid, lengkap dengan penyeberangan selokan. */ masjid?: boolean; /** Keadaan air selokan. */ air?: Air; /** Sampah di hilir selokan, 0-1. */ sampah?: number; /** Tokoh dan benda adegan. */ children?: React.ReactNode }> = ({ children, lapang = false, masjid = false, air, sampah = 0, sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
-  const aspal = useBahan("worn_asphalt", "#989082", 2.6, { timbul: 0.9 });
+export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number; /** Bangku dan kursi di badan jalan disingkirkan, untuk adegan kendaraan. */ lapang?: boolean; /** Rumah pertama di kiri diganti masjid, lengkap dengan penyeberangan selokan. */ masjid?: boolean; /** Keadaan air selokan. */ air?: Air; /** Sampah di hilir selokan, 0-1. */ sampah?: number; /** "nyata": tekstur foto utuh, cahaya halus, tanpa garis tepi. Tokoh tetap 2D. */ gaya?: "kartun" | "nyata"; /** Tokoh dan benda adegan. */ children?: React.ReactNode }> = ({ children, gaya = "kartun", lapang = false, masjid = false, air, sampah = 0, sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
+  const aspal = useBahan("worn_asphalt", gaya === "nyata" ? "#7d7973" : "#989082", gaya === "nyata" ? 1.5 : 2.6, { timbul: 0.9 });
   const tambal = useBahan("asphalt_02", "#7b756b", 1.8, { timbul: 1.2 });
   const beton = useBahan("concrete_floor_worn_001", "#b8b0a0", 2);
   const lumut = useBahan("concrete_floor_worn_001", "#6f6d56", 1.4);
-  const tanah = useBahan("brown_mud_leaves_01", "#a5825a", 2.4);
-  const rumput = useBahan("leafy_grass", "#87994e", 2.2);
+  const tanah = useBahan("brown_mud_leaves_01", gaya === "nyata" ? "#8a745a" : "#a5825a", 2.4);
+  const rumput = useBahan("leafy_grass", gaya === "nyata" ? "#767a4c" : "#87994e", 2.2);
   const kiri = Math.PI / 2, kanan = -Math.PI / 2;
   const liar = useMemo(() => Array.from({ length: 46 }, (_, i) => ({ sisi: acak(i * 3) > 0.45 ? -1 : 1, z: 7 - acak(i * 7 + 1) * 34, a: acak(i * 11), b: acak(i * 13) })), []);
   const rumput2 = useMemo(() => Array.from({ length: 420 }, (_, i): V3 => {
@@ -99,7 +99,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
     return [x, 8 - acak(i * 29 + 3) * 36, 0.5 + acak(i * 31) ** 2 * 1.1];
   }), []);
   return (
-    <Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun>
+    <Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"}>
       <Pantulan />
       <Kamera s={sudut} />
       <Bukit />
@@ -110,7 +110,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
       <Datar x={9} z={-13} l={14} p={48} y={-0.03} bahan={tanah} gelombang={0.03} />
       <Datar x={0} z={-13} l={3.2} p={50} y={0} bahan={aspal} gelombang={0.012} />
       {([[0.5, -1.6, 0.55], [-0.7, -7.5, 0.7], [0.6, -13, 0.6], [-0.3, 2.6, 0.45], [0.2, -20, 0.8]] as number[][]).map((q, i) => <Tambalan key={i} pos={[q[0], 0.014, q[1]]} r={q[2]} benih={i + 1} bahan={tambal} />)}
-      {([[-0.6, 0.6, 1.1, 0.5], [0.75, -4.2, 0.9, -0.6], [0.45, -1.6, 0.7, 0.9], [-0.9, -3, 0.8, 0.2], [0.2, -10.9, 1, -0.4], [0.62, -12.9, 0.7, 0.5], [-0.35, 2.7, 0.6, 0.3], [-0.5, -18, 1.1, 0.8]] as number[][]).map((q, i) => <Retak key={i} pos={[q[0], 0.02, q[1]]} pjg={q[2]} arah={q[3]} benih={i + 1} />)}
+      {gaya === "kartun" && ([[-0.6, 0.6, 1.1, 0.5], [0.75, -4.2, 0.9, -0.6], [0.45, -1.6, 0.7, 0.9], [-0.9, -3, 0.8, 0.2], [0.2, -10.9, 1, -0.4], [0.62, -12.9, 0.7, 0.5], [-0.35, 2.7, 0.6, 0.3], [-0.5, -18, 1.1, 0.8]] as number[][]).map((q, i) => <Retak key={i} pos={[q[0], 0.02, q[1]]} pjg={q[2]} arah={q[3]} benih={i + 1} />)}
       {Array.from({ length: 40 }, (_, i) => <React.Fragment key={i}>
         <Kotak pos={[1.72, 0.03 + (acak(i) - 0.5) * 0.02, 9 - i * 1.22]} uk={[0.24, 0.16, 1.2]} bahan={beton} rot={[0, (acak(i * 2) - 0.5) * 0.02, 0]} />
         <Kotak pos={[-1.66, 0.02 + (acak(i + 50) - 0.5) * 0.02, 9 - i * 1.22]} uk={[0.12, 0.14, 1.2]} bahan={lumut} />
@@ -177,8 +177,8 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
         return <Model key={i} nama={nama} bagian={bagian} pos={[x, 0, q.z]} rotY={q.a * 6} skala={0.5 + q.b * 0.4} />;
       })}
       {children}
-      <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} garis={0.85} warnaKuat={1.2} />
-      <GambarSekali selesai={selesai} />
+      <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} garis={gaya === "kartun" ? 0.85 : 0} warnaKuat={gaya === "kartun" ? 1.2 : 1.02} />
+      <GambarSekali selesai={selesai} nyata={gaya === "nyata"} />
     </Pencahayaan>
   );
 };

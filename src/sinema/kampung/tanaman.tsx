@@ -77,6 +77,7 @@ export const Mangga: React.FC<{ pos: V3; s?: number; benih?: number; daun?: numb
     if (g.instanceColor) g.instanceColor.needsUpdate = true;
   }, [ujung, daun, benih, bentuk]);
   const dalam = useBahanDaun(warna, 0.4);
+  dalam.userData.isiTajuk = true;
   return (
     <group position={pos} scale={s} rotation={[Math.sin(f * 0.9 + benih) * 0.006, benih, Math.sin(f * 1.1 + pos[0]) * 0.009]}>
       {batang.map((g, i) => <mesh key={i} geometry={g} castShadow receiveShadow><meshStandardMaterial color="#6f6253" roughness={0.95} /></mesh>)}

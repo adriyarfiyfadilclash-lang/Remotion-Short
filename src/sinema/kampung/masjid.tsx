@@ -143,7 +143,7 @@ export const AirSelokan: React.FC<{ air: Air }> = ({ air }) => {
   }
   p.needsUpdate = uv.needsUpdate = true;
   g.computeVertexNormals();
-  return <mesh geometry={g} receiveShadow frustumCulled={false}><meshStandardMaterial map={t} roughness={0.14} transparent opacity={0.93} /></mesh>;
+  return <mesh geometry={g} receiveShadow frustumCulled={false}><meshStandardMaterial map={t} roughness={0.14} transparent opacity={0.93} userData={{ air: true }} /></mesh>;
 };
 
 /** Tumpukan sampah di mulut pelat beton. `sisa` 1 penuh, 0 bersih; yang paling atas terambil lebih dulu. */
@@ -173,8 +173,8 @@ const PITA = { selop: [pita(0.035, 0.09, -0.9)], gunung: [pita(0.06, 0.03, -0.8)
 /** Satu sandal. `arah` 0 = jari menghadap +z. */
 export const Sandal: React.FC<{ jenis: Pasang; sisi: "kiri" | "kanan"; pos: V3; rot?: V3; arah?: number }> = ({ jenis, sisi, pos, arah = 0, rot }) => (
   <group position={pos} rotation={rot ?? [0, arah, 0]} scale={[sisi === "kiri" ? jenis.ukuran : -jenis.ukuran, jenis.ukuran, jenis.ukuran]}>
-    <mesh geometry={SOL[jenis.jenis]} castShadow receiveShadow><meshStandardMaterial color={jenis.warna} roughness={0.8} side={THREE.DoubleSide} /></mesh>
-    {(jenis.jenis === "jepit" ? taliJepit : PITA[jenis.jenis]).map((q, i) => <mesh key={i} geometry={q} castShadow><meshStandardMaterial color={jenis.tali} roughness={0.7} side={THREE.DoubleSide} /></mesh>)}
+    <mesh geometry={SOL[jenis.jenis]} castShadow receiveShadow><meshStandardMaterial userData={{ bergerak: true }} color={jenis.warna} roughness={0.8} side={THREE.DoubleSide} /></mesh>
+    {(jenis.jenis === "jepit" ? taliJepit : PITA[jenis.jenis]).map((q, i) => <mesh key={i} geometry={q} castShadow><meshStandardMaterial userData={{ bergerak: true }} color={jenis.tali} roughness={0.7} side={THREE.DoubleSide} /></mesh>)}
   </group>
 );
 
@@ -196,7 +196,7 @@ export const Karung: React.FC<{ pos: V3; isi: number; rot?: V3; skala?: number }
   }, [isi]);
   return (
     <group position={pos} rotation={rot} scale={skala}>
-      <mesh geometry={g.q} castShadow receiveShadow><meshStandardMaterial map={kain} roughness={0.95} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={g.q} castShadow receiveShadow><meshStandardMaterial userData={{ bergerak: true }} map={kain} roughness={0.95} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.8, 1]}><circleGeometry args={[g.R * 0.8, 24]} /><meshStandardMaterial color="#b9ae95" side={THREE.DoubleSide} /></mesh>
     </group>
   );

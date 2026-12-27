@@ -11,6 +11,7 @@ export { lampu } from "./ArtificialLighting";
 export { arahDominan, bahanTokoh, perbaruiTokoh } from "./CharacterLighting2D";
 export { jamDunia } from "./WorldClock";
 export { kartunkan } from "./GayaKartun";
+export { nyatakan } from "./GayaNyata";
 export type { Foto } from "./GayaKartun";
 export { Olah } from "./Olah";
 export { PantulanLangit } from "./PantulanLangit";

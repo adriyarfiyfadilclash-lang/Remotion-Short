@@ -65,6 +65,7 @@ export const useBahan = (nama: NamaTekstur, warna = "#ffffff", ukuran = 2, opsi:
     const c = new THREE.Color(warna);
     c.setRGB(c.r / r, c.g / g, c.b / b);
     const m = new THREE.MeshStandardMaterial({ map: siap(diff, true), normalMap: siap(nor, false), roughnessMap: a, aoMap: a, metalnessMap: logam ? a : null, color: c, roughness: kasar, metalness: logam, normalScale: new THREE.Vector2(timbul, timbul), side: THREE.DoubleSide });
+    m.userData.rata = RATA[nama];
     m.userData.foto = { halus: nama === "wood_planks_grey" ? 2.2 : nama === "floor_tiles_06" ? 1 : 4, kadar: CORAK[nama] ?? 0.5, sapuan: true } satisfies Foto;
     return m;
   }, [nama, diff, nor, arm, warna, ukuran, kasar, logam, timbul]);

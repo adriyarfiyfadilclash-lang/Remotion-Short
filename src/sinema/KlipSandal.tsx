@@ -34,7 +34,7 @@ export const DuniaSandal: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <ThreeCanvas width={width} height={height} shadows frameloop="never" camera={{ fov: 50, near: 0.1, far: 300 }} gl={{ antialias: false, preserveDrawingBuffer: true }}>
-        <GangDunia sudut={s.kamera(f)} jam={15.6} lapang masjid air={s.air(f)} sampah={s.sampah(f)} selesai={selesai} kabur={2} pendar={0.22}>
+        <GangDunia gaya="nyata" sudut={s.kamera(f)} jam={15.6} lapang masjid air={s.air(f)} sampah={s.sampah(f)} selesai={selesai} kabur={2} pendar={0.22}>
           {Array.from({ length: JUMLAH_SANDAL }, (_, i) => SISI.map((q) => { const l = s.sandal(i, q, f); return l && <Sandal key={`${i}${q}`} jenis={PASANG[i]} sisi={q} pos={l.pos} rot={l.rot} />; }))}
           {s.sandalUjo && SISI.map((q) => { const l = s.sandalUjo!(q, f); return l && <Sandal key={q} jenis={SANDAL_UJO} sisi={q} pos={l.pos} rot={l.rot} />; })}
           {b > 0 && <><LantaiBasah pos={[TEPI_TERAS + 0.3, MASJID.tinggiUndak + 0.004, MASJID.z]} uk={[0.62, 3.6]} benih={2} kuat={b} /><LantaiBasah pos={[TEPI_TERAS - 0.35, MASJID.tinggiTeras + 0.004, MASJID.z + 0.4]} uk={[0.7, 2.2]} benih={5} kuat={0.8 * b} /></>}
