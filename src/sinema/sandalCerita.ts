@@ -319,7 +319,7 @@ const buat13 = (): Shot => {
   return {
     id: "tutup", n, tiap: 2, zum: [1, 1.1, 0.5, 0.42], air: airLancar(n), sampah: tetap(0), baris: [{ id: "n7", f: 14 }],
     kamera: tetap({ dari: [1.62, 1.12, -18.2], ke: [-1.0, 0.92, -18.45], fov: 62, fokus: 2.1 }),
-    sandal: (i, s, f) => (i === PASANG_RT ? { pos: [x + 0.27, 0.84 + 0.01 * Math.sin(f / 11), z + (s === "kiri" ? 0.055 : -0.055)], rot: [-1.35, Math.PI / 2, 0] } : diAman(i, s)),
+    sandal: (i, s, f) => (i === PASANG_RT ? { pos: [x + 0.25, 0.8 + 0.01 * Math.sin(f / 11), z - 0.1 + (s === "kiri" ? 0.045 : -0.045)], rot: [-1.35, Math.PI / 2, 0] } : diAman(i, s)),
     orang: [
       { siapa: "ujo", r: pelaku("ujo", n, diam(x, z, Math.PI / 2 - 0.5), { tunduk: N([20, 0], [34, 0.1], [50, 0]), tangan: { kiri: (f) => ({ ke: dekap(-1)(f), b: 1 }), kanan: (f) => ({ ke: dekap(1)(f), b: 1 }) } }, { tanah: tetap(0) }), tanah: tetap(0), tangan: tetap(GEN), mimik: muka("ujo", tetap({ senang: 1, merah: 0.6 })) },
       o("rt", -0.95, -17.62, 2.1, 0), o("dimas", -0.5, -19.12, 0.9, 10), o("haji", -1.25, -19.35, 1.0, 20),
