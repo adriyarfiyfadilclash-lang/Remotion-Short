@@ -10,6 +10,8 @@ import type { Cuaca, Keadaan, Warna } from "./tipe";
 export { lampu } from "./ArtificialLighting";
 export { arahDominan, bahanTokoh, perbaruiTokoh } from "./CharacterLighting2D";
 export { jamDunia } from "./WorldClock";
+export { Olah } from "./Olah";
+export { PantulanLangit } from "./PantulanLangit";
 export type { TitikWaktu } from "./WorldClock";
 export type { Cuaca, Keadaan } from "./tipe";
 

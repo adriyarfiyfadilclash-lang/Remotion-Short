@@ -1,0 +1,91 @@
+// Pengolahan akhir gambar: bayangan sela (ambient occlusion), pendar lampu, kabur jarak, dan butiran halus.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
+import { useCurrentFrame } from "remotion";
+
+const V = `varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+const KEDALAMAN = `
+uniform sampler2D dalam; uniform mat4 balik; uniform vec2 px;
+vec3 posisi(vec2 u){ float d=texture2D(dalam,u).x; vec4 p=balik*vec4(vec3(u,d)*2.-1.,1.); return p.xyz/p.w; }`;
+const AO = `
+varying vec2 v; uniform mat4 proy; uniform float radius; ${KEDALAMAN}
+void main(){
+  float d0=texture2D(dalam,v).x; if(d0>=.99999){ gl_FragColor=vec4(1.); return; }
+  vec3 p=posisi(v);
+  vec3 l=posisi(v-vec2(px.x,0.)),r=posisi(v+vec2(px.x,0.)),b=posisi(v-vec2(0.,px.y)),a=posisi(v+vec2(0.,px.y));
+  vec3 dx=abs(l.z-p.z)<abs(r.z-p.z)?p-l:r-p; vec3 dy=abs(b.z-p.z)<abs(a.z-p.z)?p-b:a-p;
+  vec3 n=normalize(cross(dx,dy));
+  vec2 g=mod(floor(gl_FragCoord.xy),4.); float putar=(g.x*4.+g.y)/16.*6.2832;
+  float jumlah=0.; float besar=radius*proy[1][1]/-p.z*.5;
+  for(int i=0;i<28;i++){ float t=(float(i)+.5+fract(putar))/29.; float s=float(i)*2.39996+putar;
+    vec2 o=vec2(cos(s)*px.x/px.y,sin(s))*sqrt(t)*t*besar; vec3 q=posisi(v+o)-p; float j=length(q);
+    jumlah+=max(0.,dot(n,q)/(j+1e-4)-.12)*smoothstep(radius,radius*.3,j); }
+  gl_FragColor=vec4(clamp(1.-jumlah/28.*2.1,0.,1.));
+}`;
+const TERANG = `
+varying vec2 v; uniform sampler2D gambar; uniform vec2 px; uniform float batas;
+void main(){ vec3 c=vec3(0.); for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){ vec3 q=texture2D(gambar,v+vec2(float(i),float(j))*px*1.6).rgb; c+=q*smoothstep(batas,1.,max(q.r,max(q.g,q.b))); } gl_FragColor=vec4(c/25.,1.); }`;
+const KABUR = `
+varying vec2 v; uniform sampler2D gambar; uniform vec2 arah;
+void main(){ vec3 c=vec3(0.); float s=0.; for(int i=-12;i<=12;i++){ float w=exp(-float(i*i)/58.); c+=texture2D(gambar,v+arah*float(i)).rgb*w; s+=w; } gl_FragColor=vec4(c/s,1.); }`;
+const AKHIR = `
+varying vec2 v; uniform sampler2D gambar,ao,pendar; uniform float kuatAO,kuatPendar,fokus,kabur,benih; ${KEDALAMAN}
+float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+benih)*43758.5453); }
+void main(){
+  float z=-posisi(v).z; float langit=step(.99999,texture2D(dalam,v).x);
+  float coc=clamp(abs(1./fokus-1./min(z,200.))*kabur,0.,7.);
+  vec3 c=texture2D(gambar,v).rgb;
+  if(coc>.6){ c=vec3(0.); float s=0.; for(int i=0;i<40;i++){ float r=sqrt((float(i)+.5)/40.)*coc; float a=float(i)*2.39996; vec2 u=v+vec2(cos(a),sin(a))*r*px; float zq=-posisi(u).z; float w=zq<z-.6&&abs(1./fokus-1./zq)*kabur<r*.6?.05:1.; c+=texture2D(gambar,u).rgb*w; s+=w; } c/=s; }
+  float o=0.,so=0.; for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){ vec2 u=v+(vec2(float(i),float(j))+.5)*px; float w=1./(.02+abs(-posisi(u).z-z)); o+=texture2D(ao,u).r*w; so+=w; } o/=so;
+  float jauh=smoothstep(45.,20.,z);
+  c*=mix(vec3(1.),mix(vec3(.10,.08,.09),vec3(1.),o),kuatAO*jauh*(1.-langit));
+  vec3 p=texture2D(pendar,v).rgb*kuatPendar; c=1.-(1.-c)*(1.-p);
+  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,.94); c=mix(c,c*c*(3.-2.*c),.18);
+  vec2 q=v-.5; c*=1.-dot(q,q)*.34;
+  c+=(h(gl_FragCoord.xy)-.5)*.022;
+  gl_FragColor=vec4(c,1.);
+}`;
+
+/** Pasang satu kali di dalam <Pencahayaan>. Mengambil alih penggambaran, jadi gambar akhir lewat sini. */
+export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; batas?: number; fokus?: number; kabur?: number }> = ({ ao = 0.85, radius = 0.55, pendar = 0.35, batas = 0.86, fokus = 8, kabur = 0 }) => {
+  const frame = useCurrentFrame();
+  const a = useMemo(() => {
+    const segi = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+    segi.frustumCulled = false;
+    const s = new THREE.Scene();
+    s.add(segi);
+    const m = (f: string, u: string[]) => new THREE.ShaderMaterial({ vertexShader: V, fragmentShader: f, depthTest: false, depthWrite: false, toneMapped: false, uniforms: Object.fromEntries(u.map((n) => [n, { value: null as unknown }])) });
+    return { segi, s, kam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), ao: m(AO, ["dalam", "balik", "px", "proy", "radius"]), terang: m(TERANG, ["gambar", "px", "batas"]), kabur: m(KABUR, ["gambar", "arah"]), akhir: m(AKHIR, ["gambar", "ao", "pendar", "dalam", "balik", "px", "kuatAO", "kuatPendar", "fokus", "kabur", "benih"]), rt: null as null | Record<"utama" | "ao" | "p1" | "p2", THREE.WebGLRenderTarget> };
+  }, []);
+  useFrame(({ gl, scene, camera }) => {
+    const u = gl.getDrawingBufferSize(new THREE.Vector2());
+    if (!a.rt || a.rt.utama.width !== u.x || a.rt.utama.height !== u.y) {
+      const utama = new THREE.WebGLRenderTarget(u.x, u.y, { samples: 4, depthTexture: new THREE.DepthTexture(u.x, u.y, THREE.UnsignedIntType), colorSpace: THREE.SRGBColorSpace });
+      // Dibaca three.js sebagai layar: pemetaan nada dan warna sama persis dengan tanpa pengolahan
+      (utama as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true;
+      utama.texture.internalFormat = "RGBA8";
+      const b = () => new THREE.WebGLRenderTarget(Math.round(u.x / 4), Math.round(u.y / 4));
+      a.rt = { utama, ao: new THREE.WebGLRenderTarget(u.x, u.y), p1: b(), p2: b() };
+    }
+    const { utama, ao: rao, p1, p2 } = a.rt;
+    const px = new THREE.Vector2(1 / u.x, 1 / u.y);
+    const lukis = (m: THREE.ShaderMaterial, isi: Record<string, unknown>, ke: THREE.WebGLRenderTarget | null) => {
+      for (const [n, v] of Object.entries(isi)) m.uniforms[n].value = v;
+      a.segi.material = m as never;
+      gl.setRenderTarget(ke);
+      gl.render(a.s, a.kam);
+    };
+    gl.setRenderTarget(utama);
+    gl.render(scene, camera);
+    const dasar = { dalam: utama.depthTexture, balik: camera.projectionMatrixInverse, px };
+    lukis(a.ao, { ...dasar, proy: camera.projectionMatrix, radius }, rao);
+    lukis(a.terang, { gambar: utama.texture, px, batas }, p1);
+    for (const g of [1, 2.6]) {
+      lukis(a.kabur, { gambar: p1.texture, arah: new THREE.Vector2((4 * g) / u.x, 0) }, p2);
+      lukis(a.kabur, { gambar: p2.texture, arah: new THREE.Vector2(0, (4 * g) / u.y) }, p1);
+    }
+    lukis(a.akhir, { ...dasar, gambar: utama.texture, ao: rao.texture, pendar: p1.texture, kuatAO: ao, kuatPendar: pendar, fokus, kabur, benih: (frame % 97) * 0.13 }, null);
+  }, 1);
+  return null;
+};
