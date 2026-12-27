@@ -38,7 +38,7 @@ Lembar rencana ringkas (docs/ATURAN-VIDEO.md bagian 16).
 - **Narator** (E): Cara ini bukan karangan. Di Kanada dan Amerika, petugas pernah membebaskan truk dengan cara yang sama.
 - **Narator** (E): Tapi jangan dicoba sendiri. Tekanan ban truk itu besar, dan jembatannya harus diperiksa dulu. Jadi, panggil petugas.
 - **Mbah Karso** (K): Pintar sekali. Cucu siapa, itu?
-- **Tito** (K): Cucu Mbah.
+- **Tito** (K): Saya kan cucunya Mbah.
 - **Bang Jupri** (C): Terima kasih, ya. Abang jalan dulu.
 - **Tito** (K): Bang, bannya masih kempis semua.
 - **Narator** (C): Jadi, kalau kamu yang antre di belakang truk itu, kamu datang bawa gergaji, atau bawa pompa?
