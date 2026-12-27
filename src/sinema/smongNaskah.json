@@ -1,0 +1,156 @@
+{
+  "catatan": "Pemeran baru; narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Darga",
+    "rahman": "Yanto",
+    "nenek": "",
+    "ijal": ""
+  },
+  "rancang": {
+    "nenek": "(Suara nenek Indonesia umur tujuh puluh tahun, lembut, hangat, pelan, jelas)",
+    "ijal": "(Suara anak laki-laki Indonesia umur sepuluh tahun, polos, lantang, jelas)"
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Di pulau ini, lagu tidur anak-anak bukan tentang bulan atau bintang. Lagunya tentang lari.",
+      "detik": 5.685
+    },
+    {
+      "id": "e1",
+      "siapa": "nenek",
+      "teks": "Kalau gempanya kuat, dan laut jadi surut, larilah ke gunung, Nak.",
+      "detik": 4.531
+    },
+    {
+      "id": "i1",
+      "siapa": "ijal",
+      "teks": "Nek, kok lagunya seram?",
+      "detik": 1.838
+    },
+    {
+      "id": "e2",
+      "siapa": "nenek",
+      "teks": "Biar kamu ingat. Bukan biar kamu tidur.",
+      "detik": 2.992
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Ini Pulau Simeulue, di Aceh. Lagunya bercerita tentang smong. Itu kata warga untuk tsunami.",
+      "detik": 5.685,
+      "ucapan": "Ini Pulau Simelu, di Aceh. Lagunya bercerita tentang semong. Itu kata warga untuk sunami."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Pada tahun seribu sembilan ratus tujuh, smong menghantam pulau ini. Desa-desa hilang, dan banyak sekali yang meninggal.",
+      "detik": 6.838,
+      "ucapan": "Pada tahun seribu sembilan ratus tujuh, semong menghantam pulau ini. Desa-desa hilang, dan banyak sekali yang meninggal."
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Yang selamat tidak punya sirene. Mereka cuma punya cerita. Jadi, ceritanya dititipkan ke lagu tidur.",
+      "detik": 6.069
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Dari nenek ke ibu, dari ibu ke anak. Hampir seratus tahun, lagunya tidak pernah putus.",
+      "detik": 6.069
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Sampai suatu Minggu pagi, dua puluh enam Desember dua ribu empat.",
+      "detik": 4.531
+    },
+    {
+      "id": "i2",
+      "siapa": "ijal",
+      "teks": "Nek! Gempa!",
+      "detik": 1.069
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Tanah berguncang lama sekali. Lalu suasana mendadak sunyi, dan laut pelan-pelan menjauh.",
+      "detik": 4.915
+    },
+    {
+      "id": "r1",
+      "siapa": "rahman",
+      "teks": "Wah, ikannya banyak sekali! Ambil ember!",
+      "detik": 2.608
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Siapa yang tidak tergoda? Tapi Ijal ingat lagunya.",
+      "detik": 3.377
+    },
+    {
+      "id": "i3",
+      "siapa": "ijal",
+      "teks": "Smong! Smong! Lari ke gunung!",
+      "detik": 2.223,
+      "ucapan": "Semong! Semong! Lari ke gunung!"
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Satu kata itu cukup. Tidak ada yang bertanya, tidak ada yang menunggu perintah. Seluruh kampung lari ke bukit.",
+      "detik": 7.223
+    },
+    {
+      "id": "r2",
+      "siapa": "rahman",
+      "teks": "Ember saya ketinggalan!",
+      "detik": 1.454
+    },
+    {
+      "id": "e3",
+      "siapa": "nenek",
+      "teks": "Embernya bisa dibeli lagi!",
+      "detik": 1.838
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "teks": "Di ujung utara pulau, ombaknya tiba kurang dari sepuluh menit setelah guncangan berhenti. Tingginya lebih dari sepuluh meter.",
+      "detik": 7.223
+    },
+    {
+      "id": "n11",
+      "siapa": "narator",
+      "teks": "Rumah-rumah hancur. Tapi dari sekitar tujuh puluh delapan ribu penduduk, yang meninggal tercatat tujuh orang.",
+      "detik": 6.069
+    },
+    {
+      "id": "i4",
+      "siapa": "ijal",
+      "teks": "Nek, lagunya ternyata tidak seram.",
+      "detik": 2.223
+    },
+    {
+      "id": "e4",
+      "siapa": "nenek",
+      "teks": "Memang tidak. Itu jalan pulang.",
+      "detik": 2.223
+    },
+    {
+      "id": "n12",
+      "siapa": "narator",
+      "teks": "Jadi, kalau kamu di pantai dan gempanya kuat atau lama, langsung cari tempat tinggi. Jangan tunggu sirene. Jangan tunggu lautnya surut.",
+      "detik": 8.377
+    },
+    {
+      "id": "n13",
+      "siapa": "narator",
+      "teks": "Kalau kamu yang menulis lagunya, pesan apa yang mau kamu titipkan untuk cucumu?",
+      "detik": 5.3
+    }
+  ]
+}

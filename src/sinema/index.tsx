@@ -16,9 +16,19 @@ import { DuniaTruk } from "./KlipTruk";
 import { DuniaHajat } from "./KlipHajat";
 import { totalCerita as totalHajat } from "./hajatCerita";
 import { totalCerita as totalTruk } from "./trukCerita";
+import { DuniaKabel } from "./KlipKabel";
+import { KabelAkhir } from "./KabelAkhir";
+import { totalCerita as totalKabel } from "./kabelCerita";
+import { DuniaSmong } from "./KlipSmong";
+import { SmongAkhir } from "./SmongAkhir";
+import { totalCerita as totalSmong } from "./smongCerita";
+import { DuniaKucing } from "./KlipKucing";
+import { KucingAkhir } from "./KucingAkhir";
+import { totalCerita as totalKucing } from "./kucingCerita";
 import { ContohDunia } from "./ContohDunia";
 import { KlipMangga } from "./KlipMangga";
 import { TOTAL_MANGGA } from "./mangga";
+import { LembarTokoh } from "./LembarTokoh";
 import { UjiLatar } from "./UjiLatar";
 import { ADEGAN_UJI, UjiSandal } from "./UjiSandal";
 import { TOTAL_UJI, UjiGaya } from "./UjiGaya";
@@ -37,6 +47,13 @@ registerRoot(() => (
     <Composition id="TrukAkhir" component={TrukAkhir} width={1080} height={1920} fps={30} durationInFrames={totalTruk()} />
     <Composition id="DuniaHajat" component={DuniaHajat} width={720} height={1280} fps={30} durationInFrames={totalHajat()} />
     <Composition id="HajatAkhir" component={HajatAkhir} width={1080} height={1920} fps={30} durationInFrames={totalHajat()} />
+    <Composition id="DuniaKabel" component={DuniaKabel} width={720} height={1280} fps={30} durationInFrames={totalKabel()} />
+    <Composition id="KabelAkhir" component={KabelAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKabel()} />
+    <Composition id="DuniaSmong" component={DuniaSmong} width={720} height={1280} fps={30} durationInFrames={totalSmong()} />
+    <Composition id="SmongAkhir" component={SmongAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSmong()} />
+    <Composition id="DuniaKucing" component={DuniaKucing} width={720} height={1280} fps={30} durationInFrames={totalKucing()} />
+    <Composition id="KucingAkhir" component={KucingAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKucing()} />
+    <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
     <Composition id="ContohDunia" component={ContohDunia} width={1600} height={1400} fps={30} durationInFrames={4} />
     <Composition id="UjiSandal" component={UjiSandal} width={1080} height={1920} fps={30} durationInFrames={ADEGAN_UJI.length} />
     {(["pagi", "sore", "malam"] as const).map((latar) => (

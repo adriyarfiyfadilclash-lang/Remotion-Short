@@ -4,6 +4,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import type { Cuaca } from "../LightingSystem";
 import { Olah, PantulanLangit, Pencahayaan, useCahaya } from "../LightingSystem";
 import { BayanganSentuh, V3 } from "./kampung/bahan";
 import { arahKe, Jadi, KameraP } from "./stikAlat";
@@ -16,10 +17,10 @@ const Suasana: React.FC<{ kuat: number }> = ({ kuat }) => <PantulanLangit k={use
 export type Tangan = (siapa: Siapa | number, i: 0 | 1) => V3;
 /** Isi dunia menurut adegan. `tangan` = letak tangan tokoh di dunia, untuk benda yang dipegang. */
 export type Isi<E> = React.FC<{ s: Jadi<E>; b?: E; f: number; g: number; tangan: Tangan }>;
-type P<E> = { shotDi: (f: number) => Jadi<E>; jam: (id: string, g: number, n: number) => number; Isi: Isi<E>; kabur?: number };
+type P<E> = { shotDi: (f: number) => Jadi<E>; jam: (id: string, g: number, n: number) => number; Isi: Isi<E>; kabur?: number; cuaca?: Cuaca };
 export const huruf = () => new FontFace("Lilita", `url(${staticFile("font/lilita-one.woff2")}) format("woff2")`).load().then((f) => { (document.fonts as unknown as Set<FontFace>).add(f); });
 
-const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6 }: P<E>) => {
+const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah" }: P<E>) => {
   const f = useCurrentFrame(), { width, height } = useVideoConfig(), selesai = useTungguDunia();
   const s = shotDi(f), g = f - s.mulai, kam = s.kamera(g), tengah = s.kamera(s.n / 2).dari, orang = s.orang(g), nanti = s.orang(s.n / 2), J = jam(s.id, g, s.n), malam = J < 5 || J > 19;
   const arah = orang.map((_, i) => { const a = arahKe(tengah, nanti[i].pos); return nanti[i].pos[1] > 0.05 ? Math.max(-0.1, Math.min(0.1, a)) : a; }); // sopir di balik pintu tidak boleh berputar menembusnya
@@ -27,7 +28,7 @@ const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6 }: P<E>) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <ThreeCanvas width={width} height={height} shadows frameloop="never" camera={{ fov: 45, near: 0.1, far: 400 }} gl={{ antialias: false, preserveDrawingBuffer: true }}>
-        <Pencahayaan jam={J} cuaca="cerah" nyata>
+        <Pencahayaan jam={J} cuaca={cuaca} nyata>
           <Kamera s={kam} />
           <Isi s={s} b={s.benda(g)} f={f} g={g} tangan={tangan} />
           {orang.map((o, n) => { const u = RUPA[o.siapa].u, kx = Math.cos(arah[n]), kz = -Math.sin(arah[n]); return <React.Fragment key={n}>

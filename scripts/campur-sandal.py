@@ -117,6 +117,57 @@ elif C == "hajat":
     lagu(m0["tamu"] - .3, m0["jangan"], .2, riang, pola, .46, 2)
     lagu(m0["jangan"], m0["gratis"], .36, lembut, [0, 2, 1, 3, 2, None], .36)
     lagu(m0["cek"], akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 2)
+elif C == "kabel":
+    # Kabel: usil dan cepat saat melompat, riang di jalan, putus ketika tiang roboh, tegang selama terjebak, hampir hening saat melompat, tenang untuk penjelasan, riang di akhir
+    pola = [0, 2, 3, 2, 1, 3, 2, None]
+    lagu(.15, m0["hujan"], .17, curiga, [0, 2, 1, 3], .46, 5)
+    lagu(m0["hujan"], m0["roboh"] + .5, .25, riang, pola, .42, 2)
+    dengung(m0["roboh"] + 1, m0["singkir"] + .4, [hz(-24), hz(-17), hz(-14)], .3)
+    lagu(m0["singkir"], m0["benar"], .3, curiga, [0, None, 2, None, 1, 3, None, 2], .4, 0)
+    dengung(m0["benar"], m0["tanya"] + .4, [hz(-24), hz(-18), hz(-12)], .32)
+    lagu(m0["tanya"], m0["satu"], .34, lembut, [0, 2, 1, 3, 2, None], .36)
+    lagu(m0["satu"], m0["bambu"], .22, curiga, [0, None, 0, 1], .42, -3)
+    lagu(m0["bambu"], m0["sepuluh"], .3, curiga, [0, None, 2, 1, None, 3, 2, None], .42, 2)
+    lagu(m0["sepuluh"], m0["tunggu"], .34, lembut, [0, 2, 1, 3], .36)
+    lagu(m0["tunggu"], m0["gosong"] + 1, .26, riang, pola, .4, 4)
+    lagu(m0["api"], m0["celah"], .16, curiga, [0, 1, 0, 2], .46, -2)
+    dengung(m0["celah"], m0["bruk"] + .8, [hz(-24), hz(-17), hz(-13)], .34)
+    lagu(m0["riak"], m0["geser"], .38, lembut, [0, 2, 1, 3, 2, None], .36)
+    lagu(m0["geser"], m0["padam"], .2, riang, [0, 2, 3, 2], .42, 5)
+    lagu(m0["padam"], akhir - 1.3, .24, riang, pola, .42, 2)
+elif C == "smong":
+    # Smong: buaian pelan tiga ketuk, berat untuk kilas balik, hening saat gempa dan laut surut, berdegup saat lari, lega di bukit, kembali ke buaian
+    buai = [0, 2, 3, None, 2, 1]
+    lagu(.3, m0["pulau"], .44, lembut, buai, .42, 0)
+    lagu(m0["pulau"], m0["dulu"], .36, lembut, [0, 2, 1, 3], .38, 0)
+    dengung(m0["dulu"], m0["cerita"] + .8, [hz(-24), hz(-17), hz(-9)], .36)
+    lagu(m0["cerita"], m0["turun"], .5, curiga, [0, 2, None, 3, 1, None], .34, 0)
+    lagu(m0["turun"], m0["minggu"], .4, lembut, buai, .42, 0)
+    lagu(m0["minggu"], m0["gempa"], .28, riang, [0, 2, 3, 2, 1, 3], .38, 0)
+    dengung(m0["gempa"], m0["surut"] + .5, [hz(-26), hz(-20)], .34)
+    dengung(m0["surut"] + 1, m0["ikan"] + .6, [hz(-19), hz(-12)], .2)
+    lagu(m0["ikan"], m0["tapi"], .3, curiga, [0, None, 2, 1, None, 3], .4, 2)
+    dengung(m0["tapi"], m0["teriak"] + .5, [hz(-24), hz(-18), hz(-12)], .34)
+    lagu(m0["diam"] + 1.4, m0["ombak"], .17, curiga, [0, 1, 0, 2], .46, -2)
+    dengung(m0["ombak"], m0["selamat"] + .6, [hz(-26), hz(-19), hz(-14)], .4)
+    lagu(m0["selamat"], m0["cari"], .46, lembut, buai, .38, 0)
+    lagu(m0["cari"], m0["cta"], .32, lembut, [0, 2, 1, 3], .36, 0)
+    lagu(m0["cta"], akhir - 1.3, .44, lembut, buai, .42, 0)
+elif C == "kucing":
+    # Kucing: jazz kecil yang santai, sendu saat stasiun ditinggal, berjinjit ketika bos ditatap, meriah saat penumpang datang, pelan untuk perpisahan
+    santai = [0, None, 2, 3, None, 1, 2, None]; ramai = [0, 2, 3, 2, 1, 3, 2, 3]
+    lagu(.2, m0["sepi"], .24, riang, santai, .44, 5)
+    lagu(m0["sepi"], m0["bujuk"], .46, lembut, [0, 2, 1, 3, 2, None], .36, -2)
+    lagu(m0["bujuk"], m0["tatap"], .34, lembut, [0, 2, 1, 3], .36, 0)
+    dengung(m0["tatap"], m0["kapan"], [hz(-12), hz(-8), hz(-5)], .3, .5, .3)
+    lagu(m0["kapan"], m0["lantik"], .28, curiga, [0, None, 2, 1, None, 3], .4, 5)
+    lagu(m0["lantik"], m0["tugas"], .22, riang, ramai, .44, 3)
+    lagu(m0["tugas"], m0["ramai"], .34, curiga, [0, None, 2, None, 1, 3, None, 2], .42, 5)
+    lagu(m0["ramai"], m0["pangkat"], .2, riang, ramai, .44, 5)
+    lagu(m0["pangkat"], m0["bangun"], .3, curiga, [0, None, 2, 1, None, 3], .4, 5)
+    lagu(m0["bangun"], m0["pamit"], .24, riang, santai, .42, 3)
+    lagu(m0["pamit"], m0["masih"], .5, lembut, [0, 2, 1, 3, 2, None], .38, -2)
+    lagu(m0["masih"], akhir - 1.3, .23, riang, ramai, .42, 5)
 elif C == "pantai":
     # Pantai: petikan ringan dan riang; curiga saat berdebat; hening total ketika bebek mulai hanyut; tenang saat penjelasan; riang lagi di akhir
     lagu(.2, m0["tutup"] + .6, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)

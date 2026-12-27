@@ -42,10 +42,10 @@ const mulut = (id: string, g: number) => {
   if (t - w[i][1] <= lama) { if ("mbp".includes(c)) v = 0; else if (c === "a") v = Math.min(1, v * 1.2); else if ("iuo".includes(c)) v *= 0.75; }
   return v;
 };
-const BENIH: Record<Siapa, number> = { jupri: 5, karso: 23, tito: 13, ojek: 37, pasar: 51, ratna: 7, broto: 44, nisa: 19, tamuA: 61, tamuB: 29, tamuC: 71 };
+const BENIH: Partial<Record<Siapa, number>> = { jupri: 5, karso: 23, tito: 13, ojek: 37, pasar: 51, ratna: 7, broto: 44, nisa: 19, tamuA: 61, tamuB: 29, tamuC: 71 };
 /** Tubuh yang selalu hidup: napas, kedip, angin, dan gerak kecil saat bicara; `o` menimpa sisanya. */
 const pose = (siapa: Siapa, g: number, o: Ubah, benih = 0): Pose => {
-    const b = BENIH[siapa] + benih, napas = Math.sin((g + b * 5) / (siapa === "tito" || siapa === "nisa" ? 7 : siapa === "karso" ? 12 : 10)), jeda = 74 + b, r = (g + b * 7) % jeda, kedip = r < 4 ? [0.55, 0.05, 0.05, 0.6][Math.floor(r)] : 1;
+    const b = (BENIH[siapa] ?? 11 + ([...siapa].reduce((a, h) => a * 7 + h.charCodeAt(0), 3) % 67)) + benih, napas = Math.sin((g + b * 5) / (siapa === "tito" || siapa === "nisa" ? 7 : siapa === "karso" ? 12 : 10)), jeda = 74 + b, r = (g + b * 7) % jeda, kedip = r < 4 ? [0.55, 0.05, 0.05, 0.6][Math.floor(r)] : 1;
   let m = o.mulut ?? 0, tekan = 0;
   for (const [id, f] of o.ucap ?? []) if (UCAP[id].siapa === siapa && g >= f && g < f + UCAP[id].n) { m = Math.max(m * 0.4, mulut(id, g - f)); const e = bicara[id]; for (let i = 0; i < 6; i++) tekan += (e[Math.floor(g - f) - i] ?? 0) / 6; }
   const T = o.tangan ?? DIAM, goyang = 0.012 * napas;

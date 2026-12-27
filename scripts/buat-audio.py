@@ -165,6 +165,39 @@ def sesaat(s):
             x[m:] += r.uniform(.05, .4) * np.exp(-m / SR) * np.sin(2 * np.pi * (f0 * tt + f0 * 5 * tt ** 2)) * np.exp(-tt / r.uniform(.015, .04))
         x *= np.minimum(1, t / .001)
         return x / np.abs(x).max()
+    if s["aset"] == "sengat":
+        # Percik listrik: letupan rapat tak teratur di atas dengung jala-jala
+        t = np.arange(int(SR * .55)) / SR
+        letup = (r.random(len(t)) < .012 * np.exp(-t / .16)) * r.normal(0, 1, len(t)) * 14
+        x = saring(np.convolve(letup, np.exp(-np.arange(200) / 34), "same"), 700, 11000) + .8 * saring(r.standard_normal(len(t)), 1800, 9000) * (np.sin(2 * np.pi * 100 * t) > .2) * np.exp(-t / .14) + .35 * np.tanh(3 * np.sin(2 * np.pi * 100 * t)) * np.exp(-t / .2)
+        x *= np.minimum(1, t / .001) * np.minimum(1, (t[-1] - t) / .03)
+        return x / np.abs(x).max()
+    if s["aset"] == "tiang:roboh":
+        # Kayu retak beruntun, lalu tiang tersangkut dengan hentakan berat
+        t = np.arange(int(SR * 1.5)) / SR
+        x = np.zeros(len(t))
+        for m, k in [(0, .5), (.09, .35), (.2, .6), (.27, .4), (.38, .5), (.46, .7)]:
+            i = int(m * SR); tt = t[:len(t) - i]
+            x[i:] += k * saring(r.standard_normal(len(tt)), 500, 5200) * np.exp(-tt / .018) * 5 + k * .5 * np.sin(2 * np.pi * r.uniform(280, 520) * tt) * np.exp(-tt / .03)
+        i = int(.62 * SR); tt = t[:len(t) - i]
+        x[i:] += 2.2 * np.sin(2 * np.pi * np.cumsum(82 - 40 * np.minimum(1, tt / .2)) / SR) * np.exp(-tt / .17) + 2 * saring(r.standard_normal(len(tt)), 60, 700) * np.exp(-tt / .12) * 3
+        x *= np.minimum(1, t / .001) * np.minimum(1, (t[-1] - t) / .05)
+        return x / np.abs(x).max()
+    if s["aset"] == "meong":
+        # Kucing: nada naik lalu turun, mulut membuka lalu menutup (dua rongga suara bergeser)
+        L = r.uniform(.5, .72); t = np.arange(int(SR * L)) / SR; q = t / L
+        f0 = r.uniform(560, 660) * (1 + .38 * np.sin(np.pi * np.minimum(1, q * 1.15)) - .2 * q) * (1 + .012 * np.sin(2 * np.pi * 7 * t))
+        fase = 2 * np.pi * np.cumsum(f0) / SR; buka = np.sin(np.pi * np.clip(q * 1.05, 0, 1)) ** .7
+        x = np.zeros(len(t))
+        for h in range(1, 13):
+            fh = h * f0
+            x += np.sin(h * fase) * (np.exp(-((fh - (750 + 750 * buka)) / 420) ** 2) + .55 * np.exp(-((fh - (2300 + 500 * buka)) / 600) ** 2) + .12 / h)
+        x = (x + .05 * saring(r.standard_normal(len(t)), 1500, 6000)) * np.interp(q, [0, .1, .6, 1], [0, 1, .85, 0])
+        return x / np.abs(x).max()
+    if s["aset"] == "lonceng":
+        t = np.arange(int(SR * 1.8)) / SR
+        x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((880, 1, .6), (1762, .5, .4), (2430, .45, .25), (3710, .3, .14), (5120, .2, .08))) * np.minimum(1, t / .001)
+        return x / np.abs(x).max()
     raise SystemExit(f"GAGAL: belum ada bunyi untuk aset {s['aset']}")
 
 
@@ -259,6 +292,19 @@ def kontinu(nama, n):
                 if e > 0: ketuk[i:i + e] += c[:e]
             m += .61
         x = x + 3.2 * ketuk
+    elif nama == "api":
+        # Api kecil: hembusan rendah + letikan kayu dan plastik
+        x = saring(d, 90, 900) / .15 * np.clip(1 + .35 * pelan(6), .3, 2) + 2 * saring(np.convolve(r.standard_normal(n) * (r.random(n) < .0006) * 22, np.exp(-np.arange(300) / 40), "same"), 800, 7000) / .2
+    elif nama == "gempa":
+        # Bumi bergetar: gemuruh sangat rendah berdenyut + perabot berderak
+        x = saring(d, 26, 130) / .08 * np.clip(1 + .4 * pelan(5), .3, 2) + .7 * saring(r.standard_normal(n), 130, 420) / .12 * np.clip(pelan(9), 0, 2) + 1.4 * saring(r.standard_normal(n) * (r.random(n) < .0014) * 24, 500, 3600) / .25
+    elif nama == "gelombang":
+        # Dinding air: gemuruh lebar yang tidak putus
+        x = saring(d, 40, 500) / .14 + .8 * saring(r.standard_normal(n), 400, 2600) / .3 * np.clip(1 + .3 * pelan(4), .4, 2) + .35 * saring(r.standard_normal(n), 2500, 9000) / .4
+    elif nama == "dengkur":
+        # Dengkur kucing: getaran 26 kali per detik, tarik lalu hembus
+        g = np.maximum(0, np.sin(2 * np.pi * np.cumsum(26 * (1 + .06 * pelan(2))) / SR)) ** 3 * (.55 + .45 * np.sin(2 * np.pi * .42 * t))
+        x = saring(d * g, 60, 620) / .1
     elif nama == "jangkrik":
         g = (np.sin(2 * np.pi * 27 * t) > .1) * np.clip(np.sin(2 * np.pi * .62 * t) * 4, 0, 1)
         g2 = (np.sin(2 * np.pi * 22 * t + 1) > .2) * np.clip(np.sin(2 * np.pi * .41 * t + 2) * 4, 0, 1)
