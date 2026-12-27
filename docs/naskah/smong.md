@@ -17,7 +17,7 @@ Lembar rencana ringkas (docs/ATURAN-VIDEO.md bagian 16).
 - **Ijal** (K): Nek, kok lagunya seram?
 - **Nenek** (K): Biar kamu ingat. Bukan biar kamu tidur.
 - **Narator** (E): Ini Pulau Simeulue, di Aceh. Lagunya bercerita tentang smong. Itu kata warga untuk tsunami.
-- **Narator** (E): Pada tahun seribu sembilan ratus tujuh, smong menghantam pulau ini. Desa-desa hilang, dan banyak sekali yang meninggal.
+- **Narator** (E): Di tahun sembilan belas nol tujuh, smong menghantam pulau ini. Desa-desa hilang, dan banyak sekali yang meninggal.
 - **Narator** (E): Yang selamat tidak punya sirene. Mereka cuma punya cerita. Jadi, ceritanya dititipkan ke lagu tidur.
 - **Narator** (C): Dari nenek ke ibu, dari ibu ke anak. Hampir seratus tahun, lagunya tidak pernah putus.
 - **Narator** (C): Sampai suatu Minggu pagi, dua puluh enam Desember dua ribu empat.

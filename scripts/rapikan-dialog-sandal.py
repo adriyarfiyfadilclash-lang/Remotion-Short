@@ -34,6 +34,9 @@ for b in j["baris"]:
     mulut[b["id"]] = [round(float(v), 2) if v > .12 else 0 for v in e]
     seg, _ = w.transcribe(x, language="id", word_timestamps=True, initial_prompt=b["teks"])
     dengar = [(polos(q.word), q.start, q.end) for s in seg for q in s.words]
+    # Kadang acuan teks membuat waktunya menumpuk di satu titik: ulangi tanpa acuan
+    if len({round(q[1], 1) for q in dengar}) < .6 * len(dengar):
+        dengar = [(polos(q.word), q.start, q.end) for s in w.transcribe(x, language="id", word_timestamps=True)[0] for q in s.words]
     teks = b["teks"].split()
     t = [None] * len(teks)
     for m in difflib.SequenceMatcher(None, [polos(k) for k in teks], [q[0] for q in dengar]).get_matching_blocks():
