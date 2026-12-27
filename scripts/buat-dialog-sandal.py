@@ -31,6 +31,6 @@ for benih in map(int, sys.argv[2:]):
         a, n = time.time(), j["suara"][b["siapa"]]
         torch.manual_seed(benih)
         opsi = dict(reference_wav_path=str(bn.SUARA_PRIBADI / f"{n}.wav") if n else acuan) if n or "anak" in j else {}
-        w = bn.rapikan(m.generate(text=("" if opsi else ANAK) + b["teks"], max_len=40 + 14 * len(b["teks"].split()), **opsi), sr)
+        w = bn.rapikan(m.generate(text=("" if opsi else ANAK) + b.get("ucapan", b["teks"]), max_len=40 + 14 * len(b["teks"].split()), **opsi), sr)
         sf.write(o, w, sr)
         print(b["id"], benih, round(len(w) / sr, 2), "dtk, buat", round(time.time() - a), flush=True)

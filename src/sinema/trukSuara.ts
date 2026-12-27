@@ -31,7 +31,7 @@ export default susunJalur({
     { benda: "roda", aset: "ban-gulir", pos: (f) => [(B(f)?.truk.x ?? 0) - 2, 0, 1], kuat: (f) => Math.min(1, laju(f) * 14), lapis: "foley", volumeDb: 0 },
     { benda: "jepitan", aset: "derit-pegas", pos: () => [-1.66, 3, 0.8], kuat: jepitan, lapis: "foley", volumeDb: 2 },
     { benda: "pentil", aset: "desis-ban", pos: (f) => B(f)?.desis?.pos ?? [-4.6, 0.4, 1], kuat: (f) => { const d = B(f)?.desis?.kuat ?? 0; return d * (["tekan", "buka"].includes(shotDi(f).id) ? 1 : 0.55); }, lapis: "foley", volumeDb: 0 },
-    { benda: "kereta", aset: "kereta", pos: (f) => [0, 5, (B(f)?.kereta ?? 0) - 12], kuat: (f) => (B(f)?.kereta === undefined ? 0 : 0.9), lapis: "foley", volumeDb: 4 },
+    { benda: "kereta", aset: "kereta", pos: (f) => [0, 5, (B(f)?.kereta ?? 0) - 6], kuat: (f) => (B(f)?.kereta === undefined ? 0 : 0.9), lapis: "foley", volumeDb: 4 },
     { benda: "orang", aset: "gumam", pos: () => [-9, 1.4, 2], kuat: (f) => ({ pusing: 0.9, ahli: 1, antre: 0.6, jongkok: 0.55, lepas: 0.9 })[shotDi(f).id] ?? 0.1, lapis: "suasana", volumeDb: 0 },
     { benda: "udara", aset: "angin", pos: (f) => { const k = shotDi(f).kamera(0); return [k.dari[0], 3, k.dari[2] - 3]; }, kuat: (f) => 0.45 + 0.2 * Math.sin(f / 31), lapis: "suasana", volumeDb: -1 },
     { benda: "burung", aset: "burung-sore", pos: (f) => { const k = shotDi(f).kamera(0); return [k.dari[0] + 3, 4, k.dari[2] - 6]; }, kuat: () => 0.5, lapis: "suasana", volumeDb: -2 },
