@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { lampu, useCahaya } from "../../LightingSystem";
 import { Air, DASAR_SELOKAN } from "../../WorldSystem";
 import { MASJID, Pasang, SUMBATAN, UNDAK_Z } from "../sandalTempat";
-import { acak, Kabel, kanvas, Kotak, Tabung, useBahan, uvDunia, V3 } from "./bahan";
+import { acak, Kabel, kanvas, Kotak, Tabung, useBahan, useBahanNyata, uvDunia, V3 } from "./bahan";
 import { Genteng } from "./rumah";
 
 const PUTIH = "#efe9d9", HIJAU = "#2f7a5a", TUA = "#235a44";
@@ -51,6 +51,7 @@ export const Masjid: React.FC<{ pos: V3; rotY: number }> = ({ pos, rotY }) => {
   const tembok = useBahan("painted_plaster_wall", PUTIH, 2.4);
   const lantai = useBahan("floor_tiles_06", "#e3ddcc", 1.3, { kasar: 0.5 });
   const undakan = useBahan("concrete_floor_worn_001", "#b9b2a2", 1.6);
+  const hijau = useBahanNyata("painted_concrete", HIJAU, 1.7), tua = useBahanNyata("painted_concrete", TUA, 1.3), kayu = useBahanNyata("wood_cabinet_worn_long", "#6d452a", 0.9, { kasar: 0.8 });
   const n = lampu(cahaya, 3.7, true);
   const g = useMemo(() => {
     const depan = new THREE.Shape(); depan.moveTo(-L / 2, 0); depan.lineTo(L / 2, 0); depan.lineTo(L / 2, H); depan.lineTo(-L / 2, H); depan.closePath();
@@ -61,7 +62,7 @@ export const Masjid: React.FC<{ pos: V3; rotY: number }> = ({ pos, rotY }) => {
     const bentang = (L - 0.2) / 3;
     for (const i of [-1, 0, 1]) { const h = new THREE.Path(); lengkung(h, i * bentang, 0.001, bentang - 0.24, 2.0, 0.55); muka.holes.push(h); }
     const tebal = (s: THREE.Shape, d: number) => uvDunia(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 14 }), 2.1);
-    const tepi = (x: number, y: number, l: number, t: number, p: number) => { const a = new THREE.Shape(), b = new THREE.Path(); lengkung(a, x, y, l + 0.16, t, p + 0.1); lengkung(b, x, y + 0.001, l, t, p); a.holes.push(b); return new THREE.ExtrudeGeometry(a, { depth: 0.05, bevelEnabled: false, curveSegments: 14 }); };
+    const tepi = (x: number, y: number, l: number, t: number, p: number) => { const a = new THREE.Shape(), b = new THREE.Path(); lengkung(a, x, y, l + 0.16, t, p + 0.1); lengkung(b, x, y + 0.001, l, t, p); a.holes.push(b); return uvDunia(new THREE.ExtrudeGeometry(a, { depth: 0.05, bevelEnabled: false, curveSegments: 14 }), x); };
     const bulan = new THREE.Shape(); bulan.absarc(0, 0, 0.13, 0.75, Math.PI * 2 - 0.75, false); bulan.absarc(0.055, 0, 0.1, Math.PI * 2 - 1.05, 1.05, true);
     return { depan: tebal(depan, 0.15), muka: tebal(muka, 0.16), kusen: [tepi(0, 0.16, 1.5, 1.75, 0.5), tepi(-2.1, 0.75, 1.15, 1.15, 0.42), tepi(2.1, 0.75, 1.15, 1.15, 0.42)], bulan: new THREE.ExtrudeGeometry(bulan, { depth: 0.03, bevelEnabled: false }), nama: papanNama(), batas: papanBatas(),
       kubah: new THREE.LatheGeometry([[0.42, 0], [0.5, 0.12], [0.52, 0.26], [0.46, 0.44], [0.32, 0.6], [0.14, 0.72], [0.05, 0.84], [0.001, 0.9]].map(([r, y]) => new THREE.Vector2(r, y)), 28) };
@@ -77,26 +78,26 @@ export const Masjid: React.FC<{ pos: V3; rotY: number }> = ({ pos, rotY }) => {
       {/* Lantai dalam, sajadah panjang, mihrab */}
       <Kotak pos={[0, 0.08, -D / 2]} uk={[L - 0.2, 0.16, D - 0.1]} bahan={lantai} />
       {[-1.3, -2.5, -3.7, -4.9].map((z) => <React.Fragment key={z}><Kotak pos={[0, 0.17, z]} uk={[L - 0.7, 0.02, 1.02]} warna="#2f7f62" kasar={1} /><Kotak pos={[0, 0.182, z - 0.44]} uk={[L - 0.7, 0.005, 0.07]} warna="#d9b45a" kasar={1} /></React.Fragment>)}
-      <Kotak pos={[0, 1.2, -D + 0.1]} uk={[1.5, 2.1, 0.06]} warna={TUA} /><Kotak pos={[0, 1.1, -D + 0.14]} uk={[1.1, 1.85, 0.04]} warna="#dfe8d8" />
-      {g.kusen.map((q, i) => <mesh key={i} geometry={q} position={[0, 0, -0.02]} castShadow receiveShadow><meshStandardMaterial color={HIJAU} roughness={0.6} /></mesh>)}
-      {[-2.1, 2.1].flatMap((x) => [-0.36, -0.12, 0.12, 0.36].map((d) => <Tabung key={`${x}${d}`} pos={[x + d, 1.45, -0.08]} r={0.012} t={1.4} sisi={6} warna={TUA} />))}
+      <Kotak pos={[0, 1.2, -D + 0.1]} uk={[1.5, 2.1, 0.06]} warna={TUA} bahan={tua} /><Kotak pos={[0, 1.1, -D + 0.14]} uk={[1.1, 1.85, 0.04]} warna="#dfe8d8" />
+      {g.kusen.map((q, i) => <mesh key={i} geometry={q} position={[0, 0, -0.02]} material={hijau} castShadow receiveShadow>{!hijau && <meshStandardMaterial color={HIJAU} roughness={0.6} />}</mesh>)}
+      {[-2.1, 2.1].flatMap((x) => [-0.36, -0.12, 0.12, 0.36].map((d) => <Tabung key={`${x}${d}`} pos={[x + d, 1.45, -0.08]} r={0.012} t={1.4} sisi={6} warna={TUA} bahan={tua} />))}
       {/* Daun pintu terbuka ke dalam */}
-      {[-1, 1].map((d) => <Kotak key={d} pos={[d * 0.76, 1.03, -0.5]} uk={[0.05, 1.74, 0.7]} warna="#7a5233" kasar={0.6} />)}
+      {[-1, 1].map((d) => <Kotak key={d} pos={[d * 0.76, 1.03, -0.5]} uk={[0.05, 1.74, 0.7]} warna="#7a5233" bahan={kayu} kasar={0.6} />)}
       {/* Teras, undakan, batas suci */}
       <Kotak pos={[0, 0.08, T / 2]} uk={[L, 0.16, T]} bahan={lantai} />
       <Kotak pos={[0, 0.02, T + U / 2]} uk={[UNDAK_Z * 2, 0.12, U]} bahan={undakan} />
-      <Kotak pos={[0, 0.1, T + 0.012]} uk={[L, 0.13, 0.03]} warna={HIJAU} />
-      <group position={[2.3, 0.16, T - 0.42]}><Kotak pos={[0, 0.27, 0]} uk={[0.46, 0.15, 0.025]} warna={HIJAU} /><mesh position={[0, 0.27, 0.014]}><planeGeometry args={[0.44, 0.13]} /><meshStandardMaterial map={g.batas} roughness={0.7} /></mesh>{[-0.17, 0.17].map((x) => <Kotak key={x} pos={[x, 0.1, 0]} uk={[0.025, 0.2, 0.025]} warna="#5b5753" />)}</group>
+      <Kotak pos={[0, 0.1, T + 0.012]} uk={[L, 0.13, 0.03]} warna={HIJAU} bahan={hijau} />
+      <group position={[2.3, 0.16, T - 0.42]}><Kotak pos={[0, 0.27, 0]} uk={[0.46, 0.15, 0.025]} warna={HIJAU} bahan={hijau} /><mesh position={[0, 0.27, 0.014]}><planeGeometry args={[0.44, 0.13]} /><meshStandardMaterial map={g.batas} roughness={0.7} /></mesh>{[-0.17, 0.17].map((x) => <Kotak key={x} pos={[x, 0.1, 0]} uk={[0.025, 0.2, 0.025]} warna="#5b5753" />)}</group>
       {/* Muka teras berlengkung */}
       <mesh geometry={g.muka} material={tembok} position={[0, 0.16, T - 0.2]} castShadow receiveShadow />
-      {[-1.5, -0.5, 0.5, 1.5].map((i) => <Kotak key={i} pos={[i * ((L - 0.2) / 3) * 1.0, 0.36, T - 0.12]} uk={[0.3, 0.4, 0.24]} warna={HIJAU} />)}
+      {[-1.5, -0.5, 0.5, 1.5].map((i) => <Kotak key={i} pos={[i * ((L - 0.2) / 3) * 1.0, 0.36, T - 0.12]} uk={[0.3, 0.4, 0.24]} warna={HIJAU} bahan={hijau} />)}
       <mesh position={[0, 2.88, T + 0.0]} castShadow><planeGeometry args={[2.3, 0.56]} /><meshStandardMaterial map={g.nama} roughness={0.6} side={THREE.DoubleSide} /></mesh>
       {/* Plin, atap tumpang, kubah */}
-      <Kotak pos={[0, 0.42, 0.02]} uk={[L, 0.06, 0.04]} warna={HIJAU} />
+      <Kotak pos={[0, 0.42, 0.02]} uk={[L, 0.06, 0.04]} warna={HIJAU} bahan={hijau} />
       <group position={[0, 0, zc]}>
         <Limas y={H - 0.02} bawah={[W, P]} atas={[3.3, 3.6]} naik={1.35} benih={21} warna="#8f523a" />
         <Kotak pos={[0, H + 1.55, 0]} uk={[2.9, 0.6, 3.2]} bahan={tembok} />
-        {[0, 1, 2, 3].flatMap((s) => [-0.9, -0.3, 0.3, 0.9].map((x) => <group key={`${s}${x}`} rotation={[0, (s * Math.PI) / 2, 0]}><Kotak pos={[x, H + 1.6, (s % 2 ? 1.45 : 1.6) + 0.005]} uk={[0.36, 0.26, 0.03]} warna={TUA} /></group>))}
+        {[0, 1, 2, 3].flatMap((s) => [-0.9, -0.3, 0.3, 0.9].map((x) => <group key={`${s}${x}`} rotation={[0, (s * Math.PI) / 2, 0]}><Kotak pos={[x, H + 1.6, (s % 2 ? 1.45 : 1.6) + 0.005]} uk={[0.36, 0.26, 0.03]} warna={TUA} bahan={tua} /></group>))}
         <Limas y={H + 1.72} bawah={[4.0, 4.0]} atas={[0.7, 0.7]} naik={1.3} benih={31} warna="#95573d" />
         <group position={[0, H + 2.98, 0]}>
           <Tabung pos={[0, 0.06, 0]} r={0.5} t={0.18} warna={PUTIH} sisi={24} />
@@ -112,7 +113,7 @@ export const Masjid: React.FC<{ pos: V3; rotY: number }> = ({ pos, rotY }) => {
         <Kabel a={[0, 5.1, 0]} b={[1.3, H + 0.1, -1]} turun={0.25} r={0.01} />
       </group>
       {/* Bedug di sudut teras */}
-      <group position={[-2.45, 0.16, 0.5]}>{[-0.28, 0.28].map((x) => <Kotak key={x} pos={[x, 0.24, 0]} uk={[0.07, 0.48, 0.5]} warna="#5a3d28" />)}<Tabung pos={[0, 0.68, 0]} r={0.3} t={0.8} rot={[0, 0, Math.PI / 2]} warna="#8a4a2c" sisi={24} />{[-0.405, 0.405].map((x) => <Tabung key={x} pos={[x, 0.68, 0]} r={0.28} t={0.02} rot={[0, 0, Math.PI / 2]} warna="#e6d6b0" sisi={24} />)}</group>
+      <group position={[-2.45, 0.16, 0.5]}>{[-0.28, 0.28].map((x) => <Kotak key={x} pos={[x, 0.24, 0]} uk={[0.07, 0.48, 0.5]} warna="#5a3d28" bahan={kayu} />)}<Tabung pos={[0, 0.68, 0]} r={0.3} t={0.8} rot={[0, 0, Math.PI / 2]} warna="#8a4a2c" bahan={kayu} sisi={24} />{[-0.405, 0.405].map((x) => <Tabung key={x} pos={[x, 0.68, 0]} r={0.28} t={0.02} rot={[0, 0, Math.PI / 2]} warna="#e6d6b0" sisi={24} />)}</group>
       {/* Keran wudu di dinding samping depan */}
       <group position={[L / 2 + 0.02, 0, -1.6]}><Kotak pos={[0.25, 0.05, 0]} uk={[0.5, 0.1, 2.2]} bahan={undakan} />{[-0.7, 0, 0.7].map((z) => <group key={z} position={[0.07, 0.85, z]}><Tabung pos={[0.03, 0, 0]} r={0.016} t={0.12} rot={[0, 0, Math.PI / 2]} warna="#c9ccc4" logam={0.4} sisi={8} /><Tabung pos={[0.09, -0.035, 0]} r={0.014} t={0.07} warna="#c9ccc4" logam={0.4} sisi={8} /></group>)}</group>
       {/* Lampu dalam dan teras */}

@@ -1,17 +1,17 @@
 // Gang kampung Indonesia: satu tempat utuh yang bisa dilihat dari sudut dan waktu mana pun. Gang membentang sepanjang -z.
 import React, { useLayoutEffect, useMemo } from "react";
-import { useThree } from "@react-three/fiber";
-import { useCurrentFrame } from "remotion";
+import { useLoader, useThree } from "@react-three/fiber";
+import { getInputProps, staticFile, useCurrentFrame } from "remotion";
 import * as THREE from "three";
-import { Cuaca, kartunkan, nyatakan, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
-import { acak, Kabel, Kotak, Model, useBahan, uvDunia, V3 } from "./bahan";
+import { Cuaca, hitungLangit, pasangLangit, kartunkan, nyatakan, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
+import { acak, Gaya, Kabel, Kotak, Model, useBahan, uvDunia, V3 } from "./bahan";
 import { DepanPintu, Gerobak, Jemuran, PosRonda, Spanduk, Tandon, Tiang, Warung } from "./benda";
 import { DASAR_SELOKAN } from "../../WorldSystem";
 import { AirSelokan, Masjid, Sumbatan } from "./masjid";
 import { Pagar, Rumah } from "./rumah";
 import type { Air } from "../../WorldSystem";
 import { MASJID, SUMBATAN } from "../sandalTempat";
-import { Kelapa, Mangga, Pisang, Rumput } from "./tanaman";
+import { Serasah, Kelapa, Mangga, Pisang, Rumput } from "./tanaman";
 
 export type Sudut = { dari: V3; ke: V3; fov: number; fokus?: number };
 
@@ -26,11 +26,17 @@ const Kamera: React.FC<{ s: Sudut }> = ({ s }) => {
   return null;
 };
 
+// Dipakai scripts/hitung-langit.mjs: menghitung ulang cahaya langit dan mengirimnya lewat log
+const PANGGANG = Boolean((getInputProps() as { hitungLangit?: boolean }).hitungLangit);
+const keluarkan = (isi: Uint8Array) => { for (let i = 0; i < isi.length; i += 30000) console.log(`LANGIT ${i} ${btoa(String.fromCharCode(...isi.subarray(i, i + 30000)))}`); };
+
 const GambarSekali: React.FC<{ selesai: (f: number) => void; nyata: boolean }> = ({ selesai, nyata }) => {
   const scene = useThree((s) => s.scene);
   const f = useCurrentFrame();
+  const gl = useThree((s) => s.gl);
+  const langit = useLoader(THREE.FileLoader, staticFile(nyata && !PANGGANG ? "dunia/langit/masjid.bin" : "dunia/SUMBER.md"), (l) => l.setResponseType("arraybuffer"));
   const advance = useThree((s) => s.advance);
-  useLayoutEffect(() => { (nyata ? nyatakan : kartunkan)(scene); advance(f / 30); selesai(f); });
+  useLayoutEffect(() => { if (nyata && !PANGGANG) pasangLangit(langit as ArrayBuffer); else if (nyata) keluarkan(hitungLangit(gl, scene)); (nyata ? nyatakan : kartunkan)(scene); advance(f / 30); selesai(f); });
   return null;
 };
 
@@ -85,7 +91,7 @@ const Bukit: React.FC = () => {
 };
 
 export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number; /** Bangku dan kursi di badan jalan disingkirkan, untuk adegan kendaraan. */ lapang?: boolean; /** Rumah pertama di kiri diganti masjid, lengkap dengan penyeberangan selokan. */ masjid?: boolean; /** Keadaan air selokan. */ air?: Air; /** Sampah di hilir selokan, 0-1. */ sampah?: number; /** "nyata": tekstur foto utuh, cahaya halus, tanpa garis tepi. Tokoh tetap 2D. */ gaya?: "kartun" | "nyata"; /** Tokoh dan benda adegan. */ children?: React.ReactNode }> = ({ children, gaya = "kartun", lapang = false, masjid = false, air, sampah = 0, sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
-  const aspal = useBahan("worn_asphalt", gaya === "nyata" ? "#7d7973" : "#989082", gaya === "nyata" ? 1.5 : 2.6, { timbul: 0.9 });
+  const aspal = useBahan(gaya === "nyata" ? "asphalt_04" : "worn_asphalt", gaya === "nyata" ? "#77746e" : "#989082", 2.6, { timbul: gaya === "nyata" ? 1.6 : 0.9 });
   const tambal = useBahan("asphalt_02", "#7b756b", 1.8, { timbul: 1.2 });
   const beton = useBahan("concrete_floor_worn_001", "#b8b0a0", 2);
   const lumut = useBahan("concrete_floor_worn_001", "#6f6d56", 1.4);
@@ -99,7 +105,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
     return [x, 8 - acak(i * 29 + 3) * 36, 0.5 + acak(i * 31) ** 2 * 1.1];
   }), []);
   return (
-    <Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"}>
+    <Gaya.Provider value={gaya}><Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"}>
       <Pantulan />
       <Kamera s={sudut} />
       <Bukit />
@@ -176,9 +182,10 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
         const [nama, bagian] = i % 3 === 0 ? ["weed_plant_02", `weed_plant_02_${"abcde"[i % 5]}_LOD0`] : i % 3 === 1 ? ["nettle_plant", `nettle_plant_small_${"ab"[i % 2]}_LOD0`] : ["fern_02", `fern_02_${"abcd"[i % 4]}`];
         return <Model key={i} nama={nama} bagian={bagian} pos={[x, 0, q.z]} rotY={q.a * 6} skala={0.5 + q.b * 0.4} />;
       })}
-      {children}
+      {gaya === "nyata" && <Serasah />}
+      <group name="pelaku">{children}</group>
       <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} garis={gaya === "kartun" ? 0.85 : 0} warnaKuat={gaya === "kartun" ? 1.2 : 1.02} />
       <GambarSekali selesai={selesai} nyata={gaya === "nyata"} />
-    </Pencahayaan>
+    </Pencahayaan></Gaya.Provider>
   );
 };

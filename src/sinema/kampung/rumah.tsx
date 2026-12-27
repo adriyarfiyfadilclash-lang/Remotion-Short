@@ -2,7 +2,7 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { lampu, useCahaya } from "../../LightingSystem";
-import { acak, kanvas, Kotak, NamaTekstur, Tabung, useBahan, uvDunia, V3 } from "./bahan";
+import { acak, kanvas, Kotak, NamaTekstur, Tabung, useBahan, useBahanNyata, uvDunia, V3 } from "./bahan";
 
 export type Lubang = { x: number; y: number; l: number; t: number; jenis: "jendela" | "pintu" };
 
@@ -80,11 +80,12 @@ const noda = (benih: number, lebar: number, tinggi: number, lubang: Lubang[]) =>
 const Jendela: React.FC<{ l: Lubang; benih: number; kusen: string; teralis?: boolean; begadang?: boolean }> = ({ l, benih, kusen, teralis = true, begadang = false }) => {
   const k = useCahaya();
   const n = lampu(k, benih, begadang);
+  const kayu = useBahanNyata("wood_cabinet_worn_long", kusen, 0.9);
   const kain = useMemo(() => tirai(["#c9b48c", "#a9b7a4", "#b98a7a", "#d0c7b4"][Math.floor(acak(benih * 3) * 4)]), [benih]);
   const b = 0.07;
   return (
     <group position={[l.x, l.y, 0]}>
-      {[[0, l.t / 2, l.l + b * 2, b], [0, -l.t / 2, l.l + b * 2, b], [-l.l / 2, 0, b, l.t], [l.l / 2, 0, b, l.t], [0, 0, b * 0.8, l.t]].map((q, i) => <Kotak key={i} pos={[q[0], q[1], -0.02]} uk={[q[2], q[3], 0.14]} warna={kusen} kasar={0.6} />)}
+      {[[0, l.t / 2, l.l + b * 2, b], [0, -l.t / 2, l.l + b * 2, b], [-l.l / 2, 0, b, l.t], [l.l / 2, 0, b, l.t], [0, 0, b * 0.8, l.t]].map((q, i) => <Kotak key={i} pos={[q[0], q[1], -0.02]} uk={[q[2], q[3], 0.14]} bahan={kayu} warna={kusen} kasar={0.6} />)}
       <Kotak pos={[0, -l.t / 2 - 0.05, 0.07]} uk={[l.l + 0.24, 0.05, 0.2]} warna="#b5ada0" />
       <mesh position={[0, 0, -0.06]}><planeGeometry args={[l.l, l.t]} /><meshPhysicalMaterial color="#8fa3a8" roughness={0.06} metalness={0} transparent opacity={0.28} envMapIntensity={2.2} /></mesh>
       <mesh position={[0, 0, -0.12]}><planeGeometry args={[l.l, l.t]} /><meshStandardMaterial map={kain} color="#a89f92" emissive="#ffb765" emissiveMap={kain} emissiveIntensity={n * 1.5} /></mesh>
@@ -93,14 +94,15 @@ const Jendela: React.FC<{ l: Lubang; benih: number; kusen: string; teralis?: boo
   );
 };
 
-const Pintu: React.FC<{ l: Lubang; warna: string }> = ({ l, warna }) => (
-  <group position={[l.x, l.y, 0]}>
-    {[[0, l.t / 2, l.l + 0.16], [-l.l / 2, 0, 0], [l.l / 2, 0, 0]].map((q, i) => <Kotak key={i} pos={[q[0], q[1], -0.02]} uk={i ? [0.08, l.t, 0.15] : [q[2], 0.08, 0.15]} warna="#5a3d28" kasar={0.6} />)}
-    <Kotak pos={[0, 0, -0.08]} uk={[l.l, l.t, 0.05]} warna={warna} kasar={0.55} />
-    {[-0.2, 0.2].flatMap((x) => [-0.55, 0.45].map((y) => <Kotak key={`${x}${y}`} pos={[x, y, -0.045]} uk={[0.27, 0.75, 0.03]} warna={warna} kasar={0.5} />))}
+const Pintu: React.FC<{ l: Lubang; warna: string }> = ({ l, warna }) => {
+  const daun = useBahanNyata("wood_cabinet_worn_long", warna, 0.8), kusen = useBahanNyata("wood_cabinet_worn_long", "#5a3d28", 0.7);
+  return <group position={[l.x, l.y, 0]}>
+    {[[0, l.t / 2, l.l + 0.16], [-l.l / 2, 0, 0], [l.l / 2, 0, 0]].map((q, i) => <Kotak key={i} pos={[q[0], q[1], -0.02]} uk={i ? [0.08, l.t, 0.15] : [q[2], 0.08, 0.15]} bahan={kusen} warna="#5a3d28" kasar={0.6} />)}
+    <Kotak pos={[0, 0, -0.08]} uk={[l.l, l.t, 0.05]} bahan={daun} warna={warna} kasar={0.55} />
+    {[-0.2, 0.2].flatMap((x) => [-0.55, 0.45].map((y) => <Kotak key={`${x}${y}`} pos={[x, y, -0.045]} uk={[0.27, 0.75, 0.03]} bahan={daun} warna={warna} kasar={0.5} />))}
     <mesh position={[l.l / 2 - 0.09, -0.05, -0.01]} castShadow><sphereGeometry args={[0.032, 12, 10]} /><meshStandardMaterial color="#b8a273" metalness={0.9} roughness={0.3} /></mesh>
-  </group>
-);
+  </group>;
+};
 
 /** Depan rumah menghadap +z. Lantai teras membentang dari z=0 ke z=teras. */
 export const Rumah: React.FC<{
@@ -110,6 +112,8 @@ export const Rumah: React.FC<{
   lubang = [{ x: -2, y: 1.6, l: 1.3, t: 1.25, jenis: "jendela" }, { x: 0, y: 1.05, l: 0.88, t: 2.1, jenis: "pintu" }, { x: 2, y: 1.6, l: 1.3, t: 1.25, jenis: "jendela" }] }) => {
   const k = useCahaya();
   const tembok = useBahan(dinding, cat, 2.4, { timbul: 1.3 });
+  const retak = useBahanNyata("peeling_painted_wall", cat, 2.6, { timbul: 1.3 });
+  const semen = useBahanNyata("concrete_floor_worn_001", plin, 1.5);
   const samping = useBahan("worn_plaster_wall", cat, 3);
   const lantai = useBahan("floor_tiles_06", "#d8c9b8", 1.6, { kasar: 0.55 });
   const kayu = useBahan("wood_planks_grey", "#b39a80", 1.2);
@@ -142,7 +146,7 @@ export const Rumah: React.FC<{
   const n = lampuTeras ? lampu(k, benih * 2.3) : 0;
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
-      <mesh geometry={depan.badan} material={tembok} position={[0, 0, -0.15]} castShadow receiveShadow />
+      <mesh geometry={depan.badan} material={dinding === "painted_plaster_wall" && benih % 2 ? retak ?? tembok : tembok} position={[0, 0, -0.15]} castShadow receiveShadow />
       <mesh geometry={depan.kulit} position={[0, 0, 0.004]} receiveShadow><meshStandardMaterial map={kotor} transparent opacity={0.5} depthWrite={false} roughness={0.95} polygonOffset polygonOffsetFactor={-2} /></mesh>
       {[-lebar / 2, lebar / 2 - 0.15].map((x) => <mesh key={x} geometry={pelana} material={samping} position={[x + 0.15, 0, 0]} rotation={[0, -Math.PI / 2, 0]} castShadow receiveShadow />)}
       <Kotak pos={[0, tinggi / 2, -dalam]} uk={[lebar, tinggi, 0.15]} bahan={samping} />
@@ -150,10 +154,10 @@ export const Rumah: React.FC<{
       {lubang.map((l, i) => l.jenis === "jendela" ? <Jendela key={i} l={l} benih={benih * 5 + i} kusen={kusen} begadang={begadang} /> : <Pintu key={i} l={l} warna={pintu} />)}
       {/* Roster angin di atas pintu dan jendela */}
       {lubang.map((l, i) => <group key={`r${i}`} position={[l.x, l.y + l.t / 2 + 0.24, 0.005]}>{[-0.24, 0, 0.24].map((x) => <group key={x} position={[x, 0, 0]}><Kotak pos={[0, 0, 0]} uk={[0.21, 0.21, 0.03]} warna="#c9bfae" /><Kotak pos={[0, 0, 0.008]} uk={[0.13, 0.13, 0.03]} warna="#2a2521" /><Kotak pos={[0, 0, 0.014]} uk={[0.13, 0.022, 0.03]} rot={[0, 0, 0.78]} warna="#c9bfae" /><Kotak pos={[0, 0, 0.014]} uk={[0.13, 0.022, 0.03]} rot={[0, 0, -0.78]} warna="#c9bfae" /></group>)}</group>)}
-      {[-1, 1].map((d) => { const pnt = lubang.find((l) => l.jenis === "pintu"); const [a, b] = pnt ? (d < 0 ? [-lebar / 2, pnt.x - pnt.l / 2 - 0.08] : [pnt.x + pnt.l / 2 + 0.08, lebar / 2]) : d < 0 ? [-lebar / 2, 0] : [0, lebar / 2]; return <Kotak key={d} pos={[(a + b) / 2, 0.28, 0.02]} uk={[b - a, 0.56, 0.05]} warna={plin} />; })}
+      {[-1, 1].map((d) => { const pnt = lubang.find((l) => l.jenis === "pintu"); const [a, b] = pnt ? (d < 0 ? [-lebar / 2, pnt.x - pnt.l / 2 - 0.08] : [pnt.x + pnt.l / 2 + 0.08, lebar / 2]) : d < 0 ? [-lebar / 2, 0] : [0, lebar / 2]; return <Kotak key={d} pos={[(a + b) / 2, 0.28, 0.02]} uk={[b - a, 0.56, 0.05]} bahan={semen} warna={plin} />; })}
       {/* Teras */}
       {teras > 0 && <Kotak pos={[0, 0.08, teras / 2]} uk={[lebar, 0.16, teras]} bahan={lantai} />}
-      {teras > 1 && [-lebar / 2 + 0.12, lebar / 2 - 0.12].map((x) => <group key={x}><Kotak pos={[x, 1.42, teras - 0.12]} uk={[0.13, 2.6, 0.13]} bahan={kayu} /><Kotak pos={[x, 0.3, teras - 0.12]} uk={[0.24, 0.34, 0.24]} warna={plin} /></group>)}
+      {teras > 1 && [-lebar / 2 + 0.12, lebar / 2 - 0.12].map((x) => <group key={x}><Kotak pos={[x, 1.42, teras - 0.12]} uk={[0.13, 2.6, 0.13]} bahan={kayu} /><Kotak pos={[x, 0.3, teras - 0.12]} uk={[0.24, 0.34, 0.24]} bahan={semen} warna={plin} /></group>)}
       {teras > 1 && <Kotak pos={[0, 2.68, teras - 0.12]} uk={[lebar, 0.14, 0.1]} bahan={kayu} />}
       {/* Atap */}
       <group position={[0, bawah + naik, nok]}>

@@ -1,10 +1,14 @@
 // Bahan PBR, model, dan bentuk dasar untuk dunia kampung. Semua berkas lokal di public/dunia (CC0, lihat SUMBER.md).
-import React, { useMemo } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 import { useLoader } from "@react-three/fiber";
 import { staticFile } from "remotion";
 import * as THREE from "three";
 import type { Foto } from "../../LightingSystem";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
+/** Gaya dunia: "nyata" memakai tekstur kayu/cat dan sudut benda yang tumpul. */
+export const Gaya = createContext<"kartun" | "nyata">("kartun");
 
 export type V3 = [number, number, number];
 
@@ -25,11 +29,15 @@ export const kanvas = (w: number, h: number, gambar: (c: CanvasRenderingContext2
   return t;
 };
 
-const TEKSTUR = ["worn_asphalt", "asphalt_02", "painted_plaster_wall", "worn_plaster_wall", "worn_mossy_plasterwall", "concrete_floor_worn_001", "floor_tiles_06", "worn_corrugated_iron", "wood_planks_grey", "brown_mud_leaves_01", "leafy_grass"] as const;
+const TEKSTUR = ["worn_asphalt", "asphalt_02", "painted_plaster_wall", "worn_plaster_wall", "worn_mossy_plasterwall", "concrete_floor_worn_001", "floor_tiles_06", "worn_corrugated_iron", "wood_planks_grey", "brown_mud_leaves_01", "leafy_grass", "painted_concrete", "peeling_painted_wall", "wood_cabinet_worn_long", "asphalt_04"] as const;
 export type NamaTekstur = (typeof TEKSTUR)[number];
 
 // Warna rata-rata tiap tekstur (linear). Dibagi supaya `warna` benar-benar menjadi warna akhir, bukan makin gelap.
 const RATA: Record<string, [number, number, number]> = {
+  painted_concrete: [0.080, 0.155, 0.088],
+  peeling_painted_wall: [0.305, 0.150, 0.109],
+  wood_cabinet_worn_long: [0.102, 0.030, 0.012],
+  asphalt_04: [0.239, 0.224, 0.212],
   asphalt_02: [0.113, 0.110, 0.100],
   brown_mud_leaves_01: [0.139, 0.099, 0.039],
   concrete_floor_worn_001: [0.093, 0.094, 0.089],
@@ -65,10 +73,16 @@ export const useBahan = (nama: NamaTekstur, warna = "#ffffff", ukuran = 2, opsi:
     const c = new THREE.Color(warna);
     c.setRGB(c.r / r, c.g / g, c.b / b);
     const m = new THREE.MeshStandardMaterial({ map: siap(diff, true), normalMap: siap(nor, false), roughnessMap: a, aoMap: a, metalnessMap: logam ? a : null, color: c, roughness: kasar, metalness: logam, normalScale: new THREE.Vector2(timbul, timbul), side: THREE.DoubleSide });
-    m.userData.rata = RATA[nama];
+    if (!/^(painted_concrete|peeling)/.test(nama)) m.userData.rata = RATA[nama];
     m.userData.foto = { halus: nama === "wood_planks_grey" ? 2.2 : nama === "floor_tiles_06" ? 1 : 4, kadar: CORAK[nama] ?? 0.5, sapuan: true } satisfies Foto;
     return m;
   }, [nama, diff, nor, arm, warna, ukuran, kasar, logam, timbul]);
+};
+
+/** Bahan bertekstur khusus gaya nyata; di gaya kartun benda tetap berwarna polos. */
+export const useBahanNyata = (...a: Parameters<typeof useBahan>) => {
+  const b = useBahan(...a);
+  return useContext(Gaya) === "nyata" ? b : undefined;
 };
 
 /** UV dari posisi (meter), dipilih menurut arah muka. `geser` supaya benda kembar tidak bermotif sama. */
@@ -89,7 +103,8 @@ export const uvDunia = (g: THREE.BufferGeometry, geser = 0) => {
 };
 
 export const Kotak: React.FC<{ pos: V3; uk: V3; bahan?: THREE.Material; warna?: string; kasar?: number; logam?: number; rot?: V3 }> = ({ pos, uk, bahan, warna = "#fff", kasar = 0.8, logam = 0, rot }) => {
-  const g = useMemo(() => uvDunia(new THREE.BoxGeometry(...uk), acak(pos[0] * 3.1 + pos[2] * 7.7 + pos[1]) * 5), [uk[0], uk[1], uk[2], pos[0], pos[1], pos[2]]);
+  const tumpul = useContext(Gaya) === "nyata" && Math.min(...uk) > 0.024;
+  const g = useMemo(() => uvDunia(tumpul ? new RoundedBoxGeometry(...uk, 1, Math.min(0.014, Math.min(...uk) * 0.3)) : new THREE.BoxGeometry(...uk), acak(pos[0] * 3.1 + pos[2] * 7.7 + pos[1]) * 5), [tumpul, uk[0], uk[1], uk[2], pos[0], pos[1], pos[2]]);
   return (
     <mesh position={pos} rotation={rot} geometry={g} material={bahan} castShadow receiveShadow>
       {!bahan && <meshStandardMaterial color={warna} roughness={kasar} metalness={logam} />}

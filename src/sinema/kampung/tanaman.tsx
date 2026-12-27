@@ -203,3 +203,25 @@ export const Kelapa: React.FC<{ pos: V3; s?: number; benih?: number; tinggi?: nu
     </group>
   );
 };
+
+/** Daun kering yang gugur: menumpuk di tepi jalan, jarang di tengah. */
+export const Serasah: React.FC<{ jumlah?: number }> = ({ jumlah = 900 }) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = ref.current!, o = new THREE.Object3D(), c = new THREE.Color();
+    const w = ["#6b4526", "#8a5e2c", "#a8803a", "#4d3420", "#7b7a35"];
+    for (let i = 0; i < jumlah; i++) {
+      const sisi = acak(i * 3 + 1) > 0.4 ? 1 : -1, jauh = acak(i * 5 + 2) ** 2.4, tengah = acak(i * 31) > 0.86;
+      const x = tengah ? (acak(i * 37) - 0.5) * 2.8 : sisi * (1.56 - jauh * 1.0);
+      // Bergerombol di beberapa tempat, bukan tersebar rata
+      const z = 7 - Math.floor(acak(i * 7 + 3) * 22) * 1.55 + (acak(i * 11) - 0.5) * (0.5 + acak(i * 13) * 1.6);
+      o.position.set(x, 0.016 + acak(i * 17) * 0.006, z);
+      o.rotation.set((acak(i * 19) - 0.5) * 0.3, acak(i * 23) * 6.283, (acak(i * 29) - 0.5) * 0.4, "YXZ");
+      o.scale.setScalar(0.032 + acak(i * 41) * 0.034);
+      o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(w[Math.floor(acak(i * 43) * w.length)]));
+    }
+    m.instanceMatrix.needsUpdate = true;
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  }, [jumlah]);
+  return <instancedMesh ref={ref} args={[daunMangga, undefined, jumlah]} castShadow receiveShadow frustumCulled={false}><meshStandardMaterial roughness={0.9} side={THREE.DoubleSide} userData={{ daun: "helai" }} /></instancedMesh>;
+};

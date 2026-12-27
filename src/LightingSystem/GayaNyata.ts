@@ -1,6 +1,7 @@
 // Gaya nyata untuk dunia 3D: tekstur foto dan cahaya halus apa adanya, ditambah ketidaksempurnaan
 // (belang usia, debu, lembap di kaki dinding, permukaan tidak rata). Tokoh 2D tidak tersentuh karena bukan bahan standar.
 import * as THREE from "three";
+import { GLSL_LANGIT, LANGIT } from "./CahayaLangit";
 
 /** Derau yang bisa disambung: R = belang besar, G/B = kemiringan permukaan, A = bintik halus. */
 let derau: THREE.DataTexture | null = null;
@@ -39,16 +40,22 @@ const pasang = (m: THREE.MeshStandardMaterial) => {
   m.onBeforeCompile = (s, r) => {
     asli.call(m, s, r);
     s.uniforms.derau = { value: petaDerau() };
-    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\nvarying vec3 tNyata;${daun === "tajuk" ? "\nattribute vec3 arahTajuk;" : ""}`)
+    Object.assign(s.uniforms, LANGIT);
+    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\nvarying vec3 tNyata, dNyata;${daun === "tajuk" ? "\nattribute vec3 arahTajuk;" : ""}`)
       .replace("#include <project_vertex>", `#include <project_vertex>
   { vec4 q = vec4( transformed, 1. );
   #ifdef USE_INSTANCING
     q = instanceMatrix * q;
   #endif
-  tNyata = ${gerak ? "q.xyz * 3." : "( modelMatrix * q ).xyz"}; }`);
+  tNyata = ${gerak ? "q.xyz * 3." : "( modelMatrix * q ).xyz"}; dNyata = ( modelMatrix * q ).xyz; }`);
     // Tajuk pohon: arah tiap daun dicampur arah gerombolnya, jadi pohon punya sisi terang dan teduh
     if (daun === "tajuk") s.vertexShader = s.vertexShader.replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\n  transformedNormal = normalize( transformedNormal ) * .45 + normalMatrix * arahTajuk * .75;");
-    let f = s.fragmentShader.replace("#include <common>", `#include <common>${DEPAN}`);
+    let f = s.fragmentShader.replace("#include <common>", `#include <common>${DEPAN}${GLSL_LANGIT}`)
+      // Yang tertutup dari langit hanya menerima sisa pantulan hangat dari sekitarnya
+      .replace("#include <aomap_fragment>", `#include <aomap_fragment>
+  { float langitK = kadarLangit( dNyata, inverseTransformDirection( normal, viewMatrix ) );
+    vec3 teduh = mix( vec3( .36, .315, .27 ), vec3( 1. ), langitK );
+    reflectedLight.indirectDiffuse *= teduh; reflectedLight.indirectSpecular *= mix( .2, 1., langitK ); }`);
     if (daun === "tajuk") f = f.replace("#include <normal_fragment_begin>", THREE.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0"));
     // Isi tajuk: gumpalan halus dilubangi jadi rumpun daun gelap di sela daun satuan
     if (isi) f = f.replace("#include <map_fragment>", `
