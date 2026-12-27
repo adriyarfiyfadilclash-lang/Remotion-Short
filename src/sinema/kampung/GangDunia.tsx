@@ -33,13 +33,13 @@ const keluarkan = (isi: Uint8Array) => { for (let i = 0; i < isi.length; i += 30
 /** Gang gaya nyata menghadap sedemikian rupa sehingga matahari sore jatuh ke muka masjid. */
 const HADAP = -1.75;
 
-const GambarSekali: React.FC<{ selesai: (f: number) => void; nyata: boolean }> = ({ selesai, nyata }) => {
+const GambarSekali: React.FC<{ selesai: (f: number) => void; nyata: boolean; halus: boolean }> = ({ selesai, nyata, halus }) => {
   const scene = useThree((s) => s.scene);
   const f = useCurrentFrame();
   const gl = useThree((s) => s.gl);
   const langit = useLoader(THREE.FileLoader, staticFile(nyata && !PANGGANG ? "dunia/langit/masjid.bin" : "dunia/SUMBER.md"), (l) => l.setResponseType("arraybuffer"));
   const advance = useThree((s) => s.advance);
-  useLayoutEffect(() => { if (nyata && !PANGGANG) pasangLangit(langit as ArrayBuffer); else if (nyata) keluarkan(hitungLangit(gl, scene)); (nyata ? nyatakan : kartunkan)(scene); advance(f / 30); selesai(f); });
+  useLayoutEffect(() => { if (nyata && !PANGGANG) pasangLangit(langit as ArrayBuffer); else if (nyata) keluarkan(hitungLangit(gl, scene)); if (nyata) nyatakan(scene, halus); else kartunkan(scene); advance(f / 30); selesai(f); });
   return null;
 };
 
@@ -93,13 +93,13 @@ const Bukit: React.FC = () => {
   return <>{g.map((q, b) => <mesh key={b} geometry={q} position={[b * 10, 0, -88 - b * 22]}><meshBasicMaterial fog={false} toneMapped={false} color={keWarna(k.kabut.warna).lerp(keWarna(k.zenit).multiplyScalar(0.55), b ? 0.24 : 0.4)} /></mesh>)}</>;
 };
 
-export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number; /** Bangku dan kursi di badan jalan disingkirkan, untuk adegan kendaraan. */ lapang?: boolean; /** Rumah pertama di kiri diganti masjid, lengkap dengan penyeberangan selokan. */ masjid?: boolean; /** Keadaan air selokan. */ air?: Air; /** Sampah di hilir selokan, 0-1. */ sampah?: number; /** "nyata": tekstur foto utuh, cahaya halus, tanpa garis tepi. Tokoh tetap 2D. */ gaya?: "kartun" | "nyata"; /** Tokoh dan benda adegan. */ children?: React.ReactNode }> = ({ children, gaya = "kartun", lapang = false, masjid = false, air, sampah = 0, sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
-  const aspal = useBahan(gaya === "nyata" ? "asphalt_04" : "worn_asphalt", gaya === "nyata" ? "#77746e" : "#989082", 2.6, { timbul: gaya === "nyata" ? 1.6 : 0.9 });
+export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number; /** Bangku dan kursi di badan jalan disingkirkan, untuk adegan kendaraan. */ lapang?: boolean; /** Rumah pertama di kiri diganti masjid, lengkap dengan penyeberangan selokan. */ masjid?: boolean; /** Keadaan air selokan. */ air?: Air; /** Sampah di hilir selokan, 0-1. */ sampah?: number; /** "nyata": tekstur foto utuh, cahaya halus, tanpa garis tepi. "stilisasi": sama, tetapi tekstur dilembutkan jadi sapuan (docs/ATURAN-VIDEO.md bagian 17). Tokoh tetap 2D. */ gaya?: "kartun" | "nyata" | "stilisasi"; /** Tokoh dan benda adegan. */ children?: React.ReactNode }> = ({ children, gaya = "kartun", lapang = false, masjid = false, air, sampah = 0, sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
+  const aspal = useBahan(gaya !== "kartun" ? "asphalt_04" : "worn_asphalt", gaya !== "kartun" ? "#77746e" : "#989082", 2.6, { timbul: gaya !== "kartun" ? 1.6 : 0.9 });
   const tambal = useBahan("asphalt_02", "#7b756b", 1.8, { timbul: 1.2 });
   const beton = useBahan("concrete_floor_worn_001", "#b8b0a0", 2);
   const lumut = useBahan("concrete_floor_worn_001", "#6f6d56", 1.4);
-  const tanah = useBahan("brown_mud_leaves_01", gaya === "nyata" ? "#8a745a" : "#a5825a", 2.4);
-  const rumput = useBahan("leafy_grass", gaya === "nyata" ? "#767a4c" : "#87994e", 2.2);
+  const tanah = useBahan("brown_mud_leaves_01", gaya !== "kartun" ? "#8a745a" : "#a5825a", 2.4);
+  const rumput = useBahan("leafy_grass", gaya !== "kartun" ? "#767a4c" : "#87994e", 2.2);
   const kiri = Math.PI / 2, kanan = -Math.PI / 2;
   const liar = useMemo(() => Array.from({ length: 46 }, (_, i) => ({ sisi: acak(i * 3) > 0.45 ? -1 : 1, z: 7 - acak(i * 7 + 1) * 34, a: acak(i * 11), b: acak(i * 13) })), []);
   const rumput2 = useMemo(() => Array.from({ length: 420 }, (_, i): V3 => {
@@ -108,7 +108,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
     return [x, 8 - acak(i * 29 + 3) * 36, 0.5 + acak(i * 31) ** 2 * 1.1];
   }), []);
   return (
-    <Gaya.Provider value={gaya}><Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"} nyata={gaya === "nyata"} hadap={gaya === "nyata" ? HADAP : 0}>
+    <Gaya.Provider value={gaya === "kartun" ? "kartun" : "nyata"}><Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"} nyata={gaya !== "kartun"} hadap={gaya !== "kartun" ? HADAP : 0}>
       <Pantulan />
       <Kamera s={sudut} />
       <Bukit />
@@ -185,10 +185,10 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
         const [nama, bagian] = i % 3 === 0 ? ["weed_plant_02", `weed_plant_02_${"abcde"[i % 5]}_LOD0`] : i % 3 === 1 ? ["nettle_plant", `nettle_plant_small_${"ab"[i % 2]}_LOD0`] : ["fern_02", `fern_02_${"abcd"[i % 4]}`];
         return <Model key={i} nama={nama} bagian={bagian} pos={[x, 0, q.z]} rotY={q.a * 6} skala={0.5 + q.b * 0.4} />;
       })}
-      {gaya === "nyata" && <Serasah />}
+      {gaya !== "kartun" && <Serasah />}
       <group name="pelaku">{children}</group>
       <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} garis={gaya === "kartun" ? 0.85 : 0} warnaKuat={gaya === "kartun" ? 1.2 : 1.02} />
-      <GambarSekali selesai={selesai} nyata={gaya === "nyata"} />
+      <GambarSekali selesai={selesai} nyata={gaya !== "kartun"} halus={gaya === "stilisasi"} />
     </Pencahayaan></Gaya.Provider>
   );
 };

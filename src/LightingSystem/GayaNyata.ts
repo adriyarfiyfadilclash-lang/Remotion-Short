@@ -30,12 +30,13 @@ const DEPAN = `
 uniform sampler2D derau; varying vec3 tNyata;
 vec2 petak(vec3 p, vec3 n){ n=abs(n); return n.y>n.x&&n.y>n.z?p.xz:n.x>n.z?p.zy:p.xy; }`;
 
-const pasang = (m: THREE.MeshStandardMaterial) => {
+const pasang = (m: THREE.MeshStandardMaterial, halus: boolean) => {
   const foto = !!m.userData.foto, daun = m.userData.daun as string | undefined, air = !!m.userData.air, gerak = !!m.userData.bergerak, isi = !!m.userData.isiTajuk;
   if (air) { m.roughness = 0.03; m.opacity = 1; m.envMapIntensity = 2.6; }
   // Rona asli tekstur dipertahankan separuh, supaya tanah tetap berwarna tanah
   const rata = m.userData.rata as [number, number, number] | undefined;
   if (rata) { const l = rata[0] * 0.3 + rata[1] * 0.59 + rata[2] * 0.11; m.color.setRGB(m.color.r * Math.sqrt(rata[0] / l), m.color.g * Math.sqrt(rata[1] / l), m.color.b * Math.sqrt(rata[2] / l)); }
+  if (halus && foto) m.normalScale?.multiplyScalar(0.55);
   const asli = m.onBeforeCompile;
   m.onBeforeCompile = (s, r) => {
     asli.call(m, s, r);
@@ -58,6 +59,13 @@ const pasang = (m: THREE.MeshStandardMaterial) => {
     reflectedLight.indirectDiffuse *= teduh;
     reflectedLight.indirectDiffuse += pantulTanah * diffuseColor.rgb * RECIPROCAL_PI * ( .75 - .25 * nL.y ) * ( .25 + 1.5 * min( bukaan, .5 ) ); reflectedLight.indirectSpecular *= mix( .2, 1., langitK ); }`);
     if (daun === "tajuk") f = f.replace("#include <normal_fragment_begin>", THREE.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0"));
+    // Tekstur dilembutkan jadi sapuan warna: bentuk noda dan serat tetap ada, butiran fotonya hilang
+    if (halus && foto && !daun) f = f.replace("#include <map_fragment>", `
+#ifdef USE_MAP
+  vec4 sH = texture2D( map, vMapUv, 2.6 ); vec3 rataH = textureLod( map, vMapUv, 9. ).rgb;
+  diffuseColor *= vec4( mix( rataH, sH.rgb, .8 ), texture2D( map, vMapUv ).a );
+#endif
+#include <map_fragment>`).replace("#endif\n#include <map_fragment>", "#endif\n/*peta*/");
     // Isi tajuk: gumpalan halus dilubangi jadi rumpun daun gelap di sela daun satuan
     if (isi) f = f.replace("#include <map_fragment>", `
   vec2 uT = petak( tNyata, normalize( cross( dFdx( tNyata ), dFdy( tNyata ) ) ) ); vec4 dT = texture2D( derau, uT * .9 );
@@ -79,7 +87,7 @@ const pasang = (m: THREE.MeshStandardMaterial) => {
     outgoingLight = mix( outgoingLight, vec3( .50, .58, .66 ) * ( .55 + .9 * smoothstep( .38, .66, kilau ) ), landai * .75 ); }
   #include <opaque_fragment>`);
     } else if (!daun) {
-      f = f.replace("#include <map_fragment>", `#include <map_fragment>
+      f = f.replace(f.includes("/*peta*/") ? "/*peta*/" : "#include <map_fragment>", `${f.includes("/*peta*/") ? "" : "#include <map_fragment>"}
   ${m.flatShading ? "vec3 nD = normalize( cross( dFdx( tNyata ), dFdy( tNyata ) ) );" : "vec3 nD = inverseTransformDirection( normalize( vNormal ), viewMatrix );"} vec2 uD = petak( tNyata, nD );
   vec4 d1 = texture2D( derau, uD * .31 + tNyata.y * .02 ), d2 = texture2D( derau, uD * 1.7 );
   // Cat dan plastik tidak pernah sejenuh warna di layar
@@ -99,17 +107,17 @@ const pasang = (m: THREE.MeshStandardMaterial) => {
     }
     s.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => `nyata-${foto}-${daun ?? ""}-${air}-${gerak}-${m.flatShading}-${isi}`;
+  m.customProgramCacheKey = () => `nyata-${foto}-${daun ?? ""}-${air}-${gerak}-${m.flatShading}-${isi}-${halus}`;
   m.needsUpdate = true;
 };
 
 const SUDAH = new WeakSet<THREE.Material>();
 /** Panggil sebelum menggambar; tiap bahan hanya diproses sekali. */
-export const nyatakan = (scene: THREE.Object3D) => scene.traverse((o) => {
+export const nyatakan = (scene: THREE.Object3D, halus = false) => scene.traverse((o) => {
   if (!(o instanceof THREE.Mesh)) return;
   for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
     if (!(m instanceof THREE.MeshStandardMaterial) || SUDAH.has(m)) continue;
     SUDAH.add(m);
-    pasang(m);
+    pasang(m, halus);
   }
 });
