@@ -10,6 +10,8 @@ import type { Cuaca, Keadaan, Warna } from "./tipe";
 export { lampu } from "./ArtificialLighting";
 export { arahDominan, bahanTokoh, perbaruiTokoh } from "./CharacterLighting2D";
 export { jamDunia } from "./WorldClock";
+export { kartunkan } from "./GayaKartun";
+export type { Foto } from "./GayaKartun";
 export { Olah } from "./Olah";
 export { PantulanLangit } from "./PantulanLangit";
 export type { TitikWaktu } from "./WorldClock";
@@ -21,7 +23,7 @@ export const warna = (w: Warna) => new THREE.Color().setRGB(w[0], w[1], w[2], TH
 
 const PUSAT = new THREE.Vector3(0, 0, -3);
 
-export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number; children: React.ReactNode }> = ({ jam, cuaca = "cerah", hanyut = 1, children }) => {
+export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number; awanKartun?: boolean; children: React.ReactNode }> = ({ jam, cuaca = "cerah", hanyut = 1, awanKartun = false, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const gl = useThree((s) => s.gl);
@@ -31,7 +33,7 @@ export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number
   const a = k.utama.arah;
   return (
     <Konteks.Provider value={k}>
-      <Langit k={k} hanyut={hanyut} />
+      <Langit k={k} hanyut={hanyut} kartun={awanKartun} />
       <fog attach="fog" args={["#fff", k.kabut.dekat, k.kabut.jauh]} color={warna(k.kabut.warna)} />
       <hemisphereLight color={warna(k.langit.warna)} groundColor={warna(k.langit.tanah)} intensity={k.langit.kuat} />
       <directionalLight

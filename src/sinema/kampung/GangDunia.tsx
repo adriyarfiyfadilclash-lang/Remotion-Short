@@ -3,7 +3,7 @@ import React, { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
-import { Cuaca, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
+import { Cuaca, kartunkan, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
 import { acak, Kabel, Kotak, Model, useBahan, uvDunia, V3 } from "./bahan";
 import { DepanPintu, Gerobak, Jemuran, PosRonda, Spanduk, Tandon, Tiang, Warung } from "./benda";
 import { Pagar, Rumah } from "./rumah";
@@ -23,9 +23,10 @@ const Kamera: React.FC<{ s: Sudut }> = ({ s }) => {
 };
 
 const GambarSekali: React.FC<{ selesai: (f: number) => void }> = ({ selesai }) => {
+  const scene = useThree((s) => s.scene);
   const f = useCurrentFrame();
   const advance = useThree((s) => s.advance);
-  useLayoutEffect(() => { advance(f / 30); selesai(f); });
+  useLayoutEffect(() => { kartunkan(scene); advance(f / 30); selesai(f); });
   return null;
 };
 
@@ -55,6 +56,18 @@ const Tambalan: React.FC<{ pos: V3; r: number; benih: number; bahan: THREE.Mater
   return <mesh geometry={g} material={bahan} position={pos} receiveShadow />;
 };
 
+/** Retak yang digambar: garis patah-patah meruncing. */
+const Retak: React.FC<{ pos: V3; pjg: number; arah: number; benih: number }> = ({ pos, pjg, arah, benih }) => {
+  const g = useMemo(() => {
+    const n = 9, s = new THREE.Shape();
+    const t = Array.from({ length: n + 1 }, (_, i) => [(acak(i + benih * 13) - 0.5) * 0.16, (i / n - 0.5) * pjg, 0.016 * Math.sin(Math.PI * (0.08 + (0.84 * i) / n))]);
+    t.forEach(([x, y, l], i) => (i ? s.lineTo(x - l, y) : s.moveTo(x - l, y)));
+    [...t].reverse().forEach(([x, y, l]) => s.lineTo(x + l, y));
+    const h = new THREE.ShapeGeometry(s); h.rotateX(-Math.PI / 2); return h;
+  }, [pjg, benih]);
+  return <mesh geometry={g} position={pos} rotation={[0, arah, 0]} receiveShadow><meshStandardMaterial color="#4a443f" roughness={1} side={THREE.DoubleSide} /></mesh>;
+};
+
 const Bukit: React.FC = () => {
   const k = useCahaya();
   const g = useMemo(() => [0, 1].map((b) => {
@@ -67,12 +80,12 @@ const Bukit: React.FC = () => {
 };
 
 export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number }> = ({ sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
-  const aspal = useBahan("worn_asphalt", "#8a857f", 1.9, { timbul: 0.9 });
-  const tambal = useBahan("asphalt_02", "#6a6764", 1.8, { timbul: 1.2 });
-  const beton = useBahan("concrete_floor_worn_001", "#a39c8f", 2);
+  const aspal = useBahan("worn_asphalt", "#989082", 2.6, { timbul: 0.9 });
+  const tambal = useBahan("asphalt_02", "#7b756b", 1.8, { timbul: 1.2 });
+  const beton = useBahan("concrete_floor_worn_001", "#b8b0a0", 2);
   const lumut = useBahan("concrete_floor_worn_001", "#6f6d56", 1.4);
-  const tanah = useBahan("brown_mud_leaves_01", "#8a745a", 2.4);
-  const rumput = useBahan("leafy_grass", "#767a4c", 2.2);
+  const tanah = useBahan("brown_mud_leaves_01", "#a5825a", 2.4);
+  const rumput = useBahan("leafy_grass", "#87994e", 2.2);
   const kiri = Math.PI / 2, kanan = -Math.PI / 2;
   const liar = useMemo(() => Array.from({ length: 46 }, (_, i) => ({ sisi: acak(i * 3) > 0.45 ? -1 : 1, z: 7 - acak(i * 7 + 1) * 34, a: acak(i * 11), b: acak(i * 13) })), []);
   const rumput2 = useMemo(() => Array.from({ length: 420 }, (_, i): V3 => {
@@ -81,7 +94,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
     return [x, 8 - acak(i * 29 + 3) * 36, 0.5 + acak(i * 31) ** 2 * 1.1];
   }), []);
   return (
-    <Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut}>
+    <Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun>
       <Pantulan />
       <Kamera s={sudut} />
       <Bukit />
@@ -91,6 +104,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
       <Datar x={9} z={-13} l={14} p={48} y={-0.03} bahan={tanah} gelombang={0.03} />
       <Datar x={0} z={-13} l={3.2} p={50} y={0} bahan={aspal} gelombang={0.012} />
       {([[0.5, -1.6, 0.55], [-0.7, -7.5, 0.7], [0.6, -13, 0.6], [-0.3, 2.6, 0.45], [0.2, -20, 0.8]] as number[][]).map((q, i) => <Tambalan key={i} pos={[q[0], 0.014, q[1]]} r={q[2]} benih={i + 1} bahan={tambal} />)}
+      {([[-0.6, 0.6, 1.1, 0.5], [0.75, -4.2, 0.9, -0.6], [0.45, -1.6, 0.7, 0.9], [-0.9, -3, 0.8, 0.2], [0.2, -10.9, 1, -0.4], [0.62, -12.9, 0.7, 0.5], [-0.35, 2.7, 0.6, 0.3], [-0.5, -18, 1.1, 0.8]] as number[][]).map((q, i) => <Retak key={i} pos={[q[0], 0.02, q[1]]} pjg={q[2]} arah={q[3]} benih={i + 1} />)}
       {Array.from({ length: 40 }, (_, i) => <React.Fragment key={i}>
         <Kotak pos={[1.72, 0.03 + (acak(i) - 0.5) * 0.02, 9 - i * 1.22]} uk={[0.24, 0.16, 1.2]} bahan={beton} rot={[0, (acak(i * 2) - 0.5) * 0.02, 0]} />
         <Kotak pos={[-1.66, 0.02 + (acak(i + 50) - 0.5) * 0.02, 9 - i * 1.22]} uk={[0.12, 0.14, 1.2]} bahan={lumut} />
@@ -101,23 +115,23 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
       <Kotak pos={[-1.85, -0.28, -13]} uk={[0.4, 0.1, 50]} bahan={lumut} />
 
       {/* Rumah sisi kiri */}
-      <Rumah pos={[-4.2, 0, -0.6]} rotY={kiri} benih={1} cat="#cdb98f" />
-      <Rumah pos={[-4.0, 0, -9.0]} rotY={kiri} benih={2} cat="#8fa99a" lebar={6.6} tinggi={3.1} genteng="#8b4a35" kusen="#e4ddcd" pintu="#4d6a62" plin="#5e6d66" begadang={false} />
-      <Rumah pos={[-4.4, 0, -17.2]} rotY={kiri} benih={3} cat="#c39a86" lebar={7.4} genteng="#93573e" />
-      <Rumah pos={[-4.1, 0, -25.8]} rotY={kiri} benih={4} cat="#b9b6a6" genteng="#7f4632" />
+      <Rumah pos={[-4.2, 0, -0.6]} rotY={kiri} benih={1} cat="#e2c88a" />
+      <Rumah pos={[-4.0, 0, -9.0]} rotY={kiri} benih={2} cat="#86bba6" lebar={6.6} tinggi={3.1} genteng="#8b4a35" kusen="#e4ddcd" pintu="#4d6a62" plin="#5e6d66" begadang={false} />
+      <Rumah pos={[-4.4, 0, -17.2]} rotY={kiri} benih={3} cat="#dc9f83" lebar={7.4} genteng="#93573e" />
+      <Rumah pos={[-4.1, 0, -25.8]} rotY={kiri} benih={4} cat="#d5cfae" genteng="#7f4632" />
       <Pagar pos={[-2.2, 0, 1.75]} rotY={kiri} pjg={2.3} warna="#3f5a50" benih={1} />
       <Pagar pos={[-2.2, 0, -2.75]} rotY={kiri} pjg={2.7} warna="#3f5a50" benih={2} />
       <Pagar pos={[-2.2, 0, -10.9]} rotY={kiri} pjg={2.8} warna="#4a4744" benih={3} />
       {/* Rumah sisi kanan; yang pertama membuka warung */}
-      <Rumah pos={[4.3, 0, 5.2]} rotY={kanan} benih={5} cat="#a7b0ae" lebar={6} genteng="#84503a" />
-      <Rumah pos={[2.6, 0, -3.6]} rotY={kanan} benih={6} cat="#b8a27a" lebar={5.6} teras={0} dinding="worn_plaster_wall" genteng="#8f523a" lampuTeras={false} lubang={[{ x: -1.9, y: 1.6, l: 0.9, t: 1.1, jenis: "jendela" }]} />
+      <Rumah pos={[4.3, 0, 5.2]} rotY={kanan} benih={5} cat="#a9c3c6" lebar={6} genteng="#84503a" />
+      <Rumah pos={[2.6, 0, -3.6]} rotY={kanan} benih={6} cat="#e0bf7c" lebar={5.6} teras={0} dinding="worn_plaster_wall" genteng="#8f523a" lampuTeras={false} lubang={[{ x: -1.9, y: 1.6, l: 0.9, t: 1.1, jenis: "jendela" }]} />
       <Warung pos={[2.55, 0, -3.6]} rotY={kanan} />
-      <Rumah pos={[4.2, 0, -11.2]} rotY={kanan} benih={7} cat="#c8bfa9" lebar={6.6} genteng="#9c5a3f" pintu="#5a3a25" />
-      <Rumah pos={[4.4, 0, -24.5]} rotY={kanan} benih={8} cat="#93a7b3" lebar={7} genteng="#87503b" />
+      <Rumah pos={[4.2, 0, -11.2]} rotY={kanan} benih={7} cat="#e6d6b0" lebar={6.6} genteng="#9c5a3f" pintu="#5a3a25" />
+      <Rumah pos={[4.4, 0, -24.5]} rotY={kanan} benih={8} cat="#8fb4cc" lebar={7} genteng="#87503b" />
       <PosRonda pos={[2.15, 0, -17.2]} rotY={kanan} />
       {/* Ujung gang: rumah di tikungan */}
-      <Rumah pos={[-1.5, 0, -40]} rotY={0} benih={9} cat="#c2ad8c" lebar={8} genteng="#8d4f39" />
-      <Rumah pos={[8.5, 0, -42]} rotY={-0.15} benih={10} cat="#a9b39c" lebar={8} genteng="#7d4733" />
+      <Rumah pos={[-1.5, 0, -40]} rotY={0} benih={9} cat="#e4c08c" lebar={8} genteng="#8d4f39" />
+      <Rumah pos={[8.5, 0, -42]} rotY={-0.15} benih={10} cat="#b5cc9c" lebar={8} genteng="#7d4733" />
 
       {/* Listrik */}
       <Tiang pos={[1.95, 0, 9]} benih={1.4} miring={0.012} bayangan />
@@ -145,7 +159,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
 
       {/* Tanaman */}
       <Mangga pos={[-3.3, 0, -13.35]} s={0.95} benih={2} /><Mangga pos={[6.4, 0, -7.6]} s={1.15} benih={3} /><Mangga pos={[-8, 0, 5.5]} s={1.1} benih={5} daun={4000} />
-      <Mangga pos={[3.8, 0, -30]} s={1.35} benih={7} daun={5000} warna="#557036" /><Mangga pos={[-7.5, 0, -33]} s={1.6} benih={8} daun={5000} warna="#4f6b35" /><Mangga pos={[3.5, 0, -46]} s={1.8} benih={9} daun={4000} warna="#566f3b" />
+      <Mangga pos={[3.8, 0, -30]} s={1.35} benih={7} daun={5000} /><Mangga pos={[-7.5, 0, -33]} s={1.6} benih={8} daun={5000} /><Mangga pos={[3.5, 0, -46]} s={1.8} benih={9} daun={4000} />
       <Pisang pos={[3.3, 0, -20.4]} s={1.15} benih={1} /><Pisang pos={[3.9, 0, -19.7]} s={0.85} benih={2} /><Pisang pos={[-3.2, 0, -21.6]} s={1.1} benih={3} /><Pisang pos={[-3.0, 0, 4.6]} s={0.95} benih={4} /><Pisang pos={[3.4, 0, 1.1]} s={0.95} benih={6} />
       <Kelapa pos={[-10.5, 0, -14]} tinggi={8.5} benih={1} /><Kelapa pos={[9.5, 0, -28]} tinggi={9.5} benih={2} /><Kelapa pos={[-6, 0, -47]} tinggi={11} benih={3} /><Kelapa pos={[1.5, 0, -52]} tinggi={10} benih={5} />
       <Rumput rumpun={rumput2} />
@@ -154,7 +168,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
         const [nama, bagian] = i % 3 === 0 ? ["weed_plant_02", `weed_plant_02_${"abcde"[i % 5]}_LOD0`] : i % 3 === 1 ? ["nettle_plant", `nettle_plant_small_${"ab"[i % 2]}_LOD0`] : ["fern_02", `fern_02_${"abcd"[i % 4]}`];
         return <Model key={i} nama={nama} bagian={bagian} pos={[x, 0, q.z]} rotY={q.a * 6} skala={0.5 + q.b * 0.4} />;
       })}
-      <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} />
+      <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} garis={0.85} warnaKuat={1.2} />
       <GambarSekali selesai={selesai} />
     </Pencahayaan>
   );

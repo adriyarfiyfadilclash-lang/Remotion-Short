@@ -6,9 +6,9 @@ import { useCahaya } from "../../LightingSystem";
 import { acak, kanvas, V3 } from "./bahan";
 
 /** Daun tipis tembus cahaya: sisi belakang ikut terang ketika matahari di baliknya. */
-const useBahanDaun = (warna: string, tembus = 0.5, map: THREE.Texture | null = null) => {
+const useBahanDaun = (warna: string, tembus = 0.5, map: THREE.Texture | null = null, jenis: "helai" | "tajuk" = "helai") => {
   const k = useCahaya();
-  const b = useMemo(() => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.62, map, emissiveMap: map }), []);
+  const b = useMemo(() => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.8, map, emissiveMap: map, userData: { daun: jenis } }), []);
   b.color.set(warna);
   b.emissive.set(warna).multiplyScalar(0.05 * tembus * k.utama.kuat);
   return b;
@@ -23,10 +23,13 @@ const daunMangga = (() => {
   return g;
 })();
 
-export const Mangga: React.FC<{ pos: V3; s?: number; benih?: number; daun?: number; warna?: string }> = ({ pos, s = 1, benih = 1, daun = 16000, warna = "#5f7440" }) => {
+export const Mangga: React.FC<{ pos: V3; s?: number; benih?: number; daun?: number; warna?: string }> = ({ pos, s = 1, benih = 1, daun = 15000, warna = "#6f9142" }) => {
   const f = useCurrentFrame() / 30;
   const ref = useRef<THREE.InstancedMesh>(null);
-  const bahan = useBahanDaun(warna);
+  const bahan = useBahanDaun(warna, 0.5, null, "tajuk");
+  const isi = useRef<THREE.InstancedMesh>(null);
+  const bentuk = useMemo(() => daunMangga.clone(), []);
+  const gumpal = useMemo(() => new THREE.IcosahedronGeometry(1, 3), []);
   const { batang, ujung } = useMemo(() => {
     const cabang: THREE.BufferGeometry[] = [];
     const ujungnya: THREE.Vector3[] = [];
@@ -52,24 +55,33 @@ export const Mangga: React.FC<{ pos: V3; s?: number; benih?: number; daun?: numb
     const m = ref.current!;
     const o = new THREE.Object3D();
     const c = new THREE.Color();
+    const arah = new Float32Array(daun * 3);
     for (let i = 0; i < daun; i++) {
       const u = ujung[Math.floor(acak(i * 3 + benih) * ujung.length)];
-      const a = acak(i * 7.3 + benih) * 6.283, t = Math.acos(2 * acak(i * 5.1 + 2) - 1), r = 0.66 * Math.cbrt(acak(i * 2.7 + 9));
+      const a = acak(i * 7.3 + benih) * 6.283, t = Math.acos(2 * acak(i * 5.1 + 2) - 1), r = 0.44 + 0.17 * acak(i * 2.7 + 9);
       o.position.set(u.x + r * Math.sin(t) * Math.cos(a), u.y + r * Math.cos(t) * 0.75, u.z + r * Math.sin(t) * Math.sin(a));
-      o.rotation.set(0.35 + acak(i * 1.7) * 0.9, a, (acak(i * 1.3) - 0.5) * 0.9, "YXZ");
-      o.scale.setScalar(0.115 + acak(i * 4.4) * 0.08);
+      arah.set([Math.sin(t) * Math.cos(a), Math.cos(t), Math.sin(t) * Math.sin(a)], i * 3);
+      o.rotation.set((t - 1.45) * 0.75 + (acak(i * 1.7) - 0.3) * 0.7, Math.PI / 2 - a, (acak(i * 1.3) - 0.5) * 0.9, "YXZ");
+      o.scale.setScalar(0.21 + acak(i * 4.4) * 0.12);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
       const v = acak(i * 9.1);
-      m.setColorAt(i, c.setHSL(0, 0, 0.55 + v * 0.4).lerp(new THREE.Color(v > 0.95 ? "#c8a24a" : "#ffffff"), 0.4));
+      m.setColorAt(i, c.setHSL(0, 0, 0.7 + v * 0.3).lerp(new THREE.Color(v > 0.95 ? "#c8a24a" : "#ffffff"), 0.4));
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
-  }, [ujung, daun, benih]);
+    bentuk.setAttribute("arahTajuk", new THREE.InstancedBufferAttribute(arah, 3));
+    const g = isi.current!;
+    ujung.forEach((u, i) => { o.position.copy(u); o.rotation.set(0, i, 0); o.scale.set(0.5, 0.39, 0.5); o.updateMatrix(); g.setMatrixAt(i, o.matrix); g.setColorAt(i, c.setScalar(0.7 + acak(i + benih) * 0.16)); });
+    g.instanceMatrix.needsUpdate = true;
+    if (g.instanceColor) g.instanceColor.needsUpdate = true;
+  }, [ujung, daun, benih, bentuk]);
+  const dalam = useBahanDaun(warna, 0.4);
   return (
     <group position={pos} scale={s} rotation={[Math.sin(f * 0.9 + benih) * 0.006, benih, Math.sin(f * 1.1 + pos[0]) * 0.009]}>
       {batang.map((g, i) => <mesh key={i} geometry={g} castShadow receiveShadow><meshStandardMaterial color="#6f6253" roughness={0.95} /></mesh>)}
-      <instancedMesh ref={ref} args={[daunMangga, bahan, daun]} castShadow receiveShadow frustumCulled={false} />
+      <instancedMesh ref={ref} args={[bentuk, bahan, daun]} castShadow receiveShadow frustumCulled={false} />
+      <instancedMesh ref={isi} args={[gumpal, dalam, ujung.length]} castShadow receiveShadow frustumCulled={false} />
     </group>
   );
 };
@@ -83,18 +95,18 @@ const bilah = (() => {
 })();
 
 /** Rumpun rumput liar di celah beton dan tepi jalan. Tiap rumpun: x, z, besar. */
-export const Rumput: React.FC<{ rumpun: V3[]; per?: number }> = ({ rumpun, per = 34 }) => {
+export const Rumput: React.FC<{ rumpun: V3[]; per?: number }> = ({ rumpun, per = 15 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
-  const bahan = useBahanDaun("#7f8a4c", 0.5);
+  const bahan = useBahanDaun("#8aa050", 0.5);
   useLayoutEffect(() => {
     const m = ref.current!, o = new THREE.Object3D(), c = new THREE.Color();
     rumpun.forEach(([x, z, s], i) => {
       for (let j = 0; j < per; j++) {
-        const n = i * per + j, a = acak(n * 3) * 6.283, r = Math.sqrt(acak(n * 7)) * 0.11 * s;
+        const n = i * per + j, a = acak(n * 3) * 6.283, r = Math.sqrt(acak(n * 7)) * 0.09 * s;
         o.position.set(x + Math.cos(a) * r * 0.6, 0.01, z + Math.sin(a) * r * 1.8);
         o.rotation.set((acak(n * 5) - 0.2) * 0.6, a, 0, "YXZ");
         const t = (0.07 + acak(n * 11) * 0.15) * s;
-        o.scale.set(0.12 + s * 0.05, t, t);
+        o.scale.set(0.3 + s * 0.1, t, t);
         o.updateMatrix(); m.setMatrixAt(n, o.matrix);
         m.setColorAt(n, c.set(acak(n * 13) > 0.8 ? "#e0c58e" : "#ffffff").multiplyScalar(0.65 + acak(n * 17) * 0.4));
       }
@@ -140,8 +152,8 @@ const uratPisang = kanvas(1024, 128, (c) => {
 
 export const Pisang: React.FC<{ pos: V3; s?: number; benih?: number }> = ({ pos, s = 1, benih = 1 }) => {
   const f = useCurrentFrame() / 30;
-  const muda = useBahanDaun("#8fa256", 0.9, uratPisang);
-  const tua = useBahanDaun("#74884a", 0.8, uratPisang);
+  const muda = useBahanDaun("#a3bd55", 0.9, uratPisang);
+  const tua = useBahanDaun("#7fa04a", 0.8, uratPisang);
   const kering = useBahanDaun("#a98a5c", 0.4, uratPisang);
   const daun = useMemo(() => Array.from({ length: 9 }, (_, i) => helai(1.9 + acak(i + benih) * 0.6, 0.27 + acak(i * 2 + benih) * 0.07, i > 6 ? 1.35 : 0.42 + i * 0.07, 0.22, i + benih * 10)), [benih]);
   return (
@@ -158,7 +170,7 @@ export const Pisang: React.FC<{ pos: V3; s?: number; benih?: number }> = ({ pos,
 
 export const Kelapa: React.FC<{ pos: V3; s?: number; benih?: number; tinggi?: number }> = ({ pos, s = 1, benih = 1, tinggi = 8 }) => {
   const f = useCurrentFrame() / 30;
-  const bahan = useBahanDaun("#5f7a3c", 0.6);
+  const bahan = useBahanDaun("#6f9444", 0.6);
   const batang = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(0.25, tinggi * 0.4, 0), new THREE.Vector3(0.9, tinggi, 0.1)]), 20, 0.13, 9), [tinggi]);
   // Tiap pelepah: tulang melengkung dengan puluhan anak daun yang menggantung
   const pelepah = useMemo(() => Array.from({ length: 15 }, (_, k) => {

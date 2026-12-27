@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import { useLoader } from "@react-three/fiber";
 import { staticFile } from "remotion";
 import * as THREE from "three";
+import type { Foto } from "../../LightingSystem";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export type V3 = [number, number, number];
@@ -42,6 +43,9 @@ const RATA: Record<string, [number, number, number]> = {
   worn_plaster_wall: [0.184, 0.156, 0.113],
 };
 
+/** Sisa corak tiap tekstur setelah dikartunkan. */
+const CORAK: Partial<Record<NamaTekstur, number>> = { worn_asphalt: 0.35, asphalt_02: 0.2, painted_plaster_wall: 0.35, worn_plaster_wall: 0.4, floor_tiles_06: 0.6 };
+
 /** Bahan PBR dengan ukuran dunia: UV benda memakai meter, `ukuran` = lebar satu petak tekstur dalam meter. */
 export const useBahan = (nama: NamaTekstur, warna = "#ffffff", ukuran = 2, opsi: { kasar?: number; logam?: number; timbul?: number } = {}) => {
   const [diff, nor, arm] = useLoader(THREE.TextureLoader, ["diff", "nor", "arm"].map((j) => staticFile(`dunia/tekstur/${nama}/${j}.jpg`)));
@@ -59,10 +63,10 @@ export const useBahan = (nama: NamaTekstur, warna = "#ffffff", ukuran = 2, opsi:
     const a = siap(arm, false);
     const [r, g, b] = RATA[nama];
     const c = new THREE.Color(warna);
-    // Rona tekstur dipertahankan separuh; terangnya mengikuti `warna`
-    const l = r * 0.3 + g * 0.59 + b * 0.11;
-    c.setRGB(c.r / Math.sqrt(r * l), c.g / Math.sqrt(g * l), c.b / Math.sqrt(b * l));
-    return new THREE.MeshStandardMaterial({ map: siap(diff, true), normalMap: siap(nor, false), roughnessMap: a, aoMap: a, metalnessMap: logam ? a : null, color: c, roughness: kasar, metalness: logam, normalScale: new THREE.Vector2(timbul, timbul), side: THREE.DoubleSide });
+    c.setRGB(c.r / r, c.g / g, c.b / b);
+    const m = new THREE.MeshStandardMaterial({ map: siap(diff, true), normalMap: siap(nor, false), roughnessMap: a, aoMap: a, metalnessMap: logam ? a : null, color: c, roughness: kasar, metalness: logam, normalScale: new THREE.Vector2(timbul, timbul), side: THREE.DoubleSide });
+    m.userData.foto = { halus: nama === "wood_planks_grey" ? 2.2 : nama === "floor_tiles_06" ? 1 : 4, kadar: CORAK[nama] ?? 0.5, sapuan: true } satisfies Foto;
+    return m;
   }, [nama, diff, nor, arm, warna, ukuran, kasar, logam, timbul]);
 };
 
@@ -125,6 +129,8 @@ export const Model: React.FC<{ nama: string; bagian?: string; pos: V3; rotY?: nu
       m.castShadow = m.receiveShadow = true;
       const b = (m.material as THREE.MeshStandardMaterial).clone();
       if (b.transparent) { b.transparent = false; b.alphaTest = 0.5; b.depthWrite = true; }
+      b.userData.foto = { halus: 2, kadar: 1, sapuan: false } satisfies Foto;
+      if (b.alphaTest > 0) b.userData.daun = "helai";
       if (warna) b.color.set(warna);
       m.material = b;
     });

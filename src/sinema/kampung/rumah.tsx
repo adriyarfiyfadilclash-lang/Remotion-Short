@@ -30,7 +30,7 @@ const Genteng: React.FC<{ lebar: number; lereng: number; warna: string; benih: n
       m.setMatrixAt(n, o.matrix);
       // Lumut berkelompok, bukan titik acak
       const kel = 0.5 + 0.5 * Math.sin(i * 0.31 + benih) * Math.cos(j * 0.42 + benih * 2);
-      m.setColorAt(n, dasar.clone().multiplyScalar(0.72 + a * 0.42).lerp(lumut, kel * kel * 0.65).lerp(baru, a > 0.975 ? 0.8 : 0));
+      m.setColorAt(n, dasar.clone().multiplyScalar(0.86 + a * 0.24).lerp(lumut, kel * kel * 0.3).lerp(baru, a > 0.975 ? 0.8 : 0));
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
@@ -141,7 +141,7 @@ export const Rumah: React.FC<{
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
       <mesh geometry={depan.badan} material={tembok} position={[0, 0, -0.15]} castShadow receiveShadow />
-      <mesh geometry={depan.kulit} position={[0, 0, 0.004]} receiveShadow><meshStandardMaterial map={kotor} transparent depthWrite={false} roughness={0.95} polygonOffset polygonOffsetFactor={-2} /></mesh>
+      <mesh geometry={depan.kulit} position={[0, 0, 0.004]} receiveShadow><meshStandardMaterial map={kotor} transparent opacity={0.5} depthWrite={false} roughness={0.95} polygonOffset polygonOffsetFactor={-2} /></mesh>
       {[-lebar / 2, lebar / 2 - 0.15].map((x) => <mesh key={x} geometry={pelana} material={samping} position={[x + 0.15, 0, 0]} rotation={[0, -Math.PI / 2, 0]} castShadow receiveShadow />)}
       <Kotak pos={[0, tinggi / 2, -dalam]} uk={[lebar, tinggi, 0.15]} bahan={samping} />
       <Kotak pos={[0, tinggi - 0.02, -dalam / 2]} uk={[lebar - 0.3, 0.05, dalam - 0.2]} warna="#5b5148" />

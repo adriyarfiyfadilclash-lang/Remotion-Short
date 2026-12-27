@@ -30,25 +30,34 @@ const KABUR = `
 varying vec2 v; uniform sampler2D gambar; uniform vec2 arah;
 void main(){ vec3 c=vec3(0.); float s=0.; for(int i=-12;i<=12;i++){ float w=exp(-float(i*i)/58.); c+=texture2D(gambar,v+arah*float(i)).rgb*w; s+=w; } gl_FragColor=vec4(c/s,1.); }`;
 const AKHIR = `
-varying vec2 v; uniform sampler2D gambar,ao,pendar; uniform float kuatAO,kuatPendar,fokus,kabur,benih; ${KEDALAMAN}
+varying vec2 v; uniform sampler2D gambar,ao,pendar; uniform float kuatAO,kuatPendar,fokus,kabur,benih,garis,warnaKuat; ${KEDALAMAN}
 float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+benih)*43758.5453); }
+float w(vec2 u){ return 1./-posisi(u).z; }
 void main(){
   float z=-posisi(v).z; float langit=step(.99999,texture2D(dalam,v).x);
   float coc=clamp(abs(1./fokus-1./min(z,200.))*kabur,0.,7.);
   vec3 c=texture2D(gambar,v).rgb;
-  if(coc>.6){ c=vec3(0.); float s=0.; for(int i=0;i<40;i++){ float r=sqrt((float(i)+.5)/40.)*coc; float a=float(i)*2.39996; vec2 u=v+vec2(cos(a),sin(a))*r*px; float zq=-posisi(u).z; float w=zq<z-.6&&abs(1./fokus-1./zq)*kabur<r*.6?.05:1.; c+=texture2D(gambar,u).rgb*w; s+=w; } c/=s; }
-  float o=0.,so=0.; for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){ vec2 u=v+(vec2(float(i),float(j))+.5)*px; float w=1./(.02+abs(-posisi(u).z-z)); o+=texture2D(ao,u).r*w; so+=w; } o/=so;
+  if(coc>.6){ c=vec3(0.); float s=0.; for(int i=0;i<40;i++){ float r=sqrt((float(i)+.5)/40.)*coc; float a=float(i)*2.39996; vec2 u=v+vec2(cos(a),sin(a))*r*px; float zq=-posisi(u).z; float bw=zq<z-.6&&abs(1./fokus-1./zq)*kabur<r*.6?.05:1.; c+=texture2D(gambar,u).rgb*bw; s+=bw; } c/=s; }
+  float o=0.,so=0.; for(int i=-2;i<2;i++)for(int j=-2;j<2;j++){ vec2 u=v+(vec2(float(i),float(j))+.5)*px; float bo=1./(.02+abs(-posisi(u).z-z)); o+=texture2D(ao,u).r*bo; so+=bo; } o/=so;
   float jauh=smoothstep(45.,20.,z);
   c*=mix(vec3(1.),mix(vec3(.10,.08,.09),vec3(1.),o),kuatAO*jauh*(1.-langit));
+  if(garis>0.){
+    // 1/jarak itu lurus di bidang datar, jadi selisih keduanya hanya muncul di tepi dan lipatan
+    vec2 d=px*mix(1.9,.9,smoothstep(3.,26.,z)); float w0=w(v);
+    float e=max(abs(w(v-vec2(d.x,0.))+w(v+vec2(d.x,0.))-2.*w0),abs(w(v-vec2(0.,d.y))+w(v+vec2(0.,d.y))-2.*w0))/w0;
+    float daun=1.-step(.8,texture2D(gambar,v).a);
+    float t=mix(.012,.16,daun); float g=smoothstep(t,t*2.6,e)*mix(1.,.6,daun)*smoothstep(60.,14.,z);
+    c=mix(c,c*vec3(.20,.13,.12),g*garis);
+  }
   vec3 p=texture2D(pendar,v).rgb*kuatPendar; c=1.-(1.-c)*(1.-p);
-  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,.94); c=mix(c,c*c*(3.-2.*c),.18);
-  vec2 q=v-.5; c*=1.-dot(q,q)*.34;
-  c+=(h(gl_FragCoord.xy)-.5)*.022;
+  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,warnaKuat); c=mix(c,c*c*(3.-2.*c),.18);
+  vec2 q=v-.5; c*=1.-dot(q,q)*mix(.34,.2,garis);
+  c+=(h(gl_FragCoord.xy)-.5)*mix(.022,.006,garis);
   gl_FragColor=vec4(c,1.);
 }`;
 
 /** Pasang satu kali di dalam <Pencahayaan>. Mengambil alih penggambaran, jadi gambar akhir lewat sini. */
-export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; batas?: number; fokus?: number; kabur?: number }> = ({ ao = 0.85, radius = 0.55, pendar = 0.35, batas = 0.86, fokus = 8, kabur = 0 }) => {
+export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; batas?: number; fokus?: number; kabur?: number; garis?: number; warnaKuat?: number }> = ({ ao = 0.85, radius = 0.55, pendar = 0.35, batas = 0.86, fokus = 8, kabur = 0, garis = 0, warnaKuat = 0.94 }) => {
   const frame = useCurrentFrame();
   const a = useMemo(() => {
     const segi = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
@@ -56,7 +65,7 @@ export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; bat
     const s = new THREE.Scene();
     s.add(segi);
     const m = (f: string, u: string[]) => new THREE.ShaderMaterial({ vertexShader: V, fragmentShader: f, depthTest: false, depthWrite: false, toneMapped: false, uniforms: Object.fromEntries(u.map((n) => [n, { value: null as unknown }])) });
-    return { segi, s, kam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), ao: m(AO, ["dalam", "balik", "px", "proy", "radius"]), terang: m(TERANG, ["gambar", "px", "batas"]), kabur: m(KABUR, ["gambar", "arah"]), akhir: m(AKHIR, ["gambar", "ao", "pendar", "dalam", "balik", "px", "kuatAO", "kuatPendar", "fokus", "kabur", "benih"]), rt: null as null | Record<"utama" | "ao" | "p1" | "p2", THREE.WebGLRenderTarget> };
+    return { segi, s, kam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), ao: m(AO, ["dalam", "balik", "px", "proy", "radius"]), terang: m(TERANG, ["gambar", "px", "batas"]), kabur: m(KABUR, ["gambar", "arah"]), akhir: m(AKHIR, ["gambar", "ao", "pendar", "dalam", "balik", "px", "kuatAO", "kuatPendar", "fokus", "kabur", "benih", "garis", "warnaKuat"]), rt: null as null | Record<"utama" | "ao" | "p1" | "p2", THREE.WebGLRenderTarget> };
   }, []);
   useFrame(({ gl, scene, camera }) => {
     const u = gl.getDrawingBufferSize(new THREE.Vector2());
@@ -85,7 +94,7 @@ export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; bat
       lukis(a.kabur, { gambar: p1.texture, arah: new THREE.Vector2((4 * g) / u.x, 0) }, p2);
       lukis(a.kabur, { gambar: p2.texture, arah: new THREE.Vector2(0, (4 * g) / u.y) }, p1);
     }
-    lukis(a.akhir, { ...dasar, gambar: utama.texture, ao: rao.texture, pendar: p1.texture, kuatAO: ao, kuatPendar: pendar, fokus, kabur, benih: (frame % 97) * 0.13 }, null);
+    lukis(a.akhir, { ...dasar, gambar: utama.texture, ao: rao.texture, pendar: p1.texture, kuatAO: ao, kuatPendar: pendar, fokus, kabur, garis, warnaKuat, benih: (frame % 97) * 0.13 }, null);
   }, 1);
   return null;
 };
