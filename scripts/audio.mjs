@@ -10,12 +10,13 @@ import { buildSync } from "esbuild";
 
 const akar = fileURLToPath(new URL("..", import.meta.url));
 const cek = process.argv.includes("--cek");
+const pilih = process.argv.slice(2).filter((a) => !a.startsWith("--")); // node scripts/audio.mjs kabel: satu adegan saja
 const kerja = mkdtempSync(join(tmpdir(), "audio-"));
 const mulut = join(akar, "suara/mulut");
 const pembuat = Buffer.concat([join(akar, "scripts/buat-audio.py"), ...readdirSync(mulut).filter((f) => f.endsWith(".wav")).sort().map((f) => join(mulut, f))].map((f) => readFileSync(f)));
 mkdirSync(join(akar, "public/audio"), { recursive: true });
 let gagal = false;
-for (const berkas of readdirSync(join(akar, "src/sinema")).filter((f) => f.endsWith("Suara.ts"))) {
+for (const berkas of readdirSync(join(akar, "src/sinema")).filter((f) => f.endsWith("Suara.ts") && (!pilih.length || pilih.includes(f.slice(0, -8))))) {
   const keluar = join(kerja, `${berkas}.cjs`);
   buildSync({ entryPoints: [join(akar, "src/sinema", berkas)], bundle: true, platform: "node", format: "cjs", outfile: keluar, logLevel: "error" });
   const { default: jalur, periksaJalur } = createRequire(import.meta.url)(keluar);
