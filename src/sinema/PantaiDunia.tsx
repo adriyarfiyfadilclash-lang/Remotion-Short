@@ -116,10 +116,10 @@ const serat = (dasar: string, gelap: string, benih: number) => kanvas(256, 256, 
   for (let i = 0; i < 5; i++) { c.globalAlpha = 0.35; c.beginPath(); c.ellipse(acak(i * 5 + benih) * 256, acak(i * 9 + benih) * 256, 9, 4, 0, 0, 7); c.stroke(); }
 });
 export const useKayu = (dasar = "#a98359", gelap = "#4b3018", benih = 1) => useMemo(() => { const t = serat(dasar, gelap, benih); t.wrapS = t.wrapT = THREE.RepeatWrapping; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }); }, [dasar, gelap, benih]);
-const Papan: React.FC<{ pos: V3; uk: V3; m: THREE.Material; rot?: V3 }> = ({ pos, uk, m, rot }) => <mesh position={pos} rotation={rot} material={m} castShadow receiveShadow><boxGeometry args={uk} /></mesh>;
+export const Papan: React.FC<{ pos: V3; uk: V3; m: THREE.Material; rot?: V3 }> = ({ pos, uk, m, rot }) => <mesh position={pos} rotation={rot} material={m} castShadow receiveShadow><boxGeometry args={uk} /></mesh>;
 
-const tulisan = (w: number, h: number, latar: string, isi: (c: CanvasRenderingContext2D) => void) => kanvas(w, h, (c) => { c.fillStyle = latar; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.globalAlpha = 0.06; c.fillStyle = i % 2 ? "#fff" : "#000"; c.fillRect(acak(i) * w, acak(i * 3) * h, 60 * acak(i * 5) + 4, 2); } c.globalAlpha = 1; c.textAlign = "center"; c.textBaseline = "middle"; isi(c); });
-const HURUF = "900 %px Lilita, 'Arial Black', sans-serif";
+export const tulisan = (w: number, h: number, latar: string, isi: (c: CanvasRenderingContext2D) => void) => kanvas(w, h, (c) => { c.fillStyle = latar; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.globalAlpha = 0.06; c.fillStyle = i % 2 ? "#fff" : "#000"; c.fillRect(acak(i) * w, acak(i * 3) * h, 60 * acak(i * 5) + 4, 2); } c.globalAlpha = 1; c.textAlign = "center"; c.textBaseline = "middle"; isi(c); });
+export const HURUF = "900 %px Lilita, 'Arial Black', sans-serif";
 const Rambu: React.FC<{ pos: V3; arah?: number; uk: [number, number]; map: THREE.Texture; tiang?: number }> = ({ pos, arah = 0, uk, map, tiang = 1.2 }) => {
   const kayu = useKayu();
   return <group position={pos} rotation={[0, arah, 0]}>

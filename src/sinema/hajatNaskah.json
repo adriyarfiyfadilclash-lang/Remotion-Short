@@ -1,0 +1,150 @@
+{
+  "catatan": "Suara pengganti: rekaman Irsal, Mila, Lala, Damar belum ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Darga",
+    "mila": "Dewi",
+    "damar": "Arga",
+    "lala": ""
+  },
+  "anak": "(Suara anak perempuan Indonesia umur delapan tahun, polos, ceria, jelas)",
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Tamu hajatan sudah datang. Nasinya hangat, rendangnya wangi. Dan ibu ini membuang semuanya.",
+      "detik": 5.3
+    },
+    {
+      "id": "p1",
+      "siapa": "damar",
+      "teks": "Bu Mila! Itu rendang dua puluh kilo!",
+      "detik": 2.992
+    },
+    {
+      "id": "m1",
+      "siapa": "mila",
+      "teks": "Iya, Pak. Saya yang masak.",
+      "detik": 2.223
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Benar. Yang membuang adalah orang yang memasaknya sendiri, semalaman, tanpa tidur.",
+      "detik": 4.531
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Tamu mulai berbisik. Ada yang bilang ia belum dibayar. Ada yang bilang ia sedang marah.",
+      "detik": 6.069
+    },
+    {
+      "id": "p2",
+      "siapa": "damar",
+      "teks": "Ibu marah karena bayarannya tipis?",
+      "detik": 2.223
+    },
+    {
+      "id": "m2",
+      "siapa": "mila",
+      "teks": "Memang tipis, Pak. Tapi bukan itu.",
+      "detik": 2.608
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Untuk tahu alasannya, kita mundur ke jam dua malam.",
+      "detik": 3.762
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Jam dua, semua masakan sudah matang. Karena capek, pancinya ditutup rapat, lalu ditinggal di meja. Kelihatannya aman.",
+      "detik": 6.838
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Padahal panci besar itu dinginnya lama sekali. Berjam-jam isinya cuma hangat. Tidak panas, tidak dingin. Itu suhu kesukaan bakteri.",
+      "detik": 7.608
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Di suhu itu, bakteri bisa jadi dua kali lipat setiap dua puluh menit. Satu jadi dua, dua jadi empat. Tujuh jam kemudian, satu bisa jadi dua juta.",
+      "detik": 10.685
+    },
+    {
+      "id": "p3",
+      "siapa": "damar",
+      "teks": "Kan tinggal dipanaskan lagi, Bu!",
+      "detik": 2.223
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Nah, di sini banyak orang keliru. Dipanaskan memang membunuh bakterinya. Tapi ada bakteri yang sudah meninggalkan racun, dan racun itu tahan panas.",
+      "detik": 8.762
+    },
+    {
+      "id": "l1",
+      "siapa": "lala",
+      "teks": "Tapi baunya enak, Bu.",
+      "detik": 1.838
+    },
+    {
+      "id": "m3",
+      "siapa": "mila",
+      "teks": "Justru itu. Racunnya tidak berbau.",
+      "detik": 2.223
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Karena itu BPOM memberi batas. Makanan matang, paling lama empat jam. Rendang ini sudah sembilan jam.",
+      "detik": 6.454
+    },
+    {
+      "id": "p4",
+      "siapa": "damar",
+      "teks": "Terus, tamu saya makan apa?",
+      "detik": 2.223
+    },
+    {
+      "id": "m4",
+      "siapa": "mila",
+      "teks": "Telur dadar, Pak. Baru matang.",
+      "detik": 2.223
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "teks": "Maka dua ratus tamu berbaju batik, duduk rapi, makan telur dadar.",
+      "detik": 4.531
+    },
+    {
+      "id": "n11",
+      "siapa": "narator",
+      "teks": "Kalau kamu masak banyak, jangan simpan di satu panci besar. Bagi ke wadah kecil supaya cepat dingin, lalu masukkan kulkas. Atau jaga tetap panas sampai disajikan.",
+      "detik": 10.3
+    },
+    {
+      "id": "p5",
+      "siapa": "damar",
+      "teks": "Bu, telurnya enak sekali. Ini gratis?",
+      "detik": 2.608
+    },
+    {
+      "id": "m5",
+      "siapa": "mila",
+      "teks": "Telurnya gratis, Pak. Rendangnya tetap bayar.",
+      "detik": 2.608
+    },
+    {
+      "id": "n12",
+      "siapa": "narator",
+      "teks": "Sekarang coba cek dapurmu. Makanan apa yang paling lama menginap di meja?",
+      "detik": 4.915
+    }
+  ]
+}
