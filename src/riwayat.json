@@ -1,8 +1,34 @@
 {
   "video": [
-    { "id": "jantung", "judul": "Cara Kerja Jantung: 100.000 Detak Sehari", "tema": "cara kerja jantung manusia" },
-    { "id": "kolam", "judul": "Kolam Dikuras 5 Menit Sebelum Lomba", "tema": "penjaga kolam menguras kolam karena kabel lampu bocor listrik", "catatan": "baru klip uji 15 detik" },
-    { "id": "sandal", "judul": "Sandal Satu Masjid Hilang Saat Salat", "tema": "pemulung dituduh mencuri padahal menyelamatkan sandal jemaah dari selokan meluap", "catatan": "naskah disetujui; gerak, suara, dan render lengkap 72 detik" }
+    {"id": "jantung", "judul": "Cara Kerja Jantung: 100.000 Detak Sehari", "tema": "cara kerja jantung manusia"},
+    {"id": "kolam", "judul": "Kolam Dikuras 5 Menit Sebelum Lomba", "tema": "penjaga kolam menguras kolam karena kabel lampu bocor listrik", "catatan": "baru klip uji 15 detik"},
+    {"id": "sandal", "judul": "Sandal Satu Masjid Hilang Saat Salat", "tema": "pemulung dituduh mencuri padahal menyelamatkan sandal jemaah dari selokan meluap", "catatan": "naskah disetujui; gerak, suara, dan render lengkap 72 detik"},
+    {"id": "pangeran-ini-menipu-pasukan-mongol-dan-m", "judul": "Pangeran Ini Menipu Pasukan Mongol dan Mendirikan Majapahit", "tema": "Raden Wijaya dan pasukan Mongol", "catatan": "Sudah jadi (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "bom-kelelawar-yang-membakar-pangkalan-se", "judul": "Bom Kelelawar yang Membakar Pangkalan Sendiri", "tema": "Bom kelelawar", "catatan": "Pernah diusulkan, belum dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "nilai-35-dibilang-nomor-absen", "judul": "Nilai 35 Dibilang Nomor Absen", "tema": "Nilai ulangan 35 dibilang nomor absen", "catatan": "Uji gerak 11 detik (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "paket-cod-rahasia-bapak", "judul": "Paket COD Rahasia Bapak", "tema": "Paket COD rahasia Bapak", "catatan": "Diusulkan, ditahan (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "pulau-yang-pindah-setiap-malam", "judul": "Pulau yang Pindah Setiap Malam", "tema": "Kapal perang Belanda menyamar jadi pulau, 1942", "catatan": "Sudah dibuat, video penuh dan ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "kenapa-juara-lari-ini-langsung-dicoret", "judul": "Kenapa Juara Lari Ini Langsung Dicoret", "tema": "Maraton Olimpiade 1904", "catatan": "Sudah dibuat, ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "orang-yang-malu-melapor-ke-polisi", "judul": "Orang yang Malu Melapor ke Polisi", "tema": "Penipu yang menjual Menara Eiffel, 1925", "catatan": "Sudah dibuat, ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "prajurit-yang-tidak-pernah-bicara", "judul": "Prajurit yang Tidak Pernah Bicara", "tema": "Wojtek, beruang tentara Polandia", "catatan": "Sudah dibuat, ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "pilot-ini-tidak-percaya-yang-dilihatnya", "judul": "Pilot Ini Tidak Percaya yang Dilihatnya", "tema": "Kursi taman dan 42 balon, Larry Walters, 1982", "catatan": "Sudah dibuat, ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "rumah-yang-didatangi-seribu-orang", "judul": "Rumah yang Didatangi Seribu Orang", "tema": "Keisengan Berners Street, London 1810", "catatan": "Sudah dibuat, ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "semua-orang-menuruti-bapak-ini", "judul": "Semua Orang Menuruti Bapak Ini", "tema": "Kapten palsu dari Kopenick, 1906", "catatan": "Sudah dibuat, ZIP (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "dokter-ini-selalu-minta-waktu-sebentar", "judul": "Dokter Ini Selalu Minta Waktu Sebentar", "tema": "Dokter kapal palsu Ferdinand Demara, HMCS Cayuga 1951", "catatan": "Sudah dibuat, ZIP dan video (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "kenapa-dosen-ini-menggedor-rumah-muridny", "judul": "Kenapa Dosen Ini Menggedor Rumah Muridnya", "tema": "PR statistik George Dantzig, Berkeley 1939", "catatan": "Sudah dibuat, ZIP dan video (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "pemakaman-yang-kekurangan-tangisan", "judul": "Pemakaman yang Kekurangan Tangisan", "tema": "Pemakaman pura-pura Timothy Dexter, 1800", "catatan": "Sudah dibuat, ZIP dan video (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "mobil-baru-ini-hancur-ditimpa-paus", "judul": "Mobil yang Dihancurkan Seekor Paus", "tema": "Paus yang diledakkan di Florence, Oregon, 1970", "catatan": "Sudah dibuat, versi 2 memakai aturan 14-16 (dari docs/ATURAN-VIDEO.md)", "judulLain": ["Mobil Baru Ini Hancur Ditimpa Paus"]},
+    {"id": "satu-desa-menyerang-benda-aneh-dari-lang", "judul": "Desa yang Menyerang Benda dari Langit", "tema": "Balon hidrogen pertama diserang warga Gonesse, 1783", "catatan": "Sudah dibuat, versi 2 memakai aturan 14-16 (dari docs/ATURAN-VIDEO.md)", "judulLain": ["Satu Desa Menyerang Benda Aneh dari Langit"]},
+    {"id": "rencana-annie-masuk-tong-jatuh-dari-niag", "judul": "Guru yang Berulang Tahun di Dalam Tong", "tema": "Annie Edson Taylor, tong Niagara, 1901", "catatan": "Sudah dibuat, versi 2 memakai aturan 14-16 (dari docs/ATURAN-VIDEO.md)", "judulLain": ["Rencana Annie: Masuk Tong, Jatuh dari Niagara, Kaya"]},
+    {"id": "kenapa-berang-berang-ini-diterjunkan-dar", "judul": "Kenapa Berang-berang Ini Diterjunkan dari Pesawat?", "tema": "Berang-berang diterjunkan dengan parasut, Idaho 1948", "catatan": "Sudah dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "webcam-pertama-di-dunia-cuma-memantau-ko", "judul": "Webcam Pertama di Dunia Cuma Memantau Kopi", "tema": "Teko kopi Trojan Room, Cambridge 1991", "catatan": "Sudah dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "dua-negara-hampir-perang-gara-gara-seeko", "judul": "Dua Negara Hampir Perang Gara-gara Seekor Babi", "tema": "Perang Babi, Pulau San Juan 1859", "catatan": "Sudah dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "pelari-ini-butuh-54-tahun-untuk-sampai-g", "judul": "Pelari Ini Butuh 54 Tahun untuk Sampai Garis Finis", "tema": "Shizo Kanakuri, Olimpiade Stockholm 1912", "catatan": "Sudah dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "satu-negara-pindah-jalur-jam-5-pagi", "judul": "Satu Negara Pindah Jalur Jam 5 Pagi", "tema": "Dagen H, Swedia 1967", "catatan": "Sudah dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "barang-palsu-ini-ternyata-ada-palsunya-l", "judul": "Barang Palsu Ini Ternyata Ada Palsunya Lagi", "tema": "Raksasa Cardiff dan P. T. Barnum, 1869", "catatan": "Sudah dibuat (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "hotel-ini-diangkat-tamunya-masih-di-dala", "judul": "Hotel Ini Diangkat, Tamunya Masih di Dalam", "tema": "Gedung Chicago didongkrak, hotel Tremont House, 1861", "catatan": "Diusulkan 27 Des 2026 (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "sebelum-ada-alarm-siapa-yang-membangunka", "judul": "Sebelum Ada Alarm, Siapa yang Membangunkan Orang?", "tema": "Knocker-upper, tukang membangunkan orang, Mary Smith, London", "catatan": "Diusulkan 27 Des 2026 (dari docs/ATURAN-VIDEO.md)"},
+    {"id": "mona-lisa-hilang-penjaganya-malah-santai", "judul": "Mona Lisa Hilang, Penjaganya Malah Santai", "tema": "Pencurian Mona Lisa, Louvre 1911", "catatan": "Diusulkan 27 Des 2026 (dari docs/ATURAN-VIDEO.md)"}
   ],
   "contohJanganDitiru": [
     "awak kapal membuang pelampung",
@@ -13,6 +39,9 @@
     "mobil damkar merobohkan tenda nikahan",
     "karyawan menepis kopi bos",
     "pengontrak membongkar isi rumah kontrakan",
-    "tukang cuci menguliti stiker mobil pelanggan"
+    "tukang cuci menguliti stiker mobil pelanggan",
+    "Tank balon Perang Dunia 2",
+    "Samurai dan bom guntur Mongol",
+    "Tahanan yang menggali terowongan ke bank"
   ]
 }

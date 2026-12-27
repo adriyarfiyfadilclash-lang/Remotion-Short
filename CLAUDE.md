@@ -1,22 +1,32 @@
 # Aturan video (dari pemilik repo, WAJIB)
 
-Berlaku untuk semua video baru di repo ini. Bila berbeda dari skill mana pun (misalnya durasi 2:00-2:58), aturan ini yang menang.
+**`docs/ATURAN-VIDEO.md` adalah aturan utama** (diberikan pemilik repo 27 Des 2026, menggantikan aturan sebelumnya). Baca utuh sebelum memilih ide, menulis naskah, menggambar tokoh, atau membuat adegan. Isinya jangan diubah tanpa permintaan. Bila berbeda dari berkas ini, dari dokumen `docs/` lain, atau dari skill mana pun, `docs/ATURAN-VIDEO.md` yang menang. Berlaku untuk video baru; video lama (termasuk "Sandal Satu Masjid Hilang Saat Salat") tidak diubah kecuali diminta.
 
-1. **Rasio 9:16** (1080x1920).
-2. **Durasi minimal 1:00 dan maksimal 2:55.** Sesuaikan dengan cerita dan beri ruang napas: ada jeda setelah kalimat penting, adegan tidak berganti tepat saat kalimat habis, dan penutup tidak terpotong. Incar 1:10-2:45. Jangan memanjangkan cerita hanya untuk mengejar durasi.
-3. **Judul dan tema harus berbeda dari semua video sebelumnya.** Baca `src/riwayat.json` sebelum memilih ide, lalu catat video baru di sana. Tema video contoh yang dibedah juga tidak boleh ditiru.
-4. **SFX harus sesuai kejadian di layar** dan tepat waktunya. Buat sendiri lewat `scripts/buat-sfx.py`; bila bunyi yang cocok belum ada (air, mesin, langkah kaki), tambahkan, jangan memakai bunyi asal.
+Yang berubah dari aturan lama:
 
-## Standar produksi animasi
+1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.
+2. **Durasi 60-179 detik**, menggantikan 1:00-2:55.
+3. **Tokoh** (bagian 0, terkunci): stickman kartun 2D, kepala putih besar, badan kacang tanpa leher, tangan dan kaki garis hitam tipis, tanpa hidung. Bentuk kepala boleh bervariasi (bagian 10). Tokoh berwarna kulit di `TokohBersendi` (Mang Ujo dkk.) hanya untuk video lama.
+4. **Latar** (bagian 17-18): semi-realistis yang distilisasi, kira-kira 65% nyata dan 35% artistik, material PBR distilisasi dan **bukan tekstur foto**, tanpa garis hitam tebal, cahaya mengikuti jam.
+5. **Judul** (bagian 1b): 4-7 kata, siapkan 3 pilihan, tandai satu saran, tunggu pilihan pemilik repo. Judul dan tema tidak boleh berulang: cek dan catat di `src/riwayat.json`.
+6. **Suara** (bagian 0b dan 3): narator Irsal, Ibu Mila, Anak Lala, Bapak Damar.
+7. **Naskah** (bagian 14-16): isi lembar rencana 16.13 sebelum membuat suara. CTA lahir dari tema, bukan "jangan lupa like".
+8. **SFX dan musik** sesuai kejadian dan suasana (bagian 4). Buat sendiri lewat `scripts/buat-sfx.py` atau pakai yang lisensinya membolehkan; jangan bunyi asal.
+9. **Penyerahan**: kirim ZIP (susunan bagian 8) beserta judul dan tag siap salin, total maksimal 100 huruf, tanpa caption. **Jangan merender video penuh**; pemilik repo merendernya sendiri. Periksa dengan gambar contoh tiap adegan.
+10. Tokoh atau latar baru: kirim satu gambar contoh dulu dan tunggu persetujuan.
 
-Semua video baru mengikuti `docs/STANDAR-PRODUKSI.md` (dokumen pemilik repo, isinya jangan diubah tanpa permintaan). Baca utuh sebelum membuat atau mengubah adegan, dan jalankan daftar periksa poin 24 sebelum render final.
+Belum ada di repo ini, padahal disebut dokumen: `PATOKAN-GAYA.png`, `PATOKAN-GERAK.mp4`, `Uji_Empat_Jam_v2.png`, `Uji_Gerak_10_Detik.mp4`, `Contoh_Gerak_Paus.mp4`, dan kode `tiga/...`, `kapal-pulau/...`, `src/kotak/hidup.ts`, `src/alami/`. Minta ke pemilik repo sebelum membuat video baru; jangan mengarang patokannya.
+
+## Standar teknis
+
+Dokumen lain di `docs/` melengkapi `docs/ATURAN-VIDEO.md` selama tidak bertentangan dengannya. Semua video baru mengikuti `docs/STANDAR-PRODUKSI.md` (dokumen pemilik repo, isinya jangan diubah tanpa permintaan). Baca utuh sebelum membuat atau mengubah adegan, dan jalankan daftar periksa poin 24 sebelum render final.
 
 - Gaya visual: **karakter kartun 2D + lingkungan 3D semi-realistis**. Baca juga `docs/GAYA-LINGKUNGAN.md` secara utuh. Dokumen itu lebih baru, jadi untuk lingkungan, warna, material, dan cahaya ia menggantikan "stylized low-poly" dan "warna cerah" di `docs/STANDAR-PRODUKSI.md`. Aturan karakter tidak berubah.
 - Prinsip yang tidak boleh dilanggar: karakter tetap 2D, kepala besar, bergaris hitam tebal, dan terlihat menyatu dengan dunia 3D yang hidup.
 - Pencahayaan mengikuti `docs/PENCAHAYAAN.md` (baca utuh). Semua adegan luar ruangan memakai `src/LightingSystem` lewat `<Pencahayaan jam cuaca>`; jangan memasang matahari, langit, atau kabut sendiri di adegan. Penonton harus bisa menebak waktu dari cahayanya saja.
 - Belum ada di `src/LightingSystem`: hujan/badai/basah, cahaya dalam ruangan, pantulan antarpermukaan, berkas cahaya, lampu kendaraan/HP. Tambahkan di sana saat cerita membutuhkannya.
 - Dunia kampung ada di `src/sinema/kampung` (`GangDunia`: gang, rumah bergenteng, warung, pos ronda, gerobak; bahan PBR lewat `useBahan`, model lewat `Model`). Pakai ini untuk adegan luar baru, bukan `KolamDunia` yang masih low-poly. Pantulan langit dan olahan akhir (bayangan sela, pendar lampu, kabur jarak) ada di `src/LightingSystem` (`PantulanLangit`, `Olah`). Aset CC0 dan sumbernya di `public/dunia`.
-- Pemilik repo menilai versi semi-realistis "terlalu nyata". `GangDunia` sekarang memakai gaya setengah kartun (`src/LightingSystem/GayaKartun.ts`: cahaya bertingkat dan tekstur disederhanakan; garis tepi di `Olah`; awan kartun). Pemilik repo **menyetujui** gaya ini ("Pas").
+- Pemilik repo menilai versi semi-realistis "terlalu nyata". `GangDunia` sekarang memakai gaya setengah kartun (`src/LightingSystem/GayaKartun.ts`: cahaya bertingkat dan tekstur disederhanakan; garis tepi di `Olah`; awan kartun). Pemilik repo menyetujuinya untuk klip lama ("Pas"). `gaya="nyata"` pada `GangDunia` (`GayaNyata.ts`, `CahayaLangit.ts`) memakai tekstur foto dan cahaya nyata; dibuat untuk video sandal, contohnya **belum disetujui**. Bila bangunan atau pohon berubah, jalankan `node scripts/hitung-langit.mjs`.
 - Tokoh baru digambar per bagian tubuh di atas kerangka lewat `src/sinema/TokohBersendi.tsx`, bukan satu lembar `tokoh.ts`. Contoh lengkap (simulasi, kontak, suara, gambar): `src/sinema/dorongMobil.ts`, `dorongMobilKontak.ts`, `dorongMobilSuara.ts`, `KlipDorongMobil.tsx`. Benda adegan masuk lewat `children` `GangDunia`; mobil ada di `kampung/mobil.tsx`.
 - `TokohBersendi` punya kepala tiga perempat dari samping; tangan telapak/santai/genggam/tunjuk; mimik mengejan, terengah, senang, bicara, marah, kaget, bingung, malu; peci, sarung, koko, kacamata, jenggot, dan kaki telanjang. Tampilan Mang Ujo sudah disetujui, jangan diubah. Belum ada: tampak depan/belakang, rambut dan pakaian yang bergerak, hubungan ke `Wajah`/`Kondisi`.
 - Video "Sandal Satu Masjid Hilang Saat Salat" (naskah disetujui pemilik repo): denah dan letak 23 pasang sandal di `src/sinema/sandalTempat.ts`, pemeran di `sandalTokoh.ts`, bangunan dan benda di `kampung/masjid.tsx` (`Masjid`, `AirSelokan`, `Sumbatan`, `Sandal`, `Karung`, `LantaiBasah`; masjid aktif lewat prop `masjid` pada `GangDunia`), air di `src/WorldSystem/WaterSystem.ts` (`selokan`). Semua adegan ada di `sandalCerita.ts` (gerak, kamera, air, sandal, dialog), dibaca oleh `KlipSandal.tsx` (gambar), `sandalKontak.ts`, dan `sandalSuara.ts`. Urutan membuat video: `npm run audio`, `node scripts/render-sandal.mjs` (dunia 3D 720x1280 dicicil ke `out/sandal`), `scripts/campur-sandal.py` (ucapan + SFX + musik), lalu render komposisi `SandalAkhir`. Ucapannya tiruan suara orang: hanya di `public/uji/sandal`, jangan masuk repo.
@@ -33,7 +43,7 @@ Semua video baru mengikuti `docs/STANDAR-PRODUKSI.md` (dokumen pemilik repo, isi
 - Kondisi tubuh mengikuti `docs/KONDISI-TUBUH.md` (baca utuh) dan memakai `src/CharacterSystem` (`Kondisi`, `Refleks`, `Lapisan`, `Wajah`, `BuktiKondisi`): tulis pemicunya di `kondisiTokoh`, tumpuk dengan `hidupkan(...)` di atas gerak utama, dan isi `hidup` di `src/sinema/<adegan>Kontak.ts`. Untuk berjalan pakai `jalanKondisi` supaya laju dan langkah ikut berubah. Adegan berikutnya **wajib** menerima `awal: <adegan sebelumnya>.kondisi.akhir`. Setiap tokoh punya `Kepribadian` sendiri. Bunyi diambil dari `bunyiTubuh(...)` dan jeda dialog dari `potongDialog(...)`, jangan menulis frame dengan tangan. Contoh: `src/sinema/ujiKondisiKontak.ts`.
 - Belum ada untuk kondisi tubuh: suara mulut (aset `mulut:*`, perut keroncongan, dan garukan belum punya bunyi), gambar wajah dan tubuh yang membaca angka `Wajah` (keringat, air mata, basah, kelopak mata), rambut dan pakaian yang bergerak, uap napas, mencari tempat duduk/teduh/minuman (tulis sebagai aksi cerita), dan refleks membetulkan kacamata, mengibas baju/tangan, menggoyangkan kaki. Batuk ke siku belum ada; yang ada batuk ke telapak tangan.
 - Aset luar hanya yang lisensinya membolehkan (Poly Haven dan ambientCG: CC0). Simpan salinannya di `public/`, jangan memuat dari internet saat render, dan catat sumbernya.
-- Durasi memakai aturan 2 di atas (1:00-2:55). Angka 2:55-2:57 di poin 23 tidak dipakai, karena melewati batas maksimal dan poin itu sendiri berbunyi "kecuali ditentukan berbeda".
+- Durasi memakai aturan 2 di atas (60-179 detik), bukan angka di poin 23.
 - Setiap video punya CTA. Cuplikan episode berikutnya hanya untuk cerita bersambung.
 - Semua gerak dihitung dari nomor frame dengan acak berbenih. `Math.random` dan jam sistem dilarang di `src/`.
 - Bila ada poin standar yang belum terpenuhi, sebutkan ke pemilik repo saat menyerahkan video.

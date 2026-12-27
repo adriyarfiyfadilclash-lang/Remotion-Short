@@ -1,4 +1,4 @@
-// Cek aturan video sebelum render (lihat CLAUDE.md): rasio 9:16, durasi 1:00-2:55, jeda, judul/tema baru, SFX
+// Cek aturan video sebelum render (lihat CLAUDE.md): rasio 9:16, durasi 60-179 detik, jeda, judul/tema baru, SFX
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 
@@ -54,8 +54,8 @@ for (const f of readdirSync(src, { recursive: true }).filter((n) => /\.tsx?$/.te
 
 // 2. Durasi dan ruang napas
 if (detik < 60) gagal.push(`durasi ${mm}:${ss} terlalu pendek, minimal 1:00`);
-if (detik > 175) gagal.push(`durasi ${mm}:${ss} terlalu panjang, maksimal 2:55`);
-if ((detik >= 60 && detik < 70) || (detik > 165 && detik <= 175)) saran.push(`durasi ${mm}:${ss} mepet batas, incar 1:10-2:45`);
+if (detik > 179) gagal.push(`durasi ${mm}:${ss} terlalu panjang, maksimal 179 detik (2:59)`);
+if ((detik >= 60 && detik < 70) || (detik > 170 && detik <= 179)) saran.push(`durasi ${mm}:${ss} mepet batas, incar 1:10-2:50`);
 const bicara = bernarasi.reduce((t, a) => t + narasi.adegan[a.id].detik, 0);
 const porsi = Math.round((bicara / detik) * 100);
 if (porsi > 90) gagal.push(`narator bicara ${porsi}% dari video, cerita terlalu mepet (maksimal 90%)`);
@@ -72,8 +72,10 @@ if (!riwayat.video.some((v) => rapi(v.judul) === rapi(data.judulVideo))) gagal.p
 for (const bidang of ["judul", "tema"]) {
   const lihat = new Set(bidang === "tema" ? riwayat.contohJanganDitiru.map(rapi) : []);
   for (const v of riwayat.video) {
-    if (lihat.has(rapi(v[bidang]))) gagal.push(`${bidang} "${v[bidang]}" sudah pernah dipakai`);
-    lihat.add(rapi(v[bidang]));
+    for (const isi of [v[bidang], ...((bidang === "judul" && v.judulLain) || [])]) {
+      if (lihat.has(rapi(isi))) gagal.push(`${bidang} "${isi}" sudah pernah dipakai`);
+      lihat.add(rapi(isi));
+    }
   }
 }
 
