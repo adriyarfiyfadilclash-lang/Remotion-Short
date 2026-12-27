@@ -13,6 +13,6 @@ export const KabelAkhir: React.FC = () => {
     {s.id === "telepon" && <Letup f={g} dari={s.t("n6", 15)} atas={270} uk={170} warna={B} miring={2}>PLN 123</Letup>}
     {s.id === "cara" && <><Letup f={g} dari={s.t("n8", 3)} atas={230} uk={96} warna={B} miring={0}>1. KAKI RAPAT</Letup><Letup f={g} dari={s.t("n8", 5)} atas={345} uk={96} warna={B} miring={0}>2. LIPAT TANGAN</Letup><Letup f={g} dari={s.t("n8", 9)} atas={460} uk={96} warna={M} miring={0}>3. LOMPAT!</Letup></>}
     {s.id === "riak" && <><Letup f={g} dari={s.t("n9", 11)} atas={260} uk={110} warna={M}>DEKAT = KUAT</Letup><Letup f={g} dari={s.t("n9", 14)} atas={385} uk={110} warna={B} miring={2}>JAUH = LEMAH</Letup></>}
-    {s.id === "lebar" && <Letup f={g} dari={s.t("n10", 7)} atas={270} uk={112} warna={M}>TEGANGANNYA<br />BEDA!</Letup>}
+    {s.id === "lebar" && <Letup f={g} dari={s.t("n10", 7)} atas={1165} uk={118} warna={M}>TEGANGAN BEDA!</Letup>}
   </AkhirStik>;
 };
