@@ -5,6 +5,7 @@ import json
 import sys
 import wave
 import zlib
+from pathlib import Path
 
 import numpy as np
 
@@ -87,6 +88,14 @@ def sesaat(s):
     jenis, _, isi = s["aset"].partition(":")
     if jenis == "pecah":
         return pecah(r)
+    if jenis == "mulut":
+        # Suara manusia tidak disintesis di sini: rekaman berizin atau VoxCPM2 di suara/mulut (lihat SUMBER.md)
+        with wave.open(str(Path(__file__).resolve().parent.parent / "suara/mulut" / f"{isi}.wav")) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768
+            x = np.interp(np.arange(0, len(x) - 1, w.getframerate() / SR), np.arange(len(x)), x)
+        # Berhenti ketika tubuhnya berhenti, dengan ekor pendek
+        x = x * np.interp(np.arange(len(x)) / F, [0, s["durasi"], s["durasi"] + 4], [1, 1, 0])
+        return x / np.abs(x).max()
     if jenis == "bentur":
         a, b = isi.split("+")
         return bentur(a, b, s["tingkat"], r)

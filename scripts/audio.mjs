@@ -11,7 +11,8 @@ import { buildSync } from "esbuild";
 const akar = fileURLToPath(new URL("..", import.meta.url));
 const cek = process.argv.includes("--cek");
 const kerja = mkdtempSync(join(tmpdir(), "audio-"));
-const pembuat = readFileSync(join(akar, "scripts/buat-audio.py"));
+const mulut = join(akar, "suara/mulut");
+const pembuat = Buffer.concat([join(akar, "scripts/buat-audio.py"), ...readdirSync(mulut).filter((f) => f.endsWith(".wav")).sort().map((f) => join(mulut, f))].map((f) => readFileSync(f)));
 mkdirSync(join(akar, "public/audio"), { recursive: true });
 let gagal = false;
 for (const berkas of readdirSync(join(akar, "src/sinema")).filter((f) => f.endsWith("Suara.ts"))) {
