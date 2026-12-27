@@ -1,12 +1,12 @@
 {
-  "catatan": "Suara pengganti: rekaman Irsal, Mila, Lala, Damar belum ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "catatan": "Pemeran baru; narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
   "suara": {
     "narator": "Darga",
-    "mila": "Dewi",
-    "damar": "Arga",
-    "lala": ""
+    "jupri": "Yanto",
+    "karso": "KakekSambo",
+    "tito": ""
   },
-  "anak": "(Suara anak perempuan Indonesia umur delapan tahun, polos, ceria, jelas)",
+  "anak": "(Suara anak laki-laki Indonesia umur sembilan tahun, polos, cerdas, jelas)",
   "baris": [
     {
       "id": "n1",
@@ -23,12 +23,12 @@
     {
       "id": "n3",
       "siapa": "narator",
-      "teks": "Truk Pak Damar mau lewat di bawah jembatan kereta. Rambunya jelas, paling tinggi tiga meter.",
+      "teks": "Truk Bang Jupri mau lewat di bawah jembatan kereta. Rambunya jelas, paling tinggi tiga meter.",
       "detik": 6.069
     },
     {
       "id": "p1",
-      "siapa": "damar",
+      "siapa": "jupri",
       "teks": "Tenang. Masih muat.",
       "detik": 1.454
     },
@@ -46,26 +46,26 @@
     },
     {
       "id": "m1",
-      "siapa": "mila",
-      "teks": "Potong saja jembatannya, Pak!",
-      "detik": 1.838
+      "siapa": "karso",
+      "teks": "Potong saja jembatannya!",
+      "detik": 1.454
     },
     {
       "id": "p2",
-      "siapa": "damar",
-      "teks": "Bu, itu jembatan kereta.",
+      "siapa": "jupri",
+      "teks": "Mbah, itu jembatan kereta.",
       "detik": 1.838
     },
     {
       "id": "m2",
-      "siapa": "mila",
+      "siapa": "karso",
       "teks": "Ya sudah, potong atap truknya.",
       "detik": 2.223
     },
     {
       "id": "p3",
-      "siapa": "damar",
-      "teks": "Itu truk bos saya, Bu.",
+      "siapa": "jupri",
+      "teks": "Itu truk bos saya, Mbah.",
       "detik": 2.223
     },
     {
@@ -77,37 +77,37 @@
     {
       "id": "n7",
       "siapa": "narator",
-      "teks": "Sementara orang dewasa berdebat, Lala malah jongkok. Ia melihat sesuatu yang tidak dilihat siapa pun.",
+      "teks": "Sementara orang dewasa berdebat, Tito malah jongkok. Ia melihat sesuatu yang tidak dilihat siapa pun.",
       "detik": 6.069
     },
     {
       "id": "l1",
-      "siapa": "lala",
-      "teks": "Pak, lebihnya berapa senti?",
+      "siapa": "tito",
+      "teks": "Bang, lebihnya berapa senti?",
       "detik": 1.838
     },
     {
       "id": "p4",
-      "siapa": "damar",
+      "siapa": "jupri",
       "teks": "Cuma dua jari.",
       "detik": 1.454
     },
     {
       "id": "n8",
       "siapa": "narator",
-      "teks": "Dua jari. Lala langsung ingat bolanya, yang kemarin macet di bawah bangku. Ditarik tidak keluar. Begitu anginnya dibuang sedikit, bolanya lepas sendiri.",
+      "teks": "Dua jari. Tito langsung ingat bolanya, yang kemarin macet di bawah bangku. Ditarik tidak keluar. Begitu anginnya dibuang sedikit, bolanya lepas sendiri.",
       "detik": 8.762
     },
     {
       "id": "p5",
-      "siapa": "damar",
+      "siapa": "jupri",
       "teks": "Hei! Ban saya diapakan?",
       "detik": 1.838
     },
     {
       "id": "l2",
-      "siapa": "lala",
-      "teks": "Dibuang anginnya, Pak. Biar truknya pendek.",
+      "siapa": "tito",
+      "teks": "Dibuang anginnya, Bang. Biar truknya pendek.",
       "detik": 2.608
     },
     {
@@ -154,26 +154,26 @@
     },
     {
       "id": "m3",
-      "siapa": "mila",
-      "teks": "Pintar sekali. Anak siapa, itu?",
+      "siapa": "karso",
+      "teks": "Pintar sekali. Cucu siapa, itu?",
       "detik": 2.223
     },
     {
       "id": "l3",
-      "siapa": "lala",
-      "teks": "Anak Ibu.",
+      "siapa": "tito",
+      "teks": "Cucu Mbah.",
       "detik": 1.069
     },
     {
       "id": "p6",
-      "siapa": "damar",
-      "teks": "Terima kasih, ya. Bapak jalan dulu.",
+      "siapa": "jupri",
+      "teks": "Terima kasih, ya. Abang jalan dulu.",
       "detik": 2.608
     },
     {
       "id": "l4",
-      "siapa": "lala",
-      "teks": "Pak, bannya masih kempis semua.",
+      "siapa": "tito",
+      "teks": "Bang, bannya masih kempis semua.",
       "detik": 2.223
     },
     {

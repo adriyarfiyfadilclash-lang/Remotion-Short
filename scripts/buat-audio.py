@@ -129,6 +129,25 @@ def sesaat(s):
         fase = 2 * np.pi * np.cumsum(2850 + 170 * getar + 60 * np.minimum(1, t / .05)) / SR
         x = (np.sin(fase) + .35 * np.sin(1.063 * fase) + .12 * np.sin(2 * fase)) * (.72 + .28 * getar) * kuat + .05 * saring(r.standard_normal(len(t)), 2000, 7000) * kuat
         return x / np.abs(x).max()
+    if s["aset"] == "klakson":
+        # Klakson dua nada, dua kali pendek
+        t = np.arange(int(SR * .62)) / SR
+        kuat = np.interp(t, [0, .015, .16, .19, .27, .285, .55, .6], [0, 1, .95, 0, 0, 1, .9, 0])
+        x = sum(np.tanh(2.2 * np.sin(2 * np.pi * h * t)) for h in (392, 494)) * kuat
+        x = saring(x, 250, 3800)
+        return x / np.abs(x).max()
+    if s["aset"] == "pletup":
+        # Gelembung kecil: nada pendek yang naik, tinggi berbeda tiap kali
+        t = np.arange(int(SR * .14)) / SR
+        f0 = r.uniform(420, 760)
+        x = np.sin(2 * np.pi * (f0 * t + f0 * 4.5 * t ** 2)) * np.exp(-t / .028) * np.minimum(1, t / .002)
+        return x / np.abs(x).max()
+    if s["aset"] == "plop":
+        # Potongan daging berkuah jatuh ke kantong: tepukan basah tumpul
+        t = np.arange(int(SR * .22)) / SR
+        x = np.sin(2 * np.pi * np.cumsum(170 - 420 * np.minimum(.22, t)) / SR) * np.exp(-t / .03) + .7 * saring(r.standard_normal(len(t)), 200, 1800) * np.exp(-t / .022) * 3
+        x *= np.minimum(1, t / .002)
+        return x / np.abs(x).max()
     if s["aset"] == "desir":
         t = np.arange(int(SR * .7)) / SR
         x = sum(saring(r.standard_normal(len(t)), a, a * 2.4) * np.exp(-((t - m) / .11) ** 2) for a, m in ((320, .14), (700, .24), (1500, .34)))
@@ -217,6 +236,45 @@ def kontinu(nama, n):
                 e = min(len(c), n - i); x[i:i + e] += c[:e] * r.uniform(.4, 1)
             m += r.uniform(4, 8)
         return x / (np.abs(x).max() or 1)
+    elif nama == "desis-ban":
+        x = saring(d, 2600, 11000) / .3 + .35 * saring(r.standard_normal(n), 900, 2600) / .2
+        x *= np.clip(1 + .12 * pelan(26), .5, 1.6)
+    elif nama == "mesin-diesel":
+        # Empat silinder langsam: letupan rendah tak rata + getar rangka
+        laju = 25 * (1 + .03 * pelan(3))
+        fase = np.cumsum(laju) / SR
+        letup = np.exp(-(fase % 1) * 7) * (1 + .22 * np.interp(fase, np.arange(int(fase[-1]) + 2), r.standard_normal(int(fase[-1]) + 2)))
+        x = saring(letup * d, 60, 900) / .12 + 1.1 * np.sin(2 * np.pi * fase) + .7 * np.sin(4 * np.pi * fase + 1) + .4 * np.sin(6 * np.pi * fase)
+        x = saring(x, 45, 2200)
+    elif nama == "kereta":
+        # Gemuruh roda + dua ketukan sambungan rel tiap gerbong
+        x = saring(d, 45, 420) / .12
+        ketuk = np.zeros(n)
+        m = 0.
+        while m < n / SR:
+            for k in (0, .11):
+                i = int((m + k) * SR); L = int(.16 * SR); tt = np.arange(L) / SR
+                c = (np.sin(2 * np.pi * 96 * tt) + .5 * np.sin(2 * np.pi * 310 * tt)) * np.exp(-tt / .035) + .4 * r.standard_normal(L) * np.exp(-tt / .008)
+                e = min(L, n - i)
+                if e > 0: ketuk[i:i + e] += c[:e]
+            m += .61
+        x = x + 3.2 * ketuk
+    elif nama == "jangkrik":
+        g = (np.sin(2 * np.pi * 27 * t) > .1) * np.clip(np.sin(2 * np.pi * .62 * t) * 4, 0, 1)
+        g2 = (np.sin(2 * np.pi * 22 * t + 1) > .2) * np.clip(np.sin(2 * np.pi * .41 * t + 2) * 4, 0, 1)
+        g, g2 = (np.convolve(v, np.ones(96) / 96, "same") for v in (g, g2))
+        x = np.sin(2 * np.pi * 4350 * t) * g + .6 * np.sin(2 * np.pi * 3820 * t) * g2
+        return x / (np.abs(x).max() or 1)
+    elif nama == "didih":
+        x = .3 * saring(d, 200, 1400) / .2
+        for _ in range(int(n / SR * 26)):
+            m = r.integers(0, max(1, n - SR // 8)); L = r.uniform(.03, .08); tt = np.arange(int(L * SR)) / SR
+            f0 = r.uniform(170, 620)
+            c = np.sin(2 * np.pi * (f0 * tt + f0 * 5 * tt ** 2)) * np.sin(np.pi * tt / L) ** 2 * r.uniform(.4, 1.6)
+            e = min(len(c), n - m); x[m:m + e] += c[:e]
+    elif nama == "gumam":
+        # Riuh orang jauh tanpa kata: derau bernada bicara yang naik turun
+        x = sum(saring(r.standard_normal(n), a, a * 1.5) / .1 * np.clip(pelan(4.5), 0, 3) ** 1.5 for a in (260, 420, 640, 980))
     elif nama == "kibar":
         g = np.maximum(0, np.sin(2 * np.pi * np.cumsum(5.2 * (1 + .25 * pelan(3))) / SR)) ** 6
         x = saring(d * g, 120, 900) / .1 + .5 * saring(r.standard_normal(n) * g, 900, 4500) / .3

@@ -1,4 +1,4 @@
-// Jalan kampung di bawah jembatan kereta dan truk Pak Damar. Jalan searah sumbu X; jembatan melintang di x = 0.
+// Jalan kampung di bawah jembatan kereta dan truk Bang Jupri. Jalan searah sumbu X; jembatan melintang di x = 0.
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { warna as keWarna, useCahaya } from "../LightingSystem";
@@ -39,7 +39,8 @@ export const Truk: React.FC<{ x: number; z?: number; kempis?: number; guncang?: 
       <mesh position={[0, (dasar + B) / 2, 0]} material={terpal} castShadow><boxGeometry args={[0.06, B - dasar, L]} /></mesh>
       <mesh position={[-P / 2, B - 0.03, 0]} material={terpal} castShadow receiveShadow><boxGeometry args={[P + 0.06, 0.06, L + 0.08]} /></mesh>
       {[0, 0.62, 3.38, 4].map((i) => [-1, 1].map((s) => <Papan key={`${i}${s}`} pos={[-0.06 - i * 1.04, (dasar + B) / 2, s * (L / 2 + 0.05)]} uk={[0.09, B - dasar, 0.06]} m={kayu} />))}
-      {/* Kabin */}
+      {/* Kabin; pintunya sedikit menonjol supaya sopir bisa melongok dari jendela */}
+      <mesh position={[0.58, 1.17, 1.05]} material={biru} castShadow receiveShadow><boxGeometry args={[0.86, 1.06, 0.07]} /></mesh><Papan pos={[0.58, 1.72, 1.05]} uk={[0.88, 0.05, 0.09]} m={kayu} /><mesh position={[0.3, 1.38, 1.1]}><boxGeometry args={[0.18, 0.035, 0.03]} /><meshStandardMaterial color="#e9dfc8" roughness={0.35} /></mesh>
       <mesh position={[0.96, 1.22, 0]} material={biru} castShadow receiveShadow><boxGeometry args={[1.62, 0.95, 1.9]} /></mesh>
       <mesh position={[0.86, 2.02, 0]} material={biru} castShadow receiveShadow><boxGeometry args={[1.36, 0.16, 1.84]} /></mesh>
       {[[0.24, 0.93], [1.0, 0.93], [1.46, 0.93]].flatMap(([a, b]) => [-1, 1].map((s) => <mesh key={`${a}${s}`} position={[a, 1.84, s * (b - 0.05)]} material={biru} castShadow><boxGeometry args={[0.09, 0.4, 0.07]} /></mesh>))}
@@ -86,7 +87,7 @@ export const TrukDunia: React.FC = () => {
     {Array.from({ length: 14 }, (_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-26 + i * 4, 0.008, 0]} receiveShadow><planeGeometry args={[1.7, 0.11]} /><meshStandardMaterial color="#e6dfcf" roughness={0.9} transparent opacity={0.75} /></mesh>)}
     <Jembatan />
     <RumahLukis pos={[-8.6, 0, -8.2]} cat="#d9b77c" benih={1} /><RumahLukis pos={[-16.5, 0, -9]} cat="#8fb0a4" atap="#94523a" benih={2} l={7} /><RumahLukis pos={[11.5, 0, -8.4]} cat="#cf8f74" benih={3} /><RumahLukis pos={[19.5, 0, -9.4]} cat="#d8cba8" benih={4} />
-    <RumahLukis pos={[-13, 0, 9]} arah={Math.PI} cat="#c9a58c" benih={5} />
+    <RumahLukis pos={[-13, 0, 19]} arah={Math.PI} cat="#c9a58c" benih={5} />
     <Pohon pos={[-4.7, 0, -6.6]} s={1.05} benih={1} /><Pohon pos={[8, 0, -6]} s={1.2} benih={2} /><Pohon pos={[-12.6, 0, -6]} s={0.9} benih={3} /><Pohon pos={[15.8, 0, -5.6]} s={1} benih={4} /><Pohon pos={[9, 0, 6.6]} s={1.1} benih={5} />
     {[-6.4, 6.7, 12.5].map((x, i) => <Pohon key={x} pos={[x, 0, -4.2 - i * 0.3]} s={0.5} benih={i + 9} batang={false} />)}
     <Pisang pos={[-11, 0, -5.2]} s={1} benih={2} /><Pisang pos={[7, 0, -9]} s={1.2} benih={4} />
@@ -96,8 +97,27 @@ export const TrukDunia: React.FC = () => {
     <fog attach="fog" args={["#fff", 34, 130]} color={keWarna(k.ufuk)} />
   </>;
 };
-/** Bola plastik Lala: `kempis` 0..1. */
+/** Bola plastik Tito: `kempis` 0..1. */
 export const Bola: React.FC<{ pos: V3; r?: number; putar?: number; kempis?: number }> = ({ pos, r = 0.13, putar = 0, kempis = 0 }) => {
   const m = useMemo(() => tulisan(256, 128, "#e9e2d0", (c) => { for (let i = 0; i < 6; i++) { c.fillStyle = ["#d8573c", "#f1ead8", "#3f7f8c"][i % 3]; c.fillRect(i * 42.7, 0, 43, 128); } }), []);
-  return <mesh position={[pos[0], pos[1] - r * 0.25 * kempis, pos[2]]} rotation={[0.4, 0, putar]} scale={[1 + 0.1 * kempis, 1 - 0.28 * kempis, 1 + 0.1 * kempis]} castShadow><sphereGeometry args={[r, 28, 20]} /><meshStandardMaterial map={m} roughness={0.4} /></mesh>;
+  return <group position={[pos[0], pos[1] - r * 0.25 * kempis, pos[2]]} scale={[1 + 0.1 * kempis, 1 - 0.28 * kempis, 1 + 0.1 * kempis]}><mesh rotation={[0.4, 0, putar]} castShadow><sphereGeometry args={[r, 28, 20]} /><meshStandardMaterial map={m} roughness={0.4} /></mesh></group>;
 };
+
+/** Bangku kayu di pinggir jalan. */
+export const Bangku: React.FC<{ pos: V3 }> = ({ pos }) => {
+  const m = useKayu("#a9763f", "#5e3214", 22);
+  return <group position={pos}>{[-0.15, 0, 0.15].map((z) => <Papan key={z} pos={[0, 0.4, z]} uk={[1.5, 0.05, 0.13]} m={m} />)}{[-0.62, 0.62].flatMap((x) => [-0.14, 0.14].map((z) => <Papan key={`${x}${z}`} pos={[x, 0.19, z]} uk={[0.08, 0.38, 0.08]} m={m} />))}<Bayang x={0} z={0} l={1.7} d={0.6} /></group>;
+};
+/** Kereta yang lewat di atas jembatan; `z` = gerbong terdepan. */
+export const Kereta: React.FC<{ z: number }> = ({ z }) => <>{Array.from({ length: 6 }, (_, i) => <group key={i} position={[0, BAWAH_JEMBATAN + 2.35, z - i * 9.2]}>
+  <mesh castShadow receiveShadow><boxGeometry args={[2.3, 2.1, 8.8]} /><meshStandardMaterial color="#e8e0cf" roughness={0.45} /></mesh>
+  <mesh position={[0, -0.55, 0]}><boxGeometry args={[2.33, 0.42, 8.82]} /><meshStandardMaterial color="#c9562f" roughness={0.45} /></mesh>
+  <mesh position={[0, 1.1, 0]}><boxGeometry args={[2.1, 0.16, 8.7]} /><meshStandardMaterial color="#77726a" roughness={0.6} /></mesh>
+  {Array.from({ length: 7 }, (_, j) => <mesh key={j} position={[0, 0.25, -3.6 + j * 1.2]}><boxGeometry args={[2.34, 0.62, 0.8]} /><meshStandardMaterial color="#3d5a66" roughness={0.15} /></mesh>)}
+</group>)}</>;
+export const Gergaji: React.FC = () => { const g = useMemo(() => { const s = new THREE.Shape(); s.moveTo(0.06, 0.05); s.lineTo(0.72, 0.03); s.lineTo(0.72, -0.03); for (let i = 0; i < 22; i++) { s.lineTo(0.72 - (i + 0.5) * 0.03, -0.075 - i * 0.002); s.lineTo(0.72 - (i + 1) * 0.03, -0.045 - i * 0.002); } s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }); }, []); return <group><mesh geometry={g} castShadow><meshStandardMaterial color="#d3d6d6" metalness={0.5} roughness={0.35} /></mesh><mesh position={[0, 0, 0]} castShadow><torusGeometry args={[0.075, 0.028, 10, 22]} /><meshStandardMaterial color="#b3562b" roughness={0.6} /></mesh></group>; };
+export const Pompa: React.FC<{ tekan?: number }> = ({ tekan = 0 }) => <group><mesh position={[0, 0.27, 0]} castShadow><cylinderGeometry args={[0.045, 0.05, 0.46, 20]} /><meshStandardMaterial color="#d8573c" roughness={0.4} /></mesh><mesh position={[0, 0.02, 0]} castShadow><boxGeometry args={[0.26, 0.035, 0.12]} /><meshStandardMaterial color="#38332f" roughness={0.6} /></mesh><mesh position={[0, 0.6 - 0.16 * tekan, 0]}><cylinderGeometry args={[0.013, 0.013, 0.3, 10]} /><meshStandardMaterial color="#cfcabd" metalness={0.6} roughness={0.3} /></mesh><mesh position={[0, 0.75 - 0.16 * tekan, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.022, 0.022, 0.3, 12]} /><meshStandardMaterial color="#38332f" roughness={0.6} /></mesh></group>;
+/** Angin yang keluar dari pentil ban: garis-garis kecil yang terlempar lalu hilang. */
+export const Desis: React.FC<{ pos: V3; f: number; kuat: number }> = ({ pos, f, kuat }) => <>{Array.from({ length: 14 }, (_, i) => { const q = (f / 11 + i / 14) % 1, a = (acak(i * 3) - 0.5) * 1.1, j = 0.06 + q * 0.5; return <mesh key={i} position={[pos[0] + Math.sin(a) * j, pos[1] + (acak(i * 7) - 0.35) * j * 0.8, pos[2] + Math.cos(a) * j]} scale={(0.018 + 0.05 * q) * kuat}><sphereGeometry args={[1, 10, 8]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.65 * (1 - q) * kuat} depthWrite={false} /></mesh>; })}</>;
+/** Panah tegak pipih yang menghadap penonton; `naik` -1 = ke bawah. */
+export const PanahTegak: React.FC<{ pos: V3; s: number; warna: string; naik?: number }> = ({ pos, s, warna, naik = 1 }) => { const g = useMemo(() => new THREE.ShapeGeometry(new THREE.Shape([[-0.05, 0], [0.05, 0], [0.05, 0.16], [0.13, 0.16], [0, 0.32], [-0.13, 0.16], [-0.05, 0.16]].map(([a, b]) => new THREE.Vector2(a, b)))), []); return s < 0.02 ? null : <group position={pos} scale={[s, s * naik, s]}><mesh geometry={g} position={[0, -0.022, -0.002]} scale={[1.28, 1.14, 1]} renderOrder={20}><meshBasicMaterial color="#17110f" side={THREE.DoubleSide} depthTest={false} toneMapped={false} /></mesh><mesh geometry={g} renderOrder={21}><meshBasicMaterial color={warna} side={THREE.DoubleSide} depthTest={false} toneMapped={false} /></mesh></group>; };

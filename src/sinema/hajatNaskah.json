@@ -1,12 +1,12 @@
 {
-  "catatan": "Suara pengganti: rekaman Irsal, Mila, Lala, Damar belum ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "catatan": "Pemeran baru; narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
   "suara": {
     "narator": "Darga",
-    "mila": "Dewi",
-    "damar": "Arga",
-    "lala": ""
+    "ratna": "Sintia",
+    "broto": "Akmal",
+    "nisa": ""
   },
-  "anak": "(Suara anak perempuan Indonesia umur delapan tahun, polos, ceria, jelas)",
+  "anak": "(Suara anak perempuan Indonesia umur tujuh tahun, lembut, penasaran, jelas)",
   "baris": [
     {
       "id": "n1",
@@ -16,13 +16,13 @@
     },
     {
       "id": "p1",
-      "siapa": "damar",
-      "teks": "Bu Mila! Itu rendang dua puluh kilo!",
+      "siapa": "broto",
+      "teks": "Bu Ratna! Itu rendang dua puluh kilo!",
       "detik": 2.992
     },
     {
       "id": "m1",
-      "siapa": "mila",
+      "siapa": "ratna",
       "teks": "Iya, Pak. Saya yang masak.",
       "detik": 2.223
     },
@@ -40,13 +40,13 @@
     },
     {
       "id": "p2",
-      "siapa": "damar",
+      "siapa": "broto",
       "teks": "Ibu marah karena bayarannya tipis?",
       "detik": 2.223
     },
     {
       "id": "m2",
-      "siapa": "mila",
+      "siapa": "ratna",
       "teks": "Memang tipis, Pak. Tapi bukan itu.",
       "detik": 2.608
     },
@@ -76,7 +76,7 @@
     },
     {
       "id": "p3",
-      "siapa": "damar",
+      "siapa": "broto",
       "teks": "Kan tinggal dipanaskan lagi, Bu!",
       "detik": 2.223
     },
@@ -88,13 +88,13 @@
     },
     {
       "id": "l1",
-      "siapa": "lala",
+      "siapa": "nisa",
       "teks": "Tapi baunya enak, Bu.",
       "detik": 1.838
     },
     {
       "id": "m3",
-      "siapa": "mila",
+      "siapa": "ratna",
       "teks": "Justru itu. Racunnya tidak berbau.",
       "detik": 2.223
     },
@@ -106,13 +106,13 @@
     },
     {
       "id": "p4",
-      "siapa": "damar",
+      "siapa": "broto",
       "teks": "Terus, tamu saya makan apa?",
       "detik": 2.223
     },
     {
       "id": "m4",
-      "siapa": "mila",
+      "siapa": "ratna",
       "teks": "Telur dadar, Pak. Baru matang.",
       "detik": 2.223
     },
@@ -130,13 +130,13 @@
     },
     {
       "id": "p5",
-      "siapa": "damar",
+      "siapa": "broto",
       "teks": "Bu, telurnya enak sekali. Ini gratis?",
       "detik": 2.608
     },
     {
       "id": "m5",
-      "siapa": "mila",
+      "siapa": "ratna",
       "teks": "Telurnya gratis, Pak. Rendangnya tetap bayar.",
       "detik": 2.608
     },

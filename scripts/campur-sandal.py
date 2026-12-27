@@ -69,27 +69,65 @@ if C == "sandal":
         i += 1
     for q, v in enumerate([3, 7, 10, 15]):
         petik(akhir - 1.5 + q * .07, hz(v), .5, 1.5, .5)
-else:
+def lagu(a, z, langkah, akor, pola, kuat, geser=5):
+    t, i = a, 0
+    while t < z - .15:
+        k = akor[(i // len(pola)) % len(akor)]
+        q = pola[i % len(pola)]
+        if q is not None:
+            petik(t + rng.uniform(-.008, .008), hz(geser + k[q]), kuat * (1.25 if i % len(pola) == 0 else 1) * rng.uniform(.85, 1.1), 1.7, .3 + .4 * rng.random())
+        t += langkah
+        i += 1
+
+
+riang = [[-12, 0, 4, 7], [-7, 0, 5, 9], [-5, 2, 7, 11], [-12, 4, 7, 12]]
+lembut = [[-7, 0, 5, 9], [-12, 0, 4, 7], [-10, 2, 5, 9], [-5, 2, 7, 11]]
+curiga = [[-9, 3, 6, 10], [-10, 2, 5, 11]]
+if C == "truk":
+    # Truk: riang saat datang, putus tepat ketika menabrak, usil saat berdebat, hening saat Bang Jupri memergoki, tenang saat penjelasan, riang di akhir
+    pola = [0, 2, 3, 2, 1, 3, 2, None]
+    lagu(.2, m0["pusing"], .3, curiga, [0, None, 2, 1, None, 3, 2, None], .4, 0)
+    lagu(m0["pusing"], m0["yakin"], .23, riang, pola, .42, 3)
+    lagu(m0["yakin"], m0["gagal"] + .8, .2, riang, [0, 2, 3, 2], .42, 5)
+    lagu(m0["terjepit"], m0["tarik"], .29, curiga, [0, None, 2, None, 1, 3, None, 2], .42, 2)
+    lagu(m0["tarik"], m0["jongkok"], .2, curiga, [0, 1, 0, 2], .42, 0)
+    lagu(m0["jongkok"] + .2, m0["ide"], .42, lembut, [0, 2, 1, 3, 2, None], .34)
+    lagu(m0["bangku"], m0["tekan"], .26, riang, pola, .4, 8)
+    dengung(m0["tekan"], m0["hei"] + .4, [hz(-24), hz(-17)], .28)
+    lagu(m0["diam"] + 1.6, m0["mundur"], .38, lembut, [0, 2, 1, 3, 2, None], .36)
+    dengung(m0["mundur"], m0["lepas"] + .9, [hz(-19), hz(-12), hz(-7)], .28)
+    lagu(m0["lepas"] + 1, m0["nyata"], .2, riang, [0, 2, 3, 2, 1, 3, 2, 3], .46)
+    lagu(m0["nyata"], m0["cucu"], .4, lembut, [0, 2, 1, 3, 2, None], .34)
+    lagu(m0["pamit"], akhir - 1.3, .23, riang, pola, .42, 3)
+elif C == "hajat":
+    # Hajatan: meriah, hening ketika dibuang, usil saat berbisik, malam yang pelan, mengendap-endap untuk bakteri, lalu meriah lagi
+    pola = [0, 3, 2, 3, 1, 3, 2, None]
+    lagu(.15, m0["buang"], .2, riang, pola, .46, 2)
+    dengung(m0["buang"] + .3, m0["kaget"] + .5, [hz(-24), hz(-17)], .26)
+    lagu(m0["benar"], m0["bisik"], .42, lembut, [0, 2, 1, 3, 2, None], .34)
+    lagu(m0["bisik"], m0["tipis"] + .3, .29, curiga, [0, None, 2, 1, None, 3, 2, None], .42, 0)
+    dengung(m0["putar"], m0["matang"] + .8, [hz(-19), hz(-12), hz(-8)], .3)
+    lagu(m0["matang"], m0["suka"], .48, lembut, [0, 2, None, 3, 1, None], .32, 3)
+    lagu(m0["suka"], m0["juta"], .27, curiga, [0, None, 1, None, 2, 3, None, None], .44, -3)
+    lagu(m0["juta"], m0["panaskan"], .16, curiga, [0, 1, 2, 3], .42, -3)
+    lagu(m0["panaskan"], m0["mati"], .26, riang, pola, .38, 0)
+    lagu(m0["mati"], m0["racun"], .16, curiga, [0, 2, 1, 3], .4, 0)
+    dengung(m0["racun"], m0["bau"] + .5, [hz(-24), hz(-18), hz(-12)], .34)
+    lagu(m0["batas"], m0["makan"], .4, curiga, [0, None, 2, None, 1, None], .4, 0)
+    lagu(m0["tamu"] - .3, m0["jangan"], .2, riang, pola, .46, 2)
+    lagu(m0["jangan"], m0["gratis"], .36, lembut, [0, 2, 1, 3, 2, None], .36)
+    lagu(m0["cek"], akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 2)
+elif C == "pantai":
     # Pantai: petikan ringan dan riang; curiga saat berdebat; hening total ketika bebek mulai hanyut; tenang saat penjelasan; riang lagi di akhir
-    def lagu(a, z, langkah, akor, pola, kuat, geser=5):
-        t, i = a, 0
-        while t < z - .15:
-            k = akor[(i // len(pola)) % len(akor)]
-            q = pola[i % len(pola)]
-            if q is not None:
-                petik(t + rng.uniform(-.008, .008), hz(geser + k[q]), kuat * (1.25 if i % len(pola) == 0 else 1) * rng.uniform(.85, 1.1), 1.7, .3 + .4 * rng.random())
-            t += langkah
-            i += 1
-    riang = [[-12, 0, 4, 7], [-7, 0, 5, 9], [-5, 2, 7, 11], [-12, 4, 7, 12]]
     lagu(.2, m0["tutup"] + .6, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)
     lagu(m0["curiga"], m0["turun"], .3, [[-9, 3, 6, 10], [-10, 2, 5, 11]], [0, None, 2, 1, None, 3, 2, None], .4, 0)
     lagu(m0["turun"] + .2, m0["awas"], .2, riang, [0, 2, 3, 2, 1, 3, 2, 3], .42)
     dengung(m0["sadar"] + .8, m0["atas"] + .4, [hz(-24), hz(-17), hz(-14)], .34, 1.0, 1.0)
-    lembut = [[-7, 0, 5, 9], [-12, 0, 4, 7], [-10, 2, 5, 9], [-5, 2, 7, 11]]
     lagu(m0["atas"] + .3, m0["peluk"], .4, lembut, [0, 2, 1, 3, 2, None], .36)
     dengung(m0["peluk"], m0["karena"] + 1, [hz(-19), hz(-12), hz(-7)], .22)
     lagu(m0["karena"] + .5, m0["maaf"], .42, lembut, [0, 2, 1, 3, 2, None], .34)
     lagu(m0["pilih"] - .55, akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)
+if C != "sandal":
     for q, v in enumerate([0, 4, 7, 12]):
         petik(akhir - 1.2 + q * .08, hz(5 + v), .5, 1.2, .5)
 musik = musik[:n]
