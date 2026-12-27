@@ -5,6 +5,7 @@ import { TOTAL_CAHAYA, UjiCahaya } from "./UjiCahaya";
 import { DorongMobil } from "./KlipDorongMobil";
 import { TOTAL_DORONG } from "./dorongMobil";
 import { UjiLatar } from "./UjiLatar";
+import { ADEGAN_UJI, UjiSandal } from "./UjiSandal";
 import { TOTAL_UJI, UjiGaya } from "./UjiGaya";
 
 registerRoot(() => (
@@ -12,6 +13,7 @@ registerRoot(() => (
     <Composition id="UjiGaya" component={UjiGaya} width={1080} height={1920} fps={30} durationInFrames={TOTAL_UJI} defaultProps={{ suara: false }} />
     <Composition id="UjiCahaya" component={UjiCahaya} width={1080} height={1920} fps={30} durationInFrames={TOTAL_CAHAYA} />
     <Composition id="DorongMobil" component={DorongMobil} width={1080} height={1920} fps={30} durationInFrames={TOTAL_DORONG} />
+    <Composition id="UjiSandal" component={UjiSandal} width={1080} height={1920} fps={30} durationInFrames={ADEGAN_UJI.length} />
     {(["pagi", "sore", "malam"] as const).map((latar) => (
       <Composition key={latar} id={`Latar-${latar}`} component={UjiLatar} width={1080} height={1920} fps={30} durationInFrames={90} defaultProps={{ latar }} />
     ))}

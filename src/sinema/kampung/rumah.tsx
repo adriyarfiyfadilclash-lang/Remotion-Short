@@ -15,7 +15,7 @@ const bentukGenteng = (() => {
 })();
 
 /** Satu bidang atap dari genteng satuan. Sumbu: lebar = x, turun lereng = -y. */
-const Genteng: React.FC<{ lebar: number; lereng: number; warna: string; benih: number }> = ({ lebar, lereng, warna, benih }) => {
+export const Genteng: React.FC<{ lebar: number; lereng: number; warna: string; benih: number; /** Lebar sisi atas untuk atap limas. */ atas?: number }> = ({ lebar, lereng, warna, benih, atas = lebar }) => {
   const nx = Math.ceil(lebar / 0.245), ny = Math.ceil(lereng / 0.3);
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
@@ -26,6 +26,8 @@ const Genteng: React.FC<{ lebar: number; lereng: number; warna: string; benih: n
       const n = i * ny + j, a = acak(n + benih * 77);
       o.position.set((i + 0.5) * 0.245 - (nx * 0.245) / 2, -(j + 0.5) * 0.3, 0.02 + (acak(n * 3 + benih) - 0.5) * 0.012);
       o.rotation.set(0, 0, (acak(n * 5 + benih) - 0.5) * 0.035);
+      const setengah = (atas + ((lebar - atas) * (j + 0.5)) / ny) / 2;
+      o.scale.setScalar(atas < lebar && Math.abs(o.position.x) > setengah ? 0 : 1);
       o.updateMatrix();
       m.setMatrixAt(n, o.matrix);
       // Lumut berkelompok, bukan titik acak
@@ -34,7 +36,7 @@ const Genteng: React.FC<{ lebar: number; lereng: number; warna: string; benih: n
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
-  }, [nx, ny, warna, benih]);
+  }, [nx, ny, warna, benih, atas, lebar]);
   return <instancedMesh ref={ref} args={[bentukGenteng, undefined, nx * ny]} castShadow receiveShadow frustumCulled={false}><meshStandardMaterial roughness={0.88} side={THREE.DoubleSide} /></instancedMesh>;
 };
 

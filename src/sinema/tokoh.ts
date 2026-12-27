@@ -14,6 +14,8 @@ export type Rupa = {
   warnaTopi?: string;
   kumis?: boolean;
   handuk?: string;
+  /** Tambahan untuk TokohBersendi. */ warnaKumis?: string; kacamata?: boolean; jenggot?: string; sarung?: string; garisSarung?: string; lenganPanjang?: boolean; perut?: number;
+  alas?: "sandal" | "telanjang"; warnaAlas?: string;
   tanda?: "nama" | "garis" | "panitia";
 };
 
