@@ -5,7 +5,8 @@ import { useThree } from "@react-three/fiber";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { keadaanCahaya } from "./DayNightCycle";
 import { Langit } from "./Langit";
-import type { Cuaca, Keadaan, Warna } from "./tipe";
+import { aturPantulan } from "./CahayaLangit";
+import type { Arah, Cuaca, Keadaan, Warna } from "./tipe";
 
 export { lampu } from "./ArtificialLighting";
 export { arahDominan, bahanTokoh, perbaruiTokoh } from "./CharacterLighting2D";
@@ -23,13 +24,22 @@ const Konteks = createContext<Keadaan>(keadaanCahaya(9.5));
 export const useCahaya = () => useContext(Konteks);
 export const warna = (w: Warna) => new THREE.Color().setRGB(w[0], w[1], w[2], THREE.SRGBColorSpace);
 
+const putar = (a: Arah, r: number): Arah => [a[0] * Math.cos(r) + a[2] * Math.sin(r), a[1], a[2] * Math.cos(r) - a[0] * Math.sin(r)];
+const sesuaikan = (k: Keadaan, r: number, nyata: boolean): Keadaan => ({
+  ...k, matahari: putar(k.matahari, r), bulan: putar(k.bulan, r),
+  utama: { ...k.utama, arah: putar(k.utama.arah, r), kuat: k.utama.kuat * (nyata ? 1.3 : 1) },
+  langit: { ...k.langit, kuat: k.langit.kuat * (nyata ? 1.4 : 1) },
+  eksposur: k.eksposur * (nyata ? 1.08 : 1),
+});
+
 const PUSAT = new THREE.Vector3(0, 0, -3);
 
-export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number; awanKartun?: boolean; children: React.ReactNode }> = ({ jam, cuaca = "cerah", hanyut = 1, awanKartun = false, children }) => {
+export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number; awanKartun?: boolean; /** Arah hadap tempat ini terhadap mata angin (radian): memutar matahari dan bulan mengelilinginya. */ hadap?: number; /** Cahaya gaya nyata: matahari lebih kuat dan hangat, terangnya memantul ke bidang teduh. */ nyata?: boolean; children: React.ReactNode }> = ({ jam, cuaca = "cerah", hanyut = 1, awanKartun = false, hadap = 0, nyata = false, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const gl = useThree((s) => s.gl);
-  const k = keadaanCahaya(jam, cuaca, frame / fps);
+  const k = sesuaikan(keadaanCahaya(jam, cuaca, frame / fps), hadap, nyata);
+  aturPantulan(k);
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = k.eksposur;
   const a = k.utama.arah;

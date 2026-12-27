@@ -2,21 +2,29 @@
 // oleh scripts/hitung-langit.mjs dan disimpan di public/dunia/langit. Jalankan ulang skrip itu bila bangunan atau pohon berubah.
 // Bagian dalam bangunan, bawah atap, dan sela benda jadi gelap wajar, bukan seterang halaman.
 import * as THREE from "three";
+import type { Keadaan } from "./tipe";
 
 const KOTAK = { min: new THREE.Vector3(-12, -0.3, -18), uk: new THREE.Vector3(19, 6.4, 26) };
 const SEL = 0.2, ARAH = 40, KOLOM = 8, PETA = 320;
 const N = [KOTAK.uk.x, KOTAK.uk.y, KOTAK.uk.z].map((v) => Math.round(v / SEL));
 
 /** Dipakai bersama oleh semua bahan nyata. */
-export const LANGIT = { langitVol: { value: null as THREE.Data3DTexture | null }, langitMin: { value: KOTAK.min }, langitUk: { value: KOTAK.uk } };
+export const LANGIT = { langitVol: { value: null as THREE.Data3DTexture | null }, langitMin: { value: KOTAK.min }, langitUk: { value: KOTAK.uk }, pantulTanah: { value: new THREE.Color() } };
+
+/** Terang matahari yang memantul dari jalan dan tembok ke bidang yang tidak kena sinar langsung. */
+export const aturPantulan = (k: Keadaan) => {
+  LANGIT.pantulTanah.value.setRGB(...k.utama.warna, THREE.SRGBColorSpace).multiply(new THREE.Color(1, 0.86, 0.68)).multiplyScalar(k.utama.kuat * Math.max(0, k.utama.arah[1]) * 0.34);
+};
 
 /** GLSL: kadar cahaya langit (0-1) di titik `p` dunia dengan arah muka `n`. */
 export const GLSL_LANGIT = `
-uniform highp sampler3D langitVol; uniform vec3 langitMin, langitUk; varying vec3 dNyata;
+uniform highp sampler3D langitVol; uniform vec3 langitMin, langitUk, pantulTanah; varying vec3 dNyata;
+float bukaan = .5;
 float kadarLangit( vec3 p, vec3 n ){
   vec3 q = ( p + n * .24 - langitMin ) / langitUk;
   vec3 t = min( q, 1. - q ); float dalam = smoothstep( 0., .03, min( t.x, min( t.y, t.z ) ) );
   vec4 s = texture( langitVol, q );
+  bukaan = mix( .5, s.w, dalam );
   float k = clamp( ( .25 * s.w + .5 * dot( s.xyz * 2. - 1., n ) ) / max( .25 + .25 * n.y, .12 ), 0., 1.1 );
   return mix( 1., k, dalam );
 }`;

@@ -53,9 +53,10 @@ const pasang = (m: THREE.MeshStandardMaterial) => {
     let f = s.fragmentShader.replace("#include <common>", `#include <common>${DEPAN}${GLSL_LANGIT}`)
       // Yang tertutup dari langit hanya menerima sisa pantulan hangat dari sekitarnya
       .replace("#include <aomap_fragment>", `#include <aomap_fragment>
-  { float langitK = kadarLangit( dNyata, inverseTransformDirection( normal, viewMatrix ) );
+  { vec3 nL = inverseTransformDirection( normal, viewMatrix ); float langitK = kadarLangit( dNyata, nL );
     vec3 teduh = mix( vec3( .36, .315, .27 ), vec3( 1. ), langitK );
-    reflectedLight.indirectDiffuse *= teduh; reflectedLight.indirectSpecular *= mix( .2, 1., langitK ); }`);
+    reflectedLight.indirectDiffuse *= teduh;
+    reflectedLight.indirectDiffuse += pantulTanah * diffuseColor.rgb * RECIPROCAL_PI * ( .75 - .25 * nL.y ) * ( .25 + 1.5 * min( bukaan, .5 ) ); reflectedLight.indirectSpecular *= mix( .2, 1., langitK ); }`);
     if (daun === "tajuk") f = f.replace("#include <normal_fragment_begin>", THREE.ShaderChunk.normal_fragment_begin.replace("gl_FrontFacing ? 1.0 : - 1.0", "1.0"));
     // Isi tajuk: gumpalan halus dilubangi jadi rumpun daun gelap di sela daun satuan
     if (isi) f = f.replace("#include <map_fragment>", `

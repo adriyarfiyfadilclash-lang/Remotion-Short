@@ -30,6 +30,9 @@ const Kamera: React.FC<{ s: Sudut }> = ({ s }) => {
 const PANGGANG = Boolean((getInputProps() as { hitungLangit?: boolean }).hitungLangit);
 const keluarkan = (isi: Uint8Array) => { for (let i = 0; i < isi.length; i += 30000) console.log(`LANGIT ${i} ${btoa(String.fromCharCode(...isi.subarray(i, i + 30000)))}`); };
 
+/** Gang gaya nyata menghadap sedemikian rupa sehingga matahari sore jatuh ke muka masjid. */
+const HADAP = -1.75;
+
 const GambarSekali: React.FC<{ selesai: (f: number) => void; nyata: boolean }> = ({ selesai, nyata }) => {
   const scene = useThree((s) => s.scene);
   const f = useCurrentFrame();
@@ -105,7 +108,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
     return [x, 8 - acak(i * 29 + 3) * 36, 0.5 + acak(i * 31) ** 2 * 1.1];
   }), []);
   return (
-    <Gaya.Provider value={gaya}><Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"}>
+    <Gaya.Provider value={gaya}><Pencahayaan jam={jam} cuaca={cuaca} hanyut={hanyut} awanKartun={gaya === "kartun"} nyata={gaya === "nyata"} hadap={gaya === "nyata" ? HADAP : 0}>
       <Pantulan />
       <Kamera s={sudut} />
       <Bukit />
