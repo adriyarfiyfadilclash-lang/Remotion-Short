@@ -36,8 +36,8 @@ const ayunan = (u: Ukuran, pusat: V3, arah: number, kaki: Record<Sisi, V3>) => {
   return Math.max(-1, Math.min(1, (d.kiri - d.kanan) / (0.55 * (u.paha + u.betis))));
 };
 
-export const berjalan = (o: { u: Ukuran; total: number; akar: (f: number) => Akar; tanah?: (x: number, z: number) => number; emosi?: Emosi }) => {
-  const { u, total, akar, tanah } = o, e = EMOSI[o.emosi ?? "netral"], kaki = langkah({ u, total, akar, tanah, ayun: e.langkah });
+export const berjalan = (o: { u: Ukuran; total: number; akar: (f: number) => Akar; tanah?: (x: number, z: number) => number; emosi?: Emosi; ayun?: (s: Sisi, f: number) => number }) => {
+  const { u, total, akar, tanah } = o, e = EMOSI[o.emosi ?? "netral"], kaki = langkah({ u, total, akar, tanah, ayun: o.ayun ?? e.langkah });
   return (f: number): Rangka => {
     const a = akar(f), k = kaki(f), w = ayunan(u, [a.x, 0, a.z], a.arah, { kiri: k.kiri.p, kanan: k.kanan.p });
     const g = e.gelisah * 0.03 * Math.sin(f * 0.9), y = tinggiPinggul(u, a.x, a.z, a.arah, k);

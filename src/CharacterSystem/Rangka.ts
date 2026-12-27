@@ -5,6 +5,7 @@ export type Kaki = { p: V3; tapak: boolean };
 export type Sasaran = {
   /** condong: 0 tegak, + ke depan, -1,5 telentang. miring: ke kiri. tunduk: kepala terhadap badan. */
   pinggul: V3; arah: number; condong?: number; miring?: number; tunduk?: number; putarBahu?: number; putarPinggul?: number;
+  /** Bahu terangkat (meter), misalnya saat menarik napas, kedinginan, atau kaget. */ bahuNaik?: number;
   /** b: 0 = tangan santai, 1 = telapak tepat di `ke`. */
   tangan?: Partial<Record<Sisi, { ke: V3; b: number }>>;
   kaki: Record<Sisi, Kaki>;
@@ -15,6 +16,8 @@ export type Rangka = {
   bahu: Anggota; siku: Anggota; tangan: Anggota; pangkalPaha: Anggota; lutut: Anggota; pergelangan: Anggota; telapak: Record<Sisi, Kaki>;
   /** Kekurangan jangkauan (meter); lebih dari 0 berarti tokoh harus mendekat atau membungkuk. */
   kurang: Record<`${"tangan" | "kaki"}-${Sisi}`, number>;
+  /** Sasaran pembentuknya, supaya lapisan kondisi bisa menumpang di atas gerak apa pun. */
+  asal: Sasaran;
 };
 
 /** IK dua ruas. Panjang ruas tidak pernah berubah; bila sasaran terlalu jauh, kekurangannya dilaporkan. */
@@ -36,15 +39,18 @@ export const susunRangka = (u: Ukuran, s: Sasaran): Rangka => {
   const rebah = Math.max(0, Math.min(1, (Math.abs(c) - 0.8) / 0.6));
   const dada = tambah(s.pinggul, tegak, u.badan);
   const leher = tambah(dada, tegak, u.leher);
-  const r = { arah: s.arah, condong: c, pinggul: s.pinggul, dada, leher, kepala: tambah(leher, sumbu(c + (s.tunduk ?? 0)), u.rKepala * 1.36), telapak: s.kaki } as Rangka;
+  const r = { arah: s.arah, condong: c, pinggul: s.pinggul, dada, leher, kepala: tambah(leher, sumbu(c + (s.tunduk ?? 0)), u.rKepala * 1.36), telapak: s.kaki, asal: s } as Rangka;
   for (const k of ["bahu", "siku", "tangan", "pangkalPaha", "lutut", "pergelangan"] as const) r[k] = {} as Anggota;
   r.kurang = {} as Rangka["kurang"];
   for (const sisi of SISI) {
     const m = sisi === "kiri" ? 1 : -1;
-    const bahu = tambah(dada, krBahu, m * u.bahu);
+    const bahu = tambah(tambah(dada, krBahu, m * u.bahu), tegak, s.bahuNaik ?? 0);
     const santai = tambah(tambah(tambah(bahu, [0, -(u.lenganAtas + u.lenganBawah) * 0.93, 0]), maju, 0.05), kr, m * 0.05);
     const t = s.tangan?.[sisi];
-    const l = ik(bahu, t ? campur(santai, t.ke, t.b) : santai, u.lenganAtas, u.lenganBawah, campur(tambah(tambah([0, -0.5, 0], maju, -1), kr, m * 0.5), tambah([0, 0.1, 0], kr, m), rebah));
+    const ke = t ? campur(santai, t.ke, t.b) : santai;
+    // Siku ke belakang saat lengan tergantung, ke bawah dan samping saat tangan naik ke wajah
+    const naik = Math.max(0, Math.min(1, ((ke[1] - bahu[1]) / (u.lenganAtas + u.lenganBawah) + 0.6) / 0.7));
+    const l = ik(bahu, ke, u.lenganAtas, u.lenganBawah, campur(campur(tambah(tambah([0, -0.5, 0], maju, -1), kr, m * 0.5), tambah([0, -1, 0], kr, m * 0.7), naik), tambah([0, 0.1, 0], kr, m), rebah));
     const paha = tambah(s.pinggul, krPinggul, m * u.pinggul);
     const mataKaki = tambah(s.kaki[sisi].p, [0, u.pergelangan, 0]);
     const k = ik(paha, mataKaki, u.paha, u.betis, tambah(arahLutut(paha, mataKaki, s.arah), kr, m * 0.15));

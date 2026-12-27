@@ -2,6 +2,7 @@
 import { campur, depan, jarak, kiri, kurang, Sisi, SISI, tambah, titikKali, Ukuran, V3 } from "./Anatomi";
 import { BendaDunia, jangkar, jarakKotak, keLokal } from "./Benda";
 import { arahLutut, Rangka, titikBerat } from "./Rangka";
+import type { Hidup } from "./Lapisan";
 
 export type Tahap = "mendekat" | "menyesuaikan" | "kontak" | "menjalankan" | "melepas" | "bersiap" | "ancang-ancang" | "mulai" | "lanjutan" | "pulih" | "akhir";
 export type AdeganKontak = {
@@ -14,6 +15,7 @@ export type AdeganKontak = {
     /** Kaki yang memang tergelincir. */ licin?: Sisi[] };
   tanah?: (x: number, z: number) => number;
   /** Aksi menurut naskah, dibuktikan dari gerak tubuhnya. */ aksi?: { nama: string; dari: number; sampai: number }[];
+  /** Kondisi dan refleks tokoh, dibuktikan di BuktiKondisi. */ hidup?: Hidup;
 };
 export type Salah = { f: number; tokoh: string; benda: string; jenis: string; besar: number };
 
