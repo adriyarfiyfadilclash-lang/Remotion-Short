@@ -79,7 +79,7 @@ const Bukit: React.FC = () => {
   return <>{g.map((q, b) => <mesh key={b} geometry={q} position={[b * 10, 0, -88 - b * 22]}><meshBasicMaterial fog={false} toneMapped={false} color={keWarna(k.kabut.warna).lerp(keWarna(k.zenit).multiplyScalar(0.55), b ? 0.24 : 0.4)} /></mesh>)}</>;
 };
 
-export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number }> = ({ sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
+export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; hanyut?: number; selesai: (f: number) => void; kabur?: number; pendar?: number; /** Bangku dan kursi di badan jalan disingkirkan, untuk adegan kendaraan. */ lapang?: boolean; /** Tokoh dan benda adegan. */ children?: React.ReactNode }> = ({ children, lapang = false, sudut, jam, cuaca = "cerah", hanyut = 1, selesai, kabur = 0, pendar = 0.3 }) => {
   const aspal = useBahan("worn_asphalt", "#989082", 2.6, { timbul: 0.9 });
   const tambal = useBahan("asphalt_02", "#7b756b", 1.8, { timbul: 1.2 });
   const beton = useBahan("concrete_floor_worn_001", "#b8b0a0", 2);
@@ -145,8 +145,8 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
       <DepanPintu pos={[-3.75, 0.17, -0.6]} />
       <DepanPintu pos={[-3.55, 0.17, -9]} />
       <Model nama="plastic_monobloc_chair_01" pos={[-3.5, 0.16, -2.3]} rotY={1.25} /><Model nama="plastic_monobloc_chair_01" pos={[-3.45, 0.16, 1.2]} rotY={2.0} />
-      <Model nama="painted_wooden_bench" pos={[-1.3, 0, -5.6]} rotY={1.52} />
-      <Model nama="plastic_monobloc_chair_01" pos={[1.25, 0.0, -7.25]} rotY={-0.7} warna="#7fa6b8" />
+      {!lapang && <><Model nama="painted_wooden_bench" pos={[-1.3, 0, -5.6]} rotY={1.52} />
+      <Model nama="plastic_monobloc_chair_01" pos={[1.25, 0.0, -7.25]} rotY={-0.7} warna="#7fa6b8" /></>}
       <Model nama="plastic_broom" pos={[-3.98, 0.2, 2.35]} rot={[0.0, 1.57, 0.14]} />
       <Model nama="potted_plant_02" pos={[-2.65, 0.16, 0.35]} rotY={1} skala={0.9} /><Model nama="potted_plant_01" pos={[-2.68, 0.16, -1.55]} rotY={2} skala={0.85} /><Model nama="potted_plant_04" pos={[-2.2, 0.585, -2.2]} rotY={0.4} />
       <Model nama="potted_plant_04" pos={[-2.2, 0.585, -3.1]} rotY={2} skala={0.85} /><Model nama="planter_pot_clay" pos={[-2.2, 0.585, 1.5]} /><Model nama="fern_02" bagian="fern_02_a" pos={[-2.2, 0.76, 1.5]} skala={0.55} />
@@ -168,6 +168,7 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
         const [nama, bagian] = i % 3 === 0 ? ["weed_plant_02", `weed_plant_02_${"abcde"[i % 5]}_LOD0`] : i % 3 === 1 ? ["nettle_plant", `nettle_plant_small_${"ab"[i % 2]}_LOD0`] : ["fern_02", `fern_02_${"abcd"[i % 4]}`];
         return <Model key={i} nama={nama} bagian={bagian} pos={[x, 0, q.z]} rotY={q.a * 6} skala={0.5 + q.b * 0.4} />;
       })}
+      {children}
       <Olah fokus={sudut.fokus ?? 8} kabur={kabur} pendar={pendar} garis={0.85} warnaKuat={1.2} />
       <GambarSekali selesai={selesai} />
     </Pencahayaan>

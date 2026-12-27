@@ -9,7 +9,7 @@ export type Mesin = { benda: string; aset: string; pos: (f: number) => V3; kuat:
 const acak = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 100000) / 100000; };
 const VARIASI = 8;
 
-export const susunJalur = (o: { nama: string; total: number; akustik: Akustik; kamera: (f: number) => Kamera; kontak: Kontak[]; mesin: Mesin[]; dialog?: Dialog[] }): JalurSuara => {
+export const susunJalur = (o: { nama: string; total: number; akustik: Akustik; kamera: (f: number) => Kamera; kontak: Kontak[]; mesin: Mesin[]; dialog?: Dialog[]; penguatDb?: number }): JalurSuara => {
   const terakhir: Record<string, number> = {};
   const nomor: Record<string, number> = {};
   const r = (x: number) => Math.round(x * 1e4) / 1e4;
@@ -33,5 +33,5 @@ export const susunJalur = (o: { nama: string; total: number; akustik: Akustik; k
     redamDb: fr.map((f) => r(redamJarak(jarakKe(o.kamera(f), m.pos(f))))),
     halangan: fr.map((f) => r(m.halangan?.(f) ?? 0)),
   }));
-  return { nama: o.nama, fps: 30, total: o.total, akustik: o.akustik, sesaat, kontinu, dialog: o.dialog ?? [] };
+  return { nama: o.nama, fps: 30, total: o.total, akustik: o.akustik, sesaat, kontinu, dialog: o.dialog ?? [], ...(o.penguatDb ? { penguatDb: o.penguatDb } : {}) };
 };

@@ -27,6 +27,7 @@ BAHAN = {
     "kaca": ([(2350, .16, .8), (3720, .13, 1), (5480, .09, .7), (7900, .05, .4)], .25, 12000),
     "keramik": ([(980, .03, .5), (1850, .025, .5), (3300, .015, .3)], .5, 7000),
     "besi": ([(540, .30, .5), (1430, .26, .8), (2690, .2, .8), (4310, .13, .5), (6100, .08, .3)], .3, 9000),
+    "pelat": ([(92, .10, 1), (178, .085, .9), (265, .07, .6), (430, .05, .4), (760, .035, .2)], .45, 2600),
     "beton": ([(120, .03, .7), (260, .02, .4)], .9, 2600),
     "plastik": ([(620, .03, .8), (1180, .022, .6), (2300, .012, .3)], .5, 5000),
     "karet": ([(110, .05, 1), (190, .03, .4)], .3, 900),
@@ -138,6 +139,19 @@ def kontinu(nama, n):
         x = saring(d * np.clip(1 + pelan(24), 0, 3), 900, 3800) + .5 * saring(d, 150, 500)
     elif nama == "kertas":
         x = saring(d * np.clip(pelan(38), 0, 3) ** 2, 1500, 9000)
+    elif nama == "ban-gulir":
+        # Karet menggilas kerikil halus: gemuruh rendah + letupan kecil tak teratur
+        x = saring(d, 60, 380) / .1 + 2.2 * saring(r.standard_normal(n) * (r.random(n) < .004) * 14, 500, 4200) / .25
+        x *= np.clip(1 + .25 * pelan(7), .3, 2)
+    elif nama == "derit-pegas":
+        # Gesek-lepas karet dan pegas tua: denyut makin rapat, bergaung di rongga bodi
+        laju = 46 * (1 + .3 * pelan(5))
+        fase = np.cumsum(laju) / SR
+        denyut = np.diff(np.floor(fase), prepend=0) * (1 + .5 * r.standard_normal(n))
+        x = sum(v * saring(denyut, f * .94, f * 1.06) for f, v in ((340, 1), (710, 1.1), (1240, .9), (1980, .35)))
+    elif nama == "getar-pelat":
+        g = np.clip(pelan(17), 0, 3) ** 2
+        x = saring(d * g, 160, 700) + .3 * saring(r.standard_normal(n) * (r.random(n) < .0009) * 30, 900, 3200)
     elif nama == "burung-sore":
         x = np.zeros(n)
         for _ in range(int(n / SR * 1.1)):
@@ -199,7 +213,7 @@ def buat(j):
     ir = saring(ir, 150, 5200); ir /= np.sqrt((ir ** 2).sum(0))
     L = 1 << int(np.ceil(np.log2(len(kering) + m)))
     basah = np.fft.irfft(np.fft.rfft(kering, L, axis=0) * np.fft.rfft(ir, L, axis=0), L, axis=0)[: len(kering)]
-    x = kering + basah * porsi
+    x = (kering + basah * porsi) * db(j.get("penguatDb", 0))
     # Dialog: suara lain turun 8 dB secara halus
     ucap = np.zeros(len(x)); bicara = np.zeros((len(x), 1))
     for d in j["dialog"]:

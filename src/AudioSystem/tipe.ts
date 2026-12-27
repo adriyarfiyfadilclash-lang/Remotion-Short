@@ -18,4 +18,4 @@ export type SuaraKontinu = {
   volumeDb: number; kuat: number[]; nada: number[]; pan: number[]; redamDb: number[]; halangan: number[];
 };
 export type Dialog = { f: number; durasi: number; berkas: string };
-export type JalurSuara = { nama: string; fps: 30; total: number; akustik: Akustik; sesaat: SuaraSesaat[]; kontinu: SuaraKontinu[]; dialog: Dialog[] };
+export type JalurSuara = { nama: string; fps: 30; total: number; akustik: Akustik; sesaat: SuaraSesaat[]; kontinu: SuaraKontinu[]; dialog: Dialog[]; /** Penguat seluruh adegan (dB), sebelum pembatas puncak. */ penguatDb?: number };

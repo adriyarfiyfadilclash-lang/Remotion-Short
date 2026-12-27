@@ -138,3 +138,9 @@ export const Model: React.FC<{ nama: string; bagian?: string; pos: V3; rotY?: nu
   }, [scene, bagian, warna]);
   return <group position={pos} rotation={rot ?? [0, rotY, 0]} scale={skala}><primitive object={o} /></group>;
 };
+
+/** Gelap lembut tempat benda menempel ke tanah, supaya benda di area teduh tidak tampak melayang. */
+export const BayanganSentuh: React.FC<{ pos: V3; uk: [number, number]; kuat: number }> = ({ pos, uk, kuat }) => {
+  const t = useMemo(() => kanvas(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 6, 64, 64, 64); g.addColorStop(0, "rgba(22,16,26,1)"); g.addColorStop(0.55, "rgba(22,16,26,.75)"); g.addColorStop(1, "rgba(22,16,26,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }), []);
+  return <mesh position={pos} rotation={[-Math.PI / 2, 0, 0]} scale={[uk[0], uk[1], 1]}><planeGeometry /><meshBasicMaterial map={t} transparent opacity={kuat} depthWrite={false} toneMapped={false} /></mesh>;
+};
