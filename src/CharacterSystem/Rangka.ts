@@ -3,14 +3,15 @@ import { campur, depan, jarak, kiri, kurang, panjang, Sisi, SISI, tambah, tinggi
 
 export type Kaki = { p: V3; tapak: boolean };
 export type Sasaran = {
-  pinggul: V3; arah: number; condong?: number;
+  /** condong: 0 tegak, + ke depan, -1,5 telentang. miring: ke kiri. tunduk: kepala terhadap badan. */
+  pinggul: V3; arah: number; condong?: number; miring?: number; tunduk?: number; putarBahu?: number; putarPinggul?: number;
   /** b: 0 = tangan santai, 1 = telapak tepat di `ke`. */
   tangan?: Partial<Record<Sisi, { ke: V3; b: number }>>;
   kaki: Record<Sisi, Kaki>;
 };
 type Anggota = Record<Sisi, V3>;
 export type Rangka = {
-  arah: number; pinggul: V3; dada: V3; leher: V3; kepala: V3;
+  arah: number; condong: number; pinggul: V3; dada: V3; leher: V3; kepala: V3;
   bahu: Anggota; siku: Anggota; tangan: Anggota; pangkalPaha: Anggota; lutut: Anggota; pergelangan: Anggota; telapak: Record<Sisi, Kaki>;
   /** Kekurangan jangkauan (meter); lebih dari 0 berarti tokoh harus mendekat atau membungkuk. */
   kurang: Record<`${"tangan" | "kaki"}-${Sisi}`, number>;
@@ -28,26 +29,36 @@ export const ik = (a: V3, ke: V3, l1: number, l2: number, tekuk: V3) => {
 };
 
 export const susunRangka = (u: Ukuran, s: Sasaran): Rangka => {
-  const c = s.condong ?? 0, maju = depan(s.arah), kr = kiri(s.arah);
-  const tegak = tambah([0, Math.cos(c), 0], maju, Math.sin(c));
+  const c = s.condong ?? 0, maju = depan(s.arah), kr = kiri(s.arah), mi = s.miring ?? 0;
+  const sumbu = (a: number): V3 => tambah(tambah([0, Math.cos(a) * Math.cos(mi), 0], maju, Math.sin(a) * Math.cos(mi)), kr, Math.sin(mi));
+  const tegak = sumbu(c), krBahu = kiri(s.arah + (s.putarBahu ?? 0)), krPinggul = kiri(s.arah + (s.putarPinggul ?? 0));
+  // Makin rebah, makin lengan mengikuti badan dan siku membuka ke samping, bukan ke bawah
+  const rebah = Math.max(0, Math.min(1, (Math.abs(c) - 0.8) / 0.6));
   const dada = tambah(s.pinggul, tegak, u.badan);
   const leher = tambah(dada, tegak, u.leher);
-  const r = { arah: s.arah, pinggul: s.pinggul, dada, leher, kepala: tambah(leher, tegak, u.rKepala * 1.36), telapak: s.kaki } as Rangka;
+  const r = { arah: s.arah, condong: c, pinggul: s.pinggul, dada, leher, kepala: tambah(leher, sumbu(c + (s.tunduk ?? 0)), u.rKepala * 1.36), telapak: s.kaki } as Rangka;
   for (const k of ["bahu", "siku", "tangan", "pangkalPaha", "lutut", "pergelangan"] as const) r[k] = {} as Anggota;
   r.kurang = {} as Rangka["kurang"];
   for (const sisi of SISI) {
     const m = sisi === "kiri" ? 1 : -1;
-    const bahu = tambah(dada, kr, m * u.bahu);
+    const bahu = tambah(dada, krBahu, m * u.bahu);
     const santai = tambah(tambah(tambah(bahu, [0, -(u.lenganAtas + u.lenganBawah) * 0.93, 0]), maju, 0.05), kr, m * 0.05);
     const t = s.tangan?.[sisi];
-    const l = ik(bahu, t ? campur(santai, t.ke, t.b) : santai, u.lenganAtas, u.lenganBawah, tambah(tambah([0, -0.5, 0], maju, -1), kr, m * 0.5));
-    const paha = tambah(s.pinggul, kr, m * u.pinggul);
-    const k = ik(paha, tambah(s.kaki[sisi].p, [0, u.pergelangan, 0]), u.paha, u.betis, tambah(tambah([0, 0.15, 0], maju, 1), kr, m * 0.15));
+    const l = ik(bahu, t ? campur(santai, t.ke, t.b) : santai, u.lenganAtas, u.lenganBawah, campur(tambah(tambah([0, -0.5, 0], maju, -1), kr, m * 0.5), tambah([0, 0.1, 0], kr, m), rebah));
+    const paha = tambah(s.pinggul, krPinggul, m * u.pinggul);
+    const mataKaki = tambah(s.kaki[sisi].p, [0, u.pergelangan, 0]);
+    const k = ik(paha, mataKaki, u.paha, u.betis, tambah(arahLutut(paha, mataKaki, s.arah), kr, m * 0.15));
     r.bahu[sisi] = bahu; r.siku[sisi] = l.tengah; r.tangan[sisi] = l.ujung;
     r.pangkalPaha[sisi] = paha; r.lutut[sisi] = k.tengah; r.pergelangan[sisi] = k.ujung;
     r.kurang[`tangan-${sisi}`] = l.kurang; r.kurang[`kaki-${sisi}`] = k.kurang;
   }
   return r;
+};
+
+/** Arah tekuk lutut yang benar untuk kaki dari `a` ke `b`: ke depan saat berdiri, ke atas saat kaki terjulur mendatar. */
+export const arahLutut = (a: V3, b: V3, arah: number): V3 => {
+  const [x, y, z] = kurang(b, a), k = kiri(arah), n = Math.hypot(x, y, z) || 1e-6;
+  return [(y * k[2] - z * k[1]) / n, (z * k[0] - x * k[2]) / n, (x * k[1] - y * k[0]) / n];
 };
 
 /** Panggul turun secukupnya supaya kedua telapak tetap menyentuh pijakannya. */

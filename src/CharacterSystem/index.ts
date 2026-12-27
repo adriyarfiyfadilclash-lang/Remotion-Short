@@ -3,3 +3,7 @@ export * from "./Rangka";
 export * from "./Langkah";
 export * from "./Benda";
 export * from "./Pemeriksa";
+export * from "./Gerak";
+export * from "./Aksi";
+export * from "./BuktiAksi";
+export * from "./Naskah";

@@ -1,7 +1,7 @@
 // Fungsi benda: titik sentuh, bentuk tabrakan, dan cara pakai yang benar. Ukurannya mengikuti anatomi tokoh.
 import { jarak, kiri, depan, kurang, tambah, titikKali, Ukuran, V3 } from "./Anatomi";
 
-export type Kotak = { id: string; pusat: V3; setengah: V3; /** Boleh disentuh tangan yang memegangnya. */ pegangan?: boolean };
+export type Kotak = { id: string; pusat: V3; setengah: V3; /** Boleh disentuh tangan yang memegangnya. */ pegangan?: boolean; /** Empuk: boleh tertekan sedalam ini (meter). */ lunak?: number };
 export type JenisBenda = {
   jenis: string; aksi: string[]; massa: number; tanganWajib: number; kotak: Kotak[]; jangkar: Record<string, V3>;
   /** Arah hadap pemakai terhadap arah benda (radian). */ hadap: number;
@@ -80,6 +80,15 @@ export const motor = (u: Ukuran): JenisBenda => {
     kotak: [{ id: "jok", pusat: [0, t - 0.05, -0.08], setengah: [0.07, 0.05, 0.26] }, { id: "mesin", pusat: [0, 0.24, 0], setengah: [0.05, 0.1, 0.2] },
       { id: "kemudi", pusat: [0, 0.5, 0.42], setengah: [0.04, 0.24, 0.03] }, { id: "stang", pusat: [0, 0.74, 0.38], setengah: [0.27, 0.014, 0.014], pegangan: true }],
     jangkar: { duduk: [0, t + u.rPinggul, 0], penumpang: [0, t + u.rPinggul, -0.24], "tangan-kiri": [0.21, 0.74, 0.38], "tangan-kanan": [-0.21, 0.74, 0.38], "kaki-kiri": [0.15, 0.17, 0.1], "kaki-kanan": [-0.15, 0.17, 0.1] },
+  };
+};
+/** Kepala kasur di sisi -x, tokoh duduk di tepi +z. */
+export const kasur = (u: Ukuran): JenisBenda => {
+  const t = u.pergelangan + u.betis - u.rPinggul + 0.02;
+  return {
+    jenis: "kasur", aksi: ["duduk", "berbaring", "tidur"], massa: 60, tanganWajib: 0, hadap: 0,
+    kotak: [{ id: "matras", pusat: [0, t - 0.08, 0], setengah: [0.95, 0.08, 0.45], lunak: 0.05 }, { id: "bantal", pusat: [-0.72, t + 0.04, 0], setengah: [0.2, 0.04, 0.3], lunak: 0.06 }],
+    jangkar: { duduk: [0.1, t + u.rPinggul - 0.02, 0.32], berdiri: [0.1, 0, 0.62], permukaan: [0, t, 0], bantal: [-0.72, t + 0.08, 0] },
   };
 };
 /** Tinggi nyaman untuk tangan: siku sedikit menekuk. */

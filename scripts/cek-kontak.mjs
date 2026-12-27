@@ -12,11 +12,12 @@ let gagal = false;
 for (const berkas of readdirSync(akar).filter((f) => f.endsWith("Kontak.ts"))) {
   const keluar = join(kerja, `${berkas}.cjs`);
   buildSync({ entryPoints: [join(akar, berkas)], bundle: true, platform: "node", format: "cjs", outfile: keluar, logLevel: "error" });
-  const { default: adegan, periksaKontak, ringkas } = createRequire(import.meta.url)(keluar);
+  const { default: adegan, periksaKontak, periksaAksi, ringkas } = createRequire(import.meta.url)(keluar);
   for (const a of adegan) {
     const salah = periksaKontak(a);
-    if (salah.length) { gagal = true; console.error(`GAGAL ${a.nama}:`); ringkas(salah).forEach((s) => console.error(`  - ${s}`)); }
-    else console.log(`${a.nama}: ${a.total + 1} frame lolos (anatomi, pijakan, pegangan, tembus).`);
+    const aksi = periksaAksi?.(a) ?? [];
+    if (salah.length || aksi.length) { gagal = true; console.error(`GAGAL ${a.nama}:`); [...ringkas(salah), ...aksi].forEach((s) => console.error(`  - ${s}`)); }
+    else console.log(`${a.nama}: ${a.total + 1} frame lolos (anatomi, pijakan, pegangan, tembus${a.aksi ? ", aksi terbukti" : ""}).`);
   }
 }
 process.exit(gagal ? 1 : 0);

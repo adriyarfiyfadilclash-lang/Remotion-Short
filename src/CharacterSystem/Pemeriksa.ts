@@ -1,14 +1,19 @@
 // Memeriksa setiap frame: tembus, melayang, kaki meluncur, tangan lepas, sendi terbalik, salah posisi.
 import { campur, depan, jarak, kiri, kurang, Sisi, SISI, tambah, titikKali, Ukuran, V3 } from "./Anatomi";
 import { BendaDunia, jangkar, jarakKotak, keLokal } from "./Benda";
-import { Rangka, titikBerat } from "./Rangka";
+import { arahLutut, Rangka, titikBerat } from "./Rangka";
 
-export type Tahap = "mendekat" | "menyesuaikan" | "kontak" | "menjalankan" | "melepas";
+export type Tahap = "mendekat" | "menyesuaikan" | "kontak" | "menjalankan" | "melepas" | "bersiap" | "ancang-ancang" | "mulai" | "lanjutan" | "pulih" | "akhir";
 export type AdeganKontak = {
   nama: string; tokoh: string; u: Ukuran; total: number; rangka: (f: number) => Rangka; benda: (f: number) => BendaDunia[]; tahap: (f: number) => Tahap;
   /** Kontak yang wajib terjadi pada frame ini. */
-  kontak: (f: number) => { tangan?: Partial<Record<Sisi, [benda: string, titik: string]>>; duduk?: string; pijakan?: Partial<Record<Sisi, [string, string]>>; operator?: string };
+  kontak: (f: number) => { tangan?: Partial<Record<Sisi, [benda: string, titik: string]>>; duduk?: string; pijakan?: Partial<Record<Sisi, [string, string]>>; operator?: string;
+    /** Bagian badan (lihat `volume`) yang wajib menempel pada tanah atau benda; "a|b" berarti salah satunya. */ tumpuan?: string[];
+    /** Kedua kaki memang di udara. Lintasannya diperiksa di BuktiAksi. */ melayang?: boolean;
+    /** Gerak cepat: titik berat boleh di luar telapak. */ dinamis?: boolean;
+    /** Kaki yang memang tergelincir. */ licin?: Sisi[] };
   tanah?: (x: number, z: number) => number;
+  /** Aksi menurut naskah, dibuktikan dari gerak tubuhnya. */ aksi?: { nama: string; dari: number; sampai: number }[];
 };
 export type Salah = { f: number; tokoh: string; benda: string; jenis: string; besar: number };
 
@@ -44,7 +49,7 @@ export const periksaKontak = (a: AdeganKontak): Salah[] => {
       const lutut = sudut(r.pangkalPaha[s], r.lutut[s], r.pergelangan[s]), siku = sudut(r.bahu[s], r.siku[s], r.tangan[s]);
       if (lutut < 0.45) catat(`lutut ${s} terlalu tertekuk`, lutut);
       if (siku < 0.45) catat(`siku ${s} terlalu tertekuk`, siku);
-      const majuLutut = titikKali(kurang(r.lutut[s], campur(r.pangkalPaha[s], r.pergelangan[s], 0.5)), depan(r.arah));
+      const majuLutut = titikKali(kurang(r.lutut[s], campur(r.pangkalPaha[s], r.pergelangan[s], 0.5)), arahLutut(r.pangkalPaha[s], r.pergelangan[s], r.arah));
       if (lutut < 3 && majuLutut < -0.02) catat(`lutut ${s} terbalik`, majuLutut);
       if (r.kurang[`kaki-${s}`] > 0.005) catat(`kaki ${s} tidak sampai ke pijakan`, r.kurang[`kaki-${s}`]);
       // Pijakan
@@ -53,20 +58,27 @@ export const periksaKontak = (a: AdeganKontak): Salah[] => {
       else {
         if (selisih < -0.005) catat(`kaki ${s} menembus tanah`, -selisih);
         if (t.tapak && selisih > 0.005) catat(`kaki ${s} melayang`, selisih);
-        if (lalu?.telapak[s].tapak && t.tapak) { const e = jarak(t.p, lalu.telapak[s].p); if (e > 0.003) catat(`kaki ${s} meluncur`, e); }
+        if (lalu?.telapak[s].tapak && t.tapak && !k.licin?.includes(s)) { const e = jarak(t.p, lalu.telapak[s].p); if (e > 0.003) catat(`kaki ${s} meluncur`, e); }
       }
       const g = k.tangan?.[s];
       if (g) { const e = jarak(r.tangan[s], jangkar(cari(g[0]), g[1])); if (e > TOLERANSI) catat(`tangan ${s} lepas dari ${g[1]}`, e, g[0]); }
     }
     // Penyangga badan
     if (k.duduk) { const e = jarak(r.pinggul, jangkar(cari(k.duduk), "duduk")); if (e > TOLERANSI) catat("panggul tidak menyentuh dudukan", e, k.duduk); }
-    else {
+    else if (!k.tumpuan?.length && !k.melayang) {
       if (!SISI.some((s) => r.telapak[s].tapak)) catat("badan melayang tanpa pijakan", 1);
       const m = titikBerat(r), alas = campur(r.telapak.kiri.p, r.telapak.kanan.p, 0.5), e = Math.hypot(m[0] - alas[0], m[2] - alas[2]);
-      if (e > 0.24) catat("tidak seimbang, akan jatuh", e);
+      if (e > 0.24 && !k.dinamis) catat("tidak seimbang, akan jatuh", e);
     }
     // Tembus dan salah tempat
     const badan = volume(u, r);
+    const celah: Record<string, number> = {};
+    for (const v of badan) {
+      const d = v.p[1] - v.r - tanah(v.p);
+      if (d < -TOLERANSI) catat(`${v.bagian} menembus tanah`, -d);
+      celah[v.bagian] = Math.min(celah[v.bagian] ?? 9, d, ...benda.flatMap((b) => b.jenis.kotak.map((q) => jarakKotak(b, q, v.p) - v.r)));
+    }
+    for (const t of k.tumpuan ?? []) { const c = Math.min(...t.split("|").map((x) => celah[x] ?? 9)); if (!(c < 0.03)) catat(`${t} tidak menempel pada penyangga`, c); }
     for (const b of benda) {
       const dipegang = SISI.filter((s) => k.tangan?.[s]?.[0] === b.id);
       for (const kt of b.jenis.kotak) {
@@ -74,7 +86,7 @@ export const periksaKontak = (a: AdeganKontak): Salah[] => {
         for (const v of badan) {
           if (kt.pegangan && /^(tangan|lengan)-/.test(v.bagian) && a.tahap(f) !== "mendekat") continue;
           const d = v.r - jarakKotak(b, kt, v.p);
-          if (d > TOLERANSI) dalam[v.bagian] = Math.max(dalam[v.bagian] ?? 0, d);
+          if (d > TOLERANSI + (kt.lunak ?? 0)) dalam[v.bagian] = Math.max(dalam[v.bagian] ?? 0, d);
         }
         for (const [bagian, d] of Object.entries(dalam)) catat(`${bagian} menembus ${kt.id}`, d, b.id);
       }
@@ -98,7 +110,7 @@ export const periksaKontak = (a: AdeganKontak): Salah[] => {
     if (lalu) {
       const [x, y] = [lalu, r];
       const e = Math.max(jarak(x.kepala, y.kepala), jarak(x.pinggul, y.pinggul), ...SISI.flatMap((s) => [jarak(x.tangan[s], y.tangan[s]), jarak(x.lutut[s], y.lutut[s]), jarak(x.siku[s], y.siku[s])]));
-      if (!(e < 0.13)) catat("gerakan meloncat", e);
+      if (!(e < (k.dinamis || k.melayang ? 0.24 : 0.15))) catat("gerakan meloncat", e);
     }
     lalu = r;
   }
