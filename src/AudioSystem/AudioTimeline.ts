@@ -9,7 +9,7 @@ export type Mesin = { benda: string; aset: string; pos: (f: number) => V3; kuat:
 const acak = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 100000) / 100000; };
 const VARIASI = 8;
 
-export const susunJalur = (o: { nama: string; total: number; akustik: Akustik; kamera: (f: number) => Kamera; kontak: Kontak[]; mesin: Mesin[]; dialog?: Dialog[]; penguatDb?: number }): JalurSuara => {
+export const susunJalur = (o: { nama: string; total: number; akustik: Akustik; kamera: (f: number) => Kamera; kontak: Kontak[]; mesin: Mesin[]; dialog?: Dialog[]; penguatDb?: number; /** Frame saat gambar berganti sudut; perpindahan kamera di situ bukan gerak, jadi nada tidak bergeser. */ potong?: number[] }): JalurSuara => {
   const terakhir: Record<string, number> = {};
   const nomor: Record<string, number> = {};
   const r = (x: number) => Math.round(x * 1e4) / 1e4;
@@ -28,7 +28,7 @@ export const susunJalur = (o: { nama: string; total: number; akustik: Akustik; k
     id: `${m.benda}/${m.aset}`, benda: m.benda, aset: m.aset, akustik: o.akustik, lapis: m.lapis, prioritas: LAPIS[m.lapis].prioritas,
     volumeDb: LAPIS[m.lapis].db + (m.volumeDb ?? 0),
     kuat: fr.map((f) => r(Math.max(0, m.kuat(f)))),
-    nada: fr.map((f) => r((m.nada?.(f) ?? 1) * doppler(o.kamera, m.pos, Math.max(1, f)))),
+    nada: fr.map((f) => r((m.nada?.(f) ?? 1) * (o.potong?.includes(f) ? 1 : doppler(o.kamera, m.pos, Math.max(1, f))))),
     pan: fr.map((f) => r(panKe(o.kamera(f), m.pos(f)))),
     redamDb: fr.map((f) => r(redamJarak(jarakKe(o.kamera(f), m.pos(f))))),
     halangan: fr.map((f) => r(m.halangan?.(f) ?? 0)),

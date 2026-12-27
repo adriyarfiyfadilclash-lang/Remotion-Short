@@ -136,7 +136,9 @@ export const AirSelokan: React.FC<{ air: Air }> = ({ air }) => {
     const x = p.getX(i), z = p.getZ(i), hilir = THREE.MathUtils.smoothstep(z, SUMBATAN[2] - 0.8, SUMBATAN[2] + 0.1), hulu = 1 - THREE.MathUtils.smoothstep(z, 5, 7.5);
     const riak = 0.004 * Math.sin(z * 9 + air.jarak * 9) + 0.003 * Math.sin(x * 13 + z * 4 + air.jarak * 6);
     const tertahan = Math.min(air.y, air.y * hulu - 0.12 * (1 - hulu));
-    p.setY(i, DASAR_SELOKAN + 0.1 + (tertahan - DASAR_SELOKAN - 0.1) * hilir + riak);
+    // Jalan sedikit cembung: luapan melebar di sisi selokan dan menipis sebelum tengah jalan, tepinya berkelok
+    const tepi = 0.2 * THREE.MathUtils.smoothstep(x + 0.09 * Math.sin(z * 1.7) + 0.05 * Math.sin(z * 4.3 + 1), -1.5, -0.35);
+    p.setY(i, DASAR_SELOKAN + 0.1 + (tertahan - DASAR_SELOKAN - 0.1) * hilir + riak - tepi);
     uv.setXY(i, x / 0.9, (z + air.jarak) / 1.8);
   }
   p.needsUpdate = uv.needsUpdate = true;
@@ -177,7 +179,7 @@ export const Sandal: React.FC<{ jenis: Pasang; sisi: "kiri" | "kanan"; pos: V3; 
 );
 
 /** Karung beras bekas. `isi` 0 kempis di tanah, 1 penuh. Titik asal di alasnya; mulut karung di atas. */
-export const Karung: React.FC<{ pos: V3; isi: number; rot?: V3 }> = ({ pos, isi, rot }) => {
+export const Karung: React.FC<{ pos: V3; isi: number; rot?: V3; skala?: number }> = ({ pos, isi, rot, skala = 1 }) => {
   const kain = useMemo(() => { const t = kanvas(512, 256, (c) => { c.fillStyle = "#e6decb"; c.fillRect(0, 0, 512, 256); for (let i = 0; i < 512; i += 8) { c.fillStyle = `rgba(120,105,80,${0.06 + 0.06 * ((i / 8) % 2)})`; c.fillRect(i, 0, 4, 256); } for (let i = 0; i < 256; i += 8) { c.fillStyle = "rgba(120,105,80,.08)"; c.fillRect(0, i, 512, 4); } c.fillStyle = HIJAU; for (const x of [40, 60, 296, 316]) c.fillRect(x, 0, 8, 256); c.font = "900 54px Arial, sans-serif"; c.fillStyle = "#c9423a"; c.textAlign = "center"; c.fillText("BERAS", 180, 130); c.fillText("BERAS", 436, 130); }); t.wrapS = THREE.RepeatWrapping; return t; }, []);
   const g = useMemo(() => {
     const T = 0.16 + 0.62 * Math.min(1, isi * 1.6), R = 0.2 + 0.1 * isi;
@@ -193,7 +195,7 @@ export const Karung: React.FC<{ pos: V3; isi: number; rot?: V3 }> = ({ pos, isi,
     return { q, T, R };
   }, [isi]);
   return (
-    <group position={pos} rotation={rot}>
+    <group position={pos} rotation={rot} scale={skala}>
       <mesh geometry={g.q} castShadow receiveShadow><meshStandardMaterial map={kain} roughness={0.95} side={THREE.DoubleSide} /></mesh>
       <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.8, 1]}><circleGeometry args={[g.R * 0.8, 24]} /><meshStandardMaterial color="#b9ae95" side={THREE.DoubleSide} /></mesh>
     </group>

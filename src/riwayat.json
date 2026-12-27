@@ -2,7 +2,7 @@
   "video": [
     { "id": "jantung", "judul": "Cara Kerja Jantung: 100.000 Detak Sehari", "tema": "cara kerja jantung manusia" },
     { "id": "kolam", "judul": "Kolam Dikuras 5 Menit Sebelum Lomba", "tema": "penjaga kolam menguras kolam karena kabel lampu bocor listrik", "catatan": "baru klip uji 15 detik" },
-    { "id": "sandal", "judul": "Sandal Satu Masjid Hilang Saat Salat", "tema": "pemulung dituduh mencuri padahal menyelamatkan sandal jemaah dari selokan meluap", "catatan": "naskah disetujui; baru tokoh dan tempat, belum ada gerak, suara, dan render" }
+    { "id": "sandal", "judul": "Sandal Satu Masjid Hilang Saat Salat", "tema": "pemulung dituduh mencuri padahal menyelamatkan sandal jemaah dari selokan meluap", "catatan": "naskah disetujui; gerak, suara, dan render lengkap 72 detik" }
   ],
   "contohJanganDitiru": [
     "awak kapal membuang pelampung",

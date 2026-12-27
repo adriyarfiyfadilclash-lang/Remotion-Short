@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { Cuaca, kartunkan, Olah, PantulanLangit, Pencahayaan, useCahaya, warna as keWarna } from "../../LightingSystem";
 import { acak, Kabel, Kotak, Model, useBahan, uvDunia, V3 } from "./bahan";
 import { DepanPintu, Gerobak, Jemuran, PosRonda, Spanduk, Tandon, Tiang, Warung } from "./benda";
+import { DASAR_SELOKAN } from "../../WorldSystem";
 import { AirSelokan, Masjid, Sumbatan } from "./masjid";
 import { Pagar, Rumah } from "./rumah";
 import type { Air } from "../../WorldSystem";
@@ -38,7 +39,8 @@ const Pantulan: React.FC = () => <PantulanLangit k={useCahaya()} kuat={0.95} />;
 /** Permukaan tanah yang tidak rata sempurna. */
 const Datar: React.FC<{ x: number; z: number; l: number; p: number; y: number; bahan: THREE.Material; gelombang?: number }> = ({ x, z, l, p, y, bahan, gelombang = 0 }) => {
   const g = useMemo(() => {
-    const q = new THREE.PlaneGeometry(l, p, Math.ceil(l * 3), Math.ceil(p * 3));
+    // Yang benar-benar datar cukup satu petak: tampilannya sama, jauh lebih ringan
+    const q = new THREE.PlaneGeometry(l, p, gelombang ? Math.ceil(l * 3) : 1, gelombang ? Math.ceil(p * 3) : 1);
     q.rotateX(-Math.PI / 2);
     q.translate(x, 0, z);
     const a = q.attributes.position;
@@ -102,7 +104,8 @@ export const GangDunia: React.FC<{ sudut: Sudut; jam: number; cuaca?: Cuaca; han
       <Kamera s={sudut} />
       <Bukit />
       {/* Tanah, jalan, trotoar, selokan */}
-      <Datar x={0} z={-40} l={150} p={130} y={-0.09} bahan={rumput} />
+      {/* Bila selokannya berisi air, rumput dibelah supaya dasarnya benar-benar cekung */}
+      {air ? <><Datar x={-38.5} z={-40} l={73} p={130} y={-0.09} bahan={rumput} /><Datar x={36.65} z={-40} l={76.7} p={130} y={-0.09} bahan={rumput} /><mesh position={[-1.85, DASAR_SELOKAN, -13]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[0.6, 50]} /><meshStandardMaterial color="#4b4636" roughness={0.8} /></mesh></> : <Datar x={0} z={-40} l={150} p={130} y={-0.09} bahan={rumput} />}
       <Datar x={-9} z={-13} l={13.9} p={48} y={-0.03} bahan={tanah} gelombang={0.03} />
       <Datar x={9} z={-13} l={14} p={48} y={-0.03} bahan={tanah} gelombang={0.03} />
       <Datar x={0} z={-13} l={3.2} p={50} y={0} bahan={aspal} gelombang={0.012} />

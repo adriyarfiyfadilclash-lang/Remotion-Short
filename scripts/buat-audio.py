@@ -121,6 +121,19 @@ def sesaat(s):
         f = 2700 if s["jenis"] == "tik" else 2150
         x = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.83 * t) + .4 * r.standard_normal(len(t)) * np.exp(-t * 900)) * np.exp(-t / .006) * np.minimum(1, t / .0005)
         return x / np.abs(x).max()
+    if s["aset"] == "sumbat:lepas":
+        # Sampah tercabut (sedotan rendah naik nada), lalu air tertahan berhamburan
+        n = int(SR * 2.2)
+        t = np.arange(n) / SR
+        x = 1.6 * np.sin(2 * np.pi * np.cumsum(70 + 260 * np.minimum(1, t / .16) ** 2) / SR) * np.exp(-((t - .09) / .06) ** 2)
+        gebyur = saring(r.standard_normal(n), 180, 3200)
+        x += gebyur / gebyur.std() * .42 * np.interp(t, [0, .1, .22, .7, 2.2], [0, .15, 1, .5, 0])
+        for _ in range(70):
+            m = int(SR * r.uniform(.12, 1.7)); tt = np.arange(n - m) / SR
+            f0 = r.uniform(260, 1100)
+            x[m:] += r.uniform(.05, .4) * np.exp(-m / SR) * np.sin(2 * np.pi * (f0 * tt + f0 * 5 * tt ** 2)) * np.exp(-tt / r.uniform(.015, .04))
+        x *= np.minimum(1, t / .001)
+        return x / np.abs(x).max()
     raise SystemExit(f"GAGAL: belum ada bunyi untuk aset {s['aset']}")
 
 
@@ -161,6 +174,15 @@ def kontinu(nama, n):
     elif nama == "getar-pelat":
         g = np.clip(pelan(17), 0, 3) ** 2
         x = saring(d * g, 160, 700) + .3 * saring(r.standard_normal(n) * (r.random(n) < .0009) * 30, 900, 3200)
+    elif nama == "air-selokan":
+        # Arus dangkal: desis berombak + gelembung kecil bernada naik yang tak pernah berulang
+        x = saring(d, 250, 1500) * np.clip(1 + .35 * pelan(3), .3, 2)
+        x = x / x.std() * .55 + .22 * saring(r.standard_normal(n), 1500, 5000) / .5 * np.clip(1 + .5 * pelan(8), 0, 2)
+        for _ in range(int(n / SR * 22)):
+            m = r.integers(0, max(1, n - SR // 8)); L = r.uniform(.03, .09); tt = np.arange(int(L * SR)) / SR
+            f0 = r.uniform(330, 1300)
+            c = np.sin(2 * np.pi * (f0 * tt + f0 * 4 * tt ** 2)) * np.sin(np.pi * tt / L) ** 2 * r.uniform(.2, 1.1)
+            e = min(len(c), n - m); x[m:m + e] += c[:e]
     elif nama == "burung-sore":
         x = np.zeros(n)
         for _ in range(int(n / SR * 1.1)):

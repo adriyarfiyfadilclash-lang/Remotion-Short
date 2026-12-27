@@ -1,0 +1,96 @@
+"""Campuran akhir video sandal: ucapan + SFX + musik karangan sendiri -> out/sandal/suara.wav (tidak ikut repo).
+python scripts/campur-sandal.py waktu.json   (waktu.json: total, dialog[{id,f,n}], adegan[{id,mulai,n}], lepas)"""
+import json
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+SR, F = 48000, 1600
+AKAR = Path(__file__).resolve().parent.parent
+j = json.load(open(sys.argv[1]))
+n = j["total"] * F
+db = lambda x: 10 ** (np.asarray(x, float) / 20)
+
+
+def baca(p, kanal):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ar", str(SR), "-ac", str(kanal), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32).reshape(-1, kanal).astype(float)
+
+
+m0 = {a["id"]: a["mulai"] / 30 for a in j["adegan"]}
+akhir = j["total"] / 30
+musik = np.zeros((n + SR * 4, 2))
+rng = np.random.default_rng(7)
+
+
+def petik(t, hz, kuat, lama=1.6, kiri=.5):
+    """Bilah kayu bernada, mirip kalimba."""
+    L = int(lama * SR)
+    x = np.arange(L) / SR
+    v = (np.sin(2 * np.pi * hz * x) + .32 * np.sin(2 * np.pi * hz * 2.76 * x) * np.exp(-x * 14) + .15 * np.sin(2 * np.pi * hz * 5.4 * x) * np.exp(-x * 30)) * np.exp(-x * 3.1) * np.minimum(1, x / .003) * kuat
+    i = int(t * SR)
+    e = min(L, len(musik) - i)
+    if e > 0:
+        musik[i:i + e] += v[:e, None] * [np.cos(kiri * np.pi / 2), np.sin(kiri * np.pi / 2)]
+
+
+def dengung(a, b, nada, kuat, naik=1.2, turun=1.2):
+    x = np.arange(int((b - a) * SR)) / SR
+    s = sum(np.sin(2 * np.pi * h * x + q) + .5 * np.sin(2 * np.pi * h * 1.003 * x) + .22 * np.sin(2 * np.pi * h * 2 * x) for q, h in enumerate(nada)) / len(nada)
+    s *= np.interp(x, [0, naik, b - a - turun, b - a], [0, 1, 1, 0]) * kuat * (1 + .12 * np.sin(2 * np.pi * .23 * x))
+    i = int(a * SR)
+    musik[i:i + len(s)] += s[:len(musik) - i, None]
+
+
+hz = lambda k: 220 * 2 ** (k / 12)  # A3 = 0
+# Curiga: denyut rendah berselang, makin rapat sampai karung kosong; lalu benar-benar hening
+t, b9 = .3, m0["menoleh"]
+pola, i = [0, 3, 0, 5, 0, 3, -2, 0], 0
+while t < b9 - .35:
+    petik(t, hz(pola[i % 8] - 12), .5 + .12 * (i % 4 == 0), 1.2, .4 + .2 * (i % 2))
+    t += .52 if t < m0["tunjuk"] else .36
+    i += 1
+dengung(0, b9, [hz(-24), hz(-17)], .2)
+# Kilas balik sampai akhir: hangat, pentatonis, lambat
+a, t, i = m0["meluap"], m0["meluap"] + .3, 0
+akor = [[-12, 0, 4, 7], [-15, -3, 4, 9], [-19, -7, 0, 5], [-17, -5, 2, 7]]
+while t < akhir - 1.6:
+    k = akor[(i // 8) % 4]
+    petik(t, hz(3 + k[[0, 2, 1, 3, 2, 1, 3, 2][i % 8]]), .42 if i % 8 else .6, 2.2, .3 + .4 * rng.random())
+    if i % 8 == 0:
+        dengung(t, min(akhir - .1, t + 3.5), [hz(3 + q) for q in k[:3]], .13, .7, .9)
+    t += .4
+    i += 1
+for q, v in enumerate([3, 7, 10, 15]):
+    petik(akhir - 1.5 + q * .07, hz(v), .5, 1.5, .5)
+musik = musik[:n]
+musik *= .1 / np.sqrt((musik[musik.any(1)] ** 2).mean())
+
+ucap = np.zeros((n, 2))
+turun = np.zeros(n)
+for d in j["dialog"]:
+    v = baca(AKAR / f"public/uji/sandal/{d['id']}.wav", 1)[:, 0]
+    keras = v[np.abs(v) > .02]
+    v *= .13 / np.sqrt((keras ** 2).mean())
+    i = d["f"] * F
+    e = min(len(v), n - i)
+    ucap[i:i + e] += v[:e, None]
+    turun = np.maximum(turun, np.interp(np.arange(n), [i - .15 * SR, i, i + e, i + e + .4 * SR], [0, 1, 1, 0]))
+sfx = baca(AKAR / "public/audio/sandal.wav", 2)
+sfx = np.pad(sfx, ((0, max(0, n - len(sfx))), (0, 0)))[:n]
+x = ucap + sfx * .8 + musik * (db(-13 - 7 * turun))[:, None]
+x[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
+o = AKAR / "out/sandal"
+o.mkdir(parents=True, exist_ok=True)
+with wave.open(str(o / "mentah.wav"), "wb") as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((np.clip(x * .6, -1, 1) * 32767).astype("<i2").tobytes())
+u = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(o / "mentah.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+q = json.loads(u[u.rindex("{"):])
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(o / "mentah.wav"), "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}", "-ar", str(SR), str(o / "suara.wav")], check=True)
+r = lambda v: 20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9)
+bicara = turun > .99
+print(f"total {akhir:.1f} dtk; saat berdialog: ucapan {r(ucap[bicara]):.1f} dB, bunyi lain {r((x - ucap)[bicara]):.1f} dB; mentah {q['input_i']} LUFS")

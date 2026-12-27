@@ -22,7 +22,7 @@ export const pijakan = (x: number, z: number) => {
   const dz = Math.abs(z - MASJID.z);
   if (x < TEPI_TERAS && dz < MASJID.lebar / 2) return MASJID.tinggiTeras;
   if (x < TEPI_UNDAK && dz < UNDAK_Z) return MASJID.tinggiUndak;
-  if (x > -2.12 && x < -1.58 && z > JEMBATAN.dari && z < JEMBATAN.sampai) return JEMBATAN.y;
+  if (x > -2.1 && x < -1.6 && z > JEMBATAN.dari && z < JEMBATAN.sampai) return JEMBATAN.y;
   return 0;
 };
 

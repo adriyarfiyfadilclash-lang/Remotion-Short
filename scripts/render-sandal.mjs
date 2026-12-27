@@ -1,0 +1,53 @@
+// Merender dunia 3D video sandal per adegan (720x1280), lalu menyusunnya jadi public/uji/sandal/dunia.mp4 30 gambar/detik.
+// node scripts/render-sandal.mjs [id-adegan ...]   Adegan yang gambarnya sudah lengkap dilewati; hapus foldernya di out/sandal/ untuk mengulang.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderFrames, selectComposition } from "@remotion/renderer";
+import esbuild from "esbuild";
+
+const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), kerja = path.join(akar, "out/sandal");
+fs.mkdirSync(kerja, { recursive: true });
+const info = path.join(kerja, "cerita.mjs");
+esbuild.buildSync({ entryPoints: [path.join(akar, "src/sinema/sandalCerita.ts")], bundle: true, format: "esm", platform: "node", outfile: info });
+const { cerita, dialog, totalCerita } = await import(info);
+const adegan = cerita().map(({ id, mulai, n, tiap }) => ({ id, mulai, n, tiap }));
+fs.writeFileSync(path.join(kerja, "waktu.json"), JSON.stringify({ total: totalCerita(), dialog: dialog().map(({ id, f, n }) => ({ id, f, n })), adegan }));
+const pilih = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, timeoutInMilliseconds = 300000;
+// Dicicil per potongan kecil: bila terputus, potongan yang sudah selesai tidak diulang
+const CICIL = 48;
+const potongan = adegan.flatMap((s) => Array.from({ length: Math.ceil(s.n / CICIL) }, (_, i) => ({ id: s.id, tiap: s.tiap, dari: s.mulai + i * CICIL, sampai: Math.min(s.mulai + s.n, s.mulai + (i + 1) * CICIL) - 1, dir: path.join(kerja, s.id, String(i).padStart(2, "0")) })));
+const jumlah = (p) => Math.ceil((p.sampai - p.dari + 1) / p.tiap);
+const gambar = (p) => (fs.existsSync(p.dir) ? fs.readdirSync(p.dir).filter((x) => x.endsWith(".jpeg")).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((x) => path.join(p.dir, x)) : []);
+const selesai = (p) => fs.existsSync(path.join(p.dir, "selesai")) && gambar(p).length === jumlah(p);
+const antre = potongan.filter((p) => (!pilih.length || pilih.includes(p.id)) && !selesai(p));
+if (antre.length) {
+  const serveUrl = await bundle({ entryPoint: path.join(akar, "src/sinema/index.tsx") });
+  const total = antre.reduce((a, p) => a + jumlah(p), 0), mulai = Date.now();
+  let jadi = 0;
+  // Satu browser hanya memakai sebagian prosesor, jadi tiga dijalankan berdampingan
+  await Promise.all([0, 1, 2].map(async () => {
+    const puppeteerInstance = await openBrowser("chrome", { chromiumOptions });
+    const composition = await selectComposition({ serveUrl, id: "DuniaSandal", puppeteerInstance, timeoutInMilliseconds, chromiumOptions });
+    for (let p; (p = antre.shift()); ) {
+      fs.rmSync(p.dir, { recursive: true, force: true });
+      fs.mkdirSync(p.dir, { recursive: true });
+      await renderFrames({ composition, serveUrl, puppeteerInstance, inputProps: {}, frameRange: [p.dari, p.sampai], everyNthFrame: p.tiap, imageFormat: "jpeg", jpegQuality: 95, outputDir: p.dir, concurrency: 1, timeoutInMilliseconds, chromiumOptions, muted: true, onStart: () => undefined, onFrameUpdate: () => undefined });
+      if (gambar(p).length !== jumlah(p)) throw new Error(`${p.dir}: ${gambar(p).length} gambar, seharusnya ${jumlah(p)}`);
+      fs.writeFileSync(path.join(p.dir, "selesai"), "");
+      jadi += jumlah(p);
+      const d = (Date.now() - mulai) / 1000;
+      console.log(`${p.id} ${path.basename(p.dir)}: ${jadi}/${total} gambar, ${(d / jadi).toFixed(2)} dtk/gambar, sisa ${Math.round(((total - jadi) * d) / jadi / 60)} menit`);
+    }
+    await puppeteerInstance.close({ silent: true });
+  }));
+}
+if (potongan.every(selesai)) {
+  const daftar = potongan.flatMap((s) => { const g = gambar(s); return Array.from({ length: s.sampai - s.dari + 1 }, (_, f) => `file '${g[Math.floor(f / s.tiap)]}'\nduration 0.0333333`); });
+  fs.writeFileSync(path.join(kerja, "daftar.txt"), daftar.join("\n"));
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-r", "30", "-f", "concat", "-safe", "0", "-i", path.join(kerja, "daftar.txt"), "-vf", "settb=1/30,setpts=N,scale=1080:1920:flags=lanczos,unsharp=5:5:0.35", "-r", "30", "-frames:v", String(totalCerita()), "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-g", "15", "-pix_fmt", "yuv420p", path.join(akar, "public/uji/sandal/dunia.mp4")]);
+  console.log("dunia.mp4 jadi");
+}
+process.exit(0);

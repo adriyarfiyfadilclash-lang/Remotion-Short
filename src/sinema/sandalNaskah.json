@@ -1,0 +1,83 @@
+{
+  "catatan": "Naskah disetujui pemilik repo. detik = panjang ucapan (diisi scripts/buat-dialog-sandal.py); berkas suaranya tidak ikut repo publik karena meniru suara orang (berizin).",
+  "suara": {
+    "narator": "Darga",
+    "rt": "Yanto",
+    "ujo": "KakekSambo",
+    "dimas": ""
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Pemulung ini mengambil semua sandal di masjid, saat pemiliknya sedang salat.",
+      "detik": 3.84
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Dua puluh tiga pasang. Tidak satu pun ia sisakan.",
+      "detik": 3.113
+    },
+    {
+      "id": "r1",
+      "siapa": "rt",
+      "teks": "Lho, sandal saya mana?",
+      "detik": 2.72
+    },
+    {
+      "id": "d1",
+      "siapa": "dimas",
+      "teks": "Dibawa Mang Ujo, Pak! Pakai karung!",
+      "detik": 3.04
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Semua langsung yakin. Pemulung, karung, sandal hilang. Apa lagi kalau bukan maling?",
+      "detik": 5.6
+    },
+    {
+      "id": "r2",
+      "siapa": "rt",
+      "teks": "Pasti sudah dijual!",
+      "detik": 1.247
+    },
+    {
+      "id": "u1",
+      "siapa": "ujo",
+      "teks": "Sebentar, Pak. Sedikit lagi.",
+      "detik": 2.24
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Hujan di hulu membuat selokan meluap. Ia tidak berteriak, karena tidak mau mengganggu yang sedang salat.",
+      "detik": 5.909
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Dua puluh tiga pasang. Semuanya selamat.",
+      "detik": 2.354
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Yang hanyut cuma satu. Miliknya sendiri.",
+      "detik": 2.4
+    },
+    {
+      "id": "r3",
+      "siapa": "rt",
+      "teks": "Pakai punya saya, Mang.",
+      "detik": 1.28
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Pernah salah menilai orang? Ceritakan di komentar.",
+      "detik": 2.366
+    }
+  ]
+}

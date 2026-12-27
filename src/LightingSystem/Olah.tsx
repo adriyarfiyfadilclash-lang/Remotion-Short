@@ -56,6 +56,32 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 
+/** Benda yang bayangannya tidak mungkin jatuh ke dalam bingkai tidak ikut digambar ke peta bayangan. Hasil gambarnya sama, rendernya lebih cepat. */
+const pangkasBayangan = (scene: THREE.Scene, camera: THREE.Camera) => {
+  scene.updateMatrixWorld();
+  camera.updateMatrixWorld();
+  let sinar: THREE.DirectionalLight | null = null;
+  scene.traverse((o) => { const l = o as THREE.DirectionalLight; if (l.isDirectionalLight && l.castShadow) sinar = l; });
+  if (!sinar) return;
+  const l = sinar as THREE.DirectionalLight, a = new THREE.Vector3().setFromMatrixPosition(l.target.matrixWorld).sub(new THREE.Vector3().setFromMatrixPosition(l.matrixWorld)).normalize();
+  const bingkai = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)), b = new THREE.Sphere(), c = new THREE.Vector3();
+  scene.traverse((o) => {
+    const m = o as THREE.InstancedMesh;
+    if (!m.isMesh || !(m.castShadow || m.userData.bayangan) || !m.frustumCulled) return;
+    m.userData.bayangan = true;
+    if (m.isInstancedMesh) { if (!m.boundingSphere) m.computeBoundingSphere(); b.copy(m.boundingSphere!); } else { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); b.copy(m.geometry.boundingSphere!); }
+    b.applyMatrix4(m.matrixWorld);
+    b.radius += 0.25;
+    c.copy(b.center);
+    const langkah = b.radius * 0.5, r = b.radius;
+    b.radius = r * 1.1;
+    let kena = false;
+    // Bola benda digeser searah sinar sampai menembus tanah
+    for (let t = 0; !kena && b.center.y > -1 - r; t += langkah) { b.center.copy(c).addScaledVector(a, t); kena = bingkai.intersectsSphere(b); if (a.y > -0.05) { kena = true; } }
+    m.castShadow = kena;
+  });
+};
+
 /** Pasang satu kali di dalam <Pencahayaan>. Mengambil alih penggambaran, jadi gambar akhir lewat sini. */
 export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; batas?: number; fokus?: number; kabur?: number; garis?: number; warnaKuat?: number }> = ({ ao = 0.85, radius = 0.55, pendar = 0.35, batas = 0.86, fokus = 8, kabur = 0, garis = 0, warnaKuat = 0.94 }) => {
   const frame = useCurrentFrame();
@@ -85,6 +111,7 @@ export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; bat
       gl.setRenderTarget(ke);
       gl.render(a.s, a.kam);
     };
+    pangkasBayangan(scene, camera);
     gl.setRenderTarget(utama);
     gl.render(scene, camera);
     const dasar = { dalam: utama.depthTexture, balik: camera.projectionMatrixInverse, px };
