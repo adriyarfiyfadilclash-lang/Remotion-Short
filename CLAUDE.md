@@ -15,6 +15,11 @@ Yang berubah dari aturan lama:
 9. **Penyerahan**: kirim ZIP (susunan bagian 8) beserta judul dan tag siap salin, total maksimal 100 huruf, tanpa caption. **Jangan merender video penuh**; pemilik repo merendernya sendiri. Periksa dengan gambar contoh tiap adegan.
 10. Tokoh atau latar baru: kirim satu gambar contoh dulu dan tunggu persetujuan.
 
+**Skill `aturan-video-stickman`** (`.claude/skills/aturan-video-stickman/SKILL.md`, dari pemilik repo 30 Des 2026) wajib dipakai untuk setiap video, ide, judul, atau ZIP baru. Isinya jangan diubah tanpa permintaan. Yang perlu diketahui di repo ini:
+
+- "File lengkap" yang disebutnya (`/mnt/project-files/...`) tidak ada di sini; salinan repo adalah `docs/ATURAN-VIDEO.md`, dan baru berisi bagian 0-18. Bagian 19-22 (teknik latar 3D, tokoh 3D bergaya tinta, penyempurnaan gambar akhir) untuk sementara mengikuti ringkasan di skill sampai pemilik repo mengirim file lengkap yang baru.
+- Bagian 21 menggantikan "tokoh tetap 2D" di berkas ini dan dokumen lain untuk video baru: tokoh dibuat 3D bergaya tinta (inverted hull, arsiran dua tingkat). Kode acuannya (`uji-gepeng/cara2-3d-tinta`) belum ada di repo dan mesinnya belum dibuat; semua video sampai 27 Des 2026 masih memakai tokoh bidang datar.
+
 Belum ada di repo ini, padahal disebut dokumen: `PATOKAN-GAYA.png`, `PATOKAN-GERAK.mp4`, `Uji_Empat_Jam_v2.png`, `Uji_Gerak_10_Detik.mp4`, `Contoh_Gerak_Paus.mp4`, dan kode `tiga/...`, `kapal-pulau/...`, `src/kotak/hidup.ts`, `src/alami/`. Minta ke pemilik repo sebelum membuat video baru; jangan mengarang patokannya.
 
 ## Standar teknis
