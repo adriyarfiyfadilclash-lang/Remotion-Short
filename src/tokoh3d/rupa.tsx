@@ -23,6 +23,9 @@ export const LALA: Rupa = {
 };
 export const POSE_RAWI: Pose = { kepala: [0.02, 0.32, -0.05], mata: [0.7, -0.1], mulut: 0.75, senyum: 0.8, alis: 0.5, tangan: [[-0.52, 0.98, 0.2], [0.62, 0.92, 0.3]], genggam: [[0, 1, 0], null], siku: [[-0.9, -0.5, 0.1], [0.7, -0.7, -0.2]], condong: [0.02, 0.1, -0.03] };
 export const POSE_LALA: Pose = { kepala: [-0.12, -0.38, 0.08], mata: [-0.7, 0.35], mulut: 0, senyum: 0.9, alis: 0.7, tangan: [[-0.17, 0.68, 0.47], [0.17, 0.68, 0.47]], genggam: [[1, 0, 0], [1, 0, 0]], siku: [[-1, -0.2, 0], [1, -0.2, 0]] };
+/** Melihat ember yang baru terguling. */
+export const KAGET_RAWI: Pose = { ...POSE_RAWI, kepala: [0.14, 0.36, -0.04], mata: [0.55, -0.3], mulut: 1.15, senyum: -0.7, alis: 0.55, tangan: [[-0.52, 0.98, 0.2], [0.47, 0.72, 0.44]] };
+export const KAGET_LALA: Pose = { ...POSE_LALA, kepala: [0.12, -0.42, 0.1], mata: [-0.75, -0.6], senyum: 0.45, alis: 0.9 };
 
 export const Dayung: React.FC<{ pos: V3 }> = ({ pos }) => {
   const b = useMemo(() => ({ g: batang([[0, 0.55, 0], [0, 2.02, 0]], 0.022, 10), daun: kulit((u, v) => { const f = 2 * Math.PI * u, w = 0.1 * Math.sin(Math.min(1, v * 1.15 + 0.12) * Math.PI) ** 0.45 + 0.012; return [Math.cos(f) * w, 0.02 + v * 0.62, Math.sin(f) * 0.02]; }, 26, 18, true), pegang: batang([[-0.08, 2.02, 0], [0.08, 2.02, 0]], 0.026, 10), m: bahanTinta({ warna: "#b98550", kilau: "ruas" }), m2: bahanTinta({ warna: "#c4553a" }) }), []);

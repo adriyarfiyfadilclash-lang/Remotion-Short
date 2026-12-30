@@ -19,30 +19,38 @@ const CORAK = {
 };
 export type Jenis = keyof typeof CORAK;
 const CACHE = new Map<string, THREE.MeshStandardMaterial>();
-export const lukisan = (jenis: Jenis, warna: string, timbul = 1, opsi: { basah?: boolean } = {}) => {
-  const kunci = `${jenis}-${warna}-${timbul}`; const ada = CACHE.get(kunci); if (ada) return ada;
+/** Lapisan noda yang ikut permukaan papan: R = seberapa cepat genangan sampai ke situ, G = kotoran, B = jejak basah. */
+export const NODA = { uNoda: { value: null as THREE.Texture | null }, uBasah: { value: 0 } };
+export const lukisan = (jenis: Jenis, warna: string, timbul = 1, noda = false, /** Untuk benda yang bergerak: angka acaknya tetap, supaya coraknya tidak berganti tiap frame. */ bergerak = false) => {
+  const kunci = `${jenis}-${warna}-${timbul}-${noda}-${bergerak}`; const ada = CACHE.get(kunci); if (ada) return ada;
   const m = new THREE.MeshStandardMaterial({ color: warna, roughness: 0.85, side: jenis === "seng" ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, ANGIN, NODA);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 lQ,lW; varying float lS;").replace("#include <begin_vertex>", `#include <begin_vertex>
   mat4 mm = modelMatrix;
 #ifdef USE_INSTANCING
   mm = modelMatrix * instanceMatrix;
 #endif
   vec3 sk = vec3( length( mm[0].xyz ), length( mm[1].xyz ), length( mm[2].xyz ) );
-  lQ = position * sk; lW = ( mm * vec4( position, 1. ) ).xyz; lS = fract( sin( dot( mm[3].xyz, vec3( 12.98, 78.2, 37.7 ) ) ) * 437.58 );`);
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 lQ,lW; varying float lS;${DERAU}\nfloat lT; float lK;`)
-      .replace("#include <map_fragment>", `{ vec3 q=lQ,w=lW,c=vec3(1.); float s=lS,t=.5,ks=.85; ${CORAK[jenis]} diffuseColor.rgb*=c; lT=t; lK=ks; }`)
+  lQ = position * sk; lW = ( mm * vec4( position, 1. ) ).xyz; lS = ${bergerak ? ".37" : "fract( sin( dot( mm[3].xyz, vec3( 12.98, 78.2, 37.7 ) ) ) * 437.58 )"};`);
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 lQ,lW; varying float lS; uniform sampler2D uNoda; uniform float uBasah,uT; uniform vec3 uWarnaSinar;${DERAU}\nfloat lT; float lK;`)
+      .replace("#include <map_fragment>", `{ vec3 q=lQ,w=lW,c=vec3(1.); float s=lS,t=.5,ks=.85; ${CORAK[jenis]} ${noda ? `vec4 nd=texture2D(uNoda,vec2((w.x+1.2)/2.4,(4.7-w.z)/10.)); float ws=max(smoothstep(1.02-uBasah,1.07-uBasah,nd.r),nd.b*.8); c=mix(c,c*vec3(.52,.47,.45),nd.g); c*=mix(1.,.46,ws); ks=mix(ks,.10,ws); t=mix(t,.5,ws*.75);` : ""} diffuseColor.rgb*=c; lT=t; lK=ks; }`)
       .replace("#include <roughnessmap_fragment>", "float roughnessFactor = lK;")
       .replace("#include <normal_fragment_maps>", `{ vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition); float dx=dFdx(lT),dy=dFdy(lT); vec3 r1=cross(sy,normal),r2=cross(normal,sx); float d=dot(sx,r1); float jauh=smoothstep(16.,4.,vViewPosition.z);
         normal=normalize(abs(d)*normal-${(0.022 * timbul).toFixed(4)}*jauh*sign(d)*(dx*r1+dy*r2)*-1.); }`);
+    // Cahaya tidak langsung: tanah memantulkan warna hangat ke bagian bawah benda, air memantulkan cahaya yang bergerak
+    s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 nW=inverseTransformDirection(normal,viewMatrix); float dkt=smoothstep(3.2,.2,lW.y);
+      outgoingLight+=diffuseColor.rgb*uWarnaSinar*vec3(.30,.21,.13)*max(0.,.35-nW.y)*dkt;
+      vec2 kp=vec2(lW.x+lW.z*.7,lW.y*1.6+lW.z*.4)*3.; float k1=abs(n3(vec3(kp,uT*.7))-.5),k2=abs(n3(vec3(kp*1.7+5.,uT*.9))-.5); float kj=smoothstep(.10,.0,k1)*.6+smoothstep(.08,.0,k2)*.4;
+      outgoingLight+=diffuseColor.rgb*uWarnaSinar*kj*.55*smoothstep(.75,.05,lW.y)*smoothstep(.45,.0,abs(nW.y))*step(0.,lW.y); }\n#include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => `lukis-${jenis}-${timbul}`;
-  CACHE.set(kunci, m); void opsi;
+  m.customProgramCacheKey = () => `lukis-${jenis}-${timbul}-${noda}-${bergerak}`;
+  CACHE.set(kunci, m);
   return m;
 };
 
 /** Waktu dan angin untuk semua daun dan rumput; diatur sekali per frame. */
-export const ANGIN = { uT: { value: 0 }, uSinar: { value: new THREE.Vector3(0, 1, 0) }, uWarnaSinar: { value: new THREE.Color(1, 1, 1) } };
+export const ANGIN = { uT: { value: 0 }, uKuat: { value: 0.6 }, uSinar: { value: new THREE.Vector3(0, 1, 0) }, uWarnaSinar: { value: new THREE.Color(1, 1, 1) } };
 const petaDaun = (gambar: (c: CanvasRenderingContext2D) => void, w = 256, h = 256) => kanvas(w, h, gambar);
 const helai = (c: CanvasRenderingContext2D, x: number, y: number, a: number, p: number, l: number, w: string) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = w; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(l, -p * 0.4, 0, -p); c.quadraticCurveTo(-l * 0.85, -p * 0.45, 0, 0); c.fill(); c.strokeStyle = "rgba(60,70,30,.45)"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -p * 0.85); c.stroke(); c.restore(); };
 let ranting: THREE.Texture | null = null, pelepah: THREE.Texture | null = null;
@@ -54,7 +62,7 @@ export const daunan = (map: THREE.Texture | null, warna: string, goyang = 0.05, 
   const m = new THREE.MeshStandardMaterial({ map, color: warna, alphaTest: map ? 0.45 : 0, side: THREE.DoubleSide, roughness: 0.75 });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, ANGIN);
-    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\nuniform float uT; varying float lS; ${tajuk ? "attribute vec3 arahTajuk;" : ""}`)
+    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\nuniform float uT,uKuat; varying float lS; ${tajuk ? "attribute vec3 arahTajuk;" : ""}`)
       .replace("#include <project_vertex>", `
   vec4 mvPosition = vec4( transformed, 1. );
 #ifdef USE_INSTANCING
@@ -63,7 +71,7 @@ export const daunan = (map: THREE.Texture | null, warna: string, goyang = 0.05, 
   lS = .5;
 #endif
   vec4 wW = modelMatrix * mvPosition; float ay = ${goyang.toFixed(3)} * ${tajuk ? "(.4+uv.y)" : "uv.y*uv.y"};
-  wW.x += ay * ( .6 + sin( uT * 1.7 + wW.x * .8 + wW.z * .5 ) + .35 * sin( uT * 5.1 + lS * 30. ) ); wW.y -= ay * .25 * sin( uT * 1.7 + lS * 6. );
+  wW.x += ay * uKuat * 1.5 * ( .9 + sin( uT * 1.7 + wW.x * .8 + wW.z * .5 ) + .35 * sin( uT * 5.1 + lS * 30. ) ); wW.y -= ay * uKuat * .3 * sin( uT * 1.7 + lS * 6. );
   mvPosition = viewMatrix * wW; gl_Position = projectionMatrix * mvPosition;`);
     if (tajuk) s.vertexShader = s.vertexShader.replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\n  transformedNormal = normalMatrix * arahTajuk;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uSinar,uWarnaSinar; varying float lS;")

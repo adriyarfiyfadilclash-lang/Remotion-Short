@@ -9,7 +9,7 @@ export type Rupa = {
   baju: (c: CanvasRenderingContext2D, w: number, h: number) => void; bawah?: { warna: string; tinggi: number; mekar: number };
   alis: number; mata: [number, number]; alas: string; rambut?: string; ikat?: string; hijab?: string; kumis?: string; pipi?: boolean;
 };
-export type Pose = { condong?: V3; kepala?: V3; mata?: [number, number]; mulut?: number; senyum?: number; alis?: number; kedip?: number; tangan: [V3, V3]; genggam?: [V3 | null, V3 | null]; siku?: [V3, V3]; kaki?: [V3, V3] };
+export type Pose = { condong?: V3; kepala?: V3; mata?: [number, number]; mulut?: number; senyum?: number; alis?: number; kedip?: number; tangan: [V3, V3]; /** Angin menurut arah tokoh: [ke kanan tokoh, ke depan tokoh]. */ angin?: [number, number]; genggam?: [V3 | null, V3 | null]; siku?: [V3, V3]; kaki?: [V3, V3] };
 
 const PI = Math.PI;
 /** Garis tinta di tepi bawah kain yang terbuka. */
@@ -45,7 +45,7 @@ const rakit = (R: Rupa) => {
   return hasil;
 };
 
-const RambutIkat: React.FC<{ R: Rupa; a: ReturnType<typeof rakit> }> = ({ R, a }) => {
+const RambutIkat: React.FC<{ R: Rupa; a: ReturnType<typeof rakit>; angin: [number, number] }> = ({ R, a, angin }) => {
   const { r } = R;
   const b = useMemo(() => {
     const batas = (az: number) => 0.52 - 1.2 * ((1 - Math.cos(az)) / 2) ** 1.1 + 0.03 * Math.sin(az * 11); // tepi rambut: tinggi di dahi, turun ke tengkuk
@@ -59,26 +59,27 @@ const RambutIkat: React.FC<{ R: Rupa; a: ReturnType<typeof rakit> }> = ({ R, a }
   }, [R, a, r]);
   return <>
     {b.rambut && <Tinta g={b.rambut} bahan={b.mR} tebal={0.05 * r} />}
-    {b.ikat && <><Tinta g={b.ikat} bahan={b.mI} tebal={0.055 * r} /><Tinta g={b.ekor[0]} bahan={b.mE} tebal={0.045 * r} pos={b.pS} /><Tinta g={b.ekor[1]} bahan={b.mE} tebal={0.045 * r} pos={b.pS} /><Tinta g={b.simpul} bahan={b.mE} tebal={0.05 * r} pos={b.pS} /></>}
+    {b.ikat && <><Tinta g={b.ikat} bahan={b.mI} tebal={0.055 * r} />{b.ekor.map((g, i) => <Tinta key={i} g={g} bahan={b.mE} tebal={0.045 * r} pos={b.pS} rot={[-angin[1] * 0.5, 0, angin[0] * (0.6 + i * 0.15)]} />)}<Tinta g={b.simpul} bahan={b.mE} tebal={0.05 * r} pos={b.pS} /></>}
     {b.kumis.map((g, i) => <Tinta key={i} g={g} bahan={b.mJ} tebal={0.03 * r} />)}
   </>;
 };
 
-const Hijab: React.FC<{ R: Rupa; a: ReturnType<typeof rakit> }> = ({ R, a }) => {
+const Hijab: React.FC<{ R: Rupa; a: ReturnType<typeof rakit>; angin: [number, number] }> = ({ R, a, angin }) => {
+  const [ax, az] = angin;
   const { r } = R;
   const b = useMemo(() => {
     // Tudung: dari tepi bukaan muka (oval) ke belakang kepala; ditarik sedikit ke belakang supaya bukan bola polos
     const buka = (f: number) => { const x = Math.cos(f), y = Math.sin(f); return { az: x * 0.86, el: 0.03 + y * (y > 0 ? 0.62 : 0.86) }; };
     const arah = (f: number) => { const { az, el } = buka(f); return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)); };
     const blk = new THREE.Vector3(0, 0.12, -1).normalize();
-    const T = (f: number, v: number): V3 => { const d = arah(f), sud = d.angleTo(blk), s = Math.sin(sud), p = d.multiplyScalar(Math.sin((1 - v) * sud) / s).add(blk.clone().multiplyScalar(Math.sin(v * sud) / s)); const el = Math.asin(p.y), az = Math.atan2(p.x, p.z), q = a.KEP(az, el, 0.13 + 0.03 * Math.sin(v * PI) + 0.02 * Math.sin(v * 14 + Math.cos(f) * 2) * v); q[2] -= 0.14 * v * v * r; return q; };
+    const T = (f: number, v: number): V3 => { const d = arah(f), sud = d.angleTo(blk), s = Math.sin(sud), p = d.multiplyScalar(Math.sin((1 - v) * sud) / s).add(blk.clone().multiplyScalar(Math.sin(v * sud) / s)); const el = Math.asin(p.y), az = Math.atan2(p.x, p.z), q = a.KEP(az, el, 0.13 + 0.03 * Math.sin(v * PI) + 0.02 * Math.sin(v * 14 + Math.cos(f) * 2) * v * (1 - v) * 3); q[2] -= 0.14 * v * v * r; return q; };
     const tudung = kulit((u, v) => T(u * 2 * PI, v * 0.99999), 72, 30, true);
     const tepi = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 40 }, (_, i) => new THREE.Vector3(...T((i / 40) * 2 * PI, 0))), true), 90, 0.055 * r, 8, true);
     // Kain jatuh menutup bahu: berlipat, ujung depan lebih panjang dan miring
-    const kain = kulit((u, v) => { const az = -PI + 2 * PI * u, dpn = Math.max(0, Math.cos(az)) ** 2, L = 0.98 + 0.5 * dpn + 0.18 * Math.max(0, -Math.cos(az)), R0 = 0.72 + 0.48 * Math.sin((Math.min(1, v * 1.25) * PI) / 2) + 0.06 * v, lp = v * (0.05 * Math.sin(az * 8 + 1) + 0.035 * Math.sin(az * 13)); return [Math.sin(az) * (R0 + lp) * r, (-0.55 - L * v) * r + 0.06 * r * Math.sin(az) * v, (Math.cos(az) * (R0 + lp) * 0.92 + 0.02) * r]; }, 96, 18, true);
+    const kain = kulit((u, v) => { const az0 = -PI + 2 * PI * u, dpn = Math.max(0, Math.cos(az0)) ** 2, L = 0.98 + 0.5 * dpn + 0.18 * Math.max(0, -Math.cos(az0)), R0 = 0.72 + 0.48 * Math.sin((Math.min(1, v * 1.25) * PI) / 2) + 0.06 * v, lp = v * (0.05 * Math.sin(az0 * 8 + 1) + 0.035 * Math.sin(az0 * 13)); const ti = v * v * (0.16 + 0.07 * Math.sin(az0 * 3 + 1)); return [(Math.sin(az0) * (R0 + lp) + ax * ti) * r, (-0.55 - L * v) * r + 0.06 * r * Math.sin(az0) * v + Math.abs(ax) * ti * 0.3 * r, (Math.cos(az0) * (R0 + lp) * 0.92 + 0.02 + az * ti) * r]; }, 96, 18, true);
     const lipat = [0.18, 0.3].map((o, i) => batang([[(-0.5 + o) * r, (-0.86 - o * 0.3) * r, 0.86 * r], [0.05 * r, (-1.06 - o * 0.7) * r, 1.12 * r], [0.55 * r, (-0.98 - o * 0.5) * r, 0.86 * r]], (0.02 - i * 0.004) * r, 6, 0.5));
     return { tudung, tepi, kain, kelim: keliman(kain, 96, 18, 0.045 * r), lipat, m: bahanTinta({ warna: R.hijab! }), mT: bahanTinta({ warna: "#fff2dc" }) };
-  }, [R, a, r]);
+  }, [R, a, r, ax, az]);
   return <><Tinta g={b.tudung} bahan={b.m} tebal={0.1 * r} /><Tinta g={b.tepi} bahan={b.m} tebal={0.035 * r} /><Tinta g={b.kain} bahan={b.m} tebal={0.08 * r} /><mesh geometry={b.kelim} material={polos(TINTA)} />{b.lipat.map((g, i) => <mesh key={i} geometry={g} material={polos("#7d2f3a")} />)}</>;
 };
 
@@ -126,8 +127,8 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
           {w.alis.map((g, i) => <mesh key={i} geometry={g} material={mB.hitam} />)}
           {w.mulut.map((g, i) => <mesh key={i} geometry={g} material={[mB.hitam, mB.rongga, mB.lidah][i]} />)}
           {w.pipi.map((g, i) => <mesh key={i} geometry={g} material={mB.pipi} />)}
-          <RambutIkat R={R} a={a} />
-          {R.hijab && <Hijab R={R} a={a} />}
+          <RambutIkat R={R} a={a} angin={P.angin ?? [0, 0]} />
+          {R.hijab && <Hijab R={R} a={a} angin={P.angin ?? [0, 0]} />}
         </group>
       </group>
       {ruas.g.map((g, i) => <mesh key={i} geometry={g} material={a.mRuas} castShadow receiveShadow />)}

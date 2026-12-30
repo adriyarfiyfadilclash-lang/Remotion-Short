@@ -6,12 +6,13 @@ export type V3 = [number, number, number];
 export const TINTA = "#17110f";
 
 /** Warna sisi terang, sisi bayangan, dan cahaya tepi; dipakai bersama oleh semua tokoh di adegan. */
-const SUASANA = { uTerang: { value: new THREE.Color(1, 0.97, 0.92) }, uGelap: { value: new THREE.Color(0.5, 0.42, 0.7) }, uTepi: { value: new THREE.Color(0, 0, 0) } };
-export const suasanaTinta = (k: Keadaan, malam = 0) => {
+const SUASANA = { uTerang: { value: new THREE.Color(1, 0.97, 0.92) }, uGelap: { value: new THREE.Color(0.5, 0.42, 0.7) }, uTepi: { value: new THREE.Color(0, 0, 0) }, /** Warna yang dipantulkan lantai ke bagian bawah tubuh. */ uPantul: { value: new THREE.Color(0, 0, 0) } };
+export const suasanaTinta = (k: Keadaan, malam = 0, lantai = "#000000") => {
   const m = new THREE.Color().setRGB(...k.utama.warna, THREE.SRGBColorSpace), l = new THREE.Color().setRGB(...k.langit.warna, THREE.SRGBColorSpace);
   SUASANA.uTerang.value.setRGB(1, 1, 1).lerp(m, 0.42).multiplyScalar(1 - malam * 0.35);
   SUASANA.uGelap.value.setRGB(0.47, 0.39, 0.66).lerp(l.multiplyScalar(0.55), 0.22).multiplyScalar(1 - malam * 0.4);
   SUASANA.uTepi.value.copy(m).multiplyScalar(0.55);
+  SUASANA.uPantul.value.set(lantai).multiply(m).multiplyScalar(0.5 * (1 - malam));
 };
 
 let tangga: THREE.DataTexture | null = null;
@@ -29,12 +30,12 @@ export const bahanTinta = (o: { warna?: string; map?: THREE.Texture; kilau?: "ba
   const m = new THREE.MeshToonMaterial({ color: o.warna ?? "#fff", map: o.map ?? null, gradientMap: duaTingkat(), toneMapped: false, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, SUASANA);
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uTerang,uGelap,uTepi;").replace("#include <opaque_fragment>", `
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uTerang,uGelap,uTepi,uPantul;").replace("#include <opaque_fragment>", `
 #if NUM_DIR_LIGHTS > 0
   float penuh = dot( BRDF_Lambert( diffuseColor.rgb ) * directionalLights[ 0 ].color, vec3( 1. ) );
   float tr = smoothstep( .3, .7, dot( reflectedLight.directDiffuse, vec3( 1. ) ) / max( penuh, 1e-6 ) );
   vec3 nV = normalize( normal ), arahV = normalize( vViewPosition ), lV = directionalLights[ 0 ].direction;
-  outgoingLight = diffuseColor.rgb * mix( uGelap, uTerang, tr );
+  outgoingLight = diffuseColor.rgb * ( mix( uGelap, uTerang, tr ) + uPantul * smoothstep( .05, .45, -inverseTransformDirection( nV, viewMatrix ).y ) * ( 1. - tr * .6 ) );
   ${o.kilau === "badan" ? `float sisi = sign( lV.x + .001 ), gx = nV.x * sisi;
   float garis = smoothstep( .025, .012, abs( gx - .60 - nV.y * .10 ) ) * smoothstep( -.22, -.12, nV.y ) * smoothstep( .62, .5, nV.y ) * tr;
   outgoingLight = mix( outgoingLight, vec3( 1. ), garis * .8 );` : ""}
