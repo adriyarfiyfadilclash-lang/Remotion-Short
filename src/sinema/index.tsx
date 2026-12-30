@@ -29,6 +29,8 @@ import { ContohDunia } from "./ContohDunia";
 import { KlipMangga } from "./KlipMangga";
 import { TOTAL_MANGGA } from "./mangga";
 import { LembarTokoh } from "./LembarTokoh";
+import { LembarTinta } from "../tokoh3d/LembarTinta";
+import { ContohTinta, SUDUT_TINTA } from "./ContohTinta";
 import { UjiLatar } from "./UjiLatar";
 import { ADEGAN_UJI, UjiSandal } from "./UjiSandal";
 import { TOTAL_UJI, UjiGaya } from "./UjiGaya";
@@ -54,6 +56,8 @@ registerRoot(() => (
     <Composition id="DuniaKucing" component={DuniaKucing} width={720} height={1280} fps={30} durationInFrames={totalKucing()} />
     <Composition id="KucingAkhir" component={KucingAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKucing()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
+    <Composition id="LembarTinta" component={LembarTinta} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="ContohTinta" component={ContohTinta} width={1080} height={1920} fps={30} durationInFrames={SUDUT_TINTA.length} />
     <Composition id="ContohDunia" component={ContohDunia} width={1600} height={1400} fps={30} durationInFrames={4} />
     <Composition id="UjiSandal" component={UjiSandal} width={1080} height={1920} fps={30} durationInFrames={ADEGAN_UJI.length} />
     {(["pagi", "sore", "malam"] as const).map((latar) => (

@@ -34,7 +34,7 @@ const sesuaikan = (k: Keadaan, r: number, nyata: boolean): Keadaan => ({
 
 const PUSAT = new THREE.Vector3(0, 0, -3);
 
-export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number; awanKartun?: boolean; /** Arah hadap tempat ini terhadap mata angin (radian): memutar matahari dan bulan mengelilinginya. */ hadap?: number; /** Cahaya gaya nyata: matahari lebih kuat dan hangat, terangnya memantul ke bidang teduh. */ nyata?: boolean; children: React.ReactNode }> = ({ jam, cuaca = "cerah", hanyut = 1, awanKartun = false, hadap = 0, nyata = false, children }) => {
+export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number; awanKartun?: boolean; /** Arah hadap tempat ini terhadap mata angin (radian): memutar matahari dan bulan mengelilinginya. */ hadap?: number; /** Cahaya gaya nyata: matahari lebih kuat dan hangat, terangnya memantul ke bidang teduh. */ nyata?: boolean; /** Setengah lebar daerah berbayang (meter); makin kecil makin tajam. */ luas?: number; pusat?: Arah; children: React.ReactNode }> = ({ jam, cuaca = "cerah", hanyut = 1, awanKartun = false, hadap = 0, nyata = false, luas = 19, pusat, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const gl = useThree((s) => s.gl);
@@ -42,18 +42,18 @@ export const Pencahayaan: React.FC<{ jam: number; cuaca?: Cuaca; hanyut?: number
   aturPantulan(k);
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = k.eksposur;
-  const a = k.utama.arah;
+  const a = k.utama.arah, P = pusat ? new THREE.Vector3(...pusat) : PUSAT;
   return (
     <Konteks.Provider value={k}>
       <Langit k={k} hanyut={hanyut} kartun={awanKartun} />
       <fog attach="fog" args={["#fff", k.kabut.dekat, k.kabut.jauh]} color={warna(k.kabut.warna)} />
       <hemisphereLight color={warna(k.langit.warna)} groundColor={warna(k.langit.tanah)} intensity={k.langit.kuat} />
       <directionalLight
-        position={[PUSAT.x + a[0] * 45, PUSAT.y + a[1] * 45, PUSAT.z + a[2] * 45]}
-        ref={(l) => { if (l) { l.target.position.copy(PUSAT); l.target.updateMatrixWorld(); } }}
+        position={[P.x + a[0] * 45, P.y + a[1] * 45, P.z + a[2] * 45]}
+        ref={(l) => { if (l) { l.target.position.copy(P); l.target.updateMatrixWorld(); } }}
         color={warna(k.utama.warna)} intensity={k.utama.kuat} castShadow
         shadow-mapSize={[2048, 2048]} shadow-bias={-0.0006} shadow-normalBias={0.04}
-        shadow-camera-left={-19} shadow-camera-right={19} shadow-camera-top={19} shadow-camera-bottom={-19} shadow-camera-near={1} shadow-camera-far={95} />
+        shadow-camera-left={-luas} shadow-camera-right={luas} shadow-camera-top={luas} shadow-camera-bottom={-luas} shadow-camera-near={1} shadow-camera-far={95} />
       {children}
     </Konteks.Provider>
   );
