@@ -1,0 +1,36 @@
+{
+  "catatan": "Klip uji gerak jalan 10 detik. Suara Damar dan Lala belum ada: Bang Rawi memakai tiruan berizin, Lala dirancang dari teks. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "lala": "",
+    "rawi": "Yanto"
+  },
+  "rancang": {
+    "lala": "(Suara anak perempuan Indonesia umur sembilan tahun, ceria, lantang, polos)"
+  },
+  "baris": [
+    {
+      "id": "l1",
+      "siapa": "lala",
+      "teks": "Bang Rawi! Embernya jangan di situ!",
+      "detik": 2.72
+    },
+    {
+      "id": "r1",
+      "siapa": "rawi",
+      "teks": "Tenang. Angin mana berani?",
+      "detik": 2.24
+    },
+    {
+      "id": "l2",
+      "siapa": "lala",
+      "teks": "Tuh kan, jatuh!",
+      "detik": 1.149
+    },
+    {
+      "id": "r2",
+      "siapa": "rawi",
+      "teks": "Berani juga, ya.",
+      "detik": 1.277
+    }
+  ]
+}

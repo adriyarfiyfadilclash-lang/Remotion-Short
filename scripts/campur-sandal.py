@@ -168,6 +168,10 @@ elif C == "kucing":
     lagu(m0["bangun"], m0["pamit"], .24, riang, santai, .42, 3)
     lagu(m0["pamit"], m0["masih"], .5, lembut, [0, 2, 1, 3, 2, None], .38, -2)
     lagu(m0["masih"], akhir - 1.3, .23, riang, ramai, .42, 5)
+elif C == "angin":
+    # Angin: riang saat berjalan, berhenti mendadak ketika ember terguling, usil saat Bang Rawi malu
+    lagu(.1, m0["guling"] - .35, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
+    lagu(m0["akhir"], akhir - 1.3, .28, curiga, [0, None, 2, 1, None, 3], .42, 5)
 elif C == "pantai":
     # Pantai: petikan ringan dan riang; curiga saat berdebat; hening total ketika bebek mulai hanyut; tenang saat penjelasan; riang lagi di akhir
     lagu(.2, m0["tutup"] + .6, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)

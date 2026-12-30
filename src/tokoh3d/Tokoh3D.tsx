@@ -9,7 +9,7 @@ export type Rupa = {
   baju: (c: CanvasRenderingContext2D, w: number, h: number) => void; bawah?: { warna: string; tinggi: number; mekar: number };
   alis: number; mata: [number, number]; alas: string; rambut?: string; ikat?: string; hijab?: string; kumis?: string; pipi?: boolean;
 };
-export type Pose = { condong?: V3; kepala?: V3; mata?: [number, number]; mulut?: number; senyum?: number; alis?: number; kedip?: number; tangan: [V3, V3]; /** Angin menurut arah tokoh: [ke kanan tokoh, ke depan tokoh]. */ angin?: [number, number]; genggam?: [V3 | null, V3 | null]; siku?: [V3, V3]; kaki?: [V3, V3] };
+export type Pose = { condong?: V3; kepala?: V3; mata?: [number, number]; mulut?: number; senyum?: number; alis?: number; kedip?: number; tangan: [V3, V3]; /** Angin menurut arah tokoh: [ke kanan tokoh, ke depan tokoh]. */ angin?: [number, number]; genggam?: [V3 | null, V3 | null]; siku?: [V3, V3]; kaki?: [V3, V3]; /** Tekuk telapak (radian): + tumit naik, - ujung kaki naik. */ tekukKaki?: [number, number]; /** Geseran pinggul dari berdiri tegak. */ pinggul?: V3; /** Lebar bibir: 1 biasa, kecil untuk O dan U, lebar untuk I dan E. */ bibir?: number };
 
 const PI = Math.PI;
 /** Garis tinta di tepi bawah kain yang terbuka. */
@@ -85,7 +85,7 @@ const Hijab: React.FC<{ R: Rupa; a: ReturnType<typeof rakit>; angin: [number, nu
 
 export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number; children?: React.ReactNode }> = ({ rupa: R, pose: P, pos = [0, 0, 0], arah = 0, children }) => {
   const { r } = R, [bw, bh] = R.badan, a = useMemo(() => rakit(R), [R]);
-  const pinggul = R.kaki * r, cond = P.condong ?? [0, 0, 0], kep = P.kepala ?? [0, 0, 0], mata = P.mata ?? [0, 0], senyum = P.senyum ?? 0.4, mulut = P.mulut ?? 0, alis = P.alis ?? 0, kedip = P.kedip ?? 0;
+  const G = P.pinggul ?? [0, 0, 0], pinggul: V3 = [G[0], R.kaki * r + G[1], G[2]], tekukK = P.tekukKaki ?? [0, 0], bibir = P.bibir ?? 1, cond = P.condong ?? [0, 0, 0], kep = P.kepala ?? [0, 0, 0], mata = P.mata ?? [0, 0], senyum = P.senyum ?? 0.4, mulut = P.mulut ?? 0, alis = P.alis ?? 0, kedip = P.kedip ?? 0;
   const w = useMemo(() => {
     const { oval, pita } = a, [ma, mb] = R.mata, d = 0.36;
     const bentuk = (f: number): [number, number] => [Math.cos(f), Math.sin(f) > 0 ? Math.sin(f) * 0.42 + senyum * 0.35 * Math.cos(f) ** 2 : Math.sin(f) * (1 + senyum * 0.3) + senyum * 0.35 * Math.cos(f) ** 2];
@@ -93,13 +93,13 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
       mata: [-1, 1].map((s) => oval(s * d + mata[0] * 0.13, 0.02 + mata[1] * 0.1, ma, mb * (1 - kedip * 0.85), 0.012)),
       titik: [-1, 1].map((s) => oval(s * d + mata[0] * 0.13 - ma * 0.3, 0.02 + mata[1] * 0.1 + mb * 0.42, ma * 0.3, ma * 0.34, 0.02)),
       alis: [-1, 1].map((s) => pita((t) => { const x = (t - 0.5) * 2; return [s * d + x * 0.19, 0.34 + alis * 0.1 + s * x * -0.05 * (1 + alis) - x * x * 0.05]; }, (t) => R.alis * (0.55 + 0.45 * Math.sin(t * PI)), 0.022)),
-      mulut: mulut > 0.05 ? [oval(0, -0.40, 0.17 + 0.05 * senyum, 0.06 + 0.17 * mulut, 0.014, 0, bentuk), oval(0, -0.42, 0.15 + 0.05 * senyum, 0.03 + 0.15 * mulut, 0.02, 0, bentuk), oval(0.01, -0.44 - 0.1 * mulut, 0.08, 0.05 * mulut + 0.01, 0.028)] : [pita((t) => { const x = (t - 0.5) * 2; return [x * 0.2, -0.42 + senyum * 0.13 * x * x]; }, (t) => 0.055 * (0.4 + 0.6 * Math.sin(t * PI)), 0.014)],
+      mulut: mulut > 0.05 ? [oval(0, -0.40, (0.17 + 0.05 * senyum) * bibir, 0.06 + 0.17 * mulut, 0.014, 0, bentuk), oval(0, -0.42, (0.17 + 0.05 * senyum) * bibir - 0.02, 0.03 + 0.15 * mulut, 0.02, 0, bentuk), oval(0.01, -0.44 - 0.1 * mulut, 0.08 * bibir, 0.05 * mulut + 0.01, 0.028)] : [pita((t) => { const x = (t - 0.5) * 2; return [x * 0.2, -0.42 + senyum * 0.13 * x * x]; }, (t) => 0.055 * (0.4 + 0.6 * Math.sin(t * PI)), 0.014)],
       pipi: R.pipi ? [-1, 1].map((s) => oval(s * 0.62, -0.24, 0.12, 0.075, 0.008)) : [],
     };
-  }, [a, R, mata[0], mata[1], senyum, mulut, alis, kedip]);
+  }, [a, R, mata[0], mata[1], senyum, mulut, alis, kedip, bibir]);
   const mB = useMemo(() => ({ hitam: polos(TINTA), putih: polos("#ffffff"), rongga: polos("#6d1f2a"), lidah: polos("#e2707a"), pipi: polos("#f3b3b0") }), []);
   const ruas = useMemo(() => {
-    const M = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...cond)).setPosition(0, pinggul, 0), dunia = (p: V3) => new THREE.Vector3(...p).applyMatrix4(M).toArray() as V3;
+    const M = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...cond)).setPosition(...pinggul), dunia = (p: V3) => new THREE.Vector3(...p).applyMatrix4(M).toArray() as V3;
     const L = (R.lengan * r) / 2, K = (R.kaki * r + 0.12 * r) / 2, R1 = 0.075 * r, kaki = P.kaki ?? [[-0.42 * bw * r, 0, 0.02], [0.42 * bw * r, 0, 0.02]];
     const lengan = P.tangan.map((t, i) => { const s = i ? 1 : -1, bahu = dunia([s * bw * 0.86 * r, bh * 0.74 * r, 0.03 * r]), k = sendi(bahu, t, L, L, P.siku?.[i] ?? [s * 0.8, -0.5, -0.4]); return { bahu, ...k, s }; });
     const jari = lengan.flatMap<THREE.BufferGeometry>(({ sendi: a0, ujung: b0, s }, i) => {
@@ -108,7 +108,7 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
       const sm = new THREE.Vector3(0, 0, 1).cross(d).normalize();
       return [-0.75, -0.25, 0.25, 0.75].map((n) => { const u = d.clone().addScaledVector(sm, n * 0.9).normalize(); return batang([b0, A.clone().addScaledVector(u, 0.17 * r).toArray() as V3, A.clone().addScaledVector(u, 0.26 * r).addScaledVector(d, 0.04 * r).toArray() as V3], 0.045 * r, 8); }).concat([batang([b0, A.clone().addScaledVector(sm, -s * 0.2 * r).addScaledVector(d, 0.02 * r).toArray() as V3], 0.045 * r, 8)]);
     });
-    const tungkai = kaki.map((f, i) => { const s = i ? 1 : -1, h = dunia([s * 0.4 * bw * r, 0.1 * r, 0]), t: V3 = [f[0], f[1] + 0.17 * r, f[2]]; return { h, ...sendi(h, t, K, K, [s * 0.15, 0, 1]), f, s }; });
+    const tungkai = kaki.map((f, i) => { const s = i ? 1 : -1, h = dunia([s * 0.4 * bw * r, 0.1 * r, 0]), tk = tekukK[i], t: V3 = [f[0], f[1] + 0.17 * r * Math.cos(tk), f[2] + 0.17 * r * Math.sin(tk)]; return { h, ...sendi(h, t, K, K, [s * 0.15, 0, 1]), f, s, tk }; });
     const g = [...lengan.map((l) => batang([l.bahu, l.sendi, l.ujung], R1)), ...tungkai.map((t) => batang([t.h, t.sendi, t.ujung], R1)), ...jari];
     const bulat = [...lengan.flatMap((l) => [l.bahu, l.ujung]), ...tungkai.map((t) => t.ujung)];
     return { g, bulat, tungkai };
@@ -117,7 +117,7 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
   const tKep: V3 = [0.02 * r, (bh + R.kepala[1] - 0.24) * r, 0.05 * r];
   return (
     <group position={pos} rotation={[0, arah, 0]}>
-      <group position={[0, pinggul, 0]} rotation={cond}>
+      <group position={pinggul} rotation={cond}>
         <Tinta g={a.gBadan} bahan={a.mBaju} tebal={0.1 * r} />
         {a.gBawah && <><Tinta g={a.gBawah} bahan={a.mBawah!} tebal={0.07 * r} /><mesh geometry={a.gKelim!} material={mB.hitam} /></>}
         <group position={tKep} rotation={[kep[0], kep[1], kep[2]]}>
@@ -133,7 +133,7 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
       </group>
       {ruas.g.map((g, i) => <mesh key={i} geometry={g} material={a.mRuas} castShadow receiveShadow />)}
       {ruas.bulat.map((p, i) => <mesh key={i} position={p} geometry={kecil.telapak} material={a.mRuas} castShadow />)}
-      {ruas.tungkai.map((t, i) => <group key={i} position={t.f} rotation={[0, t.s * 0.28, 0]}><Tinta g={kecil.sol} bahan={a.mAlas} tebal={0.03 * r} /><mesh geometry={kecil.kakiB} material={a.mRuas} castShadow /></group>)}
+      {ruas.tungkai.map((t, i) => <group key={i} position={t.f} rotation={[t.tk, t.s * 0.28 * (1 - Math.min(1, Math.abs(t.tk) * 3)), 0]}><Tinta g={kecil.sol} bahan={a.mAlas} tebal={0.03 * r} /><mesh geometry={kecil.kakiB} material={a.mRuas} castShadow /></group>)}
       {children}
     </group>
   );

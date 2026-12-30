@@ -25,6 +25,8 @@ import { totalCerita as totalSmong } from "./smongCerita";
 import { DuniaKucing } from "./KlipKucing";
 import { KucingAkhir } from "./KucingAkhir";
 import { totalCerita as totalKucing } from "./kucingCerita";
+import { AnginAkhir, DuniaAngin } from "./KlipAngin";
+import { totalCerita as totalAngin } from "./anginCerita";
 import { ContohDunia } from "./ContohDunia";
 import { KlipMangga } from "./KlipMangga";
 import { TOTAL_MANGGA } from "./mangga";
@@ -55,6 +57,8 @@ registerRoot(() => (
     <Composition id="SmongAkhir" component={SmongAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSmong()} />
     <Composition id="DuniaKucing" component={DuniaKucing} width={720} height={1280} fps={30} durationInFrames={totalKucing()} />
     <Composition id="KucingAkhir" component={KucingAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKucing()} />
+    <Composition id="DuniaAngin" component={DuniaAngin} width={864} height={1536} fps={30} durationInFrames={totalAngin()} />
+    <Composition id="AnginAkhir" component={AnginAkhir} width={1080} height={1920} fps={30} durationInFrames={totalAngin()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
     <Composition id="LembarTinta" component={LembarTinta} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="ContohTinta" component={ContohTinta} width={1080} height={1920} fps={30} durationInFrames={SUDUT_TINTA.length * 10} />

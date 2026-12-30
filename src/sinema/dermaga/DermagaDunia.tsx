@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { useCahaya, warna as W } from "../../LightingSystem";
 import { acak, Kabel, kanvas, V3 } from "../kampung/bahan";
-import { EMBER, keadaanDermaga } from "./dermagaCerita";
+import { EMBER, KeadaanDermaga, keadaanDermaga } from "./dermagaCerita";
 import { ANGIN, daunan, DERAU, Jenis, lukisan, NODA, petaPelepah, petaRanting } from "./bahanLukis";
 
 export const LANTAI = 0.62; // tinggi papan dermaga dari muka air
@@ -185,8 +185,8 @@ const Burung: React.FC<{ t: number }> = ({ t }) => <>{Array.from({ length: 7 }, 
 /** Debu berkilau dan daun yang melayang; letaknya fungsi murni waktu. */
 const Butiran: React.FC<{ t: number }> = ({ t }) => { const isi = useMemo(() => Array.from({ length: 70 }, (_, i) => i), []); return <>{isi.map((i) => { const u = (acak(i) + t * 0.012 * (1 + acak(i + 3))) % 1, p: V3 = [-3.2 + u * 6.8, 0.8 + acak(i + 11) * 2.6 + 0.1 * Math.sin(t + i), -0.8 - acak(i + 22) * 5]; return <mesh key={i} position={p} scale={0.003 + 0.004 * acak(i + 33)}><sphereGeometry args={[1, 6, 5]} /><meshBasicMaterial color="#fff0c4" transparent opacity={0.6} depthWrite={false} /></mesh>; })}</>; };
 
-export const DermagaDunia: React.FC<{ f: number }> = ({ f }) => {
-  const { t, angin, miring, basah } = keadaanDermaga(f);
+export const DermagaDunia: React.FC<{ f: number; keadaan?: KeadaanDermaga }> = ({ f, keadaan }) => {
+  const { t, angin, miring, basah } = keadaan ?? keadaanDermaga(f);
   NODA.uBasah.value = basah; ANGIN.uKuat.value = angin;
   const k = useCahaya();
   ANGIN.uT.value = t; ANGIN.uSinar.value.set(...k.utama.arah); ANGIN.uWarnaSinar.value.copy(W(k.utama.warna)).multiplyScalar(0.25 + 0.2 * k.utama.kuat);
@@ -207,7 +207,7 @@ export const DermagaDunia: React.FC<{ f: number }> = ({ f }) => {
     <Jala p={[3.55, 0.9, -1.2]} r={-0.95} t={t} angin={angin} />
     <Tiang a={[1.15, 0.2, -1.72]} b={[1.17, LANTAI + 1.95, -1.72]} r={0.06} /><Tiang a={[1.2, LANTAI + 1.82, -1.72]} b={[0.72, LANTAI + 1.9, -1.72]} r={0.035} /><Lentera p={[0.76, LANTAI + 1.7, -1.72]} t={t} angin={angin} />
     <Gentong p={[-0.82, LANTAI, -2.6]} s={0.95} /><Gentong p={[-0.42, LANTAI, -3.1]} s={0.72} />
-    <Balok p={[0.75, LANTAI + 0.17, -2.75]} r={[0, 0.25, 0]} uk={[0.62, 0.34, 0.46]} warna="#b08b5e" /><Balok p={[0.77, LANTAI + 0.46, -2.78]} r={[0, -0.12, 0]} uk={[0.5, 0.24, 0.38]} warna="#94755a" />
+    <Balok p={[0.75, LANTAI + 0.17, -4.05]} r={[0, 0.25, 0]} uk={[0.62, 0.34, 0.46]} warna="#b08b5e" /><Balok p={[0.77, LANTAI + 0.46, -4.08]} r={[0, -0.12, 0]} uk={[0.5, 0.24, 0.38]} warna="#94755a" />
     <Udara t={t} /><Burung t={t} /><Butiran t={t} />
   </>;
 };
