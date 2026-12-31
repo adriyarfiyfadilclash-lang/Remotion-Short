@@ -115,7 +115,7 @@ export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; bat
     gl.setRenderTarget(utama);
     gl.render(scene, camera);
     const dasar = { dalam: utama.depthTexture, balik: camera.projectionMatrixInverse, px };
-    lukis(a.ao, { ...dasar, proy: camera.projectionMatrix, radius }, rao);
+    if (ao > 0) lukis(a.ao, { ...dasar, proy: camera.projectionMatrix, radius }, rao);
     lukis(a.terang, { gambar: utama.texture, px, batas }, p1);
     for (const g of [1, 2.6]) {
       lukis(a.kabur, { gambar: p1.texture, arah: new THREE.Vector2((4 * g) / u.x, 0) }, p2);

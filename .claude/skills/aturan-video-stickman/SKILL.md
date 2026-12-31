@@ -96,40 +96,6 @@ Untuk seluruh gambar, secukupnya supaya gaya tinta tetap terbaca; bila terlalu b
 Urutan: tone mapping dan color grading, bloom, depth of field, motion blur, vignette, film grain, anti-aliasing.
 Cek: bandingkan sebelum dan sesudah efek; subtitle dan wajah tetap jelas di layar HP.
 
-## Kualitas dunia, penyatuan tokoh, dan gerak stabil (bagian 23, diminta Arke 30 Des 2026)
-Daftar 15 teknik dari Arke; penjelasan dan baris "Cek" ditulis Claude dan boleh diubah. Bagian ini baru ada di skill, belum di file lengkap. Tetap deterministik; bila terlalu berat untuk --gl=swangle, pakai versi ringannya dan sebutkan saat kirim.
-
-### Latar dan benda
-1. Ambient Occlusion: melengkapi 22.1. Sudut ruangan, kolong, sela papan, dan titik sentuh lebih gelap, lembut, tanpa lingkaran gelap di sekeliling tokoh.
-2. Bevel & Chamfer: tepi benda buatan (papan, meja, dinding, kotak) ditumpulkan sedikit supaya menangkap cahaya. Tidak ada sudut setajam silet.
-3. Decal System: noda, retak, lumut, jejak kaki, poster, dan tulisan ditempel sebagai lapisan terpisah yang mengikuti permukaan, letaknya dari seed. Tidak berkedip dan tidak melayang.
-4. Global Illumination: cahaya memantul dan membawa warna benda di dekatnya; bagian teduh tidak hitam. Boleh ditiru dengan cahaya langit, pantulan tanah, dan lampu pengisi.
-5. Texture Anti-Tiling: corak tidak boleh terlihat berulang. Pakai noise dari letak dunia, putaran dan geseran acak ber-seed, serta belang besar.
-
-### Dunia yang hidup
-6. Global Wind System: satu sumber angin (arah, kekuatan, embusan) untuk daun, rumput, kain, rambut, asap, debu, dan riak air. Semua condong ke arah yang sama; benda ringan bergerak lebih banyak.
-7. Environmental Cause and Effect: setiap kejadian punya akibat yang terlihat. Hujan membuat tanah basah, langkah di genangan memercik, benda jatuh menimbulkan debu dan bunyi.
-8. Persistent Environment State: akibat itu menetap. Yang pecah tetap pecah, yang basah tetap basah, benda yang dipindah tetap di tempat barunya, juga setelah ganti kamera atau adegan.
-
-### Tokoh menyatu dengan latar
-9. Depth Occlusion: benda di depan menutupi tokoh dan sebaliknya, sesuai kedalaman sebenarnya. Mata dan mulut tidak tertutup saat tokoh bicara.
-10. Character Light Matching: arah, warna, dan kekuatan cahaya tokoh sama dengan latarnya. Kulit dasar tetap putih dan wajah tetap terbaca.
-11. Shadow Receiving: bayangan pohon, atap, dan tokoh lain jatuh di badan tokoh, tetap dengan arsiran dua tingkat.
-
-### Gerak tubuh
-12. Inverse Kinematics: tangan dan kaki mencapai titik sentuh benda lewat siku dan lutut; panjang lengan dan kaki tetap, arah tekuk wajar.
-13. Foot Planting: kaki yang menapak terkunci di tanah sampai diangkat, telapak mengikuti kemiringan permukaan. Tidak meluncur, melayang, atau tenggelam.
-
-### Kestabilan video
-14. Deterministic Animation: semua gerak adalah fungsi nomor frame dan seed. Frame yang sama selalu menghasilkan gambar yang sama, walau dirender terpisah atau tidak berurutan.
-15. Temporal Stability: tidak ada kedipan, getaran, atau lompatan antarframe pada bayangan, garis tinta, daun, tekstur, dan cahaya. Film grain halus boleh berubah tiap frame.
-
-Cek sebelum kirim:
-- Gambar diam: AO, tepi tumpul, corak tidak berulang, sisi terang dan bayangan tokoh cocok dengan benda di sebelahnya.
-- Beberapa frame berurutan: kaki tidak meluncur, angin searah, tidak ada yang berkedip.
-- Frame yang sama dirender dua kali: hasilnya sama.
-- Awal dan akhir adegan: keadaan benda bersambung dengan adegan berikutnya.
-
 ## Pengiriman
 - Kirim ZIP saja, tanpa render video penuh (Arke merender sendiri di Studio Lab).
 - Nama: `NN - Judul Video - tag1_tag2_tag3.zip`. Struktur ZIP mengikuti bagian 8 file lengkap; tanpa node_modules, MP4, rekaman suara asli.
