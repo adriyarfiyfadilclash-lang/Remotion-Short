@@ -1,4 +1,5 @@
 // Merender dunia 3D video sandal per adegan (720x1280), lalu menyusunnya jadi public/uji/sandal/dunia.mp4 30 gambar/detik.
+// GL=angle-egl hampir 4 kali lebih cepat bila Mesa terpasang (apt-get install libegl-mesa0 libegl1 libgles2); gambarnya sama. Jangan GL=vulkan: tekstur baju hilang.
 // CERITA=pantai node scripts/render-sandal.mjs [id-adegan ...]  (tanpa CERITA: sandal)   Adegan yang gambarnya sudah lengkap dilewati; hapus foldernya di out/sandal/ untuk mengulang.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -15,7 +16,7 @@ esbuild.buildSync({ entryPoints: [path.join(akar, `src/sinema/${CERITA}Cerita.ts
 const { cerita, dialog, totalCerita } = await import(info);
 const adegan = cerita().map(({ id, mulai, n, tiap = 1 }) => ({ id, mulai, n, tiap }));
 fs.writeFileSync(path.join(kerja, "waktu.json"), JSON.stringify({ total: totalCerita(), dialog: dialog().map(({ id, f, n }) => ({ id, f, n })), adegan }));
-const pilih = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, timeoutInMilliseconds = 300000;
+const pilih = process.argv.slice(2), chromiumOptions = { gl: process.env.GL ?? "swangle" }, timeoutInMilliseconds = 300000;
 // Dicicil per potongan kecil: bila terputus, potongan yang sudah selesai tidak diulang
 const CICIL = 48;
 const potongan = adegan.flatMap((s) => Array.from({ length: Math.ceil(s.n / CICIL) }, (_, i) => ({ id: s.id, tiap: s.tiap, dari: s.mulai + i * CICIL, sampai: Math.min(s.mulai + s.n, s.mulai + (i + 1) * CICIL) - 1, dir: path.join(kerja, s.id, String(i).padStart(2, "0")) })));

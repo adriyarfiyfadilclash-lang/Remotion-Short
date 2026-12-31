@@ -37,6 +37,9 @@ for b in j["baris"]:
     # Kadang acuan teks membuat waktunya menumpuk di satu titik: ulangi tanpa acuan
     if len({round(q[1], 1) for q in dengar}) < .6 * len(dengar):
         dengar = [(polos(q.word), q.start, q.end) for s in w.transcribe(x, language="id", word_timestamps=True)[0] for q in s.words]
+    # Masih menumpuk juga: pakai model yang lebih besar
+    if len({round(q[1], 1) for q in dengar}) < .6 * len(dengar) or any(z[1] < y[1] for y, z in zip(dengar, dengar[1:])):
+        dengar = [(polos(q.word), q.start, q.end) for s in WhisperModel("large-v3-turbo", compute_type="int8", cpu_threads=4).transcribe(x, language="id", word_timestamps=True)[0] for q in s.words]
     teks = b["teks"].split()
     t = [None] * len(teks)
     for m in difflib.SequenceMatcher(None, [polos(k) for k in teks], [q[0] for q in dengar]).get_matching_blocks():
@@ -56,6 +59,9 @@ for b in j["baris"]:
         for q in range(i, k):
             t[q] = (a + (z - a) * L[q - i] / L[-1], a + (z - a) * L[q - i + 1] / L[-1])
         i = k
+    # Waktu kata yang diukur dari jeda suaranya sendiri (bila pengenal ucapan keliru)
+    if "waktuKata" in b:
+        t = [(v, v) for v in b["waktuKata"]]
     kata[b["id"]] = [[q, round(float(a), 2)] for q, (a, _) in zip(teks, t)]
     print(b["id"], b["detik"], " ".join(f"{q}@{a}" for q, a in kata[b["id"]]), flush=True)
 N.write_text(json.dumps(j, ensure_ascii=False, indent=2) + "\n", "utf8")

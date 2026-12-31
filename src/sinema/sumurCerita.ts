@@ -42,7 +42,7 @@ const PERAN: Record<string, Peran> = {
       const diam: V3 = [-0.42, 0.62, 0.12], b = bahu(0); let t: V3 = diam; t = campurV(t, [b[0] - 0.16, 0.98, 0.52], jepit(larang)); t = campurV(t, [b[0] - 0.58, 0.8, 0.2], jepit(tunjuk)); t = campurV(t, [b[0] - 0.1, 1.05, 0.2 + 0.12 * Math.sin((f - K("k5", 4)) / 3)], jepit(tarik));
       return { pegang: [null, relTangga(f, 1.12, 0.18)], tangan: [t, [0, 0, 0]], genggam: [tarik > 0.5 ? [0, 0, 1] : null, [0, 1, 0]], siku: [[-0.8, -0.5, -0.2], [0.8, -0.5, 0]], alis: campur(-0.75, 0.9, jepit(sedih)), senyum: campur(-0.45, -0.7, sedih), angguk: [0.12 * sedih, 0, 0], condong: [0.1 * jepit(larang + tunjuk) , 0, 0] };
     } },
-  jaka: { rupa: JAKA, benih: 23, jalan: [{ dari: [-2.7, 1.5], ke: [-1.1, 0.75], mulai: K("n1", 8), selesai: M["j1"] + 8, langkah: 4 }, { dari: [-1.1, 0.75], ke: [-0.12, 1.3], mulai: M["j2"] - 34, selesai: K("j2", 1), langkah: 3 }, { dari: [-1.35, 0.55], ke: [-0.98, 0.3], mulai: M["n3"] - 8, selesai: N3 + 2, langkah: 1 }, { dari: [-1.02, 0.55], ke: [-1.35, 0.75], mulai: E("k3") + 30, selesai: E("k3") + 44, langkah: 1 }],
+  jaka: { rupa: JAKA, benih: 23, jalan: [{ dari: [-2.7, 1.5], ke: [-1.1, 0.75], mulai: K("n1", 8), selesai: M["j1"] + 8, langkah: 4 }, { dari: [-1.1, 0.75], ke: [-0.12, 1.3], mulai: M["j2"] - 34, selesai: K("j2", 1), langkah: 3 }, { dari: [-1.35, 0.55], ke: [-0.98, 0.3], mulai: M["n3"] - 4, selesai: N3 + 2, langkah: 1, sejak: M["n3"] - 4 }, { dari: [-1.02, 0.55], ke: [-1.35, 0.75], mulai: E("k3") + 30, selesai: E("k3") + 44, langkah: 1 }],
     hadap: [[0, [0.6, 0.2]], [M["w1"] + 4, [1.0, 0.3]], [M["n3"] - 20, [0, 0]], [E("k3") + 12, [1, 0.3]]],
     lihat: [[0, L.darmo], [K("n3", 1), L.lubang], [K("k3", 1), L.darmo], [K("k3", 2) + 4, L.lubang], [M["k4"], L.darmo], [M["w2"], L.wati], [M["k5"], L.darmo]],
     gaya: (f, { bahu, g }) => {
@@ -124,7 +124,7 @@ const C: Adegan[] = (() => { const Z = X0, k = kamera; return susunAdegan(TOTAL,
   ["tega", M["w1"] - 2, (n) => k([-0.05, 1.55, 2.5], [-0.15, 1.5, 2.15], [-0.7, 0.98, -1.05], [-0.72, 1.0, -1.05], 38, n, { kabur: 45 })],
   ["s-turun", M["n2"] - 4, (n) => k([Z + 0.9, 0.4, 6.6], [Z + 0.3, -2.3, 5.0], [Z, -0.7, 0], [Z, -2.4, 0], 42, n)],
   ["s-lemas", K("n2", 11), (n) => k([Z + 0.6, -2.35, 3.0], [Z + 0.25, -2.6, 2.7], [Z, -2.55, -0.2], [Z + 0.03, -2.95, -0.2], 42, n)],
-  ["rebut", M["j2"] - 6, (n) => k([3.7, 1.7, 4.0], [3.4, 1.62, 3.7], [0.46, 1.05, 0.78], [0.48, 1.06, 0.78], 40, n, { kabur: 25 })],
+  ["rebut", M["j2"] - 6, (n) => k([3.7, 1.7, 4.0], [3.4, 1.62, 3.7], [0.38, 1.05, 0.78], [0.4, 1.06, 0.78], 41, n, { kabur: 25 })],
   ["kuat", M["k2"] - 3, (n) => k([0.2, 1.45, 2.8], [0.28, 1.42, 2.5], [1.0, 1.28, 0.2], [1.0, 1.3, 0.2], 36, n, { kabur: 50 })],
   ["nekat", M["n3"] - 4, (n) => k([0.75, 0.95, 3.6], [0.4, 0.9, 3.2], [-0.7, 0.85, 0.2], [-0.66, 0.85, 0.2], 40, n, { kabur: 30 })],
   ["lampu", M["k3"] - 1, (n) => k([-0.35, 1.5, 2.7], [-0.25, 1.46, 2.45], [0.85, 1.12, 0.25], [0.85, 1.14, 0.25], 40, n, { kabur: 40, goyang: (g) => 0.02 * kejut(g, 3) })],
