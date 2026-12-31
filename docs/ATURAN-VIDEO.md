@@ -807,3 +807,53 @@ Suara dan render **ditolak otomatis** sampai naskah lolos 24.6 dan disetujui pen
 5. Untuk render perlu perintah tersendiri: `... setuju <cerita> render "<kata pengguna>"`. Judul dan `pola` harus sudah tercatat di `src/riwayat.json`.
 - Persetujuan terikat pada isi naskah. Satu kata diubah, persetujuannya gugur dan harus ditunjukkan lagi.
 - Dilarang: mencatat persetujuan yang tidak pernah diucapkan pengguna, mengisi `src/persetujuan.json` dengan tangan, melonggarkan pemeriksa, atau mencari jalan lain untuk melewati gerbang. Bila pemeriksanya keliru, katakan kepada pengguna.
+
+## 25. Tokoh berganti, bentuk badan, pakaian, isi adegan, dan komedi (saran pengguna, 31 Des 2026)
+Penilaian pengguna atas video kondangan, bintang, dan ketukan: tokohnya "bapak tua bulat" terus dan hanya ganti baju; bentuk tokohnya aneh, padahal di video pantai dan listrik bagus; ceritanya sengaja dipanjangkan sehingga membosankan; komedinya garing; pakaiannya seperti kain plastik yang dibungkuskan dan hanya kepalanya yang keluar. **Gaya tokoh di bagian 0 tidak berubah**; yang diperbaiki bentuk, pakaian, dan ragam orangnya. Bila berbeda dengan bagian 10, 14, 15, 16, atau 24, bagian ini yang dipakai.
+
+Patokan gambar: `docs/patokan-tokoh.jpg`. Baris atas (video pantai dan listrik) **ditiru**, baris bawah (video 3D tinta) **dihindari**.
+
+### 25.1 Tokoh berbeda di setiap cerita
+- Tokoh utama tidak boleh sesosok dengan tokoh utama 3 video terakhir. Sosok = umur + bentuk tubuh. Mengganti baju, topi, atau warna saja belum dianggap tokoh baru.
+- "Bapak berbadan bulat dan berkumis" diistirahatkan sampai pengguna memintanya lagi. Itu tokoh utama di denda, antrean, kondangan, dan ketukan. Tokoh utama bergilir: anak, remaja, perempuan muda, laki-laki kurus, ibu, nenek, dan seterusnya.
+- Tokoh utama baru berbeda dari tokoh utama 3 video terakhir di **semua** hal ini: umur atau bentuk tubuh, bentuk kepala, rambut atau penutup kepala, jenis pakaian, dan aksesori khas. Warna tidak dihitung.
+- Di dalam satu video, siluet tiap tokoh berbeda (tinggi, lebar, kepala), bukan satu cetakan yang diwarnai ulang. Cek: hitamkan semuanya, tiap orang masih bisa dikenali.
+- Aksesori lahir dari orangnya: pekerjaan, hobi, atau kebiasaannya. Minimal satu dipakai di dalam cerita, bukan tempelan.
+
+### 25.2 Bentuk badan
+Ukuran memakai jari-jari kepala (r), diambil dari tokoh pantai dan listrik.
+- Kepala bagian paling besar. Lebar badan penuh 1,2-1,8 r, jadi **badan selalu lebih sempit daripada kepala** (kepala selebar 2 r). Hanya orang gemuk boleh mendekati lebar kepala, dan paling banyak satu orang per video.
+- Badan kacang: bahu sempit, sedikit ramping di tengah, membulat di pinggul. Bukan lonceng, kerucut, atau gumpalan.
+- Kaki terlihat jelas minimal 1,2 r di bawah baju; kaki dan tangan tipis dengan kilau putih di satu sisi. Lengan keluar dari bahu dan ada celah antara lengan dan badan.
+- Mata bulat putih besar bergaris hitam dengan bola hitam yang melirik, supaya mimiknya terbaca di layar HP.
+- Dilarang: badan lebih lebar dari kepala, kaki pendek yang tertutup kain, tokoh menutupi hampir seluruh layar sehingga hanya kepala dan kain yang tampak.
+
+### 25.3 Pakaian harus terlihat dipakai
+- Pakaian mengikuti badan dan punya bagian yang jelas: kerah atau garis leher, **lengan baju** dengan ujungnya, keliman bawah, lalu celana, rok, atau sarung sebagai potongan sendiri.
+- Celana berupa dua pipa yang mengikuti kaki. Kain bawah yang melebar kaku hanya untuk rok, gaun, dan gamis; laki-laki bercelana tidak memakainya.
+- Tiap pakaian punya minimal dua rincian yang cocok dengan jenisnya: saku, kancing, ritsleting, lipatan di siku dan pinggang, motif, sabuk, emblem.
+- Bahan tidak mengilap seperti plastik: tanpa pantulan putih besar di kain; cukup satu garis kilau tipis. Kain longgar (gaun, kerudung, sarung) ikut bergerak saat tokoh berjalan atau berhenti.
+- Cek: tutup kepalanya dengan tangan. Bila badannya tidak bisa disebut sebagai baju apa, gambar ulang.
+
+### 25.4 Panjang mengikuti cerita
+- Tidak ada durasi yang dikejar. Tulis cerita dulu, lalu panjangnya mengikuti isi, asalkan 60-179 detik. Cerita yang selesai di 80 detik tidak dipanjangkan; cerita yang memang kaya tidak dipotong dan akhirnya tidak diburu-buru.
+- **Setiap adegan membawa hal baru**: kejadian, rahasia, kegagalan, lelucon, atau perubahan sikap. Paling lama 10 detik tanpa hal baru.
+- Cek buang: hapus satu adegan lalu baca ulang. Bila cerita masih utuh, adegan itu dibuang.
+- Tidak mengulang informasi: narator tidak menceritakan yang sudah terlihat, tokoh tidak menjelaskan lelucon atau twist yang baru saja terjadi.
+- Tiap pertanyaan yang terjawab langsung diganti pertanyaan baru, sampai lelucon terakhir.
+
+### 25.5 Komedi harus kena
+- Lucu lahir dari **sifat tokoh yang bertabrakan dengan keadaan**, bukan kalimat lucu yang ditempelkan. Tentukan dulu sifat berlebihan tiap tokoh (gengsi, pelit, sok tahu, terlalu jujur), lalu biarkan sifat itu memperburuk keadaannya.
+- Rumus tiap lelucon: penonton menebak A, yang terjadi B, dan B masuk akal untuk tokoh itu. Bila penonton bisa menebak B, ganti.
+- Lucu terlihat dari perbuatan dan wajah. Minimal separuh lelucon tetap lucu tanpa suara.
+- Berurutan dan makin parah: kejadian yang sama muncul tiga kali dan tiap kali lebih gila, bukan tiga lelucon yang tidak berhubungan.
+- Waktu: jeda setengah detik sebelum kata penentu, kata itu di ujung kalimat, musik berhenti, lalu wajah lawan bicara diam 1 detik. Jangan ditimpa narator.
+- Dilarang karena garing: salah dengar atau salah pencet sebagai lelucon utama, barang ketinggalan, kalimat bijak berbentuk lelucon, lelucon yang dijelaskan, dan jawaban "lucu" yang sopan tanpa akibat.
+- Tulis minimal 10 calon lelucon, buang yang lemah, lalu **tunjukkan daftar lelucon terpilih kepada pengguna bersama naskahnya** supaya ia bisa mencoret yang garing sebelum suara dibuat.
+
+### 25.6 Pemeriksaan
+Selain 24.6, `rencana` di naskah berisi dan diperiksa `node scripts/cek-naskah.mjs <cerita>`:
+- `pemeran`: tiap tokoh dengan `nama`, `umur` (anak, remaja, muda, dewasa, tua), `tubuh` (kurus, sedang, bulat), `kepala`, `rambut`, `baju`, `aksesoris`, `sifat`; tokoh utama diberi `"utama": true`. Sesudah lolos, data tokoh utama dicatat di `src/riwayat.json` (`pola.utama`).
+- `adegan`: `{ "baris": id, "baru": hal baru yang terjadi }` untuk seluruh cerita.
+- `lucu`: `{ "baris": id, "tebakan": A, "kejadian": B }`, minimal 4, termasuk baris terakhir.
+Bentuk badan dan pakaian dinilai dari gambar: sebelum video berikutnya, kirim satu lembar gambar contoh semua tokoh berdiri utuh di samping `docs/patokan-tokoh.jpg`, lalu tunggu persetujuan pengguna.

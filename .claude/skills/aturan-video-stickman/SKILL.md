@@ -11,7 +11,7 @@ File patokan yang disebut aturan (PATOKAN-GAYA.png, PATOKAN-GERAK.mp4, Contoh_Ge
 
 ## 0. Gaya gambar (TERKUNCI)
 - Kepala putih besar (bentuk boleh bervariasi per tokoh), bayangan ungu muda kanan bawah. Kulit selalu putih.
-- Badan bentuk kacang tanpa leher, lebar 1,1-1,8 r, tinggi 2-2,5 r.
+- Badan bentuk kacang tanpa leher, lebar penuh 1,2-1,8 r (lebih sempit daripada kepala), tinggi 2-2,5 r.
 - Tangan dan kaki garis hitam tipis (0,15 r) dengan siku dan lutut. Jari garis pendek.
 - Garis luar #17110f, 0,10-0,12 r. Mata hitam sederhana, alis tebal, tanpa hidung.
 - Pembeda tokoh: rambut, penutup kepala, pakaian, benda bawaan, bentuk kepala, ukuran badan. Uji siluet harus lolos.
@@ -45,8 +45,17 @@ Rincian, contoh, dan daftar jenis ada di bagian 24 `docs/ATURAN-VIDEO.md`. Bila 
 - Sebelum membuat suara: isi `rencana` di naskah, jalankan `node scripts/cek-naskah.mjs <cerita>`.
 - Gerbang (24.7): tunjukkan naskah lengkap ke Arke dan tunggu jawabannya sebelum suara; render perlu perintah tersendiri. Catat persetujuan lewat `node scripts/gerbang.mjs setuju`, hanya dengan kata-kata yang benar-benar ia ucapkan. Jangan mencari jalan melewati gerbang.
 
+## Tokoh berganti, bentuk, pakaian, isi adegan, komedi (bagian 25, saran Arke 31 Des 2026, WAJIB)
+Rincian ada di bagian 25 `docs/ATURAN-VIDEO.md`, patokan gambarnya `docs/patokan-tokoh.jpg` (baris atas ditiru, baris bawah dihindari). Gaya tokoh tetap terkunci. Bila berbeda dengan bagian lain skill ini, bagian ini yang dipakai.
+- Tokoh: tokoh utama tidak sesosok (umur + bentuk tubuh) dengan 3 video terakhir. Ganti baju saja tidak cukup; kepala, rambut, jenis pakaian, dan aksesori juga berbeda. "Bapak bulat berkumis" diistirahatkan sampai Arke meminta.
+- Bentuk: seperti video pantai dan listrik. Badan lebih sempit daripada kepala (1,2-1,8 r), kacang ramping, kaki panjang terlihat minimal 1,2 r, lengan terpisah dari badan, mata bulat putih besar yang melirik.
+- Pakaian: terlihat dipakai, bukan kain pembungkus. Ada kerah, lengan baju, keliman, celana dua pipa, dan minimal dua rincian. Kain bawah melebar hanya untuk rok, gaun, gamis. Tidak mengilap seperti plastik.
+- Panjang: mengikuti cerita, tidak dipanjang-panjangkan dan tidak diburu-buru. Setiap adegan membawa hal baru, paling lama 10 detik tanpa hal baru. Adegan yang bisa dihapus tanpa merusak cerita dibuang.
+- Komedi: dari sifat tokoh yang bertabrakan dengan keadaan, makin parah sampai tiga kali, terlihat dari perbuatan dan wajah, tidak dijelaskan. Hindari salah pencet, salah dengar, dan barang ketinggalan sebagai lelucon utama. Tulis 10 calon, lalu tunjukkan yang terpilih ke Arke bersama naskah.
+- Isi `pemeran`, `adegan`, dan `lucu` di `rencana`; kirim satu lembar gambar tokoh utuh dan tunggu persetujuan sebelum menganimasikan.
+
 ## Durasi dan audio
-- 60-179 detik.
+- 60-179 detik, mengikuti kebutuhan cerita.
 - Musik dan efek suara ikut suasana tiap adegan; boleh berhenti mendadak di momen lucu atau tegang.
 
 ## Teknis Remotion
