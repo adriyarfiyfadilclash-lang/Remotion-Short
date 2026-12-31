@@ -12,138 +12,138 @@
       "id": "n1",
       "siapa": "narator",
       "teks": "Hari pertama kerja, satpam ini memecahkan kaca mobil tamu.",
-      "detik": 4.41
+      "detik": 4.029
     },
     {
       "id": "s1",
       "siapa": "sinta",
       "teks": "Heh! Mobil saya kamu apakan?",
       "rasa": "kesal",
-      "detik": 2.46
+      "detik": 2.605
     },
     {
       "id": "n2",
       "siapa": "narator",
       "teks": "Mundur sepuluh menit. Jam satu siang, panasnya tiga puluh dua derajat.",
-      "detik": 5.44
+      "detik": 3.734
     },
     {
       "id": "s2",
       "siapa": "sinta",
       "teks": "Iya, iya. Cuma lima menit, kok.",
-      "detik": 3.14
+      "detik": 2.693
     },
     {
       "id": "b1",
       "siapa": "bima",
       "teks": "Bu, kacanya belum rapat!",
       "rasa": "panik",
-      "detik": 2.165
+      "detik": 1.994
     },
     {
       "id": "s3",
       "siapa": "sinta",
       "teks": "Sengaja! Biar adem!",
       "rasa": "kesal",
-      "detik": 1.815
+      "detik": 1.85
     },
     {
       "id": "n3",
       "siapa": "narator",
       "teks": "Cuma lima menit. Di parkiran, tidak ada kalimat yang lebih sering meleset dari itu.",
-      "detik": 6.38
+      "detik": 4.848
     },
     {
       "id": "n4",
       "siapa": "narator",
       "teks": "Menit kelima, Bima mendengar ketukan. Pelan sekali. Dari dalam mobil.",
-      "detik": 5.53
+      "detik": 4.526
     },
     {
       "id": "b2",
       "siapa": "bima",
       "teks": "Halo? Ada orang di dalam?",
-      "detik": 2.295
+      "detik": 1.691
     },
     {
       "id": "o1",
       "siapa": "bos",
       "teks": "Bima! Jangan sentuh mobil tamu! Kamu mau dipecat?",
-      "detik": 4.06
+      "detik": 3.057
     },
     {
       "id": "n5",
       "siapa": "narator",
       "teks": "Menit kedelapan, ketukannya berhenti.",
       "rasa": "tegas",
-      "detik": 2.88
+      "detik": 2.194
     },
     {
       "id": "b3",
       "siapa": "bima",
       "teks": "Maaf, Pak. Pecat saja saya.",
-      "detik": 2.625
+      "detik": 1.913
     },
     {
       "id": "n6",
       "siapa": "narator",
       "teks": "Di kursi belakang ada anak umur empat tahun. Bajunya basah oleh keringat, dan badannya sudah lemas.",
-      "detik": 7.41
+      "detik": 5.733
     },
     {
       "id": "s4",
       "siapa": "sinta",
       "teks": "Tapi saya cuma sebentar. Kacanya juga sudah saya buka sedikit.",
-      "detik": 4.705
+      "detik": 3.684
     },
     {
       "id": "n7",
       "siapa": "narator",
       "teks": "Itu tidak cukup. Dalam sepuluh menit saja, suhu di dalam mobil bisa naik sekitar sebelas derajat. Dan tubuh anak memanas tiga sampai lima kali lebih cepat daripada orang dewasa.",
       "rasa": "tegas",
-      "detik": 12.895
+      "detik": 9.284
     },
     {
       "id": "n8",
       "siapa": "narator",
       "teks": "Kalau kamu melihat ini, teriak minta bantuan dan telepon ambulans. Kalau anaknya sudah lemas, jangan menunggu. Pecahkan kaca yang paling jauh dari anaknya.",
-      "detik": 11.455
+      "detik": 8.304
     },
     {
       "id": "a1",
       "siapa": "anak",
       "teks": "Om, kacanya pecah. Nanti Mama marah.",
-      "detik": 3.195
+      "detik": 3.97
     },
     {
       "id": "s5",
       "siapa": "sinta",
       "teks": "Tidak, Sayang. Mama yang salah.",
-      "detik": 2.845
+      "detik": 2.391
     },
     {
       "id": "o2",
       "siapa": "bos",
       "teks": "Bima. Mulai besok,",
-      "detik": 1.76
+      "detik": 2.226
     },
     {
       "id": "b4",
       "siapa": "bima",
       "teks": "Saya dipecat, Pak?",
-      "detik": 1.76
+      "detik": 1.046
     },
     {
       "id": "o3",
       "siapa": "bos",
       "teks": "Mulai besok, kamu yang melatih satpam lain.",
-      "detik": 3.435
+      "detik": 2.618
     },
     {
       "id": "n9",
       "siapa": "narator",
       "teks": "Kalau kamu jadi Bima, kamu lebih takut dipecat, atau takut terlambat?",
-      "detik": 5.385
+      "detik": 4.77
     }
   ]
 }
