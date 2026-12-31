@@ -18,13 +18,13 @@ const letup = (f: number, n: string) => tambah(f, { benda: n, jenis: "muncul", p
 for (let i = 0; i < 4; i++) letup(M["n1"] + 14 + i * 13, `komentar-${i}`); letup(M["n2"], "versi-a"); letup(M["n3"], "versi-b"); letup(K("n7", 5), "bau"); [7, 8, 10].forEach((q) => letup(K("n8", q), `langkah-${q}`));
 for (let g = 0; g < 2; g++) tambah(g ? M["r2"] - 3 : 2, { benda: `rekam-${g}`, jenis: "tekan", pos: [1.7, 1.4, 5], bahan: "plastik", massa: 0.4, kecepatan: 1.3 });
 tambah(M["d1"] - 30, { benda: "lega", jenis: "mulut", pos: [-0.4, 0.8, 3], bahan: "kain", massa: 1, kecepatan: 1, aset: "mulut:lega", durasi: 40 });
-const air = (f: number) => (dalam(f) ? 0.9 : f < M["n8"] - 4 && f >= M["m1"] - 5 ? (["simak", "intip", "celah"].includes(shotDi(f).id) ? 0.75 : pintuBuka(f) > 0.5 ? 0.6 : 0.35) : 0);
+const air = (f: number) => (dalam(f) ? 0.35 : f < M["n8"] - 4 && f >= M["m1"] - 5 ? (["simak", "intip", "celah"].includes(shotDi(f).id) ? 0.75 : pintuBuka(f) > 0.5 ? 0.6 : 0.35) : 0);
 export default susunJalur({
   nama: "kos", total, akustik: "luar", penguatDb: 7, potong: C.map((s) => s.mulai), kamera, kontak,
   mesin: [
     { benda: "pancuran", aset: "air-selokan", pos: () => [0.5, 1, -2.6], kuat: air, nada: () => 1.35, halangan: (f) => (dalam(f) || f > PECAH ? 0 : 0.55), lapis: "foley", volumeDb: 2 },
     { benda: "api", aset: "api", pos: () => [1, 1.6, -2.8], kuat: (f) => (dalam(f) ? 0.55 : 0), lapis: "foley", volumeDb: -2 },
-    { benda: "gas", aset: "gelombang", pos: () => [0.6, 1.4, -2], kuat: (f) => (f > M["n7"] - 4 && dalam(f) ? 0.45 : 0), nada: () => 0.6, lapis: "foley", volumeDb: -4 },
+    { benda: "gas", aset: "gelombang", pos: () => [0.6, 1.4, -2], kuat: (f) => (f > M["n7"] - 4 && dalam(f) ? 0.22 : 0), nada: () => 0.6, lapis: "foley", volumeDb: -4 },
     { benda: "engsel", aset: "engsel", pos: () => [PINTU, 1, 0], kuat: (f) => Math.min(1, Math.abs(pintuBuka(f + 1) - pintuBuka(f - 1)) * 6), lapis: "foley", volumeDb: 0 },
     { benda: "malam", aset: "jangkrik", pos: (f) => { const k = kamera(f).pos; return [k[0] - 4, 0.5, k[2] + 2]; }, kuat: (f) => (dalam(f) ? 0.12 : 0.5), lapis: "suasana", volumeDb: -3 },
     { benda: "penghuni", aset: "gumam", pos: () => [2.6, 1.4, 2.6], kuat: (f) => (f < M["n2"] - 4 ? 0.7 : f > PECAH && f < M["n6"] - 4 ? 0.8 : 0.08), lapis: "suasana", volumeDb: -1 },
