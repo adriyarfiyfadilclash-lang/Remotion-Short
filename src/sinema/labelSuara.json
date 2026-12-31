@@ -1,0 +1,204 @@
+{
+ "warung": {
+  "mesin": "VoxCPM2 (tiruan dari rekaman berizin)",
+  "tokoh": {
+   "narator": "Narator",
+   "yanti": "Bu Yanti",
+   "eko": "Eko",
+   "gilang": "Gilang",
+   "lastri": "Bu Lastri"
+  },
+  "rasa": {
+   "n1": "penasaran",
+   "y1": "kesal",
+   "y2": "kesal",
+   "e1": "gugup",
+   "y3": "tegas",
+   "g1": "yakin",
+   "y4": "marah",
+   "g2": "heboh",
+   "l1": "manis",
+   "y5": "lega",
+   "e2": "tenang",
+   "e3": "serius",
+   "y6": "bingung",
+   "y7": "kaget",
+   "y8": "marah",
+   "e4": "tenang",
+   "e5": "curiga",
+   "l2": "gugup",
+   "y9": "tegas",
+   "y10": "menyesal",
+   "g3": "ceria",
+   "y11": "ceria",
+   "g4": "santai",
+   "n15": "bertanya"
+  }
+ },
+ "denda": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "rt": "Pak RT",
+   "mbah": "Mbah Karto",
+   "joko": "Joko",
+   "ayu": "Ayu"
+  },
+  "rasa": {
+   "r2": "marah",
+   "r3": "berteriak",
+   "r4": "bangga",
+   "r5": "bingung",
+   "r6": "marah",
+   "r7": "bingung",
+   "r8": "yakin",
+   "r9": "lelah",
+   "r10": "senang-lalu-kaget",
+   "m1": "geli",
+   "m3": "usil",
+   "m4": "datar",
+   "m5": "hangat",
+   "m6": "menggoda",
+   "j1": "malu",
+   "j2": "ceria",
+   "j3": "santai",
+   "j4": "ceria",
+   "j5": "panik",
+   "j6": "usil",
+   "a1": "malu",
+   "a2": "ceria",
+   "a3": "panik",
+   "n14": "bertanya"
+  }
+ },
+ "antrean": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "toni": "Pak Toni",
+   "caca": "Caca",
+   "oma": "Oma Ros",
+   "kasir": "Kasir"
+  },
+  "rasa": {
+   "t1": "yakin",
+   "t2": "bangga",
+   "t3": "kesal",
+   "t4": "kaget",
+   "t5": "panik",
+   "t6": "curiga",
+   "t7": "semangat",
+   "t8": "yakin",
+   "t9": "semangat",
+   "t10": "lelah",
+   "t11": "pasrah",
+   "t12": "gugup",
+   "c1": "penasaran",
+   "c2": "datar",
+   "c3": "datar",
+   "c4": "datar",
+   "c5": "cemas",
+   "c6": "usil",
+   "c7": "datar",
+   "c8": "menghela-napas",
+   "o1": "hangat",
+   "o2": "hangat",
+   "o3": "geli",
+   "k2": "tenang",
+   "k3": "sopan",
+   "n11": "geli",
+   "n13": "bertanya"
+  }
+ },
+ "sumur": {
+  "mesin": "VoxCPM2 (tiruan dari rekaman berizin)",
+  "tokoh": {
+   "narator": "Narator",
+   "mbah": "Mbah Darmo",
+   "jaka": "Jaka",
+   "wati": "Bu Wati",
+   "udin": "Pak Udin"
+  },
+  "rasa": {
+   "w1": "kesal",
+   "k2": "tenang",
+   "k4": "sedih",
+   "w2": "cemas",
+   "k7": "datar",
+   "n9": "bertanya"
+  }
+ },
+ "kos": {
+  "mesin": "VoxCPM2 (tiruan dari rekaman berizin)",
+  "tokoh": {
+   "narator": "Narator",
+   "mirna": "Bu Mirna",
+   "rina": "Rina",
+   "rizki": "Rizki",
+   "dimas": "Dimas"
+  },
+  "rasa": {
+   "z1": "menuduh",
+   "m2": "cemas",
+   "m4": "datar",
+   "r2": "menyesal",
+   "n9": "bertanya"
+  }
+ },
+ "satpam": {
+  "mesin": "VoxCPM2 (tiruan dari rekaman berizin)",
+  "tokoh": {
+   "narator": "Narator",
+   "bima": "Bima",
+   "sinta": "Bu Sinta",
+   "bos": "Pak Bos",
+   "anak": "Anak Bu Sinta"
+  },
+  "rasa": {
+   "s2": "acuh",
+   "b2": "cemas",
+   "o1": "marah",
+   "b3": "pasrah",
+   "s4": "membela-diri",
+   "a1": "polos",
+   "s5": "menyesal",
+   "o2": "serius",
+   "b4": "cemas",
+   "o3": "tegas",
+   "n9": "bertanya"
+  }
+ },
+ "kucing": {
+  "mesin": "VoxCPM2 (tiruan dari rekaman berizin)",
+  "tokoh": {
+   "narator": "Narator",
+   "bos": "Pak Bos",
+   "koya": "Ibu Pemilik Kucing",
+   "tuti": "Bu Tuti"
+  },
+  "rasa": {
+   "u1": "sopan",
+   "u2": "bingung",
+   "k1": "memohon",
+   "b1": "tegas",
+   "b2": "kagum",
+   "b5": "bangga",
+   "u3": "ceria",
+   "u4": "ceria",
+   "n14": "bertanya"
+  }
+ },
+ "angin": {
+  "mesin": "VoxCPM2 (tiruan dari rekaman berizin)",
+  "tokoh": {
+   "lala": "Lala",
+   "rawi": "Bang Rawi"
+  },
+  "rasa": {
+   "l1": "kesal",
+   "r1": "santai",
+   "l2": "kesal",
+   "r2": "santai"
+  }
+ }
+}
