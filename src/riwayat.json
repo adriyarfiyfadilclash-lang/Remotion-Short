@@ -35,9 +35,12 @@
     {"id": "kenapa-bapak-ini-lari-seperti-pocong", "judul": "Kenapa Bapak Ini Lari Seperti Pocong", "tema": "Kabel listrik jatuh menimpa angkot, tegangan langkah", "catatan": "Dibuat 27 Des 2026, tokoh Bang Togar, Bu Endah, Sari, Mbah Slamet"},
     {"id": "lagu-nenek-yang-mengosongkan-satu-pulau", "judul": "Lagu Nenek yang Mengosongkan Satu Pulau", "tema": "Smong Simeulue: lagu tidur yang menyelamatkan warga dari tsunami 2004", "catatan": "Dibuat 27 Des 2026, tokoh Nenek, Ijal, Pak Rahman"},
     {"id": "kepala-stasiun-ini-digaji-pakai-makanan", "judul": "Kepala Stasiun Ini Digaji Pakai Makanan", "tema": "Kucing Tama, kepala stasiun Kishi di Jepang", "catatan": "Dibuat 27 Des 2026, tokoh Tama, Tuti, Pak Bos, Bu Koya"},
-    {"id": "tikus-tanpa-ekor", "judul": "Kenapa Tikus Kota Ini Tanpa Ekor", "tema": "Sayembara ekor tikus di Hanoi, 1902", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"},
-    {"id": "sopir-gunungan-pasir", "judul": "Sopir Ini Sengaja Menabrak Gunungan Pasir", "tema": "Jalur penyelamat untuk kendaraan yang remnya blong", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"},
-    {"id": "tentara-80-pulang-81", "judul": "Berangkat 80 Tentara, Pulang 81", "tema": "Pasukan Liechtenstein pulang lebih satu orang, 1866 (legenda)", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"}
+    {"id": "tikus-tanpa-ekor", "judul": "Kenapa Tikus Kota Ini Tanpa Ekor", "tema": "Sayembara ekor tikus di Hanoi, 1902", "catatan": "Diusulkan 31 Des 2026, ditolak: pemilik repo tidak mau kisah zaman dulu"},
+    {"id": "sopir-gunungan-pasir", "judul": "Sopir Ini Sengaja Menabrak Gunungan Pasir", "tema": "Jalur penyelamat untuk kendaraan yang remnya blong", "catatan": "Diusulkan 31 Des 2026, tidak dipilih"},
+    {"id": "tentara-80-pulang-81", "judul": "Berangkat 80 Tentara, Pulang 81", "tema": "Pasukan Liechtenstein pulang lebih satu orang, 1866 (legenda)", "catatan": "Diusulkan 31 Des 2026, ditolak: pemilik repo tidak mau kisah zaman dulu"},
+    {"id": "tangga-sumur", "judul": "Kakek Ini Mencabut Tangga dari Sumur", "tema": "Gas beracun di sumur: penolong yang ikut turun jadi korban berikutnya", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"},
+    {"id": "jendela-kamar-kos", "judul": "Ibu Kos Ini Menjebol Jendela Kamar", "tema": "Karbon monoksida dari pemanas air gas di kamar tertutup", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"},
+    {"id": "satpam-kaca-mobil", "judul": "Satpam Ini Memecahkan Kaca Mobil Tamu", "tema": "Anak tertinggal di mobil yang cepat panas", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"}
   ],
   "contohJanganDitiru": [
     "awak kapal membuang pelampung",

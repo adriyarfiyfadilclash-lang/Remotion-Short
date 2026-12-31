@@ -8,7 +8,7 @@ Yang berubah dari aturan lama:
 2. **Durasi 60-179 detik**, menggantikan 1:00-2:55.
 3. **Tokoh** (bagian 0, terkunci): stickman kartun 2D, kepala putih besar, badan kacang tanpa leher, tangan dan kaki garis hitam tipis, tanpa hidung. Bentuk kepala boleh bervariasi (bagian 10). Tokoh berwarna kulit di `TokohBersendi` (Mang Ujo dkk.) hanya untuk video lama.
 4. **Latar** (bagian 17-18): semi-realistis yang distilisasi, kira-kira 65% nyata dan 35% artistik, material PBR distilisasi dan **bukan tekstur foto**, tanpa garis hitam tebal, cahaya mengikuti jam.
-5. **Judul** (bagian 1b): 4-7 kata, siapkan 3 pilihan, tandai satu saran, tunggu pilihan pemilik repo. Judul dan tema tidak boleh berulang: cek dan catat di `src/riwayat.json`.
+5. **Judul** (bagian 1b): 4-7 kata, siapkan 3 pilihan, tandai satu saran, tunggu pilihan pemilik repo. Judul dan tema tidak boleh berulang: cek dan catat di `src/riwayat.json`. **Arah tema** (ditegaskan pemilik repo 31 Des 2026): kejadian masyarakat umum masa kini yang bikin kesal dulu lalu bikin penasaran (tokoh berbuat hal menyebalkan, ternyata ada alasannya), **bukan kisah sejarah atau zaman dulu**.
 6. **Suara** (bagian 0b dan 3): narator Irsal, Ibu Mila, Anak Lala, Bapak Damar.
 7. **Naskah** (bagian 14-16): isi lembar rencana 16.13 sebelum membuat suara. CTA lahir dari tema, bukan "jangan lupa like".
 8. **SFX dan musik** sesuai kejadian dan suasana (bagian 4). Buat sendiri lewat `scripts/buat-sfx.py` atau pakai yang lisensinya membolehkan; jangan bunyi asal.
