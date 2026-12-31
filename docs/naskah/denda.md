@@ -7,7 +7,7 @@ Lembar rencana ringkas (docs/ATURAN-VIDEO.md bagian 16).
 - **Pertanyaan**: kenapa makin didenda makin telat; bagaimana supaya warga datang.
 - **Tokoh** (rekaan): Pak RT tegas tapi panik, Mbah Karto menyindir halus, Joko santai, Ayu tukang ketiduran.
 - **Tempat**: balai warga, lima malam rapat.
-- **Suara**: narator Dirga, Pak RT = Kakek Sambo, Mbah Karto = Kakek Izam, Joko = Rizki, Ayu = Rina (narator pengganti Irsal).
+- **Suara**: ElevenLabs, narator Senaditya, Pak RT = Pak Jarot, Mbah Karto = Eyang, Joko = Dakocan, Ayu = Aita (narator pengganti Irsal).
 - **Isi**: 330 kata, narator 57%.
 
 ## Naskah

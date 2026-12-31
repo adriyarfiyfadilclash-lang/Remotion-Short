@@ -22,7 +22,8 @@ def baca(p, kanal):
     return np.frombuffer(r, np.float32).reshape(-1, kanal).astype(float)
 
 
-m0 = {a["id"]: a["mulai"] / 30 for a in j["adegan"]}
+m0 = {**{d["id"]: d["f"] / 30 for d in j["dialog"]}, **{a["id"]: a["mulai"] / 30 for a in j["adegan"]}}
+m1 = {d["id"]: (d["f"] + d["n"]) / 30 for d in j["dialog"]}  # saat ucapan selesai
 akhir = j["total"] / 30
 musik = np.zeros((n + SR * 4, 2))
 rng = np.random.default_rng(7)
@@ -276,6 +277,23 @@ for d in j["dialog"]:
     turun = np.maximum(turun, np.interp(np.arange(n), [i - .15 * SR, i, i + e, i + e + .4 * SR], [0, 1, 1, 0]))
 sfx = baca(AKAR / f"public/audio/{C}.wav", 2)
 sfx = np.pad(sfx, ((0, max(0, n - len(sfx))), (0, 0)))[:n]
+# SFX ElevenLabs (public/uji/<cerita>/sfx, tidak ikut repo): nama, mulai, sampai (None = sekali main), dB saat hening, dB saat ada ucapan
+TAMBAHAN = {
+    "denda": lambda: [("malam", 0, akhir, 1, -3), ("gumam", m0["n2"], m0["r3"], 4, -5), ("gumam", m0["n13"], m0["r10"], 5, -4), ("tawa", m1["j6"] + .1, None, -1, -9)],
+    "antrean": lambda: [("swalayan", 0, akhir, 3, -5), ("kaleng", m1["n7"] + 9 / 30, None, -4, -10)],
+}
+for nama, a, z, keras, lirih in TAMBAHAN.get(C, lambda: [])():
+    p = AKAR / f"public/uji/{C}/sfx/{nama}.wav"
+    if not p.exists():
+        print("SFX tidak ada, dilewati:", p.name)
+        continue
+    v = baca(p, 2)
+    if z is not None:
+        L = int((z - a) * SR)
+        v = np.tile(v, (L // len(v) + 1, 1))[:L] * np.interp(np.arange(L) / SR, [0, .6, z - a - .6, z - a], [0, 1, 1, 0])[:, None]
+    i = int(a * SR)
+    e = min(len(v), n - i)
+    sfx[i:i + e] += v[:e] * db(keras + (lirih - keras) * turun[i:i + e])[:, None]
 x = ucap + sfx * .8 + musik * (db(-13 - 7 * turun))[:, None]
 x[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
 o = AKAR / f"out/{C}"

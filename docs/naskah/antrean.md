@@ -7,7 +7,7 @@ Lembar rencana ringkas (docs/ATURAN-VIDEO.md bagian 16).
 - **Pertanyaan**: kenapa antrean sebelah selalu lebih cepat; apakah akhirnya dia sampai ke kasir.
 - **Tokoh** (rekaan): Pak Toni sok ahli, Caca penghitung yang datar, Oma Ros sabar, kasir kalem.
 - **Tempat**: swalayan kecil dengan tiga kasir, sore hari.
-- **Suara**: narator Dirga, Pak Toni = Pak Fian, Caca = Mira, Oma Ros = Nenek Tina, kasir = Nana (narator pengganti Irsal).
+- **Suara**: ElevenLabs, narator Senaditya, Pak Toni = Febry, Caca = Cahaya, Oma Ros = Tuminah, kasir = Nari (narator pengganti Irsal).
 - **Isi**: 307 kata, narator 62%.
 
 ## Naskah
