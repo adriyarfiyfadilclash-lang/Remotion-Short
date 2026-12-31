@@ -797,3 +797,13 @@ Penilaian pengguna atas video warung, denda, dan antrean: bagus, tetapi judul da
 
 ### 24.6 Pemeriksaan wajib
 Isi `rencana` di berkas naskah, lalu jalankan `node scripts/cek-naskah.mjs <cerita>` **sebelum suara dibuat**, supaya kredit suara tidak terbuang. Yang tidak bisa diukur skrip (lucu, terasa, menarik) dinilai sendiri dengan membaca naskah keras-keras. Tunjukkan hook, akhir, judul, dan tag kepada pengguna bersama ide ceritanya.
+
+### 24.7 Gerbang supaya tidak asal (31 Des 2026)
+Suara dan render **ditolak otomatis** sampai naskah lolos 24.6 dan disetujui pengguna. Berlaku untuk semua cerita baru.
+1. Tulis naskah beserta `rencana`, termasuk 5 pilihan hook, 5 pilihan akhir, 10 pilihan judul, dan sumber tiap fakta.
+2. Jalankan `node scripts/cek-naskah.mjs <cerita>`.
+3. Tunjukkan naskah lengkap, judul, dan tag kepada pengguna, lalu **tunggu jawabannya**.
+4. Sesudah pengguna setuju, catat kata-katanya: `node scripts/gerbang.mjs setuju <cerita> suara "<kata pengguna>"`.
+5. Untuk render perlu perintah tersendiri: `... setuju <cerita> render "<kata pengguna>"`. Judul dan `pola` harus sudah tercatat di `src/riwayat.json`.
+- Persetujuan terikat pada isi naskah. Satu kata diubah, persetujuannya gugur dan harus ditunjukkan lagi.
+- Dilarang: mencatat persetujuan yang tidak pernah diucapkan pengguna, mengisi `src/persetujuan.json` dengan tangan, melonggarkan pemeriksa, atau mencari jalan lain untuk melewati gerbang. Bila pemeriksanya keliru, katakan kepada pengguna.

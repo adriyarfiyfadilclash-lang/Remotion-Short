@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash|mcp__ElevenLabs.*", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/gerbang.mjs\" kait", "timeout": 20 }] }
+    ]
+  }
+}

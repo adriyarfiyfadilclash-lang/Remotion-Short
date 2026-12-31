@@ -12,6 +12,7 @@ import numpy as np
 AKAR = Path(__file__).resolve().parent.parent
 C = os.environ["CERITA"]
 N = AKAR / f"src/sinema/{C}Naskah.json"
+subprocess.run(["node", str(AKAR / "scripts/gerbang.mjs"), "buka", C, "suara"], check=True)
 j = json.loads(N.read_text("utf8"))
 pilih = dict(a.split("=") for a in sys.argv[2:])
 keluar = AKAR / f"public/uji/{C}"

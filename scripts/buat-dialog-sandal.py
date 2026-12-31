@@ -3,6 +3,7 @@ Hasilnya tidak boleh di-commit (repo publik; sebagian meniru suara orang yang be
 import importlib
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -14,6 +15,7 @@ from voxcpm import VoxCPM
 sys.path.insert(0, os.path.dirname(__file__))
 bn = importlib.import_module("buat-narasi")
 CERITA = os.environ.get("CERITA", "sandal")
+subprocess.run(["node", str(bn.AKAR / "scripts/gerbang.mjs"), "buka", CERITA, "suara"], check=True)
 j = json.loads((bn.AKAR / f"src/sinema/{CERITA}Naskah.json").read_text("utf8"))
 ANAK = j.get("anak", "(Suara anak laki-laki Indonesia umur sembilan tahun, polos, lantang, bersemangat)")
 m = VoxCPM.from_pretrained(snapshot_download(bn.MODEL, revision=bn.REVISI), load_denoiser=False, optimize=False)

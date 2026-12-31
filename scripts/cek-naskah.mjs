@@ -1,5 +1,6 @@
 // Cek naskah sebelum suara dibuat (docs/ATURAN-VIDEO.md bagian 24): node scripts/cek-naskah.mjs <cerita>
-// src/sinema/<cerita>Naskah.json perlu "rencana": { judul, tag: [], hook, gambarPertama, keinginan, ketakutan, hubungan, luka: "id baris sesudah momen luka", tanam: ["id", "id"], akhir, cta: "id" }
+// src/sinema/<cerita>Naskah.json perlu "rencana": { judul, tag: [], hook, gambarPertama, keinginan, ketakutan, hubungan, luka: "id baris sesudah momen luka", tanam: ["id", "id"], akhir, cta: "id",
+//   hookPilihan: 5 kalimat, akhirPilihan: 5 kalimat, judulPilihan: 10 judul, fakta: [{ klaim, sumber: "https://..." }] }
 import { readFileSync } from "node:fs";
 
 const c = process.argv[2];
@@ -11,6 +12,9 @@ const AKHIR = ["senjata-makan-tuan", "gambar-lawan-ucapan", "kalimat-lama-arti-b
 const gagal = [], saran = [], rapi = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), kata = (t) => t.trim().split(/\s+/).length;
 if (!r) { console.error(`GAGAL: ${c}Naskah.json belum punya "rencana" (bagian 24.6).`); process.exit(1); }
 for (const k of ["judul", "hook", "gambarPertama", "keinginan", "ketakutan", "hubungan", "luka", "akhir", "cta"]) if (!r[k]) gagal.push(`rencana.${k} belum diisi`);
+for (const k of ["gambarPertama", "keinginan", "ketakutan", "hubungan"]) if (r[k] && r[k].trim().length < 15) gagal.push(`rencana.${k} terlalu singkat, tulis yang jelas`);
+for (const [k, n] of [["hookPilihan", 5], ["akhirPilihan", 5], ["judulPilihan", 10]]) if (new Set((r[k] ?? []).map(rapi)).size < n) gagal.push(`rencana.${k} harus berisi ${n} pilihan berbeda`);
+if (!r.fakta?.length || r.fakta.some((f) => !f.klaim || !/^https?:\/\//.test(f.sumber ?? ""))) gagal.push("rencana.fakta harus berisi { klaim, sumber } dengan alamat sumbernya");
 const urut = new Map(baris.map((b, i) => [b.id, i])), ada = (id) => urut.has(id);
 const semua = baca("riwayat.json").video, diri = (v) => rapi(v.judul) === rapi(r.judul ?? ""), lalu = semua.filter((v) => v.pola && !diri(v)).slice(-3);
 

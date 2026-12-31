@@ -10,6 +10,7 @@ import { openBrowser, renderFrames, selectComposition } from "@remotion/renderer
 import esbuild from "esbuild";
 
 const akar = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), CERITA = process.env.CERITA ?? "sandal", KOMPOSISI = `Dunia${CERITA[0].toUpperCase()}${CERITA.slice(1)}`, kerja = path.join(akar, "out", CERITA);
+execFileSync("node", [path.join(akar, "scripts/gerbang.mjs"), "buka", CERITA, "render"], { stdio: "inherit" });
 fs.mkdirSync(kerja, { recursive: true });
 const info = path.join(kerja, "cerita.mjs");
 esbuild.buildSync({ entryPoints: [path.join(akar, `src/sinema/${CERITA}Cerita.ts`)], bundle: true, format: "esm", platform: "node", outfile: info });

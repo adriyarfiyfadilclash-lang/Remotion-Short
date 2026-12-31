@@ -8,6 +8,7 @@ Rekaman dan naskah kata ada di suara/pribadi/asli/<suara>.wav|.json (tidak ikut 
 import importlib
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -70,6 +71,7 @@ if __name__ == "__main__":
         tugas, folder = json.load(open(sys.argv[1])), sys.argv[2]
     else:
         folder = sys.argv[1]
+        subprocess.run(["node", str(bn.AKAR / "scripts/gerbang.mjs"), "buka", os.environ["CERITA"], "suara"], check=True)
         tugas = dari_naskah(os.environ["CERITA"], [int(b) for b in sys.argv[2:]] or [1])
     if os.environ.get("CEK"):
         for t in tugas:
