@@ -41,9 +41,9 @@
     {"id": "tangga-sumur", "judul": "Kakek Ini Mencabut Tangga dari Sumur", "tema": "Gas beracun di sumur: penolong yang ikut turun jadi korban berikutnya", "catatan": "Selesai dirender di sesi dan dikirim 31 Des 2026"},
     {"id": "jendela-kamar-kos", "judul": "Ibu Kos Ini Menjebol Jendela Kamar", "tema": "Karbon monoksida dari pemanas air gas di kamar tertutup", "catatan": "Selesai dirender di sesi dan dikirim 31 Des 2026"},
     {"id": "satpam-kaca-mobil", "judul": "Satpam Ini Memecahkan Kaca Mobil Tamu", "tema": "Anak tertinggal di mobil yang cepat panas", "catatan": "Selesai dirender di sesi dan dikirim 31 Des 2026"},
-    {"id": "warung-qris", "judul": "Warung Ini Laris, Uangnya Selalu Kurang", "tema": "Stiker QRIS palsu menutupi yang asli: cek nama penerima", "catatan": "Diusulkan 31 Des 2026, menunggu persetujuan"},
-    {"id": "denda-rt", "judul": "Pak RT Ini Menyesal Memasang Denda", "tema": "Denda telat malah membuat orang makin telat (penelitian penitipan anak, Gneezy dan Rustichini 2000)", "catatan": "Diusulkan 31 Des 2026, menunggu persetujuan"},
-    {"id": "pindah-antrean", "judul": "Bapak Ini Pindah Antrean Tujuh Kali", "tema": "Kenapa antrean sebelah terasa lebih cepat: peluang satu dari tiga", "catatan": "Diusulkan 31 Des 2026, menunggu persetujuan"}
+    {"id": "warung-qris", "judul": "Warung Ini Laris, Uangnya Selalu Kurang", "tema": "Stiker QRIS palsu menutupi yang asli: cek nama penerima", "catatan": "Disetujui 31 Des 2026, dibuat dan dirender di sesi"},
+    {"id": "denda-rt", "judul": "Pak RT Ini Menyesal Memasang Denda", "tema": "Denda telat malah membuat orang makin telat (penelitian penitipan anak, Gneezy dan Rustichini 2000)", "catatan": "Disetujui 31 Des 2026, dibuat dan dirender di sesi"},
+    {"id": "pindah-antrean", "judul": "Bapak Ini Pindah Antrean Tujuh Kali", "tema": "Kenapa antrean sebelah terasa lebih cepat: peluang satu dari tiga", "catatan": "Disetujui 31 Des 2026, dibuat dan dirender di sesi"}
   ],
   "contohJanganDitiru": [
     "awak kapal membuang pelampung",

@@ -209,6 +209,41 @@ elif C == "satpam":
     lagu(m0["saran"], m0["nanti-marah"], .3, curiga, [0, 2, 1, 3, 2, None], .36, 1)
     lagu(m0["nanti-marah"], m0["mulai-besok"], .42, lembut, [0, 2, 1, 3], .38, 4)
     lagu(m0["pelatih"] + 1.2, akhir - 1.3, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
+elif C == "warung":
+    # Warung: ramai dan riang, makin bertanya-tanya saat dihitung, menyelidik di bagian stiker, hangat saat maaf, usil di akhir
+    lagu(.15, m0["y1"], .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
+    lagu(m0["y1"], m0["n5"], .34, curiga, [0, None, 2, None, 1, None], .38, 0)
+    lagu(m0["n5"], m0["n10"], .27, curiga, [0, None, 2, 1, None, 3, 2, None], .4, 2)
+    lagu(m0["n10"], m0["n14"], .36, curiga, [0, None, 2, None, 1, 3, None, None], .38, -3)
+    lagu(m0["n14"], akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
+elif C == "denda":
+    # Denda: sepi dan malu, tegas saat denda dipasang, makin usil tiap minggu, tenang untuk penelitian, sepi lagi, lalu riang bersama
+    lagu(.2, m0["n2"], .46, curiga, [0, None, None, 2, None, 1, None, None], .34, -2)
+    lagu(m0["n2"], m0["r3"], .32, lembut, [0, None, 2, None, 1, None], .34, 0)
+    lagu(m0["r3"] + 1.2, m0["n5"], .24, curiga, [0, 1, 0, 2], .44, 0)
+    lagu(m0["n5"], m0["n6"], .23, riang, [0, None, 2, 1, None, 3, 2, None], .42, 3)
+    lagu(m0["n6"], m0["n7"], .26, curiga, [0, None, 2, 1, None, 3, 2, None], .4, 0)
+    lagu(m0["n7"], m0["r8"], .36, lembut, [0, 2, 1, 3, 2, None], .34, 2)
+    lagu(m0["r8"] + 1.2, m0["n11"], .5, curiga, [0, None, None, 2, None, 1, None, None], .32, -4)
+    lagu(m0["n11"], m0["m5"], .32, curiga, [0, None, 2, None, 1, None], .36, 0)
+    lagu(m0["m5"], m0["n12"], .4, lembut, [0, 2, 1, 3, 2, None], .36, 3)
+    lagu(m0["n12"], m0["r10"], .2, riang, [0, 2, 3, 2, 1, 3, 2, 3], .44, 5)
+    lagu(m0["r10"] + .4, m0["j6"], .34, curiga, [0, None, 2, None, 1, None], .36, 0)
+    lagu(m0["j6"] + .9, akhir - 1.3, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
+elif C == "antrean":
+    # Antrean: riang percaya diri, usil tiap kali macet, tenang untuk hitungan, berhenti mendadak saat kaleng roboh, lalu makin sabar
+    lagu(.15, m0["k1"], .23, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
+    lagu(m0["k1"] + .3, m0["n5"], .25, curiga, [0, None, 2, 1, None, 3, 2, None], .42, 2)
+    lagu(m0["n5"], m0["t6"], .19, riang, [0, 2, 3, 2, 1, 3, 2, 3], .42, 3)
+    lagu(m0["t6"], m0["n6"], .3, curiga, [0, None, 2, None, 1, None], .38, 0)
+    lagu(m0["n6"], m0["t7"], .36, lembut, [0, 2, 1, 3, 2, None], .34, 2)
+    lagu(m0["t7"], m0["n7"] + 2.4, .17, riang, [0, 2, 3, 2, 1, 3, 2, 3], .44, 5)
+    lagu(m0["n8"], m0["t8"], .34, lembut, [0, None, 2, None, 1, None], .34, 0)
+    lagu(m0["t8"], m0["k3"], .2, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 3)
+    lagu(m0["k3"], m0["o2"], .34, curiga, [0, None, 2, None, 1, None], .38, -2)
+    lagu(m0["o2"], m0["n12"], .4, lembut, [0, 2, 1, 3, 2, None], .34, 3)
+    lagu(m0["n12"], m0["k4"], .28, riang, [0, None, 2, 1, None, 3, 2, None], .4, 5)
+    lagu(m0["c8"] + .8, akhir - 1.3, .18, riang, [0, 2, 3, 2, 1, 3, 2, 3], .44, 5)
 elif C == "angin":
     # Angin: riang saat berjalan, berhenti mendadak ketika ember terguling, usil saat Bang Rawi malu
     lagu(.1, m0["guling"] - .35, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)

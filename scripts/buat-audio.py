@@ -239,7 +239,7 @@ def sesaat(s):
     if s["aset"] == "sapu":
         # Sekali ayunan sapu ijuk di lantai
         t = np.arange(int(SR * .42)) / SR
-        x = saring(r.standard_normal(len(t)), 1400, 7000) * np.sin(np.pi * np.clip(t / .4, 0, 1)) ** 1.4 * (1 + .4 * np.sin(2 * np.pi * 31 * t))
+        x = saring(r.standard_normal(len(t)), 1400, 7000) * np.minimum(t / .02, 1) * (.25 + .75 * np.sin(np.pi * np.clip(t / .4, 0, 1)) ** 1.4) * np.clip((.42 - t) / .06, 0, 1) * (1 + .4 * np.sin(2 * np.pi * 31 * t))
         return x / np.abs(x).max()
     raise SystemExit(f"GAGAL: belum ada bunyi untuk aset {s['aset']}")
 
