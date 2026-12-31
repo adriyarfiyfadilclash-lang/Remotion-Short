@@ -1,19 +1,5 @@
 {
   "catatan": "Rekaman berizin ada di suara/pribadi/asli (tidak ikut repo publik). Angka = potongan rekaman (detik) yang dijadikan acuan; suasana pertama adalah bawaan. Pembagian peran masih usulan.",
-  "elevenlabs": {
-    "catatan": "Suara utama video baru (perpustakaan ElevenLabs, model eleven_v4). Bagian lain berkas ini hanya untuk cadangan VoxCPM2 bila kuota habis. Menunggu persetujuan pemilik repo.",
-    "narator": {"nama": "Rijki", "voice_id": "UFHqTMrq8xJwvZqvLPBv"},
-    "naratorHaru": {"nama": "Serena", "voice_id": "fpsPI3vlnQ0anCTPiHk5"},
-    "bapak": {"nama": "Zan", "voice_id": "zmqLb9Ysr8fUvDD7hXK8"},
-    "ibu": {"nama": "Indah", "voice_id": "m6elNOMAsoqePTs244dg"},
-    "anak": {"nama": "Kak Ceria", "voice_id": "d15jrIAARvF899pDoC6T"},
-    "remajaLaki": {"nama": "Pratama", "voice_id": "q8qwd1jY2jS3AWOBeq25"},
-    "remajaPerempuan": {"nama": "Kira", "voice_id": "gmnazjXOFoOcWA59sd5m"},
-    "tetangga": {"nama": "Ningsih", "voice_id": "bJDJ2culDF5curzpPboT"},
-    "kakek": {"nama": "Eyang", "voice_id": "tX4zpyB6s34no1FgD0Mm"},
-    "kakekGalak": {"nama": "Bowo", "voice_id": "LxiqOV1uxBCgYTeitAHf"},
-    "nenek": {"nama": "Tuminah", "voice_id": "nEu1CRXDjHpQT7G4E6sZ"}
-  },
   "peran": {"narator": "Dirga", "mila": "BuMaya", "lala": "Mira", "damar": "PakFian"},
   "suara": {
     "Dirham": {"untuk": "remaja laki-laki kalem", "acuan": {"biasa": [21.4, 30.6], "gugup": [0, 11.1]}},
