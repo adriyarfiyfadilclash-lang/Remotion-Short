@@ -183,6 +183,19 @@ elif C == "sumur":
     dengung(m0["s-naik"], m0["sadar"] + 1.2, [hz(-19), hz(-12), hz(-7)], .28)
     lagu(m0["sadar"] + 1.4, m0["tanggaku"], .42, lembut, [0, 2, 1, 3, 2, None], .36, 3)
     lagu(m0["sita"] + .5, akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 3)
+elif C == "kos":
+    # Kos: ribut di rekaman, usil untuk versi penghuni, makin tegang di versi Bu Mirna, hening saat kaca pecah, dingin untuk gasnya, lega, usil lagi
+    lagu(.15, m0["ronda"], .17, curiga, [0, 2, 1, 3], .44, 3)
+    lagu(m0["ronda"], m0["gedor"], .27, riang, [0, None, 2, 1, None, 3, 2, None], .42, 0)
+    lagu(m0["gosip"], m0["simak"], .25, riang, [0, 2, 3, 2, 1, 3, 2, None], .4, 3)
+    lagu(m0["simak"], m0["celah"], .36, curiga, [0, None, 2, None, 1, None], .42, -2)
+    dengung(m0["celah"], m0["jebol"] + .3, [hz(-24), hz(-18), hz(-12)], .38)
+    lagu(m0["raih"], m0["kenapa"], .16, curiga, [0, 1, 0, 2], .44, -2)
+    dengung(m0["d-pemanas"], m0["d-gas"] + 1, [hz(-26), hz(-19), hz(-14)], .32)
+    lagu(m0["d-gas"], m0["saran"], .44, curiga, [0, None, 2, None, 1, 3, None, None], .36, -5)
+    lagu(m0["saran"], m0["sadar"], .34, lembut, [0, 2, 1, 3, 2, None], .36, 2)
+    lagu(m0["sadar"] + .6, m0["ralat"], .42, lembut, [0, 2, 1, 3], .36, 4)
+    lagu(m0["ralat"], akhir - 1.3, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
 elif C == "angin":
     # Angin: riang saat berjalan, berhenti mendadak ketika ember terguling, usil saat Bang Rawi malu
     lagu(.1, m0["guling"] - .35, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)

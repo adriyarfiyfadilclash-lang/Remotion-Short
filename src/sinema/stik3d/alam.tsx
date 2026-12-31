@@ -38,4 +38,6 @@ export const Rumah: React.FC<{ p: V3; r?: number; l?: number; cat: string; atap:
 </group>;
 /** Tali yang melewati titik-titik. */
 export const Tali: React.FC<{ titik: V3[]; r?: number; warna?: string }> = ({ titik, r = 0.022, warna = "#d8b277" }) => { const g = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(titik.map((p) => new THREE.Vector3(...p)), false, "centripetal"), 40, r, 7), [JSON.stringify(titik)]); return <mesh geometry={g} castShadow><meshStandardMaterial color={warna} roughness={0.9} /></mesh>; };
+/** Lampu bohlam di plafon atau dinding, lengkap dengan cahayanya. */
+export const Lampu: React.FC<{ p: V3; kuat?: number; jauh?: number; warna?: string }> = ({ p, kuat = 3, jauh = 6, warna = "#ffc27a" }) => <group position={p}><mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.05, 0.07, 0.08, 16]} /><meshStandardMaterial color="#3b3a40" roughness={0.6} /></mesh><mesh><sphereGeometry args={[0.075, 18, 14]} /><meshBasicMaterial color={new THREE.Color(warna).multiplyScalar(1.4)} toneMapped={false} /></mesh><pointLight position={[0, -0.12, 0.05]} color={warna} intensity={kuat} distance={jauh} decay={1.6} /></group>;
 export { batang };
