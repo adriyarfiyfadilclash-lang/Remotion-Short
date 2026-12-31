@@ -27,6 +27,8 @@ import { KucingAkhir } from "./KucingAkhir";
 import { totalCerita as totalKucing } from "./kucingCerita";
 import { AnginAkhir, DuniaAngin } from "./KlipAngin";
 import { totalCerita as totalAngin } from "./anginCerita";
+import { DuniaSatpam, SatpamAkhir } from "./KlipSatpam";
+import { totalCerita as totalSatpam } from "./satpamCerita";
 import { DuniaKos, KosAkhir } from "./KlipKos";
 import { totalCerita as totalKos } from "./kosCerita";
 import { DuniaSumur, SumurAkhir } from "./KlipSumur";
@@ -64,6 +66,8 @@ registerRoot(() => (
     <Composition id="KucingAkhir" component={KucingAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKucing()} />
     <Composition id="DuniaAngin" component={DuniaAngin} width={864} height={1536} fps={30} durationInFrames={totalAngin()} />
     <Composition id="AnginAkhir" component={AnginAkhir} width={1080} height={1920} fps={30} durationInFrames={totalAngin()} />
+    <Composition id="DuniaSatpam" component={DuniaSatpam} width={720} height={1280} fps={30} durationInFrames={totalSatpam()} />
+    <Composition id="SatpamAkhir" component={SatpamAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSatpam()} />
     <Composition id="DuniaKos" component={DuniaKos} width={720} height={1280} fps={30} durationInFrames={totalKos()} />
     <Composition id="KosAkhir" component={KosAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKos()} />
     <Composition id="DuniaSumur" component={DuniaSumur} width={720} height={1280} fps={30} durationInFrames={totalSumur()} />
