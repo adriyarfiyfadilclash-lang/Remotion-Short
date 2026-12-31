@@ -12,7 +12,7 @@ export type Busana = {
   luar?: { warna: string; corak?: Corak; bawah: number; buka: number; lengan: number; ujung?: string; kerah?: boolean };
   celana?: { warna: string; /** 1 = sampai mata kaki. */ panjang: number; lebar?: number; lipat?: string };
   rok?: { warna: string; corak?: Corak; /** Pangkal rok di badan (0-1). */ atas: number; /** Panjang ke bawah dari pangkal kaki, dalam r. */ panjang: number; mekar: number; /** Pangkal rok di luar baju (gaun, tunik); tanpa ini pangkalnya tersembunyi di balik baju. */ luar?: boolean };
-  sabuk?: string; sepatu: { jenis: "sepatu" | "sandal"; warna: string; sol?: string };
+  sabuk?: string; sepatu: { jenis: "sepatu" | "sandal"; warna: string; sol?: string; /** Warna sebelah kiri tokoh bila berbeda. */ warna2?: string };
   /** Benda di badan: tali, tas, celemek, pin. P(az, t, luar) = titik di permukaan baju. */ hias?: (P: (az: number, t: number, luar?: number) => V3, r: number) => { g: THREE.BufferGeometry; w: string; t?: number; pos?: V3; /** Lembar datar [nu, nv]: diberi garis tinta di sekelilingnya. */ tepi?: [number, number] }[];
 };
 
@@ -80,7 +80,7 @@ const rakit = (R: Rupa) => {
     KEP, P, oval, pita, lebar, bagian, tinta, hias: mB, gKepala: kulit((u, v) => KEP(-PI + 2 * PI * u, -PI / 2 + PI * v), 60, 40),
     mKulit: bahanTinta({ warna: "#ffffff", kilau: "kulit" }), mRuas: bahanTinta({ warna: "#17110f", kilau: "garis" }), mCelana: polosKain(celana?.warna ?? "#444"), mLipat: polosKain(celana?.lipat ?? celana?.warna ?? "#444"),
     mLengan: polosKain(L && L.lengan > 0 ? L.warna : A.warna), mLenganA: polosKain(A.warna), mUjung: polosKain((L && L.lengan > 0 ? L.ujung : A.ujung) ?? (L && L.lengan > 0 ? L.warna : A.warna)), mRok: B.rok && kain(B.rok.warna, B.rok.corak),
-    gSepatu: S.jenis === "sepatu" ? kaki(0.2, 0.25, 0.07) : kaki(0.14, 0.14, 0.09), gSol: kaki(0.225, 0.075, 0.035), mSepatu: bahanTinta({ warna: S.jenis === "sepatu" ? S.warna : "#17110f" }), mSol: bahanTinta({ warna: S.sol ?? S.warna }),
+    gSepatu: S.jenis === "sepatu" ? kaki(0.2, 0.25, 0.07) : kaki(0.14, 0.14, 0.09), gSol: kaki(0.225, 0.075, 0.035), mSepatu: bahanTinta({ warna: S.jenis === "sepatu" ? S.warna : "#17110f" }), mSol: bahanTinta({ warna: S.sol ?? S.warna }), mSol2: bahanTinta({ warna: S.warna2 ?? S.sol ?? S.warna }),
     gTaliSandal: S.jenis === "sandal" ? [-1, 1].map((s) => batang([[0, 0.21 * r, 0.2 * r], [s * 0.1 * r, 0.2 * r, 0.06 * r], [s * 0.18 * r, 0.09 * r, -0.04 * r]], 0.035 * r, 8)) : [],
   };
 };
@@ -167,7 +167,7 @@ export const TokohBaju: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: numb
       {ruas.dalam.map((x, i) => <Tinta key={i} g={x.g} bahan={a.mLenganA} tebal={0.055 * r} />)}
       {ruas.baju.map((x, i) => <Tinta key={i} g={x.g} bahan={a.mLengan} tebal={0.06 * r} />)}
       {[...ruas.cincin, ...ruas.manset].map((g, i) => <mesh key={i} geometry={g} material={mB.hitam} />)}
-      {ruas.tungkai.map((t, i) => <group key={i} position={t.f} rotation={[t.tk, t.s * 0.3 * (1 - Math.min(1, Math.abs(t.tk) * 3)), 0]}><Tinta g={a.gSol} bahan={a.mSol} tebal={0.045 * r} /><Tinta g={a.gSepatu} bahan={a.mSepatu} tebal={B.sepatu.jenis === "sepatu" ? 0.045 * r : 0} />{a.gTaliSandal.map((g, j) => <Tinta key={j} g={g} bahan={a.mSol} tebal={0.018 * r} />)}</group>)}
+      {ruas.tungkai.map((t, i) => <group key={i} position={t.f} rotation={[t.tk, t.s * 0.3 * (1 - Math.min(1, Math.abs(t.tk) * 3)), 0]}><Tinta g={a.gSol} bahan={i ? a.mSol2 : a.mSol} tebal={0.045 * r} /><Tinta g={a.gSepatu} bahan={a.mSepatu} tebal={B.sepatu.jenis === "sepatu" ? 0.045 * r : 0} />{a.gTaliSandal.map((g, j) => <Tinta key={j} g={g} bahan={i ? a.mSol2 : a.mSol} tebal={0.018 * r} />)}</group>)}
       {children}
     </group>
   );
