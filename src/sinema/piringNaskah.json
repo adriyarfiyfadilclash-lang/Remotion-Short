@@ -1,0 +1,368 @@
+{
+ "catatan": "Naskah 31 Des 2026, belum disetujui pemilik repo. Belum ada suara.",
+ "rencana": {
+  "judul": "Piring Tetangga Pulang Bawa Kambing",
+  "tag": [
+   "tetangga",
+   "tidakenakan",
+   "gengsi",
+   "ibukompleks"
+  ],
+  "hook": "benda-janggal",
+  "gambarPertama": "Kambing gemuk berpita merah berdiri di atas satu piring kecil di teras, Bu Wida membuka pintu dan ternganga",
+  "keinginan": "Bu Wida ingin tidak kalah baik dari tetangga sebelah",
+  "ketakutan": "Bu Wida takut dianggap pelit dan tidak mampu",
+  "hubungan": "Bu Wida dan Bu Nining, dari saing-saingan balasan menjadi teman yang jujur",
+  "luka": "w7",
+  "tanam": [
+   "n5",
+   "a2"
+  ],
+  "akhir": "makin-parah",
+  "cta": "n10",
+  "hookPilihan": [
+   "Kambing ini datang di atas piring tetangga.",
+   "Masa piringnya pulang kosong? Malu, dong.",
+   "Lima bakwan, dan motornya hampir dijual.",
+   "Dia kambing? Kita sapi!",
+   "Tolong, jangan kirim makanan lagi."
+  ],
+  "akhirPilihan": [
+   "Bu, kambingnya melahirkan. Kembar tiga.",
+   "Tetangga baru datang membawa piring.",
+   "Kambingnya memakan pita, lalu piringnya.",
+   "Pak RT mengirim sapi.",
+   "Piringnya pecah, dua-duanya bersorak."
+  ],
+  "judulPilihan": [
+   "Piring Tetangga Pulang Bawa Kambing",
+   "Lima Bakwan Dibalas Seekor Kambing",
+   "Jangan Pulangkan Piring Tetangga Kosong",
+   "Perang Rendang di Balik Pagar",
+   "Dua Ibu Sama-sama Makan Kecap",
+   "Motor Hampir Dijual Demi Sapi",
+   "Piring yang Tidak Boleh Kosong",
+   "Siapa Sebenarnya Tetangga yang Kaya",
+   "Bakwan Itu Awal Segalanya",
+   "Sapi Pakai Piring Apa"
+  ],
+  "fakta": [
+   {
+    "klaim": "Kartu Natal dikirim ke 578 orang asing, 117 orang membalas (Kunz dan Woolcott 1976)",
+    "sumber": "https://pmc.ncbi.nlm.nih.gov/articles/PMC116157/"
+   }
+  ],
+  "pemeran": [
+   {
+    "nama": "Bu Wida",
+    "umur": "dewasa",
+    "tubuh": "kurus",
+    "kepala": "lonjong berdagu runcing",
+    "rambut": "dikuncir tinggi dengan roll poni",
+    "baju": "tunik garis hijau dan celana kulot",
+    "aksesoris": "gelang keroncong",
+    "sifat": "gengsi, takut dianggap pelit",
+    "utama": true
+   },
+   {
+    "nama": "Bu Nining",
+    "umur": "dewasa",
+    "tubuh": "bulat",
+    "kepala": "bulat",
+    "rambut": "kerudung oranye",
+    "baju": "gamis polkadot cokelat",
+    "aksesoris": "sendok kayu",
+    "sifat": "tersinggungan, padahal hatinya lembut"
+   },
+   {
+    "nama": "Aji",
+    "umur": "anak",
+    "tubuh": "kurus",
+    "kepala": "bulat besar",
+    "rambut": "cepak dengan pusaran",
+    "baju": "kaos bola kebesaran",
+    "aksesoris": "sandal beda warna",
+    "sifat": "polos, bertanya tepat sasaran"
+   },
+   {
+    "nama": "Dina",
+    "umur": "anak",
+    "tubuh": "sedang",
+    "kepala": "lebar",
+    "rambut": "dua cepol kecil",
+    "baju": "piyama bintang",
+    "aksesoris": "boneka kain",
+    "sifat": "lembut dan jujur"
+   }
+  ],
+  "adegan": [
+   {
+    "baris": "w1",
+    "baru": "Kambing dikirim sebagai balasan bakwan"
+   },
+   {
+    "baris": "n2",
+    "baru": "Asal mulanya cuma lima bakwan"
+   },
+   {
+    "baris": "n3",
+    "baru": "Bakwan dibalas ayam goreng"
+   },
+   {
+    "baris": "g1",
+    "baru": "Bu Nining merasa ditantang"
+   },
+   {
+    "baris": "n4",
+    "baru": "Balasannya naik sampai tumpeng"
+   },
+   {
+    "baris": "n5",
+    "baru": "Kambing berpita tiba"
+   },
+   {
+    "baris": "w5",
+    "baru": "Bu Wida nekat mau membalas dengan sapi"
+   },
+   {
+    "baris": "n6",
+    "baru": "Motor Bu Wida mau dijual"
+   },
+   {
+    "baris": "w6",
+    "baru": "Keluarga Bu Wida makan nasi kecap"
+   },
+   {
+    "baris": "n7",
+    "baru": "Rumah sebelah ternyata sama susahnya"
+   },
+   {
+    "baris": "w7",
+    "baru": "Bu Wida memilih mengembalikan piring kosong"
+   },
+   {
+    "baris": "g2",
+    "baru": "Bu Nining malah lega"
+   },
+   {
+    "baris": "g3",
+    "baru": "Keduanya saling mengira kaya"
+   },
+   {
+    "baris": "n9",
+    "baru": "Penelitian kartu Natal untuk orang asing"
+   },
+   {
+    "baris": "g4",
+    "baru": "Mereka sepakat berhenti dan merawat kambing berdua"
+   },
+   {
+    "baris": "a5",
+    "baru": "Kambingnya melahirkan tiga anak"
+   }
+  ],
+  "lucu": [
+   {
+    "baris": "w3",
+    "tebakan": "Ibu menyebut nama orang",
+    "kejadian": "Yang berulang tahun ternyata piringnya"
+   },
+   {
+    "baris": "a3",
+    "tebakan": "Aji kagum mendengar sapi",
+    "kejadian": "Aji menanyakan sapi mau ditaruh di piring apa"
+   },
+   {
+    "baris": "g2",
+    "tebakan": "Bu Nining tersinggung piringnya kosong",
+    "kejadian": "Bu Nining mengucap syukur"
+   },
+   {
+    "baris": "w9",
+    "tebakan": "Salah satu memang kaya",
+    "kejadian": "Dua-duanya sama-sama habis uangnya"
+   },
+   {
+    "baris": "a5",
+    "tebakan": "Urusan balas-membalas selesai",
+    "kejadian": "Kambing beranak tiga, dan dua ibu itu menatap piring kosong"
+   }
+  ]
+ },
+ "baris": [
+  {
+   "id": "n1",
+   "siapa": "narator",
+   "rasa": "heran",
+   "teks": "Kambing ini datang di atas piring tetangga."
+  },
+  {
+   "id": "w1",
+   "siapa": "wida",
+   "rasa": "kaget",
+   "teks": "Kemarin cuma bakwan! Kok sekarang kambing?"
+  },
+  {
+   "id": "n2",
+   "siapa": "narator",
+   "rasa": "jail",
+   "teks": "Dua minggu lalu memang cuma bakwan. Lima biji, dari Bu Nining."
+  },
+  {
+   "id": "w2",
+   "siapa": "wida",
+   "rasa": "gengsi",
+   "teks": "Masa piringnya pulang kosong? Malu, dong."
+  },
+  {
+   "id": "n3",
+   "siapa": "narator",
+   "rasa": "santai",
+   "teks": "Jadi, piring itu pulang membawa ayam goreng."
+  },
+  {
+   "id": "g1",
+   "siapa": "nining",
+   "rasa": "tersinggung",
+   "teks": "Ayam? Oh. Dia menantang."
+  },
+  {
+   "id": "n4",
+   "siapa": "narator",
+   "rasa": "cepat",
+   "teks": "Datang rendang. Dibalas kepiting. Dibalas nasi tumpeng."
+  },
+  {
+   "id": "a1",
+   "siapa": "aji",
+   "rasa": "polos",
+   "teks": "Bu, siapa yang ulang tahun?"
+  },
+  {
+   "id": "w3",
+   "siapa": "wida",
+   "rasa": "tegang",
+   "teks": "Piringnya."
+  },
+  {
+   "id": "n5",
+   "siapa": "narator",
+   "rasa": "heran",
+   "teks": "Lalu, kambing itu. Lengkap dengan pita."
+  },
+  {
+   "id": "a2",
+   "siapa": "aji",
+   "rasa": "polos",
+   "teks": "Kok kambingnya gemuk sekali, Bu?"
+  },
+  {
+   "id": "w4",
+   "siapa": "wida",
+   "rasa": "sinis",
+   "teks": "Orang kaya. Kambingnya saja makan enak."
+  },
+  {
+   "id": "w5",
+   "siapa": "wida",
+   "rasa": "nekat",
+   "teks": "Dia kambing? Kita sapi!"
+  },
+  {
+   "id": "a3",
+   "siapa": "aji",
+   "rasa": "polos",
+   "teks": "Sapi pakai piring apa?"
+  },
+  {
+   "id": "n6",
+   "siapa": "narator",
+   "rasa": "pelan",
+   "teks": "Malam itu, Bu Wida menaruh kunci motornya di meja. Mau dijual."
+  },
+  {
+   "id": "a4",
+   "siapa": "aji",
+   "rasa": "pelan",
+   "teks": "Bu, kita makan apa?"
+  },
+  {
+   "id": "w6",
+   "siapa": "wida",
+   "rasa": "berat",
+   "teks": "Nasi sama kecap dulu."
+  },
+  {
+   "id": "n7",
+   "siapa": "narator",
+   "rasa": "pelan",
+   "teks": "Lalu, dari balik pagar, terdengar suara anak Bu Nining."
+  },
+  {
+   "id": "d1",
+   "siapa": "dina",
+   "rasa": "pelan",
+   "teks": "Bu, kok kecap lagi?"
+  },
+  {
+   "id": "w7",
+   "siapa": "wida",
+   "rasa": "lirih",
+   "teks": "Aji. Ambil piringnya. Jangan diisi apa-apa."
+  },
+  {
+   "id": "n8",
+   "siapa": "narator",
+   "rasa": "tegang",
+   "teks": "Untuk pertama kalinya, piring itu menyeberang dalam keadaan kosong."
+  },
+  {
+   "id": "w8",
+   "siapa": "wida",
+   "rasa": "malu",
+   "teks": "Bu Nining, maaf. Piringnya kosong."
+  },
+  {
+   "id": "g2",
+   "siapa": "nining",
+   "rasa": "lega",
+   "teks": "Alhamdulillah."
+  },
+  {
+   "id": "g3",
+   "siapa": "nining",
+   "rasa": "jujur",
+   "teks": "Kambing itu hasil arisan, Bu. Saya sudah habis-habisan. Saya kira Ibu orang kaya."
+  },
+  {
+   "id": "w9",
+   "siapa": "wida",
+   "rasa": "geli",
+   "teks": "Lho. Saya kira Ibu yang kaya."
+  },
+  {
+   "id": "n9",
+   "siapa": "narator",
+   "rasa": "santai",
+   "teks": "Dulu, peneliti mengirim kartu Natal ke 578 orang asing. Ada 117 yang membalas, padahal tidak kenal."
+  },
+  {
+   "id": "g4",
+   "siapa": "nining",
+   "rasa": "tegas",
+   "teks": "Mulai sekarang, piring pulang kosong. Kambingnya kita rawat berdua."
+  },
+  {
+   "id": "n10",
+   "siapa": "narator",
+   "rasa": "hangat",
+   "teks": "Kalau kamu, pernah membalas karena tidak enak?"
+  },
+  {
+   "id": "a5",
+   "siapa": "aji",
+   "rasa": "datar",
+   "teks": "Bu, kambingnya melahirkan. Kembar tiga."
+  }
+ ]
+}
