@@ -15,6 +15,7 @@ from voxcpm import VoxCPM
 
 sys.path.insert(0, os.path.dirname(__file__))
 bn = importlib.import_module("buat-narasi")
+from ujung_suara import pendekkan
 ASLI = bn.SUARA_PRIBADI / "asli"
 keras = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-6)
 
@@ -27,7 +28,7 @@ def halus(w, sr):
     ada = np.flatnonzero(r > r.max() - 45)
     a, z = max(0, ada[0] - 8) * n, min(len(w), (ada[-1] + 20) * n)
     putus = bool(keras(w[-3 * n:]) > r.max() - 24)  # masih bersuara di ujung berkas = ucapan terpotong
-    w = w[a:z].copy()
+    w = pendekkan(w[a:z].copy(), sr)[0]  # "siapaaa" -> "siapa"
     w[:n] *= np.linspace(0, 1, n)
     w[-4 * n:] *= np.linspace(1, 0, 4 * n) ** 2
     w = np.concatenate([w, np.zeros(sr // 8, np.float32)])
