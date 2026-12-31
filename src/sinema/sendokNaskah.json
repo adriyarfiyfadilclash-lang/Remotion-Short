@@ -1,342 +1,387 @@
 {
- "catatan": "Naskah 31 Des 2026, belum disetujui pemilik repo. Belum ada suara.",
- "rencana": {
-  "judul": "Sebelas Sendok Hilang, Semua Dituduh",
-  "tag": [
-   "sendokhilang",
-   "detektifcilik",
-   "ibuibu",
-   "anaksd"
+  "catatan": "Naskah disetujui pemilik repo 31 Des 2026. Suara ElevenLabs eleven_v4.",
+  "rencana": {
+    "judul": "Sebelas Sendok Hilang, Semua Dituduh",
+    "tag": [
+      "sendokhilang",
+      "detektifcilik",
+      "ibuibu",
+      "anaksd"
+    ],
+    "hook": "tuduhan",
+    "gambarPertama": "Caca berdiri di atas kursi makan, senter disorotkan ke wajah Kakak yang mulutnya penuh nasi, Ibu memegang teh yang diaduk garpu",
+    "keinginan": "Caca ingin diakui sebagai detektif hebat di rumah",
+    "ketakutan": "Caca takut dimarahi Kakak karena ternyata ia sendiri pelakunya",
+    "hubungan": "Caca dan Kak Rendi, dari tertuduh dan penuduh menjadi sekutu",
+    "luka": "n5",
+    "tanam": [
+      "i1",
+      "c8"
+    ],
+    "akhir": "gambar-lawan-ucapan",
+    "cta": "n8",
+    "hookPilihan": [
+      "Pencuri sendok itu ada di meja ini!",
+      "Tepung di lantai itu jebakan.",
+      "Ibu mengaduk teh pakai garpu.",
+      "Detektif ini belum pernah salah tangkap.",
+      "Jejaknya berhenti di kamarku."
+    ],
+    "akhirPilihan": [
+      "Garpu apa? Aku tidak lihat.",
+      "Kasus berikutnya: siapa menghabiskan es krim.",
+      "Ibu menemukan sendok kedua belas di kulkas.",
+      "Kakak memakai topi detektif.",
+      "Kucing lewat membawa sendok."
+    ],
+    "judulPilihan": [
+      "Sebelas Sendok Hilang, Semua Dituduh",
+      "Ibu Mengaduk Teh Pakai Garpu",
+      "Detektif Sembilan Tahun Salah Tangkap",
+      "Jejak Tepung Berhenti di Kamarnya",
+      "Siapa Pencuri Sendok di Rumah",
+      "Kebun Cabai Menyimpan Sebelas Sendok",
+      "Kakak Dihukum Gara-gara Satu Sendok",
+      "Tersangka Terakhir Tidak Pernah Diperiksa",
+      "Jangan Percaya Detektif Serumah",
+      "Sendok Ibu Tumbuh di Kebun"
+    ],
+    "fakta": [
+      {
+        "klaim": "56 dari 70 sendok teh hilang selama lima bulan di lembaga riset Australia (BMJ 2005)",
+        "sumber": "https://www.bmj.com/content/331/7531/1498"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Caca",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat lebar",
+        "rambut": "kepang satu ke samping, poni rata",
+        "baju": "jas hujan kuning kebesaran",
+        "aksesoris": "kaca pembesar dan senter",
+        "sifat": "sok tahu dan pantang mengaku salah",
+        "utama": true
+      },
+      {
+        "nama": "Kak Rendi",
+        "umur": "remaja",
+        "tubuh": "sedang",
+        "kepala": "lonjong",
+        "rambut": "ikal menutupi alis",
+        "baju": "seragam olahraga merah",
+        "aksesoris": "tas ransel bertambalan",
+        "sifat": "malas berdebat, diam-diam baik"
+      },
+      {
+        "nama": "Ibu",
+        "umur": "dewasa",
+        "tubuh": "bulat",
+        "kepala": "bulat",
+        "rambut": "cepol dengan bandana",
+        "baju": "daster biru dan celemek",
+        "aksesoris": "garpu di saku celemek",
+        "sifat": "cepat marah, cepat luluh"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Sebelas sendok hilang dan detektifnya anak kecil"
+      },
+      {
+        "baris": "i1",
+        "baru": "Ibu terpaksa mengaduk teh pakai garpu"
+      },
+      {
+        "baris": "c2",
+        "baru": "Tersangka pertama: Kakak yang mengunyah tengah malam"
+      },
+      {
+        "baris": "n2",
+        "baru": "Jebakan tepung dipasang di dapur"
+      },
+      {
+        "baris": "n3",
+        "baru": "Jejaknya justru berhenti di kamar Caca"
+      },
+      {
+        "baris": "n4",
+        "baru": "Satu sendok ditemukan di tas Kakak"
+      },
+      {
+        "baris": "k3",
+        "baru": "Kakak menyerahkan uang studi turnya"
+      },
+      {
+        "baris": "n5",
+        "baru": "Caca dapat hadiah tetapi gelisah"
+      },
+      {
+        "baris": "n6",
+        "baru": "Benda berkilau di kebun"
+      },
+      {
+        "baris": "c8",
+        "baru": "Sendok ternyata dipakai Caca sebagai papan nama tanaman"
+      },
+      {
+        "baris": "n7",
+        "baru": "Alasannya kejutan ulang tahun Ibu"
+      },
+      {
+        "baris": "c10",
+        "baru": "Caca menyerahkan diri dengan tangan terikat tali rafia"
+      },
+      {
+        "baris": "c11",
+        "baru": "Es krim yang dikembalikan tinggal stiknya"
+      },
+      {
+        "baris": "n8",
+        "baru": "Penelitian sungguhan tentang sendok hilang"
+      },
+      {
+        "baris": "i3",
+        "baru": "Garpu ikut hilang"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "c4",
+        "tebakan": "Caca menerima jawaban Kakak",
+        "kejadian": "Makan kerupuk pakai tangan malah dianggap mencurigakan"
+      },
+      {
+        "baris": "c6",
+        "tebakan": "Caca sadar jejak itu miliknya",
+        "kejadian": "Caca merasa dijebak penjahat"
+      },
+      {
+        "baris": "c10",
+        "tebakan": "Caca diam-diam mengembalikan sendok",
+        "kejadian": "Caca menangkap dan mengikat dirinya sendiri"
+      },
+      {
+        "baris": "c11",
+        "tebakan": "Es krimnya masih utuh",
+        "kejadian": "Yang diserahkan tinggal stik kosong"
+      },
+      {
+        "baris": "c12",
+        "tebakan": "Caca sudah kapok",
+        "kejadian": "Di belakangnya berjajar garpu bertulisan terong"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "c1",
+      "siapa": "caca",
+      "rasa": "galak",
+      "teks": "Pencuri sendok itu ada di meja ini!",
+      "detik": 2.6
+    },
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "serius",
+      "teks": "Sebelas sendok hilang. Caca, sembilan tahun, turun tangan.",
+      "detik": 4.17
+    },
+    {
+      "id": "i1",
+      "siapa": "ibu",
+      "rasa": "jengkel",
+      "teks": "Cepat, Ca. Ibu mengaduk teh pakai garpu.",
+      "detik": 3.14
+    },
+    {
+      "id": "c2",
+      "siapa": "caca",
+      "rasa": "menuduh",
+      "teks": "Tersangka pertama, Kakak. Semalam mengunyah jam dua belas!",
+      "detik": 4.13
+    },
+    {
+      "id": "k1",
+      "siapa": "rendi",
+      "rasa": "datar",
+      "teks": "Itu kerupuk, Ca.",
+      "detik": 1.42
+    },
+    {
+      "id": "c3",
+      "siapa": "caca",
+      "rasa": "menyelidik",
+      "teks": "Makan kerupuk pakai apa?",
+      "detik": 1.57
+    },
+    {
+      "id": "k2",
+      "siapa": "rendi",
+      "rasa": "datar",
+      "teks": "Pakai tangan.",
+      "detik": 1.06
+    },
+    {
+      "id": "c4",
+      "siapa": "caca",
+      "rasa": "curiga",
+      "teks": "Hm. Mencurigakan.",
+      "detik": 2.15
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Malam kedua, Caca menabur tepung di lantai dapur.",
+      "detik": 3.32
+    },
+    {
+      "id": "c5",
+      "siapa": "caca",
+      "rasa": "yakin",
+      "teks": "Pencurinya pasti meninggalkan jejak!",
+      "detik": 2.29
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "misterius",
+      "teks": "Paginya, jejak itu ada. Kecil. Berhenti di depan kamar Caca.",
+      "detik": 5.06
+    },
+    {
+      "id": "c6",
+      "siapa": "caca",
+      "rasa": "kaget",
+      "teks": "Dia mau menjebak saya!",
+      "detik": 1.77
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Malam ketiga, Caca menggeledah tas Kakak. Ada satu sendok.",
+      "detik": 3.86
+    },
+    {
+      "id": "i2",
+      "siapa": "ibu",
+      "rasa": "marah",
+      "teks": "Rendi! Ganti semua sendok Ibu!",
+      "detik": 2.29
+    },
+    {
+      "id": "k3",
+      "siapa": "rendi",
+      "rasa": "pelan",
+      "teks": "Itu sendok bekalku, Bu. Tapi ini, pakai uang studi turku saja.",
+      "detik": 4.57
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Kasus ditutup. Caca dapat hadiah es krim.",
+      "detik": 2.82
+    },
+    {
+      "id": "c7",
+      "siapa": "caca",
+      "rasa": "gelisah",
+      "teks": "Kok tidak enak, ya.",
+      "detik": 1.76
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Sorenya, Caca menyiram kebun kecilnya. Ada yang berkilau di balik daun.",
+      "detik": 4.51
+    },
+    {
+      "id": "c8",
+      "siapa": "caca",
+      "rasa": "membaca",
+      "teks": "Sendok satu, cabai. Sendok dua, cabai. Ini tulisanku.",
+      "detik": 5.92
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Sebulan lalu, dia menanam kejutan ulang tahun Ibu. Lalu lupa.",
+      "detik": 4.09
+    },
+    {
+      "id": "c9",
+      "siapa": "caca",
+      "rasa": "takut",
+      "teks": "Kalau aku mengaku, Kakak pasti marah.",
+      "detik": 2.97
+    },
+    {
+      "id": "c10",
+      "siapa": "caca",
+      "rasa": "tegas",
+      "teks": "Bu, pencurinya tertangkap. Ini, saya.",
+      "detik": 3.12
+    },
+    {
+      "id": "k4",
+      "siapa": "rendi",
+      "rasa": "jail",
+      "teks": "Detektifnya payah.",
+      "detik": 1.84
+    },
+    {
+      "id": "c11",
+      "siapa": "caca",
+      "rasa": "malu",
+      "teks": "Uang Kakak kukembalikan. Es krimnya juga.",
+      "detik": 3.53
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Di kantor riset Australia, 56 dari 70 sendok teh hilang dalam lima bulan. Di rumahmu, siapa tersangkanya?",
+      "detik": 6.99
+    },
+    {
+      "id": "i3",
+      "siapa": "ibu",
+      "rasa": "heran",
+      "teks": "Ca, sekarang garpunya yang hilang.",
+      "detik": 2.36
+    },
+    {
+      "id": "c12",
+      "siapa": "caca",
+      "rasa": "datar",
+      "teks": "Garpu apa? Aku tidak lihat.",
+      "detik": 2.2
+    }
   ],
-  "hook": "tuduhan",
-  "gambarPertama": "Caca berdiri di atas kursi makan, senter disorotkan ke wajah Kakak yang mulutnya penuh nasi, Ibu memegang teh yang diaduk garpu",
-  "keinginan": "Caca ingin diakui sebagai detektif hebat di rumah",
-  "ketakutan": "Caca takut dimarahi Kakak karena ternyata ia sendiri pelakunya",
-  "hubungan": "Caca dan Kak Rendi, dari tertuduh dan penuduh menjadi sekutu",
-  "luka": "n5",
-  "tanam": [
-   "i1",
-   "c8"
-  ],
-  "akhir": "gambar-lawan-ucapan",
-  "cta": "n8",
-  "hookPilihan": [
-   "Pencuri sendok itu ada di meja ini!",
-   "Tepung di lantai itu jebakan.",
-   "Ibu mengaduk teh pakai garpu.",
-   "Detektif ini belum pernah salah tangkap.",
-   "Jejaknya berhenti di kamarku."
-  ],
-  "akhirPilihan": [
-   "Garpu apa? Aku tidak lihat.",
-   "Kasus berikutnya: siapa menghabiskan es krim.",
-   "Ibu menemukan sendok kedua belas di kulkas.",
-   "Kakak memakai topi detektif.",
-   "Kucing lewat membawa sendok."
-  ],
-  "judulPilihan": [
-   "Sebelas Sendok Hilang, Semua Dituduh",
-   "Ibu Mengaduk Teh Pakai Garpu",
-   "Detektif Sembilan Tahun Salah Tangkap",
-   "Jejak Tepung Berhenti di Kamarnya",
-   "Siapa Pencuri Sendok di Rumah",
-   "Kebun Cabai Menyimpan Sebelas Sendok",
-   "Kakak Dihukum Gara-gara Satu Sendok",
-   "Tersangka Terakhir Tidak Pernah Diperiksa",
-   "Jangan Percaya Detektif Serumah",
-   "Sendok Ibu Tumbuh di Kebun"
-  ],
-  "fakta": [
-   {
-    "klaim": "56 dari 70 sendok teh hilang selama lima bulan di lembaga riset Australia (BMJ 2005)",
-    "sumber": "https://www.bmj.com/content/331/7531/1498"
-   }
-  ],
-  "pemeran": [
-   {
-    "nama": "Caca",
-    "umur": "anak",
-    "tubuh": "kurus",
-    "kepala": "bulat lebar",
-    "rambut": "kepang satu ke samping, poni rata",
-    "baju": "jas hujan kuning kebesaran",
-    "aksesoris": "kaca pembesar dan senter",
-    "sifat": "sok tahu dan pantang mengaku salah",
-    "utama": true
-   },
-   {
-    "nama": "Kak Rendi",
-    "umur": "remaja",
-    "tubuh": "sedang",
-    "kepala": "lonjong",
-    "rambut": "ikal menutupi alis",
-    "baju": "seragam olahraga merah",
-    "aksesoris": "tas ransel bertambalan",
-    "sifat": "malas berdebat, diam-diam baik"
-   },
-   {
-    "nama": "Ibu",
-    "umur": "dewasa",
-    "tubuh": "bulat",
-    "kepala": "bulat",
-    "rambut": "cepol dengan bandana",
-    "baju": "daster biru dan celemek",
-    "aksesoris": "garpu di saku celemek",
-    "sifat": "cepat marah, cepat luluh"
-   }
-  ],
-  "adegan": [
-   {
-    "baris": "n1",
-    "baru": "Sebelas sendok hilang dan detektifnya anak kecil"
-   },
-   {
-    "baris": "i1",
-    "baru": "Ibu terpaksa mengaduk teh pakai garpu"
-   },
-   {
-    "baris": "c2",
-    "baru": "Tersangka pertama: Kakak yang mengunyah tengah malam"
-   },
-   {
-    "baris": "n2",
-    "baru": "Jebakan tepung dipasang di dapur"
-   },
-   {
-    "baris": "n3",
-    "baru": "Jejaknya justru berhenti di kamar Caca"
-   },
-   {
-    "baris": "n4",
-    "baru": "Satu sendok ditemukan di tas Kakak"
-   },
-   {
-    "baris": "k3",
-    "baru": "Kakak menyerahkan uang studi turnya"
-   },
-   {
-    "baris": "n5",
-    "baru": "Caca dapat hadiah tetapi gelisah"
-   },
-   {
-    "baris": "n6",
-    "baru": "Benda berkilau di kebun"
-   },
-   {
-    "baris": "c8",
-    "baru": "Sendok ternyata dipakai Caca sebagai papan nama tanaman"
-   },
-   {
-    "baris": "n7",
-    "baru": "Alasannya kejutan ulang tahun Ibu"
-   },
-   {
-    "baris": "c10",
-    "baru": "Caca menyerahkan diri dengan tangan terikat tali rafia"
-   },
-   {
-    "baris": "c11",
-    "baru": "Es krim yang dikembalikan tinggal stiknya"
-   },
-   {
-    "baris": "n8",
-    "baru": "Penelitian sungguhan tentang sendok hilang"
-   },
-   {
-    "baris": "i3",
-    "baru": "Garpu ikut hilang"
-   }
-  ],
-  "lucu": [
-   {
-    "baris": "c4",
-    "tebakan": "Caca menerima jawaban Kakak",
-    "kejadian": "Makan kerupuk pakai tangan malah dianggap mencurigakan"
-   },
-   {
-    "baris": "c6",
-    "tebakan": "Caca sadar jejak itu miliknya",
-    "kejadian": "Caca merasa dijebak penjahat"
-   },
-   {
-    "baris": "c10",
-    "tebakan": "Caca diam-diam mengembalikan sendok",
-    "kejadian": "Caca menangkap dan mengikat dirinya sendiri"
-   },
-   {
-    "baris": "c11",
-    "tebakan": "Es krimnya masih utuh",
-    "kejadian": "Yang diserahkan tinggal stik kosong"
-   },
-   {
-    "baris": "c12",
-    "tebakan": "Caca sudah kapok",
-    "kejadian": "Di belakangnya berjajar garpu bertulisan terong"
-   }
-  ]
- },
- "baris": [
-  {
-   "id": "c1",
-   "siapa": "caca",
-   "rasa": "galak",
-   "teks": "Pencuri sendok itu ada di meja ini!"
-  },
-  {
-   "id": "n1",
-   "siapa": "narator",
-   "rasa": "serius",
-   "teks": "Sebelas sendok hilang. Caca, sembilan tahun, turun tangan."
-  },
-  {
-   "id": "i1",
-   "siapa": "ibu",
-   "rasa": "jengkel",
-   "teks": "Cepat, Ca. Ibu mengaduk teh pakai garpu."
-  },
-  {
-   "id": "c2",
-   "siapa": "caca",
-   "rasa": "menuduh",
-   "teks": "Tersangka pertama, Kakak. Semalam mengunyah jam dua belas!"
-  },
-  {
-   "id": "k1",
-   "siapa": "rendi",
-   "rasa": "datar",
-   "teks": "Itu kerupuk, Ca."
-  },
-  {
-   "id": "c3",
-   "siapa": "caca",
-   "rasa": "menyelidik",
-   "teks": "Makan kerupuk pakai apa?"
-  },
-  {
-   "id": "k2",
-   "siapa": "rendi",
-   "rasa": "datar",
-   "teks": "Pakai tangan."
-  },
-  {
-   "id": "c4",
-   "siapa": "caca",
-   "rasa": "curiga",
-   "teks": "Hm. Mencurigakan."
-  },
-  {
-   "id": "n2",
-   "siapa": "narator",
-   "rasa": "tegang",
-   "teks": "Malam kedua, Caca menabur tepung di lantai dapur."
-  },
-  {
-   "id": "c5",
-   "siapa": "caca",
-   "rasa": "yakin",
-   "teks": "Pencurinya pasti meninggalkan jejak!"
-  },
-  {
-   "id": "n3",
-   "siapa": "narator",
-   "rasa": "misterius",
-   "teks": "Paginya, jejak itu ada. Kecil. Berhenti di depan kamar Caca."
-  },
-  {
-   "id": "c6",
-   "siapa": "caca",
-   "rasa": "kaget",
-   "teks": "Dia mau menjebak saya!"
-  },
-  {
-   "id": "n4",
-   "siapa": "narator",
-   "rasa": "tegang",
-   "teks": "Malam ketiga, Caca menggeledah tas Kakak. Ada satu sendok."
-  },
-  {
-   "id": "i2",
-   "siapa": "ibu",
-   "rasa": "marah",
-   "teks": "Rendi! Ganti semua sendok Ibu!"
-  },
-  {
-   "id": "k3",
-   "siapa": "rendi",
-   "rasa": "pelan",
-   "teks": "Itu sendok bekalku, Bu. Tapi ini, pakai uang studi turku saja."
-  },
-  {
-   "id": "n5",
-   "siapa": "narator",
-   "rasa": "pelan",
-   "teks": "Kasus ditutup. Caca dapat hadiah es krim."
-  },
-  {
-   "id": "c7",
-   "siapa": "caca",
-   "rasa": "gelisah",
-   "teks": "Kok tidak enak, ya."
-  },
-  {
-   "id": "n6",
-   "siapa": "narator",
-   "rasa": "penasaran",
-   "teks": "Sorenya, Caca menyiram kebun kecilnya. Ada yang berkilau di balik daun."
-  },
-  {
-   "id": "c8",
-   "siapa": "caca",
-   "rasa": "membaca",
-   "teks": "Sendok satu, cabai. Sendok dua, cabai. Ini tulisanku."
-  },
-  {
-   "id": "n7",
-   "siapa": "narator",
-   "rasa": "geli",
-   "teks": "Sebulan lalu, dia menanam kejutan ulang tahun Ibu. Lalu lupa."
-  },
-  {
-   "id": "c9",
-   "siapa": "caca",
-   "rasa": "takut",
-   "teks": "Kalau aku mengaku, Kakak pasti marah."
-  },
-  {
-   "id": "c10",
-   "siapa": "caca",
-   "rasa": "tegas",
-   "teks": "Bu, pencurinya tertangkap. Ini, saya."
-  },
-  {
-   "id": "k4",
-   "siapa": "rendi",
-   "rasa": "jail",
-   "teks": "Detektifnya payah."
-  },
-  {
-   "id": "c11",
-   "siapa": "caca",
-   "rasa": "malu",
-   "teks": "Uang Kakak kukembalikan. Es krimnya juga."
-  },
-  {
-   "id": "n8",
-   "siapa": "narator",
-   "rasa": "santai",
-   "teks": "Di kantor riset Australia, 56 dari 70 sendok teh hilang dalam lima bulan. Di rumahmu, siapa tersangkanya?"
-  },
-  {
-   "id": "i3",
-   "siapa": "ibu",
-   "rasa": "heran",
-   "teks": "Ca, sekarang garpunya yang hilang."
-  },
-  {
-   "id": "c12",
-   "siapa": "caca",
-   "rasa": "datar",
-   "teks": "Garpu apa? Aku tidak lihat."
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "caca": [
+      "Cahaya",
+      "iWydkXKoiVtvdn4vLKp9"
+    ],
+    "rendi": [
+      "Arki",
+      "YEhb4KpvHK2LWkaOlZ0X"
+    ],
+    "ibu": [
+      "Ibu Iis",
+      "lPCdVUbwBSRKcNACLeVv"
+    ]
   }
- ]
 }

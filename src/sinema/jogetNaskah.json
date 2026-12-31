@@ -1,350 +1,398 @@
 {
- "catatan": "Naskah 31 Des 2026, belum disetujui pemilik repo. Belum ada suara.",
- "rencana": {
-  "judul": "Lampunya Mati Kalau Dia Berhenti Joget",
-  "tag": [
-   "anakkantor",
-   "takutgelap",
-   "lembur",
-   "sensorlampu"
+  "catatan": "Naskah disetujui pemilik repo 31 Des 2026. Suara ElevenLabs eleven_v4.",
+  "rencana": {
+    "judul": "Lampunya Mati Kalau Dia Berhenti Joget",
+    "tag": [
+      "anakkantor",
+      "takutgelap",
+      "lembur",
+      "sensorlampu"
+    ],
+    "hook": "gerak-aneh",
+    "gambarPertama": "Raka mengetik dengan satu tangan sambil menggoyang pinggul di kantor kosong, lampu berkedip hampir padam, satpam menyorotkan senter",
+    "keinginan": "Raka ingin laporannya selesai dan dianggap pegawai yang bisa diandalkan",
+    "ketakutan": "Raka takut gelap dan lebih takut lagi ketahuan orang sekantor",
+    "hubungan": "Raka dan Pak Yon, dari pemergok dan yang dipergoki menjadi teman lembur",
+    "luka": "y3",
+    "tanam": [
+      "n2",
+      "r8"
+    ],
+    "akhir": "diam-canggung",
+    "cta": "n9",
+    "hookPilihan": [
+      "Dia harus joget sampai laporannya selesai.",
+      "Satu kalimat. Goyang. Satu kalimat. Goyang.",
+      "Raka bukan penari. Raka takut gelap.",
+      "Jangan berhenti. Nanti lampunya mati.",
+      "Rekaman CCTV ini bikin sekantor bingung."
+    ],
+    "akhirPilihan": [
+      "Raka, tolong joget.",
+      "Direktur joget sendirian di toilet.",
+      "Pak Yon menyalakan empat senter sekaligus.",
+      "Sensor diganti, lalu mati lampu sekota.",
+      "Raka juara lomba joget kelurahan."
+    ],
+    "judulPilihan": [
+      "Lampunya Mati Kalau Dia Berhenti Joget",
+      "Dua Halaman Lagi, Goyang Terus",
+      "Laporan Selesai, Pinggang yang Tamat",
+      "Rahasia di Balik CCTV Kantor",
+      "Satpam Itu Membawa Empat Senter",
+      "Jangan Duduk Diam di Kantor",
+      "Direktur Menonton, Musiknya Dimatikan",
+      "Penari Terbaik Kantor Tidak Bisa Menari",
+      "Semua Orang Melambai di Toilet",
+      "Lembur Sambil Joget Sampai Malam"
+    ],
+    "fakta": [
+      {
+        "klaim": "Sensor PIR hanya mendeteksi gerakan; orang yang duduk diam dapat dianggap tidak ada",
+        "sumber": "https://www.energy.gov/cmei/ssl/articles/review-existing-test-methods-occupancy-sensors"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Raka",
+        "umur": "muda",
+        "tubuh": "kurus",
+        "kepala": "lonjong tinggi",
+        "rambut": "belah tengah mengembang",
+        "baju": "kemeja putih kusut, dasi longgar, celana abu-abu",
+        "aksesoris": "koyo di pinggang dan kartu pegawai",
+        "sifat": "gengsian, lebih suka repot daripada mengaku",
+        "utama": true
+      },
+      {
+        "nama": "Pak Yon",
+        "umur": "tua",
+        "tubuh": "sedang",
+        "kepala": "kotak",
+        "rambut": "cepak putih",
+        "baju": "seragam satpam biru tua",
+        "aksesoris": "empat senter di sabuk",
+        "sifat": "tenang, menyimpan rahasia"
+      },
+      {
+        "nama": "Bu Sinta",
+        "umur": "dewasa",
+        "tubuh": "sedang",
+        "kepala": "bulat",
+        "rambut": "bob pendek",
+        "baju": "blazer merah bata",
+        "aksesoris": "gelas kopi besar",
+        "sifat": "terlalu bersemangat, salah paham dengan cepat"
+      },
+      {
+        "nama": "Pak Direktur",
+        "umur": "tua",
+        "tubuh": "bulat",
+        "kepala": "lebar",
+        "rambut": "botak licin",
+        "baju": "jas hitam",
+        "aksesoris": "mikrofon",
+        "sifat": "khidmat dan kaku"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "y1",
+        "baru": "Satpam memergoki orang joget di kantor kosong"
+      },
+      {
+        "baris": "n2",
+        "baru": "Lampunya ternyata pakai sensor gerak"
+      },
+      {
+        "baris": "r2",
+        "baru": "Raka mengetik sambil bergoyang"
+      },
+      {
+        "baris": "n3",
+        "baru": "Rahasia Raka: takut gelap"
+      },
+      {
+        "baris": "n4",
+        "baru": "Rekaman CCTV menyebar di grup"
+      },
+      {
+        "baris": "r4",
+        "baru": "Raka berbohong sedang latihan lomba"
+      },
+      {
+        "baris": "s2",
+        "baru": "Raka disuruh memimpin joget di depan direktur"
+      },
+      {
+        "baris": "n5",
+        "baru": "Raka belajar joget dari video, pinggangnya kena"
+      },
+      {
+        "baris": "n6",
+        "baru": "Dua ratus komentar mengejek"
+      },
+      {
+        "baris": "y3",
+        "baru": "Raka terdiam, lampu mati, Pak Yon datang"
+      },
+      {
+        "baris": "y4",
+        "baru": "Satpamnya sendiri takut gelap dan membawa empat senter"
+      },
+      {
+        "baris": "n7",
+        "baru": "Raka mematikan musik di panggung"
+      },
+      {
+        "baris": "r8",
+        "baru": "Raka mengaku di depan semua orang"
+      },
+      {
+        "baris": "s3",
+        "baru": "Bosnya melambai-lambai di toilet"
+      },
+      {
+        "baris": "n9",
+        "baru": "Penjelasan sensor gerak"
+      },
+      {
+        "baris": "d1",
+        "baru": "Direktur meminta hening"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "r2",
+        "tebakan": "Raka mengetik dulu baru joget",
+        "kejadian": "Tiap satu kalimat diselingi satu goyangan"
+      },
+      {
+        "baris": "s2",
+        "tebakan": "Bosnya marah melihat rekaman",
+        "kejadian": "Raka malah diangkat memimpin joget"
+      },
+      {
+        "baris": "y4",
+        "tebakan": "Satpam menertawakan Raka",
+        "kejadian": "Satpamnya sama takutnya dan membawa empat senter"
+      },
+      {
+        "baris": "s3",
+        "tebakan": "Seisi aula mengejek",
+        "kejadian": "Bosnya mengaku melambai-lambai di toilet"
+      },
+      {
+        "baris": "d2",
+        "tebakan": "Acara ditutup khidmat",
+        "kejadian": "Hening membuat lampu aula mati dan direktur minta tolong"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "heran",
+      "teks": "Dia harus joget sampai laporannya selesai.",
+      "detik": 2.57
+    },
+    {
+      "id": "y1",
+      "siapa": "yon",
+      "rasa": "kaget",
+      "teks": "Mas Raka? Kantor sudah tutup!",
+      "detik": 2.73
+    },
+    {
+      "id": "r1",
+      "siapa": "raka",
+      "rasa": "terengah",
+      "teks": "Sebentar, Pak! Kurang dua halaman!",
+      "detik": 3.37
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "jail",
+      "teks": "Lampu kantor ini pakai sensor. Tidak ada gerakan, lampunya mati.",
+      "detik": 4.64
+    },
+    {
+      "id": "r2",
+      "siapa": "raka",
+      "rasa": "fokus",
+      "teks": "Satu kalimat. Goyang. Satu kalimat. Goyang.",
+      "detik": 4.64
+    },
+    {
+      "id": "y2",
+      "siapa": "yon",
+      "rasa": "heran",
+      "teks": "Kenapa tidak bawa lampu belajar, Mas?",
+      "detik": 2.1
+    },
+    {
+      "id": "r3",
+      "siapa": "raka",
+      "rasa": "gengsi",
+      "teks": "Nanti orang bertanya kenapa.",
+      "detik": 2.35
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "berbisik",
+      "teks": "Kenapa? Karena Raka, dua puluh enam tahun, takut gelap.",
+      "detik": 4.29
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "jail",
+      "teks": "Besoknya, rekaman CCTV-nya masuk grup kantor.",
+      "detik": 3.44
+    },
+    {
+      "id": "s1",
+      "siapa": "sinta",
+      "rasa": "kagum",
+      "teks": "Raka! Kamu lincah sekali. Latihan apa?",
+      "detik": 3.73
+    },
+    {
+      "id": "r4",
+      "siapa": "raka",
+      "rasa": "panik",
+      "teks": "Latihan... lomba, Bu.",
+      "detik": 1.95
+    },
+    {
+      "id": "s2",
+      "siapa": "sinta",
+      "rasa": "semangat",
+      "teks": "Bagus! Jumat kamu pimpin joget di depan direktur!",
+      "detik": 3.94
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "datar",
+      "teks": "Raka bisa mengaku. Raka malah mencari video tutorial.",
+      "detik": 3.35
+    },
+    {
+      "id": "r5",
+      "siapa": "raka",
+      "rasa": "kesakitan",
+      "teks": "Kiri, kanan, putar. Aduh. Pinggang.",
+      "detik": 3.85
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Malamnya, dia membuka grup kantor. Dua ratus komentar.",
+      "detik": 3.84
+    },
+    {
+      "id": "r6",
+      "siapa": "raka",
+      "rasa": "tercekat",
+      "teks": "Orang ini kesurupan, ya?",
+      "detik": 1.61
+    },
+    {
+      "id": "y3",
+      "siapa": "yon",
+      "rasa": "lembut",
+      "teks": "Mas? Kok tidak joget?",
+      "detik": 2.08
+    },
+    {
+      "id": "r7",
+      "siapa": "raka",
+      "rasa": "jujur",
+      "teks": "Saya takut gelap, Pak. Dari kecil.",
+      "detik": 2.69
+    },
+    {
+      "id": "y4",
+      "siapa": "yon",
+      "rasa": "berbisik",
+      "teks": "Saya juga. Makanya senter saya empat.",
+      "detik": 3.68
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Jumat. Aula penuh. Musik menyala. Raka maju, lalu mematikan musiknya.",
+      "detik": 5.15
+    },
+    {
+      "id": "r8",
+      "siapa": "raka",
+      "rasa": "gugup",
+      "teks": "Saya bukan penari. Saya takut gelap. Kalau saya diam, lampunya mati.",
+      "detik": 4.72
+    },
+    {
+      "id": "s3",
+      "siapa": "sinta",
+      "rasa": "berbisik",
+      "teks": "Jadi, yang melambai-lambai di toilet bukan saya saja?",
+      "detik": 3.44
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Satu per satu, seisi aula mengangkat tangan.",
+      "detik": 3.18
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Sensor begini cuma mengenali gerakan. Kamu duduk diam, kamu dianggap tidak ada. Pernah mengalami?",
+      "detik": 5.36
+    },
+    {
+      "id": "d1",
+      "siapa": "direktur",
+      "rasa": "khidmat",
+      "teks": "Terima kasih, Raka. Mari kita hening sejenak.",
+      "detik": 3.27
+    },
+    {
+      "id": "d2",
+      "siapa": "direktur",
+      "rasa": "datar",
+      "teks": "Raka, tolong joget.",
+      "detik": 1.42
+    }
   ],
-  "hook": "gerak-aneh",
-  "gambarPertama": "Raka mengetik dengan satu tangan sambil menggoyang pinggul di kantor kosong, lampu berkedip hampir padam, satpam menyorotkan senter",
-  "keinginan": "Raka ingin laporannya selesai dan dianggap pegawai yang bisa diandalkan",
-  "ketakutan": "Raka takut gelap dan lebih takut lagi ketahuan orang sekantor",
-  "hubungan": "Raka dan Pak Yon, dari pemergok dan yang dipergoki menjadi teman lembur",
-  "luka": "y3",
-  "tanam": [
-   "n2",
-   "r8"
-  ],
-  "akhir": "diam-canggung",
-  "cta": "n9",
-  "hookPilihan": [
-   "Dia harus joget sampai laporannya selesai.",
-   "Satu kalimat. Goyang. Satu kalimat. Goyang.",
-   "Raka bukan penari. Raka takut gelap.",
-   "Jangan berhenti. Nanti lampunya mati.",
-   "Rekaman CCTV ini bikin sekantor bingung."
-  ],
-  "akhirPilihan": [
-   "Raka, tolong joget.",
-   "Direktur joget sendirian di toilet.",
-   "Pak Yon menyalakan empat senter sekaligus.",
-   "Sensor diganti, lalu mati lampu sekota.",
-   "Raka juara lomba joget kelurahan."
-  ],
-  "judulPilihan": [
-   "Lampunya Mati Kalau Dia Berhenti Joget",
-   "Dua Halaman Lagi, Goyang Terus",
-   "Laporan Selesai, Pinggang yang Tamat",
-   "Rahasia di Balik CCTV Kantor",
-   "Satpam Itu Membawa Empat Senter",
-   "Jangan Duduk Diam di Kantor",
-   "Direktur Menonton, Musiknya Dimatikan",
-   "Penari Terbaik Kantor Tidak Bisa Menari",
-   "Semua Orang Melambai di Toilet",
-   "Lembur Sambil Joget Sampai Malam"
-  ],
-  "fakta": [
-   {
-    "klaim": "Sensor PIR hanya mendeteksi gerakan; orang yang duduk diam dapat dianggap tidak ada",
-    "sumber": "https://www.energy.gov/cmei/ssl/articles/review-existing-test-methods-occupancy-sensors"
-   }
-  ],
-  "pemeran": [
-   {
-    "nama": "Raka",
-    "umur": "muda",
-    "tubuh": "kurus",
-    "kepala": "lonjong tinggi",
-    "rambut": "belah tengah mengembang",
-    "baju": "kemeja putih kusut, dasi longgar, celana abu-abu",
-    "aksesoris": "koyo di pinggang dan kartu pegawai",
-    "sifat": "gengsian, lebih suka repot daripada mengaku",
-    "utama": true
-   },
-   {
-    "nama": "Pak Yon",
-    "umur": "tua",
-    "tubuh": "sedang",
-    "kepala": "kotak",
-    "rambut": "cepak putih",
-    "baju": "seragam satpam biru tua",
-    "aksesoris": "empat senter di sabuk",
-    "sifat": "tenang, menyimpan rahasia"
-   },
-   {
-    "nama": "Bu Sinta",
-    "umur": "dewasa",
-    "tubuh": "sedang",
-    "kepala": "bulat",
-    "rambut": "bob pendek",
-    "baju": "blazer merah bata",
-    "aksesoris": "gelas kopi besar",
-    "sifat": "terlalu bersemangat, salah paham dengan cepat"
-   },
-   {
-    "nama": "Pak Direktur",
-    "umur": "tua",
-    "tubuh": "bulat",
-    "kepala": "lebar",
-    "rambut": "botak licin",
-    "baju": "jas hitam",
-    "aksesoris": "mikrofon",
-    "sifat": "khidmat dan kaku"
-   }
-  ],
-  "adegan": [
-   {
-    "baris": "y1",
-    "baru": "Satpam memergoki orang joget di kantor kosong"
-   },
-   {
-    "baris": "n2",
-    "baru": "Lampunya ternyata pakai sensor gerak"
-   },
-   {
-    "baris": "r2",
-    "baru": "Raka mengetik sambil bergoyang"
-   },
-   {
-    "baris": "n3",
-    "baru": "Rahasia Raka: takut gelap"
-   },
-   {
-    "baris": "n4",
-    "baru": "Rekaman CCTV menyebar di grup"
-   },
-   {
-    "baris": "r4",
-    "baru": "Raka berbohong sedang latihan lomba"
-   },
-   {
-    "baris": "s2",
-    "baru": "Raka disuruh memimpin joget di depan direktur"
-   },
-   {
-    "baris": "n5",
-    "baru": "Raka belajar joget dari video, pinggangnya kena"
-   },
-   {
-    "baris": "n6",
-    "baru": "Dua ratus komentar mengejek"
-   },
-   {
-    "baris": "y3",
-    "baru": "Raka terdiam, lampu mati, Pak Yon datang"
-   },
-   {
-    "baris": "y4",
-    "baru": "Satpamnya sendiri takut gelap dan membawa empat senter"
-   },
-   {
-    "baris": "n7",
-    "baru": "Raka mematikan musik di panggung"
-   },
-   {
-    "baris": "r8",
-    "baru": "Raka mengaku di depan semua orang"
-   },
-   {
-    "baris": "s3",
-    "baru": "Bosnya melambai-lambai di toilet"
-   },
-   {
-    "baris": "n9",
-    "baru": "Penjelasan sensor gerak"
-   },
-   {
-    "baris": "d1",
-    "baru": "Direktur meminta hening"
-   }
-  ],
-  "lucu": [
-   {
-    "baris": "r2",
-    "tebakan": "Raka mengetik dulu baru joget",
-    "kejadian": "Tiap satu kalimat diselingi satu goyangan"
-   },
-   {
-    "baris": "s2",
-    "tebakan": "Bosnya marah melihat rekaman",
-    "kejadian": "Raka malah diangkat memimpin joget"
-   },
-   {
-    "baris": "y4",
-    "tebakan": "Satpam menertawakan Raka",
-    "kejadian": "Satpamnya sama takutnya dan membawa empat senter"
-   },
-   {
-    "baris": "s3",
-    "tebakan": "Seisi aula mengejek",
-    "kejadian": "Bosnya mengaku melambai-lambai di toilet"
-   },
-   {
-    "baris": "d2",
-    "tebakan": "Acara ditutup khidmat",
-    "kejadian": "Hening membuat lampu aula mati dan direktur minta tolong"
-   }
-  ]
- },
- "baris": [
-  {
-   "id": "n1",
-   "siapa": "narator",
-   "rasa": "heran",
-   "teks": "Dia harus joget sampai laporannya selesai."
-  },
-  {
-   "id": "y1",
-   "siapa": "yon",
-   "rasa": "kaget",
-   "teks": "Mas Raka? Kantor sudah tutup!"
-  },
-  {
-   "id": "r1",
-   "siapa": "raka",
-   "rasa": "terengah",
-   "teks": "Sebentar, Pak! Kurang dua halaman!"
-  },
-  {
-   "id": "n2",
-   "siapa": "narator",
-   "rasa": "jail",
-   "teks": "Lampu kantor ini pakai sensor. Tidak ada gerakan, lampunya mati."
-  },
-  {
-   "id": "r2",
-   "siapa": "raka",
-   "rasa": "fokus",
-   "teks": "Satu kalimat. Goyang. Satu kalimat. Goyang."
-  },
-  {
-   "id": "y2",
-   "siapa": "yon",
-   "rasa": "heran",
-   "teks": "Kenapa tidak bawa lampu belajar, Mas?"
-  },
-  {
-   "id": "r3",
-   "siapa": "raka",
-   "rasa": "gengsi",
-   "teks": "Nanti orang bertanya kenapa."
-  },
-  {
-   "id": "n3",
-   "siapa": "narator",
-   "rasa": "berbisik",
-   "teks": "Kenapa? Karena Raka, dua puluh enam tahun, takut gelap."
-  },
-  {
-   "id": "n4",
-   "siapa": "narator",
-   "rasa": "jail",
-   "teks": "Besoknya, rekaman CCTV-nya masuk grup kantor."
-  },
-  {
-   "id": "s1",
-   "siapa": "sinta",
-   "rasa": "kagum",
-   "teks": "Raka! Kamu lincah sekali. Latihan apa?"
-  },
-  {
-   "id": "r4",
-   "siapa": "raka",
-   "rasa": "panik",
-   "teks": "Latihan... lomba, Bu."
-  },
-  {
-   "id": "s2",
-   "siapa": "sinta",
-   "rasa": "semangat",
-   "teks": "Bagus! Jumat kamu pimpin joget di depan direktur!"
-  },
-  {
-   "id": "n5",
-   "siapa": "narator",
-   "rasa": "datar",
-   "teks": "Raka bisa mengaku. Raka malah mencari video tutorial."
-  },
-  {
-   "id": "r5",
-   "siapa": "raka",
-   "rasa": "kesakitan",
-   "teks": "Kiri, kanan, putar. Aduh. Pinggang."
-  },
-  {
-   "id": "n6",
-   "siapa": "narator",
-   "rasa": "pelan",
-   "teks": "Malamnya, dia membuka grup kantor. Dua ratus komentar."
-  },
-  {
-   "id": "r6",
-   "siapa": "raka",
-   "rasa": "tercekat",
-   "teks": "Orang ini kesurupan, ya?"
-  },
-  {
-   "id": "y3",
-   "siapa": "yon",
-   "rasa": "lembut",
-   "teks": "Mas? Kok tidak joget?"
-  },
-  {
-   "id": "r7",
-   "siapa": "raka",
-   "rasa": "jujur",
-   "teks": "Saya takut gelap, Pak. Dari kecil."
-  },
-  {
-   "id": "y4",
-   "siapa": "yon",
-   "rasa": "berbisik",
-   "teks": "Saya juga. Makanya senter saya empat."
-  },
-  {
-   "id": "n7",
-   "siapa": "narator",
-   "rasa": "tegang",
-   "teks": "Jumat. Aula penuh. Musik menyala. Raka maju, lalu mematikan musiknya."
-  },
-  {
-   "id": "r8",
-   "siapa": "raka",
-   "rasa": "gugup",
-   "teks": "Saya bukan penari. Saya takut gelap. Kalau saya diam, lampunya mati."
-  },
-  {
-   "id": "s3",
-   "siapa": "sinta",
-   "rasa": "berbisik",
-   "teks": "Jadi, yang melambai-lambai di toilet bukan saya saja?"
-  },
-  {
-   "id": "n8",
-   "siapa": "narator",
-   "rasa": "geli",
-   "teks": "Satu per satu, seisi aula mengangkat tangan."
-  },
-  {
-   "id": "n9",
-   "siapa": "narator",
-   "rasa": "santai",
-   "teks": "Sensor begini cuma mengenali gerakan. Kamu duduk diam, kamu dianggap tidak ada. Pernah mengalami?"
-  },
-  {
-   "id": "d1",
-   "siapa": "direktur",
-   "rasa": "khidmat",
-   "teks": "Terima kasih, Raka. Mari kita hening sejenak."
-  },
-  {
-   "id": "d2",
-   "siapa": "direktur",
-   "rasa": "datar",
-   "teks": "Raka, tolong joget."
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "raka": [
+      "Rijki",
+      "UFHqTMrq8xJwvZqvLPBv"
+    ],
+    "yon": [
+      "Zan",
+      "zmqLb9Ysr8fUvDD7hXK8"
+    ],
+    "sinta": [
+      "Putri Maharani",
+      "I7sakys8pBZ1Z5f0UhT9"
+    ],
+    "direktur": [
+      "Yudi",
+      "MphUsCiN4skePhzDpTBB"
+    ]
   }
- ]
 }

@@ -28,5 +28,35 @@
       "kunci": "21498e1a04f9f05f",
       "kata": "Sekarang buat 3 judul dan tema berbeda lalu gunakan elevenLabs untuk voice, sfx serta render ketiganya udah saya izin"
     }
+  },
+  "sendok": {
+    "suara": {
+      "kunci": "f66aa5178800eb0d",
+      "kata": "Oke, render semuanya. Lalu gunakan 11 Labs saja."
+    },
+    "render": {
+      "kunci": "f66aa5178800eb0d",
+      "kata": "Oke, render semuanya. Lalu gunakan 11 Labs saja."
+    }
+  },
+  "joget": {
+    "suara": {
+      "kunci": "66ca647a97b2bcdb",
+      "kata": "Oke, render semuanya. Lalu gunakan 11 Labs saja."
+    },
+    "render": {
+      "kunci": "66ca647a97b2bcdb",
+      "kata": "Oke, render semuanya. Lalu gunakan 11 Labs saja."
+    }
+  },
+  "piring": {
+    "suara": {
+      "kunci": "767b1976be2b9fa4",
+      "kata": "Oke, render semuanya. Lalu gunakan 11 Labs saja."
+    },
+    "render": {
+      "kunci": "767b1976be2b9fa4",
+      "kata": "Oke, render semuanya. Lalu gunakan 11 Labs saja."
+    }
   }
 }
