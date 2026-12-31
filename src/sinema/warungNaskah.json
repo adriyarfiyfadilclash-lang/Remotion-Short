@@ -1,0 +1,243 @@
+{
+  "catatan": "Suara VoxCPM2 dari rekaman berizin (suaraTokoh.json); narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Dirga",
+    "yanti": "BuMaya",
+    "eko": "Dirham",
+    "gilang": "Irfan",
+    "lastri": "BuIndah"
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Warung ini paling ramai di jalan ini. Anehnya, tiap malam uangnya selalu kurang.",
+      "detik": 5.35
+    },
+    {
+      "id": "y1",
+      "siapa": "yanti",
+      "teks": "Kok cuma segini? Nasinya kan habis!",
+      "rasa": "kesal",
+      "detik": 2.658
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Bukan kurang seribu dua ribu. Malam ini, hampir tiga ratus ribu.",
+      "detik": 4.581
+    },
+    {
+      "id": "y2",
+      "siapa": "yanti",
+      "teks": "Eko. Kamu ambil uang warung?",
+      "rasa": "kesal",
+      "detik": 2.273
+    },
+    {
+      "id": "e1",
+      "siapa": "eko",
+      "teks": "Bukan saya, Bu. Sumpah.",
+      "rasa": "gugup",
+      "detik": 1.888
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Eko baru dua minggu bekerja di situ. Jadi, siapa lagi yang gampang dituduh?",
+      "detik": 5.35
+    },
+    {
+      "id": "y3",
+      "siapa": "yanti",
+      "teks": "Besok saya hitung sendiri. Setiap piring!",
+      "detik": 2.658
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Besoknya, setiap piring yang keluar dicatat. Dan semua pembeli membayar.",
+      "detik": 4.196
+    },
+    {
+      "id": "g1",
+      "siapa": "gilang",
+      "teks": "Sudah saya bayar, Bu. Ini buktinya.",
+      "detik": 2.658
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Ada centang hijau. Ada angkanya. Tapi di HP Bu Yanti, tidak ada uang yang masuk.",
+      "detik": 6.119
+    },
+    {
+      "id": "y4",
+      "siapa": "yanti",
+      "teks": "Bukti palsu! Kamu mau makan gratis, ya?",
+      "rasa": "kesal",
+      "detik": 3.042
+    },
+    {
+      "id": "g2",
+      "siapa": "gilang",
+      "teks": "Loh, saldo saya sudah terpotong, Bu!",
+      "rasa": "heboh",
+      "detik": 2.658
+    },
+    {
+      "id": "l1",
+      "siapa": "lastri",
+      "teks": "Sabar, Bu Yanti. Zaman sekarang, memang banyak orang tidak jujur.",
+      "rasa": "manis",
+      "detik": 4.196
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Itu Bu Lastri, pelanggan paling ramah. Selalu datang paling pagi, selalu membantu merapikan meja.",
+      "detik": 5.735
+    },
+    {
+      "id": "y5",
+      "siapa": "yanti",
+      "teks": "Untung masih ada pelanggan seperti Ibu.",
+      "detik": 2.658
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Sore itu, hitungannya selesai. Empat puluh piring keluar, empat puluh orang membayar. Uangnya tetap kurang.",
+      "detik": 6.119
+    },
+    {
+      "id": "e2",
+      "siapa": "eko",
+      "teks": "Bu, uang tunainya pas. Yang kurang cuma yang bayar lewat HP.",
+      "detik": 4.581
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Lalu Eko mencoba hal sederhana. Dia membayar ke warungnya sendiri. Seribu rupiah saja.",
+      "detik": 5.35
+    },
+    {
+      "id": "e3",
+      "siapa": "eko",
+      "teks": "Bu, sini. Coba baca namanya.",
+      "detik": 2.273
+    },
+    {
+      "id": "y6",
+      "siapa": "yanti",
+      "teks": "Toko Berkah Jaya? Itu siapa?",
+      "detik": 2.273
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Nama penerimanya bukan nama warung ini. Eko mengelupas ujung stikernya. Di bawahnya, ada stiker lain.",
+      "detik": 6.119
+    },
+    {
+      "id": "y7",
+      "siapa": "yanti",
+      "teks": "Loh. Itu stiker saya yang asli!",
+      "detik": 2.658
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "teks": "Jadi, semua pembeli memang membayar. Hanya saja, uangnya masuk ke kantong orang lain.",
+      "detik": 5.35
+    },
+    {
+      "id": "n11",
+      "siapa": "narator",
+      "teks": "Ini pernah benar-benar terjadi. Pada April 2023, polisi menangkap orang yang menempel stiker QRIS palsu di tiga puluh delapan tempat. Termasuk di kotak amal masjid.",
+      "ucapan": "Ini pernah benar-benar terjadi. Pada April dua ribu dua puluh tiga, polisi menangkap orang yang menempel stiker kris palsu di tiga puluh delapan tempat. Termasuk di kotak amal masjid.",
+      "detik": 9.965
+    },
+    {
+      "id": "y8",
+      "siapa": "yanti",
+      "teks": "Siapa yang tega menempel ini?",
+      "rasa": "kesal",
+      "detik": 2.273
+    },
+    {
+      "id": "e4",
+      "siapa": "eko",
+      "teks": "Jangan ribut dulu, Bu. Kita pasang yang asli, lalu kita tunggu.",
+      "detik": 4.581
+    },
+    {
+      "id": "n12",
+      "siapa": "narator",
+      "teks": "Besok paginya, pelanggan pertama datang. Mengelap meja. Merapikan sendok. Lalu mengeluarkan sesuatu dari tasnya.",
+      "detik": 5.735
+    },
+    {
+      "id": "e5",
+      "siapa": "eko",
+      "teks": "Cari apa, Bu Lastri?",
+      "detik": 1.888
+    },
+    {
+      "id": "l2",
+      "siapa": "lastri",
+      "teks": "Eh, Eko! Ini, saya cuma merapikan stiker.",
+      "detik": 3.042
+    },
+    {
+      "id": "y9",
+      "siapa": "yanti",
+      "teks": "Jadi, Toko Berkah Jaya itu punya Ibu?",
+      "detik": 3.042
+    },
+    {
+      "id": "n13",
+      "siapa": "narator",
+      "teks": "Yang paling rajin membantu, ternyata yang paling rajin menempel.",
+      "detik": 3.812
+    },
+    {
+      "id": "y10",
+      "siapa": "yanti",
+      "teks": "Eko, maaf. Saya menuduh orang yang salah. Kamu juga, Gilang.",
+      "detik": 4.196
+    },
+    {
+      "id": "g3",
+      "siapa": "gilang",
+      "teks": "Tidak apa-apa, Bu. Asal nasinya dua.",
+      "detik": 2.658
+    },
+    {
+      "id": "n14",
+      "siapa": "narator",
+      "teks": "Jadi, sebelum menekan tombol bayar, lihat dulu nama penerimanya. Kalau kamu yang berjualan, pastikan uangnya masuk. Jangan cuma percaya centang hijau.",
+      "detik": 8.427
+    },
+    {
+      "id": "y11",
+      "siapa": "yanti",
+      "teks": "Nah, sekarang bayarnya pakai apa?",
+      "detik": 2.273
+    },
+    {
+      "id": "g4",
+      "siapa": "gilang",
+      "teks": "Tunai saja, Bu.",
+      "detik": 1.504
+    },
+    {
+      "id": "n15",
+      "siapa": "narator",
+      "teks": "Kalau kamu, terakhir kali bayar pakai QRIS, ingat nama penerimanya?",
+      "ucapan": "Kalau kamu, terakhir kali bayar pakai kris, ingat nama penerimanya?",
+      "detik": 4.196
+    }
+  ]
+}

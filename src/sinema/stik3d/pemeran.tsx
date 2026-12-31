@@ -2,12 +2,12 @@
 import { bandana, bulat, gabung, hiasan, jabrik, janggut, kacamata, kumisTurun, rambut, rol, sisiUban, topiPutar, topiSatpam, untai } from "../../tokoh3d/hiasan";
 import type { Rupa } from "../../tokoh3d/Tokoh3D";
 
-type C = CanvasRenderingContext2D;
-const T = "#17110f", isi = (c: C, w: number, h: number, a: string) => { c.fillStyle = a; c.fillRect(0, 0, w, h); };
-const kerah = (c: C, w: number, h: number, a: string, d = 0.2) => { c.fillStyle = a; c.strokeStyle = T; c.lineWidth = 9; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(w / 2, h * d); c.lineTo(w / 2 + s * w * 0.075, 0); c.lineTo(w / 2 + s * w * 0.14, h * 0.09); c.lineTo(w / 2 + s * w * 0.07, h * (d + 0.06)); c.closePath(); c.fill(); c.stroke(); } };
-const kancing = (c: C, w: number, h: number, a = T, dari = 0.26) => { c.strokeStyle = T; c.lineWidth = 6; c.beginPath(); c.moveTo(w / 2, h * dari); c.lineTo(w / 2, h); c.stroke(); c.fillStyle = a; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(w / 2 + 16, h * (dari + 0.08 + i * 0.14), 9, 0, 7); c.fill(); c.stroke(); } };
-const saku = (c: C, x: number, y: number, a: string, w = 92, h = 74) => { c.fillStyle = a; c.strokeStyle = T; c.lineWidth = 6; c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h); };
-const bunga = (c: C, w: number, h: number, a: string[], n = 60, uk = 24) => { for (let i = 0; i < n; i++) { const x = ((i * 0.618) % 1) * w, y = ((i * 0.377 + 0.13) % 1) * h; c.fillStyle = a[i % a.length]; for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x + Math.cos(k * 1.257) * uk * 0.55, y + Math.sin(k * 1.257) * uk * 0.55, uk * 0.42, uk * 0.42, 0, 0, 7); c.fill(); } c.fillStyle = "#fff3c4"; c.beginPath(); c.arc(x, y, uk * 0.3, 0, 7); c.fill(); } };
+export type C = CanvasRenderingContext2D;
+export const T = "#17110f", isi = (c: C, w: number, h: number, a: string) => { c.fillStyle = a; c.fillRect(0, 0, w, h); };
+export const kerah = (c: C, w: number, h: number, a: string, d = 0.2) => { c.fillStyle = a; c.strokeStyle = T; c.lineWidth = 9; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(w / 2, h * d); c.lineTo(w / 2 + s * w * 0.075, 0); c.lineTo(w / 2 + s * w * 0.14, h * 0.09); c.lineTo(w / 2 + s * w * 0.07, h * (d + 0.06)); c.closePath(); c.fill(); c.stroke(); } };
+export const kancing = (c: C, w: number, h: number, a = T, dari = 0.26) => { c.strokeStyle = T; c.lineWidth = 6; c.beginPath(); c.moveTo(w / 2, h * dari); c.lineTo(w / 2, h); c.stroke(); c.fillStyle = a; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(w / 2 + 16, h * (dari + 0.08 + i * 0.14), 9, 0, 7); c.fill(); c.stroke(); } };
+export const saku = (c: C, x: number, y: number, a: string, w = 92, h = 74) => { c.fillStyle = a; c.strokeStyle = T; c.lineWidth = 6; c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h); };
+export const bunga = (c: C, w: number, h: number, a: string[], n = 60, uk = 24) => { for (let i = 0; i < n; i++) { const x = ((i * 0.618) % 1) * w, y = ((i * 0.377 + 0.13) % 1) * h; c.fillStyle = a[i % a.length]; for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x + Math.cos(k * 1.257) * uk * 0.55, y + Math.sin(k * 1.257) * uk * 0.55, uk * 0.42, uk * 0.42, 0, 0, 7); c.fill(); } c.fillStyle = "#fff3c4"; c.beginPath(); c.arc(x, y, uk * 0.3, 0, 7); c.fill(); } };
 
 // ---- Sumur
 export const DARMO: Rupa = { r: 0.29, kepala: [0.98, 1.1, 0.12], badan: [0.84, 2.0, 0.02], kaki: 1.3, lengan: 2.4, alas: "#6b4a34", alis: 0.17, mata: [0.09, 0.125], bawah: { warna: "#6a3f55", tinggi: 0.55, mekar: 0.16 },

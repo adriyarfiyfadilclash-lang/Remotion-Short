@@ -198,6 +198,49 @@ def sesaat(s):
         t = np.arange(int(SR * 1.8)) / SR
         x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((880, 1, .6), (1762, .5, .4), (2430, .45, .25), (3710, .3, .14), (5120, .2, .08))) * np.minimum(1, t / .001)
         return x / np.abs(x).max()
+    if s["aset"] == "bip":
+        # Pemindai kasir: satu nada pendek bersih
+        t = np.arange(int(SR * .13)) / SR
+        x = (np.sin(2 * np.pi * 1960 * t) + .25 * np.sin(2 * np.pi * 3920 * t)) * np.interp(t, [0, .004, .085, .12], [0, 1, .9, 0])
+        return x / np.abs(x).max()
+    if s["aset"] == "notif":
+        # Uang masuk di HP: dua nada naik
+        t = np.arange(int(SR * .7)) / SR
+        x = sum(np.where(t >= m, np.sin(2 * np.pi * f * (t - m)) + .3 * np.sin(2 * np.pi * 2.76 * f * (t - m)) * np.exp(-(t - m) * 22), 0) * np.exp(-np.maximum(0, t - m) / .13) for f, m in ((988, 0), (1319, .11))) * np.minimum(1, t / .002)
+        return x / np.abs(x).max()
+    if s["aset"] == "tolak":
+        # Gagal: dua nada tumpul turun
+        t = np.arange(int(SR * .42)) / SR
+        x = sum(np.where((t >= m) & (t < m + .15), np.tanh(1.8 * np.sin(2 * np.pi * f * t)), 0) * np.interp(t - m, [0, .006, .12, .15], [0, 1, .8, 0]) for f, m in ((233, 0), (175, .19)))
+        x = saring(x, 90, 2600)
+        return x / np.abs(x).max()
+    if s["aset"] == "koin":
+        # Segenggam koin jatuh berurutan ke meja
+        n = int(SR * .8); t = np.arange(n) / SR; x = np.zeros(n)
+        for i in range(9):
+            m = int(SR * (r.uniform(0, .03) + .055 * i * r.uniform(.8, 1.1))); tt = np.arange(n - m) / SR; f0 = r.uniform(2900, 5200)
+            x[m:] += r.uniform(.4, 1) * sum(a * np.sin(2 * np.pi * f0 * k * tt) * np.exp(-tt / d) for k, a, d in ((1, 1, .05), (1.62, .6, .035), (2.41, .35, .02)))
+        return x / np.abs(x).max()
+    if s["aset"] == "sobek":
+        # Perekat terkelupas: letupan kecil rapat yang makin tinggi
+        n = int(SR * 1.3); t = np.arange(n) / SR
+        letup = (r.random(n) < .02 + .03 * t) * r.normal(0, 1, n)
+        x = saring(np.convolve(letup, np.exp(-np.arange(60) / 14), "same"), 900, 9000) + .25 * saring(r.standard_normal(n), 2500, 9000)
+        x *= np.interp(t, [0, .05, 1.0, 1.25, 1.3], [0, .7, 1, 1, 0]) * (1 + .5 * np.sin(2 * np.pi * 11 * t))
+        return x / np.abs(x).max()
+    if s["aset"] == "kaleng:roboh":
+        # Tumpukan kaleng ambruk: dentang tipis berlapis lalu beberapa kaleng menggelinding
+        n = int(SR * 2.4); t = np.arange(n) / SR; x = np.zeros(n)
+        for i in range(34):
+            m = int(SR * min(1.9, .03 * i * r.uniform(.6, 1.3) + (i > 24) * r.uniform(.1, .7))); tt = np.arange(n - m) / SR; f0 = r.uniform(620, 1900)
+            x[m:] += r.uniform(.3, 1) * (1 if i < 20 else .5) * (sum(a * np.sin(2 * np.pi * f0 * k * tt) * np.exp(-tt / d) for k, a, d in ((1, 1, .06), (1.83, .7, .04), (2.9, .5, .025))) + .8 * saring(r.standard_normal(len(tt)), 800, 6000) * np.exp(-tt / .012) * 2)
+        x += .25 * saring(r.standard_normal(n), 300, 1600) * np.interp(t, [0, .8, 1.2, 2.4], [0, 0, 1, 0]) * (1 + .7 * np.sin(2 * np.pi * 9 * t))
+        return x / np.abs(x).max()
+    if s["aset"] == "sapu":
+        # Sekali ayunan sapu ijuk di lantai
+        t = np.arange(int(SR * .42)) / SR
+        x = saring(r.standard_normal(len(t)), 1400, 7000) * np.sin(np.pi * np.clip(t / .4, 0, 1)) ** 1.4 * (1 + .4 * np.sin(2 * np.pi * 31 * t))
+        return x / np.abs(x).max()
     raise SystemExit(f"GAGAL: belum ada bunyi untuk aset {s['aset']}")
 
 

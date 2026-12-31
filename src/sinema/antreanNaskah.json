@@ -1,0 +1,254 @@
+{
+  "catatan": "Suara VoxCPM2 dari rekaman berizin (suaraTokoh.json); narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Dirga",
+    "toni": "PakFian",
+    "caca": "Mira",
+    "oma": "NenekTina",
+    "kasir": "Nana"
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Di swalayan ini ada tiga antrean. Bapak ini cuma perlu memilih satu. Kelihatannya gampang.",
+      "detik": 5.735
+    },
+    {
+      "id": "t1",
+      "siapa": "toni",
+      "teks": "Yang tengah, Ca. Paling pendek.",
+      "detik": 2.273
+    },
+    {
+      "id": "c1",
+      "siapa": "caca",
+      "teks": "Ayah yakin?",
+      "detik": 1.119
+    },
+    {
+      "id": "t2",
+      "siapa": "toni",
+      "teks": "Tenang. Ayah ini ahlinya.",
+      "detik": 1.888
+    },
+    {
+      "id": "o1",
+      "siapa": "oma",
+      "teks": "Silakan duluan, Nak. Saya tidak buru-buru.",
+      "detik": 2.658
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Di belakangnya ada Oma Ros. Belanjaannya cuma satu es krim. Ingat Oma ini.",
+      "detik": 5.35
+    },
+    {
+      "id": "k1",
+      "siapa": "kasir",
+      "teks": "Cek harga, ya! Mohon tunggu sebentar.",
+      "detik": 2.658
+    },
+    {
+      "id": "t3",
+      "siapa": "toni",
+      "teks": "Nah, macet. Pindah, Ca!",
+      "detik": 1.888
+    },
+    {
+      "id": "c2",
+      "siapa": "caca",
+      "teks": "Satu.",
+      "detik": 0.735
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Begitu trolinya masuk barisan kiri, barisan tengah jalan lagi.",
+      "detik": 3.812
+    },
+    {
+      "id": "t4",
+      "siapa": "toni",
+      "teks": "Loh, kok jalan?",
+      "detik": 1.504
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Dan di kiri, ibu paling depan mulai membayar. Pakai koin. Satu kantong.",
+      "detik": 4.965
+    },
+    {
+      "id": "t5",
+      "siapa": "toni",
+      "teks": "Balik, balik!",
+      "detik": 1.119
+    },
+    {
+      "id": "c3",
+      "siapa": "caca",
+      "teks": "Dua.",
+      "detik": 0.735
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Tiap kali dia pergi, antrean yang ditinggal langsung maju. Tiap kali dia datang, antreannya mati.",
+      "detik": 6.119
+    },
+    {
+      "id": "c4",
+      "siapa": "caca",
+      "teks": "Tiga. Empat.",
+      "detik": 1.119
+    },
+    {
+      "id": "t6",
+      "siapa": "toni",
+      "teks": "Ini pasti ada yang mengatur, Ca.",
+      "detik": 2.658
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Tidak ada yang mengatur. Ini cuma hitungan. Kalau ada tiga antrean, peluang kamu memilih yang tercepat cuma satu dari tiga. Artinya, lebih sering ada antrean sebelah yang lebih cepat.",
+      "detik": 11.504
+    },
+    {
+      "id": "t7",
+      "siapa": "toni",
+      "teks": "Yang kanan kosong! Lari, Ca!",
+      "detik": 2.273
+    },
+    {
+      "id": "c5",
+      "siapa": "caca",
+      "teks": "Lima. Ayah, rodanya!",
+      "detik": 1.504
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Rodanya mau ke kiri. Bapaknya mau ke kanan.",
+      "detik": 3.427
+    },
+    {
+      "id": "k2",
+      "siapa": "kasir",
+      "teks": "Bapak. Kalengnya tolong disusun lagi, ya.",
+      "detik": 2.658
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Jadi, dia menyusun kaleng satu per satu. Dan selama itu, ketiga antrean jalan semua.",
+      "detik": 5.735
+    },
+    {
+      "id": "t8",
+      "siapa": "toni",
+      "teks": "Sekarang pakai strategi. Kamu antre di sana, Ayah di sini.",
+      "detik": 4.196
+    },
+    {
+      "id": "c6",
+      "siapa": "caca",
+      "teks": "Itu dihitung enam, ya.",
+      "detik": 1.888
+    },
+    {
+      "id": "t9",
+      "siapa": "toni",
+      "teks": "Wah, punyamu lebih cepat! Ayah ke situ!",
+      "detik": 3.042
+    },
+    {
+      "id": "c7",
+      "siapa": "caca",
+      "teks": "Tujuh.",
+      "detik": 0.735
+    },
+    {
+      "id": "k3",
+      "siapa": "kasir",
+      "teks": "Maaf, Pak. Kasir ini tutup. Saya istirahat dulu.",
+      "detik": 3.427
+    },
+    {
+      "id": "o2",
+      "siapa": "oma",
+      "teks": "Es krim, Nak?",
+      "detik": 1.504
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Itu Oma Ros. Dia tidak pernah pindah. Sudah bayar, sudah duduk, dan es krimnya tinggal setengah.",
+      "detik": 6.504
+    },
+    {
+      "id": "t10",
+      "siapa": "toni",
+      "teks": "Kok Oma bisa cepat?",
+      "rasa": "lelah",
+      "detik": 1.888
+    },
+    {
+      "id": "o3",
+      "siapa": "oma",
+      "teks": "Saya tidak cepat. Saya cuma diam.",
+      "detik": 2.658
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "teks": "Seorang profesor Harvard pernah mengujinya dengan antrean buatan. Yang pindah sekali, rata-rata menunggu sepuluh persen lebih lama. Yang pindah dua kali, enam puluh tujuh persen lebih lama.",
+      "detik": 10.735
+    },
+    {
+      "id": "n11",
+      "siapa": "narator",
+      "teks": "Yang pindah tujuh kali? Belum ada yang senekat itu.",
+      "detik": 3.812
+    },
+    {
+      "id": "t11",
+      "siapa": "toni",
+      "teks": "Ya sudah. Ayah diam di sini.",
+      "rasa": "lelah",
+      "detik": 2.658
+    },
+    {
+      "id": "n12",
+      "siapa": "narator",
+      "teks": "Dan untuk pertama kalinya, dia bertahan. Satu orang. Dua orang. Sampai akhirnya, giliran dia.",
+      "detik": 5.735
+    },
+    {
+      "id": "k4",
+      "siapa": "kasir",
+      "teks": "Sabun satu. Lima ribu, Pak.",
+      "detik": 2.273
+    },
+    {
+      "id": "t12",
+      "siapa": "toni",
+      "teks": "Sebentar. Dompet Ayah di mobil.",
+      "detik": 2.273
+    },
+    {
+      "id": "c8",
+      "siapa": "caca",
+      "teks": "Delapan.",
+      "detik": 0.735
+    },
+    {
+      "id": "n13",
+      "siapa": "narator",
+      "teks": "Kalau antrean sebelah jalan duluan, kamu tetap bertahan, atau ikut pindah?",
+      "detik": 4.581
+    }
+  ]
+}

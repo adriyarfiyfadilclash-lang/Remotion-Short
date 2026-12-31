@@ -1,0 +1,253 @@
+{
+  "catatan": "Suara VoxCPM2 dari rekaman berizin (suaraTokoh.json); narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Dirga",
+    "rt": "KakekSambo",
+    "mbah": "KakekIzam",
+    "joko": "Rizki",
+    "ayu": "Rina"
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Rapat warga dimulai jam tujuh malam. Yang datang tepat waktu cuma dua: Pak RT, dan Mbah Karto.",
+      "ucapan": "Rapat warga dimulai jam tujuh malam. Yang datang tepat waktu cuma dua: Pak er te, dan Mbah Karto.",
+      "detik": 6.888
+    },
+    {
+      "id": "r1",
+      "siapa": "rt",
+      "teks": "Baik. Rapat kita mulai.",
+      "detik": 1.888
+    },
+    {
+      "id": "m1",
+      "siapa": "mbah",
+      "teks": "Mulai apa? Wong cuma kita berdua.",
+      "detik": 2.658
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Setengah jam kemudian, warga baru datang. Pelan-pelan, sambil menunduk.",
+      "detik": 3.812
+    },
+    {
+      "id": "j1",
+      "siapa": "joko",
+      "teks": "Maaf, Pak. Tadi hujan.",
+      "detik": 1.888
+    },
+    {
+      "id": "r2",
+      "siapa": "rt",
+      "teks": "Hujan dari mana? Langit penuh bintang!",
+      "rasa": "marah",
+      "detik": 2.658
+    },
+    {
+      "id": "a1",
+      "siapa": "ayu",
+      "teks": "Maaf, Pak. Saya ketiduran.",
+      "detik": 1.888
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Ingat muka mereka. Semuanya malu. Sebentar lagi, muka ini hilang.",
+      "detik": 4.196
+    },
+    {
+      "id": "r3",
+      "siapa": "rt",
+      "teks": "Cukup! Mulai minggu depan, yang telat kena denda. Sepuluh ribu!",
+      "rasa": "marah",
+      "detik": 4.196
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Masuk akal, kan? Kalau telat itu mahal, orang pasti datang lebih cepat.",
+      "detik": 4.965
+    },
+    {
+      "id": "r4",
+      "siapa": "rt",
+      "teks": "Jam tujuh. Nah, sekarang pasti penuh.",
+      "detik": 2.658
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Jam tujuh lewat, kosong. Setengah delapan, masih kosong.",
+      "detik": 3.427
+    },
+    {
+      "id": "j2",
+      "siapa": "joko",
+      "teks": "Malam, Pak! Saya telat. Ini, sepuluh ribu!",
+      "detik": 3.042
+    },
+    {
+      "id": "r5",
+      "siapa": "rt",
+      "teks": "Kok kamu senyum?",
+      "detik": 1.504
+    },
+    {
+      "id": "j3",
+      "siapa": "joko",
+      "teks": "Kan sudah bayar, Pak.",
+      "detik": 1.888
+    },
+    {
+      "id": "a2",
+      "siapa": "ayu",
+      "teks": "Saya bayar buat sebulan sekalian ya, Pak. Biar gampang.",
+      "detik": 3.812
+    },
+    {
+      "id": "r6",
+      "siapa": "rt",
+      "teks": "Ini rapat, atau parkiran?",
+      "rasa": "marah",
+      "detik": 1.888
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Minggu ketiga lebih parah. Kotak dendanya penuh, kursinya kosong.",
+      "detik": 3.812
+    },
+    {
+      "id": "m2",
+      "siapa": "mbah",
+      "teks": "Kamu itu bukan menghukum mereka. Kamu jualan.",
+      "detik": 3.042
+    },
+    {
+      "id": "r7",
+      "siapa": "rt",
+      "teks": "Jualan apa, Mbah?",
+      "detik": 1.504
+    },
+    {
+      "id": "m3",
+      "siapa": "mbah",
+      "teks": "Jualan izin telat. Sepuluh ribu. Murah lagi!",
+      "rasa": "senang",
+      "detik": 3.042
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Mbah Karto benar, dan ini pernah diteliti. Dua peneliti mencobanya di sepuluh tempat penitipan anak, karena orang tuanya sering telat menjemput.",
+      "detik": 8.427
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Enam tempat diberi denda. Hasilnya, yang telat justru makin banyak.",
+      "detik": 4.196
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Sebelum ada denda, orang tua yang telat merasa bersalah. Setelah ada denda, mereka merasa sedang membeli waktu.",
+      "detik": 6.888
+    },
+    {
+      "id": "r8",
+      "siapa": "rt",
+      "teks": "Kalau begitu, dendanya saya hapus! Minggu depan mereka pasti malu lagi.",
+      "detik": 4.581
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "teks": "Minggu depannya, denda dihapus. Dan yang datang tepat waktu,",
+      "detik": 3.812
+    },
+    {
+      "id": "m4",
+      "siapa": "mbah",
+      "teks": "Saya lagi.",
+      "detik": 1.119
+    },
+    {
+      "id": "n11",
+      "siapa": "narator",
+      "teks": "Ini bagian yang paling aneh. Di penelitian itu, setelah dendanya dicabut, yang telat tidak berkurang. Rasa malunya sudah telanjur dijual.",
+      "detik": 8.042
+    },
+    {
+      "id": "j4",
+      "siapa": "joko",
+      "teks": "Malam, Pak! Sekarang gratis, kan?",
+      "detik": 2.273
+    },
+    {
+      "id": "r9",
+      "siapa": "rt",
+      "teks": "Mbah, saya harus bagaimana?",
+      "detik": 1.888
+    },
+    {
+      "id": "m5",
+      "siapa": "mbah",
+      "teks": "Jangan ambil uangnya. Titipi mereka sesuatu.",
+      "detik": 2.658
+    },
+    {
+      "id": "n12",
+      "siapa": "narator",
+      "teks": "Minggu berikutnya, tidak ada denda. Yang ada cuma pembagian tugas. Ayu memegang kunci balai. Joko membawa gorengan.",
+      "detik": 6.888
+    },
+    {
+      "id": "a3",
+      "siapa": "ayu",
+      "teks": "Aduh, kuncinya di saya! Nanti semua orang menunggu di luar!",
+      "rasa": "panik",
+      "detik": 4.196
+    },
+    {
+      "id": "j5",
+      "siapa": "joko",
+      "teks": "Minggir, minggir! Gorengannya di saya!",
+      "rasa": "panik",
+      "detik": 2.273
+    },
+    {
+      "id": "n13",
+      "siapa": "narator",
+      "teks": "Jam tujuh kurang lima, semua kursi penuh. Bukan karena takut bayar. Tapi karena ada yang menunggu mereka.",
+      "detik": 6.888
+    },
+    {
+      "id": "r10",
+      "siapa": "rt",
+      "teks": "Nah, begini baru rapat! Kita mulai dari... Loh. Catatan saya mana?",
+      "detik": 4.581
+    },
+    {
+      "id": "m6",
+      "siapa": "mbah",
+      "teks": "Ketinggalan di rumah?",
+      "detik": 1.504
+    },
+    {
+      "id": "j6",
+      "siapa": "joko",
+      "teks": "Denda, Pak!",
+      "detik": 1.119
+    },
+    {
+      "id": "n14",
+      "siapa": "narator",
+      "teks": "Kalau temanmu selalu telat, kamu pilih kasih denda, atau kasih tugas?",
+      "detik": 4.581
+    }
+  ]
+}

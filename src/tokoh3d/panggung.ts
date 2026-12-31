@@ -17,7 +17,7 @@ export const kejut = (f: number, dari: number) => { const x = f - dari; return x
 const beda = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
 export type Gaya = Partial<Pose> & { /** Tangan ke titik dunia (memegang benda). null = biarkan. */ pegang?: [V3 | null, V3 | null]; /** Kaki dan pinggul ditentukan pose, bukan langkah. */ bebas?: boolean; /** Geser kepala dari arah pandang. */ angguk?: V3; y?: number };
-export type Peran = { rupa: Rupa; jalan: (Jalan & { /** Berjalan mundur: badan tetap menghadap arah semula. */ mundur?: boolean; /** Mulai berlaku tepat di frame ini (pergantian gambar), untuk berpindah tempat di luar layar. */ sejak?: number })[]; /** Arah hadap saat berdiri: [frame, titik dunia yang dihadapi]. */ hadap: [number, [number, number]][]; /** Yang dilihat: [frame, titik dunia]. */ lihat: [number, (f: number) => V3][]; gaya?: (f: number, bantu: { g: Gerak; r: number; bahu: (i: 0 | 1) => V3; lepas: [V3, V3] }) => Gaya; benih?: number };
+export type Peran = { rupa: Rupa; jalan: (Jalan & { /** Berjalan mundur: badan tetap menghadap arah semula. */ mundur?: boolean; /** Lama berbelok (frame) di awal dan akhir jalan; tanpa ini badan ikut hentakan langkah pertama. */ belok?: number; /** Mulai berlaku tepat di frame ini (pergantian gambar), untuk berpindah tempat di luar layar. */ sejak?: number })[]; /** Arah hadap saat berdiri: [frame, titik dunia yang dihadapi]. */ hadap: [number, [number, number]][]; /** Yang dilihat: [frame, titik dunia]. */ lihat: [number, (f: number) => V3][]; gaya?: (f: number, bantu: { g: Gerak; r: number; bahu: (i: 0 | 1) => V3; lepas: [V3, V3] }) => Gaya; benih?: number };
 export type Orang3 = { id: string; rupa: Rupa; pose: Pose; pos: V3; arah: number; kaki: { p: V3; menapak: boolean }[] };
 type Naskah = { baris: { id: string; siapa: string; teks: string; detik: number }[] };
 export type Kam = { dari: V3; ke: V3; fov: number; kabur?: number; fokus?: V3 };
@@ -33,12 +33,12 @@ export const buatPanggung = (naskah: Naskah, bicara: Record<string, number[]>, k
   const D = dialog(), ucapan = (s: string, f: number) => D.find((d) => d.siapa === s && f >= d.f && f < d.f + d.n);
 
   const buatOrang = (PERAN: Record<string, Peran>) => {
-    const ruas = (P: Peran, f: number) => { let j = P.jalan[0]; for (const q of P.jalan) if (f >= (q.sejak ?? q.mulai - 5)) j = q; return j; };
+    const ruas = (P: Peran, f: number): Peran["jalan"][number] => { let j = P.jalan[0]; for (const q of P.jalan) if (f >= (q.sejak ?? q.mulai - 5)) j = q; return j; };
     const dasar = (s: string, f: number) => {
       const P = PERAN[s], J = ruas(P, f), g = J.mundur ? gerakJalan(P.rupa, { ...J, dari: J.ke, ke: J.dari }, J.mulai + J.selesai - f) : gerakJalan(P.rupa, J, f), p = g.pos;
       const ke = (q: [number, number]) => Math.atan2(q[0] - p[0], q[1] - p[1]);
       let h = ke(P.hadap[0][1]); for (const [t0, q] of P.hadap.slice(1)) h += beda(h, ke(q)) * halus((f - t0 + 5) / 10);
-      return { g, pos: p, arah: h + beda(h, g.arah) * halus(g.jalan * 1.4) };
+      return { g, pos: p, arah: h + beda(h, g.arah) * (J.belok ? halus((f - J.mulai + 6) / J.belok) * (1 - halus((f - J.selesai + J.belok * 0.6) / J.belok)) : halus(g.jalan * 1.4)) };
     };
     const mata = (s: string, f: number): V3 => { const { pos, arah } = dasar(s, f), R = PERAN[s].rupa, y = PERAN[s].gaya ? 0 : 0; void arah; void y; return [pos[0], LANTAI + (R.kaki + R.badan[1] + 0.75) * R.r, pos[1]]; };
     const sudut = (s: string, q: V3, f: number, arah: number, a: V3): [number, number] => { void s; void f; const dx = q[0] - a[0], dz = q[2] - a[2]; return [jepit(beda(arah, Math.atan2(dx, dz)), -1.35, 1.35), Math.atan2(a[1] - q[1], Math.max(0.35, Math.hypot(dx, dz)))]; };
@@ -83,3 +83,18 @@ export const TEGAK = (R: Rupa): Gaya => { const { r } = R, x = 0.42 * R.badan[0]
 export const JONGKOK = (R: Rupa, turun = 0.62): Gaya => { const T = TEGAK(R), { r } = R; return { ...T, condong: [0.22, 0, 0], pinggul: [0, -turun * R.kaki * r, -0.18 * r], kaki: [[-0.5 * R.badan[0] * r, 0.08 * r, 0.1 * r], [0.5 * R.badan[0] * r, 0.08 * r, 0.24 * r]], tekukKaki: [0.45, 0.3] }; };
 /** Orang dengan pose utuh; `pandang` = arah mata, `pejam` = 1 mata tertutup. */
 export const orangPose = (P: { ucapan: (s: string, f: number) => { id: string; f: number } | undefined }, bicara: Record<string, number[]>, id: string, rupa: Rupa, G: Gaya, pos: [number, number], arah: number, f: number, o: { pejam?: number; mata?: [number, number] } = {}): Orang3 => { const u = P.ucapan(id, f), k = G.angguk ?? [0, 0, 0], m = u ? bicara[u.id][f - u.f] ?? 0 : 0, kd = Math.max(0, 1 - Math.abs(((f + id.length * 13) % 83) - 3) / 2.6); return { id, rupa, arah, pos: [pos[0], G.y ?? 0, pos[1]], kaki: [], pose: { ...G, tangan: G.tangan!, kepala: [k[0] - 0.05 * m, k[1], k[2]], kedip: Math.max(o.pejam ?? 0, kd), mata: o.mata ?? [0, 0], mulut: 0.75 * m, bibir: 1 } }; };
+/** Duduk di bangku setinggi `alas`; telapak di lantai. */
+export const DUDUK_KURSI = (R: Rupa, alas = 0.3, condong = 0.06): Gaya => { const { r } = R, L = (R.kaki + 0.12) * r, h = alas + 0.1 * r, z = 0.86 * Math.sqrt(Math.max(0.01, L * L - h * h * 0.7)); return { bebas: true, condong: [condong, 0, 0], pinggul: [0, alas - R.kaki * r, 0], kaki: [[-0.4 * R.badan[0] * r, 0, z], [0.44 * R.badan[0] * r, 0, z - 0.03]], tekukKaki: [0, 0], tangan: [[-(R.badan[0] + 0.1) * r, alas + 0.55 * r, 0.95 * r], [(R.badan[0] + 0.1) * r, alas + 0.55 * r, 0.95 * r]] }; };
+/** Berjalan dengan langkah wajar; `c` = frame per langkah. */
+export const jln = (dari: [number, number], ke: [number, number], mulai: number, sejak?: number, c = 11): Jalan & { sejak?: number } => { const langkah = Math.max(2, Math.round(Math.hypot(ke[0] - dari[0], ke[1] - dari[1]) / 0.4)); return { dari, ke, mulai, selesai: Math.round(mulai + langkah * c), langkah, ...(sejak === undefined ? {} : { sejak }) }; };
+/** Berdiri di satu titik sejak frame tertentu (pindah di pergantian gambar). */
+export const diam = (p: [number, number], sejak = -30): Jalan & { sejak: number } => ({ dari: p, ke: [p[0], p[1] - 0.01], mulai: -20, selesai: -10, langkah: 1, sejak });
+/** Kunci tangan: [dari, sampai, kiri, kanan, goyang]. null = biarkan. */
+export type KunciTangan = [number, number, V3 | null, V3 | null, number?];
+/** Gaya baku: tangan ikut berbicara, lalu ditimpa kunci cerita; `rasa` = [frame, alis, senyum]. */
+export const gayaBiasa = (dialog: { siapa: string; f: number; n: number }[], s: string, R: Rupa, f: number, b: { bahu: (i: 0 | 1) => V3; lepas: [V3, V3] }, kunci: KunciTangan[], rasa: [number, number, number][], lain: Gaya = {}): Gaya => {
+  let [kr, kn] = b.lepas; const [bx, sh] = b.bahu(1), r = R.r;
+  dialog.filter((d) => d.siapa === s).forEach((d, i) => { const e = 0.92 * naikTurun(f, d.f + 3, d.f + d.n - 5, 8, 9), w = 0.13 * r * Math.sin(f / 4.6 + i), q: V3 = [bx + 0.42 * r, sh - 0.28 * r + w, 1.25 * r]; if (e <= 0) return; if (i % 3 !== 1) kn = campurV(kn, q, e); if (i % 3 !== 0) kr = campurV(kr, [-q[0], q[1] - 2 * w, q[2]], e); });
+  for (const [a, z, L, N, g = 0] of kunci) { const e = naikTurun(f, a, z, 7, 8), w = g * Math.sin(f / 2.6); if (e <= 0) continue; if (L) kr = campurV(kr, [L[0], L[1] + w, L[2]], e); if (N) kn = campurV(kn, [N[0], N[1] + w, N[2]], e); }
+  return { tangan: [kr, kn], alis: kunciA(f, rasa.map(([t, a]) => [t, a, 7])), senyum: kunciA(f, rasa.map(([t, , y]) => [t, y, 7])), ...lain };
+};

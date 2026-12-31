@@ -33,6 +33,12 @@ import { DuniaKos, KosAkhir } from "./KlipKos";
 import { totalCerita as totalKos } from "./kosCerita";
 import { DuniaSumur, SumurAkhir } from "./KlipSumur";
 import { totalCerita as totalSumur } from "./sumurCerita";
+import { DuniaWarung, WarungAkhir } from "./KlipWarung";
+import { totalCerita as totalWarung } from "./warungCerita";
+import { DendaAkhir, DuniaDenda } from "./KlipDenda";
+import { totalCerita as totalDenda } from "./dendaCerita";
+import { AntreanAkhir, DuniaAntrean } from "./KlipAntrean";
+import { totalCerita as totalAntrean } from "./antreanCerita";
 import { ContohDunia } from "./ContohDunia";
 import { KlipMangga } from "./KlipMangga";
 import { TOTAL_MANGGA } from "./mangga";
@@ -72,8 +78,14 @@ registerRoot(() => (
     <Composition id="KosAkhir" component={KosAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKos()} />
     <Composition id="DuniaSumur" component={DuniaSumur} width={720} height={1280} fps={30} durationInFrames={totalSumur()} />
     <Composition id="SumurAkhir" component={SumurAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSumur()} />
+    <Composition id="DuniaWarung" component={DuniaWarung} width={720} height={1280} fps={30} durationInFrames={totalWarung()} />
+    <Composition id="WarungAkhir" component={WarungAkhir} width={1080} height={1920} fps={30} durationInFrames={totalWarung()} />
+    <Composition id="DuniaDenda" component={DuniaDenda} width={720} height={1280} fps={30} durationInFrames={totalDenda()} />
+    <Composition id="DendaAkhir" component={DendaAkhir} width={1080} height={1920} fps={30} durationInFrames={totalDenda()} />
+    <Composition id="DuniaAntrean" component={DuniaAntrean} width={720} height={1280} fps={30} durationInFrames={totalAntrean()} />
+    <Composition id="AntreanAkhir" component={AntreanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalAntrean()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
-    <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={6} />
+    <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={12} />
     <Composition id="LembarTinta" component={LembarTinta} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="ContohTinta" component={ContohTinta} width={1080} height={1920} fps={30} durationInFrames={SUDUT_TINTA.length * 10} />
     <Composition id="ContohDunia" component={ContohDunia} width={1600} height={1400} fps={30} durationInFrames={4} />
