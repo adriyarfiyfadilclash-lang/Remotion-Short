@@ -168,6 +168,21 @@ elif C == "kucing":
     lagu(m0["bangun"], m0["pamit"], .24, riang, santai, .42, 3)
     lagu(m0["pamit"], m0["masih"], .5, lembut, [0, 2, 1, 3, 2, None], .38, -2)
     lagu(m0["masih"], akhir - 1.3, .23, riang, ramai, .42, 5)
+elif C == "sumur":
+    # Sumur: tegang sejak awal, berat saat kilas balik dan gas, hampir hening untuk cerita adik Mbah, berdegup saat menarik, lega, lalu usil di akhir
+    lagu(.15, m0["s-turun"], .27, curiga, [0, None, 2, 1, None, 3, 2, None], .44, 0)
+    lagu(m0["s-turun"], m0["s-lemas"], .36, lembut, [0, 2, 1, 3, 2, None], .36, 0)
+    dengung(m0["s-lemas"], m0["rebut"] + .4, [hz(-24), hz(-18), hz(-12)], .36)
+    lagu(m0["rebut"], m0["lampu"], .21, curiga, [0, 1, 0, 2], .42, -2)
+    dengung(m0["lampu"] + .8, m0["s-pingsan"] + 2, [hz(-26), hz(-19), hz(-14)], .34)
+    lagu(m0["s-gas"], m0["adik"] - .4, .4, curiga, [0, None, 2, None, 1, None], .38, -3)
+    dengung(m0["adik"], m0["penolong"] + .5, [hz(-19), hz(-12), hz(-9)], .22)
+    lagu(m0["penolong"], m0["bagaimana"], .42, lembut, [0, 2, 1, 3, 2, None], .34, -2)
+    lagu(m0["talinya"], m0["tarik"], .22, curiga, [0, 1, 0, 2], .42, 0)
+    lagu(m0["tarik"], m0["s-naik"], .17, curiga, [0, 1, 0, 2], .5, 0)
+    dengung(m0["s-naik"], m0["sadar"] + 1.2, [hz(-19), hz(-12), hz(-7)], .28)
+    lagu(m0["sadar"] + 1.4, m0["tanggaku"], .42, lembut, [0, 2, 1, 3, 2, None], .36, 3)
+    lagu(m0["sita"] + .5, akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 3)
 elif C == "angin":
     # Angin: riang saat berjalan, berhenti mendadak ketika ember terguling, usil saat Bang Rawi malu
     lagu(.1, m0["guling"] - .35, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)

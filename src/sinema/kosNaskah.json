@@ -1,0 +1,134 @@
+{
+  "catatan": "Suara VoxCPM2 dari rekaman berizin (suaraTokoh.json); narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Dirga",
+    "mirna": "BuMaya",
+    "rina": "Rina",
+    "rizki": "Rizki",
+    "dimas": "Dirham"
+  },
+  "baris": [
+    {
+      "id": "r1",
+      "siapa": "rina",
+      "teks": "Teman-teman, ibu kos aku ngamuk! Dia mukulin jendela kamar orang!",
+      "rasa": "panik",
+      "detik": 5.09
+    },
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Video ini bikin satu kos marah. Padahal yang direkam baru separuh cerita.",
+      "detik": 5.46
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Versi penghuni begini. Bu Mirna itu galak. Tamu dicatat, lampu dihitung, keran diperiksa setiap malam.",
+      "detik": 7.94
+    },
+    {
+      "id": "m1",
+      "siapa": "mirna",
+      "teks": "Dimas! Airnya dimatikan! Sudah setengah jam!",
+      "rasa": "kesal",
+      "detik": 3.635
+    },
+    {
+      "id": "z1",
+      "siapa": "rizki",
+      "teks": "Pasti telat bayar. Makanya jendelanya dijebol.",
+      "detik": 3.525
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Sekarang versi Bu Mirna. Air di kamar tujuh mengalir terus. Tapi tidak ada suara orang.",
+      "detik": 6.675
+    },
+    {
+      "id": "m2",
+      "siapa": "mirna",
+      "teks": "Dimas? Kok diam saja?",
+      "detik": 2.0
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Pintunya terkunci dari dalam. Jendelanya dilakban rapat, supaya nyamuk tidak masuk. Dan dari celah gorden, kelihatan satu kaki di lantai.",
+      "detik": 10.24
+    },
+    {
+      "id": "m3",
+      "siapa": "mirna",
+      "teks": "Minggir semuanya!",
+      "rasa": "kesal",
+      "detik": 1.41
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Jendela dipecahkan supaya udara masuk. Baru kuncinya diraih dari luar, dan Dimas diseret ke halaman.",
+      "detik": 7.39
+    },
+    {
+      "id": "z2",
+      "siapa": "rizki",
+      "teks": "Dimas kenapa, Bu? Kemalingan?",
+      "rasa": "panik",
+      "detik": 2.66
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Bukan maling. Pelakunya menempel di dinding. Pemanas air gas, dipasang di kamar mandi yang tertutup rapat.",
+      "rasa": "tegas",
+      "detik": 8.015
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Kalau apinya kekurangan udara, keluarlah karbon monoksida. Tidak berwarna, tidak berbau. Awalnya cuma pusing dan mengantuk. Banyak orang mengira itu masuk angin, lalu tidur.",
+      "rasa": "tegas",
+      "detik": 12.96
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Jadi, kalau kepala mendadak pusing waktu pemanasnya menyala, matikan, keluar, dan cari udara segar. Pasang pemanasnya di luar, dan jangan tutup ventilasi.",
+      "detik": 11.765
+    },
+    {
+      "id": "d1",
+      "siapa": "dimas",
+      "teks": "Bu, jendela saya kenapa?",
+      "rasa": "gugup",
+      "detik": 2.165
+    },
+    {
+      "id": "m4",
+      "siapa": "mirna",
+      "teks": "Masuk tagihan bulan depan.",
+      "detik": 2.055
+    },
+    {
+      "id": "r2",
+      "siapa": "rina",
+      "teks": "Teman-teman, ralat. Ibu kos aku ternyata pahlawan.",
+      "detik": 4.04
+    },
+    {
+      "id": "m5",
+      "siapa": "mirna",
+      "teks": "Tadi siapa yang bilang saya galak?",
+      "rasa": "kesal",
+      "detik": 2.645
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Kamu tim Rina yang merekam dulu, atau tim Bu Mirna yang memecahkan dulu?",
+      "detik": 5.48
+    }
+  ]
+}

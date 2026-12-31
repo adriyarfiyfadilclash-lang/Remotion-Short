@@ -27,12 +27,15 @@ import { KucingAkhir } from "./KucingAkhir";
 import { totalCerita as totalKucing } from "./kucingCerita";
 import { AnginAkhir, DuniaAngin } from "./KlipAngin";
 import { totalCerita as totalAngin } from "./anginCerita";
+import { DuniaSumur, SumurAkhir } from "./KlipSumur";
+import { totalCerita as totalSumur } from "./sumurCerita";
 import { ContohDunia } from "./ContohDunia";
 import { KlipMangga } from "./KlipMangga";
 import { TOTAL_MANGGA } from "./mangga";
 import { LembarTokoh } from "./LembarTokoh";
 import { LembarTinta } from "../tokoh3d/LembarTinta";
 import { ContohTinta, SUDUT_TINTA } from "./ContohTinta";
+import { LembarPemeran } from "./stik3d/LembarPemeran";
 import { UjiLatar } from "./UjiLatar";
 import { ADEGAN_UJI, UjiSandal } from "./UjiSandal";
 import { TOTAL_UJI, UjiGaya } from "./UjiGaya";
@@ -59,7 +62,10 @@ registerRoot(() => (
     <Composition id="KucingAkhir" component={KucingAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKucing()} />
     <Composition id="DuniaAngin" component={DuniaAngin} width={864} height={1536} fps={30} durationInFrames={totalAngin()} />
     <Composition id="AnginAkhir" component={AnginAkhir} width={1080} height={1920} fps={30} durationInFrames={totalAngin()} />
+    <Composition id="DuniaSumur" component={DuniaSumur} width={720} height={1280} fps={30} durationInFrames={totalSumur()} />
+    <Composition id="SumurAkhir" component={SumurAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSumur()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
+    <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={6} />
     <Composition id="LembarTinta" component={LembarTinta} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="ContohTinta" component={ContohTinta} width={1080} height={1920} fps={30} durationInFrames={SUDUT_TINTA.length * 10} />
     <Composition id="ContohDunia" component={ContohDunia} width={1600} height={1400} fps={30} durationInFrames={4} />

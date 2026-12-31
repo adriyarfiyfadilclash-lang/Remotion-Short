@@ -15,6 +15,8 @@ const CORAK = {
   batu: `float a=f3(q*3.+s*20.),b=f3(q*11.+s*9.); t=a*.6+b*.4; c=mix(vec3(.62,.62,.70),vec3(1.2,1.15,1.06),smoothstep(.3,.68,t))*(.8+.4*s); c=mix(c,vec3(.55,.75,.40),smoothstep(.5,.66,f3(w*2.4+2.))*.6*smoothstep(.0,.3,w.y)); ks=.88;`,
   seng: `float a=f3(w*1.1),b=f3(vec3(q.x*9.,q.y*9.,q.z*1.5)+s*4.); t=b; float kr=smoothstep(.44,.66,a*.6+b*.4); c=mix(vec3(1.05)*(.85+.3*b),vec3(.92,.48,.28)*(.7+.5*b),kr); ks=mix(.5,.95,kr);`,
   ijuk: `vec3 g=q*vec3(26.,3.,3.)+s*11.; float a=f3(g),b=n3(q*vec3(60.,4.,4.)); t=a*.6+b*.4; c=mix(vec3(.48,.42,.42),vec3(1.28,1.16,.96),smoothstep(.3,.72,t))*(.75+.5*s); c=mix(c,vec3(.52,.68,.36),smoothstep(.55,.72,f3(w*1.4))*.5); ks=1.;`,
+  tembok: `float a=f3(w*1.6+s*3.),b=f3(w*9.); t=a*.5+b*.5; c=mix(vec3(.86,.84,.86),vec3(1.10,1.08,1.04),smoothstep(.3,.7,a)); float rb=smoothstep(.62,.72,f3(w*vec3(1.1,1.6,1.1)+11.)); c=mix(c,vec3(.80,.66,.56),rb*.55); float nd=smoothstep(1.05,.32,w.y+.5*(f3(w*vec3(2.4,.6,2.4))-.5)); c=mix(c,c*vec3(.62,.66,.52),nd*.75); ks=.93;`,
+  aspal: `float a=f3(w*.8),b=n3(w*26.),d=f3(w*3.1+5.); t=b*.6+d*.4; c=mix(vec3(.74,.73,.78),vec3(1.18,1.15,1.10),a*.5+b*.35); float rt=abs(f3(w*1.3+9.)-.5); c*=mix(.62,1.,smoothstep(.0,.012,rt)); c=mix(c,c*.72,smoothstep(.60,.68,f3(w*1.9+2.))*.6); ks=.92;`,
   polos: `t=f3(w*5.); c=vec3(.86+.28*t); ks=.85;`,
 };
 export type Jenis = keyof typeof CORAK;
@@ -33,7 +35,7 @@ export const lukisan = (jenis: Jenis, warna: string, timbul = 1, noda = false, /
 #endif
   vec3 sk = vec3( length( mm[0].xyz ), length( mm[1].xyz ), length( mm[2].xyz ) );
   lQ = position * sk; lW = ( mm * vec4( position, 1. ) ).xyz; lS = ${bergerak ? ".37" : "fract( sin( dot( mm[3].xyz, vec3( 12.98, 78.2, 37.7 ) ) ) * 437.58 )"};`);
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 lQ,lW; varying float lS; uniform sampler2D uNoda; uniform float uBasah,uT; uniform vec3 uWarnaSinar;${DERAU}\nfloat lT; float lK;`)
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 lQ,lW; varying float lS; uniform sampler2D uNoda; uniform float uBasah,uT,uAir; uniform vec3 uWarnaSinar;${DERAU}\nfloat lT; float lK;`)
       .replace("#include <map_fragment>", `{ vec3 q=lQ,w=lW,c=vec3(1.); float s=lS,t=.5,ks=.85; ${CORAK[jenis]} ${noda ? `vec4 nd=texture2D(uNoda,vec2((w.x+1.2)/2.4,(4.7-w.z)/10.)); float ws=max(smoothstep(1.02-uBasah,1.07-uBasah,nd.r),nd.b*.8); c=mix(c,c*vec3(.52,.47,.45),nd.g); c*=mix(1.,.46,ws); ks=mix(ks,.10,ws); t=mix(t,.5,ws*.75);` : ""} diffuseColor.rgb*=c; lT=t; lK=ks; }`)
       .replace("#include <roughnessmap_fragment>", "float roughnessFactor = lK;")
       .replace("#include <normal_fragment_maps>", `{ vec3 sx=dFdx(vViewPosition),sy=dFdy(vViewPosition); float dx=dFdx(lT),dy=dFdy(lT); vec3 r1=cross(sy,normal),r2=cross(normal,sx); float d=dot(sx,r1); float jauh=smoothstep(16.,4.,vViewPosition.z);
@@ -42,7 +44,7 @@ export const lukisan = (jenis: Jenis, warna: string, timbul = 1, noda = false, /
     s.fragmentShader = s.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 nW=inverseTransformDirection(normal,viewMatrix); float dkt=smoothstep(3.2,.2,lW.y);
       outgoingLight+=diffuseColor.rgb*uWarnaSinar*vec3(.30,.21,.13)*max(0.,.35-nW.y)*dkt;
       vec2 kp=vec2(lW.x+lW.z*.7,lW.y*1.6+lW.z*.4)*3.; float k1=abs(n3(vec3(kp,uT*.7))-.5),k2=abs(n3(vec3(kp*1.7+5.,uT*.9))-.5); float kj=smoothstep(.10,.0,k1)*.6+smoothstep(.08,.0,k2)*.4;
-      outgoingLight+=diffuseColor.rgb*uWarnaSinar*kj*.55*smoothstep(.75,.05,lW.y)*smoothstep(.45,.0,abs(nW.y))*step(0.,lW.y); }\n#include <opaque_fragment>`);
+      outgoingLight+=diffuseColor.rgb*uWarnaSinar*kj*.55*uAir*smoothstep(.75,.05,lW.y)*smoothstep(.45,.0,abs(nW.y))*step(0.,lW.y); }\n#include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => `lukis-${jenis}-${timbul}-${noda}-${bergerak}`;
   CACHE.set(kunci, m);
@@ -50,7 +52,7 @@ export const lukisan = (jenis: Jenis, warna: string, timbul = 1, noda = false, /
 };
 
 /** Waktu dan angin untuk semua daun dan rumput; diatur sekali per frame. */
-export const ANGIN = { uT: { value: 0 }, uKuat: { value: 0.6 }, uSinar: { value: new THREE.Vector3(0, 1, 0) }, uWarnaSinar: { value: new THREE.Color(1, 1, 1) } };
+export const ANGIN = { uT: { value: 0 }, /** 1 = dekat air: cahaya air memantul ke benda. */ uAir: { value: 1 }, uKuat: { value: 0.6 }, uSinar: { value: new THREE.Vector3(0, 1, 0) }, uWarnaSinar: { value: new THREE.Color(1, 1, 1) } };
 const petaDaun = (gambar: (c: CanvasRenderingContext2D) => void, w = 256, h = 256) => kanvas(w, h, gambar);
 const helai = (c: CanvasRenderingContext2D, x: number, y: number, a: number, p: number, l: number, w: string) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = w; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(l, -p * 0.4, 0, -p); c.quadraticCurveTo(-l * 0.85, -p * 0.45, 0, 0); c.fill(); c.strokeStyle = "rgba(60,70,30,.45)"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -p * 0.85); c.stroke(); c.restore(); };
 let ranting: THREE.Texture | null = null, pelepah: THREE.Texture | null = null;

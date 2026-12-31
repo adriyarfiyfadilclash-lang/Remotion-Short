@@ -1,0 +1,146 @@
+{
+  "catatan": "Suara VoxCPM2 dari rekaman berizin (suaraTokoh.json); narator pengganti sampai rekaman Irsal ada. detik diisi scripts/rapikan-dialog-sandal.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": "Dirga",
+    "mbah": "KakekSambo",
+    "jaka": "Irfan",
+    "wati": "BuIndah",
+    "udin": "PakFian"
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "teks": "Ada orang pingsan di dasar sumur. Dan kakek ini malah mencabut tangganya.",
+      "detik": 5.46
+    },
+    {
+      "id": "j1",
+      "siapa": "jaka",
+      "teks": "Mbah! Itu tangga mau dipakai nolong!",
+      "rasa": "heboh",
+      "detik": 2.975
+    },
+    {
+      "id": "k1",
+      "siapa": "mbah",
+      "teks": "Justru itu. Tidak boleh ada yang turun!",
+      "rasa": "marah",
+      "detik": 3.215
+    },
+    {
+      "id": "w1",
+      "siapa": "wati",
+      "teks": "Ya ampun, tega sekali! Itu Pak Udin yang di bawah!",
+      "detik": 4.265
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "teks": "Sepuluh menit sebelumnya, Pak Udin turun membersihkan sumur tuanya. Baru sampai di dasar, badannya langsung lemas. Berteriak saja tidak sempat.",
+      "detik": 10.57
+    },
+    {
+      "id": "j2",
+      "siapa": "jaka",
+      "teks": "Siniin tangganya, Mbah! Saya kuat, kok!",
+      "rasa": "heboh",
+      "detik": 3.58
+    },
+    {
+      "id": "k2",
+      "siapa": "mbah",
+      "teks": "Yang di bawah itu juga kuat.",
+      "detik": 2.315
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "teks": "Jaka nekat. Satu kakinya sudah masuk ke bibir sumur.",
+      "detik": 4.08
+    },
+    {
+      "id": "k3",
+      "siapa": "mbah",
+      "teks": "Lihat dulu lampunya!",
+      "rasa": "marah",
+      "detik": 1.65
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "teks": "Lampu minyak yang dibawa Pak Udin mati. Padahal minyaknya masih penuh. Yang habis itu oksigennya.",
+      "detik": 7.225
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "teks": "Di sumur tua, oksigen bisa menipis, dan gas berbahaya mengendap di dasarnya. Tidak kelihatan, sering tidak berbau. Beberapa tarikan napas saja, orang bisa pingsan.",
+      "rasa": "tegas",
+      "detik": 12.41
+    },
+    {
+      "id": "k4",
+      "siapa": "mbah",
+      "teks": "Dulu adik saya turun menolong temannya. Dua-duanya tidak pernah naik lagi.",
+      "detik": 5.44
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "teks": "Ini bukan cuma cerita Mbah Darmo. Lembaga keselamatan kerja Amerika pernah mencatat, lebih dari separuh korban di ruang sempit seperti ini justru para penolongnya.",
+      "detik": 11.53
+    },
+    {
+      "id": "w2",
+      "siapa": "wati",
+      "teks": "Terus Pak Udin bagaimana, Mbah?",
+      "detik": 2.625
+    },
+    {
+      "id": "k5",
+      "siapa": "mbah",
+      "teks": "Di pinggangnya ada tali. Tarik dari atas!",
+      "rasa": "marah",
+      "detik": 3.325
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "teks": "Pemadam ditelepon. Udara segar ditiup ke dalam sumur. Lalu satu kampung menarik. Bukan tangganya. Talinya.",
+      "detik": 8.16
+    },
+    {
+      "id": "k6",
+      "siapa": "mbah",
+      "teks": "Satu! Dua! Tarik!",
+      "rasa": "marah",
+      "detik": 1.925
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "teks": "Begitu kena udara segar, Pak Udin membuka mata. Kalimat pertamanya cuma satu.",
+      "detik": 5.9
+    },
+    {
+      "id": "u1",
+      "siapa": "udin",
+      "teks": "Tangga saya, mana?",
+      "rasa": "lelah",
+      "detik": 1.76
+    },
+    {
+      "id": "k7",
+      "siapa": "mbah",
+      "teks": "Saya sita.",
+      "detik": 1.025
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "teks": "Kalau kamu ada di sana, kamu ikut memarahi kakeknya, atau ikut memegang talinya?",
+      "detik": 6.14
+    }
+  ]
+}

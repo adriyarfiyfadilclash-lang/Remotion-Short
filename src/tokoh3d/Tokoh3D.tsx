@@ -8,8 +8,12 @@ export type Rupa = {
   /** Badan (dalam r): setengah lebar, tinggi, perut. */ badan: V3; kaki: number; lengan: number;
   baju: (c: CanvasRenderingContext2D, w: number, h: number) => void; bawah?: { warna: string; tinggi: number; mekar: number };
   alis: number; mata: [number, number]; alas: string; rambut?: string; ikat?: string; hijab?: string; kumis?: string; pipi?: boolean;
+  /** Rambut, topi, kacamata, dan hiasan kepala lain; digambar di ruang kepala. */ hias?: React.FC<{ R: Rupa; KEP: Muka }>;
 };
 export type Pose = { condong?: V3; kepala?: V3; mata?: [number, number]; mulut?: number; senyum?: number; alis?: number; kedip?: number; tangan: [V3, V3]; /** Angin menurut arah tokoh: [ke kanan tokoh, ke depan tokoh]. */ angin?: [number, number]; genggam?: [V3 | null, V3 | null]; siku?: [V3, V3]; kaki?: [V3, V3]; /** Tekuk telapak (radian): + tumit naik, - ujung kaki naik. */ tekukKaki?: [number, number]; /** Geseran pinggul dari berdiri tegak. */ pinggul?: V3; /** Lebar bibir: 1 biasa, kecil untuk O dan U, lebar untuk I dan E. */ bibir?: number };
+
+/** Titik di permukaan kepala dari sudut (kiri-kanan, naik-turun) dan jarak keluar dalam r. */
+export type Muka = (az: number, el: number, luar?: number) => V3;
 
 const PI = Math.PI;
 /** Garis tinta di tepi bawah kain yang terbuka. */
@@ -32,7 +36,7 @@ const rakit = (R: Rupa) => {
   /** Bidang yang melengkung menempel di muka: pusat (az, el), jari-jari sudut. */
   const oval = (az: number, el: number, a: number, b: number, luar: number, miring = 0, bentuk?: (f: number) => [number, number]) => kulit((u, v) => { const f = u * 2 * PI, [x, y] = bentuk ? bentuk(f) : [Math.cos(f), Math.sin(f)], X = x * a * v, Y = y * b * v; return KEP(az + X * Math.cos(miring) - Y * Math.sin(miring), el + X * Math.sin(miring) + Y * Math.cos(miring), luar); }, 28, 5, true);
   const pita = (titik: (t: number) => [number, number], tebal: (t: number) => number, luar: number) => kulit((u, v) => { const [a, e] = titik(u); return KEP(a, e + (v - 0.5) * tebal(u), luar); }, 20, 3);
-  const baju = kanvasT(1024, 512, (c) => R.baju(c, 1024, 512));
+  const baju = kanvasT(1024, 512, (c) => { R.baju(c, 1024, 512); if (R.bawah) { c.fillStyle = "#3a2f3c"; c.fillRect(0, 512 * (1 - R.bawah.tinggi * 0.75), 1024, 512); } });
   const gKelim = undefined as THREE.BufferGeometry | undefined;
   const hasil = {
     KEP, BADAN, oval, pita,
@@ -92,7 +96,7 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
     return {
       mata: [-1, 1].map((s) => oval(s * d + mata[0] * 0.13, 0.02 + mata[1] * 0.1, ma, mb * (1 - kedip * 0.85), 0.012)),
       titik: [-1, 1].map((s) => oval(s * d + mata[0] * 0.13 - ma * 0.3, 0.02 + mata[1] * 0.1 + mb * 0.42, ma * 0.3, ma * 0.34, 0.02)),
-      alis: [-1, 1].map((s) => pita((t) => { const x = (t - 0.5) * 2; return [s * d + x * 0.19, 0.34 + alis * 0.1 + s * x * -0.05 * (1 + alis) - x * x * 0.05]; }, (t) => R.alis * (0.55 + 0.45 * Math.sin(t * PI)), 0.022)),
+      alis: [-1, 1].map((s) => pita((t) => { const x = (t - 0.5) * 2; return [s * d + x * 0.19, 0.34 + alis * 0.1 + s * x * (alis < 0 ? -0.05 - 0.2 * alis : -0.05 * (1 + alis)) - x * x * 0.05]; }, (t) => R.alis * (0.55 + 0.45 * Math.sin(t * PI)), 0.022)),
       mulut: mulut > 0.05 ? [oval(0, -0.40, (0.17 + 0.05 * senyum) * bibir, 0.06 + 0.17 * mulut, 0.014, 0, bentuk), oval(0, -0.42, (0.17 + 0.05 * senyum) * bibir - 0.02, 0.03 + 0.15 * mulut, 0.02, 0, bentuk), oval(0.01, -0.44 - 0.1 * mulut, 0.08 * bibir, 0.05 * mulut + 0.01, 0.028)] : [pita((t) => { const x = (t - 0.5) * 2; return [x * 0.2, -0.42 + senyum * 0.13 * x * x]; }, (t) => 0.055 * (0.4 + 0.6 * Math.sin(t * PI)), 0.014)],
       pipi: R.pipi ? [-1, 1].map((s) => oval(s * 0.62, -0.24, 0.12, 0.075, 0.008)) : [],
     };
@@ -128,6 +132,7 @@ export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number
           {w.mulut.map((g, i) => <mesh key={i} geometry={g} material={[mB.hitam, mB.rongga, mB.lidah][i]} />)}
           {w.pipi.map((g, i) => <mesh key={i} geometry={g} material={mB.pipi} />)}
           <RambutIkat R={R} a={a} angin={P.angin ?? [0, 0]} />
+          {R.hias && <R.hias R={R} KEP={a.KEP} />}
           {R.hijab && <Hijab R={R} a={a} angin={P.angin ?? [0, 0]} />}
         </group>
       </group>
