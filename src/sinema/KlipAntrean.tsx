@@ -1,7 +1,7 @@
 // Gambar dan lapisan akhir "Bapak Ini Pindah Antrean Tujuh Kali".
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { AkhirStik, Letup } from "./AkhirStik";
+import { AkhirStik } from "./AkhirStik";
 import { AntreanDunia } from "./AntreanDunia";
 import { dialog, orang, shotDi, W } from "./antreanCerita";
 import { Klip3D } from "./stik3d/Klip3D";
@@ -9,14 +9,13 @@ import { HURUF, masuk } from "./stik3d/lapis";
 import kata from "./antreanKata.json";
 
 export const DuniaAntrean: React.FC = () => <Klip3D shotDi={shotDi} orang={orang} angin={() => 0.1} suasana={() => ({ jam: 16.2, hadap: 2.7, pusat: [0, 0, 1], luas: 8, lantai: "#d9c9ae", malam: 0, pantul: 0.8, pendar: 0.2 })} isi={(f) => <AntreanDunia f={f} />} />;
-const jepit = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const, NAMA = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan"];
+const jepit = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const Kartu: React.FC<{ f: number; dari: number; t: number; judul: string; children: React.ReactNode }> = ({ f, dari, t, judul, children }) => <div style={{ position: "absolute", left: 60, top: 230, width: 960, transform: masuk(f, dari) }}><svg width={960} height={t} viewBox={`0 0 960 ${t}`}><rect x={6} y={6} width={948} height={t - 12} rx={50} fill="#fff6e4" stroke="#17110f" strokeWidth={12} /><text x={480} y={92} textAnchor="middle" fontFamily="Lilita" fontSize={62} fill="#17110f">{judul}</text>{children}</svg></div>;
 const Kepala: React.FC<{ x: number; y: number; w?: string; s?: number }> = ({ x, y, w = "#fff", s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-30 62C-30 26 30 26 30 62z" fill={w} stroke="#17110f" strokeWidth={7} /><circle r={30} fill="#fff" stroke="#17110f" strokeWidth={8} /><circle cx={-9} r={4.5} /><circle cx={11} r={4.5} /></g>;
 export const AntreanAkhir: React.FC = () => { const f = useCurrentFrame(), { K, M, E } = W, di = (a: number, b: number) => f >= a && f < b;
   const HIT: [number, number][] = [[1, M["c2"]], [2, M["c3"]], [3, M["c4"]], [4, K("c4", 1)], [5, M["c5"]], [6, M["c6"]], [7, M["c7"]], [8, M["c8"]]], kini = HIT.filter(([, t]) => f >= t).pop();
   return <AkhirStik nama="antrean" dialog={dialog()} kata={kata} warna={{ narator: "#ffd84d", toni: "#8fd0ff", caca: "#ffb0c8", oma: "#d9b8ff", kasir: "#c8f08a" }}>
-    {kini && f < M["n13"] - 5 && !di(M["n6"] - 2, E("n6") + 5) && !di(M["n10"] - 2, E("n10") + 6) && <div style={{ ...HURUF, position: "absolute", top: 210, right: 60, textAlign: "center", fontSize: 46, lineHeight: "54px" }}>PINDAH<div style={{ fontSize: 150, lineHeight: "150px", color: "#ffd84d", transform: `scale(${interpolate(f - kini[1], [0, 4, 9], [0.5, 1.35, 1], jepit)})` }}>{kini[0]}</div></div>}
-    {HIT.filter(([n, t]) => NAMA[n] && di(t, t + (n === 3 ? 18 : 26))).map(([n, t]) => <Letup key={n} f={f} dari={t} atas={n === 8 ? 380 : 420} uk={170} warna="#ffd84d">{NAMA[n]}</Letup>)}
+    {kini && f < M["n13"] - 5 && !di(M["n6"] - 2, E("n6") + 5) && !di(M["n10"] - 2, E("n10") + 6) && <div style={{ ...HURUF, position: "absolute", top: 210, right: 60, textAlign: "center", fontSize: 46, lineHeight: "54px" }}>PINDAH<div style={{ fontSize: 150, lineHeight: "150px", color: "#ffd84d", transformOrigin: "100% 6%", transform: `scale(${interpolate(f - kini[1], [0, 4, 16, 22], [0.6, 2.1, 1.9, 1], jepit)})` }}>{kini[0]}</div></div>}
     {di(M["n6"] - 2, E("n6") + 5) && <Kartu f={f} dari={M["n6"] - 2} t={720} judul="Tiga antrean, satu yang tercepat">{[0, 1, 2].map((l) => { const c = Math.floor(f / 14) % 3 === l && f < E("n6") - 24, q = f >= E("n6") - 24 && l === 2; return <g key={l}><rect x={110 + l * 260} y={140} width={220} height={430} rx={28} fill={q || c ? "#c8f08a" : "#efe5d2"} stroke="#17110f" strokeWidth={8} />{[0, 1, 2].map((i) => <Kepala key={i} x={220 + l * 260} y={215 + i * 118 - (q || c ? 6 : 0)} w={l === 0 ? "#8fd0ff" : "#e6b84a"} s={0.85} />)}<text x={220 + l * 260} y={545} textAnchor="middle" fontFamily="Lilita" fontSize={38}>{l === 0 ? "kamu" : "lain"}</text></g>; })}<text x={480} y={655} textAnchor="middle" fontFamily="Lilita" fontSize={56} fill="#c9403a">Peluangmu 1 dari 3</text></Kartu>}
     {di(M["n10"] - 2, E("n10") + 6) && <Kartu f={f} dari={M["n10"] - 2} t={760} judul="Penelitian Harvard">{([["Bertahan", 100, "#8fd0ff", M["n10"]], ["Pindah 1 kali", 110, "#e6b84a", M["n10"] + (E("n10") - M["n10"]) * 0.35], ["Pindah 2 kali", 167, "#e2603f", M["n10"] + (E("n10") - M["n10"]) * 0.65]] as const).map(([n, v, w, t], i) => f >= t && <g key={n}><text x={80} y={190 + i * 165} fontFamily="Lilita" fontSize={46}>{n}</text><rect x={80} y={208 + i * 165} width={interpolate(f - t, [0, 16], [0, v * 4], jepit)} height={72} rx={14} fill={w} stroke="#17110f" strokeWidth={8} />{v > 100 && <text x={100 + v * 4} y={260 + i * 165} fontFamily="Lilita" fontSize={54} fill="#c9403a">+{v - 100}%</text>}</g>)}<text x={480} y={700} textAnchor="middle" fontFamily="Lilita" fontSize={42} fill="#5b4a48">lama menunggu, antrean uji coba</text></Kartu>}
   </AkhirStik>; };
