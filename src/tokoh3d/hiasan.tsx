@@ -9,7 +9,7 @@ type H = React.FC<{ R: Rupa; KEP: Muka }>;
 type Bagian = { g: THREE.BufferGeometry; w: string; t?: number; p?: V3; k?: "ruas" };
 const halus = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Menyusun beberapa bagian hiasan menjadi satu komponen. */
-export const hiasan = (buat: (R: Rupa, K: Muka, r: number) => Bagian[]): H => { const C: H = ({ R, KEP }) => { const b = useMemo(() => buat(R, KEP, R.r).map((x) => ({ ...x, m: bahanTinta({ warna: x.w, kilau: x.k }) })), [R, KEP]); return <>{b.map((x, i) => <Tinta key={i} g={x.g} bahan={x.m} tebal={(x.t ?? 0.045) * R.r} pos={x.p} />)}</>; }; return C; };
+export const hiasan = (buat: (R: Rupa, K: Muka, r: number) => Bagian[]): H => { const C: H = ({ R, KEP }) => { const b = useMemo(() => buat(R, KEP, R.r).map((x) => ({ ...x, m: bahanTinta({ warna: x.w, kilau: x.k && R.busana ? "rambut" : x.k }) })), [R, KEP]); return <>{b.map((x, i) => <Tinta key={i} g={x.g} bahan={x.m} tebal={(x.t ?? 0.045) * R.r} pos={x.p} />)}</>; }; return C; };
 export const gabung = (...f: ((R: Rupa, K: Muka, r: number) => Bagian[])[]) => (R: Rupa, K: Muka, r: number) => f.flatMap((x) => x(R, K, r));
 /** Rambut menutup kepala: `dahi` tepi depan, `bawah` tepi samping-belakang, `buka` setengah lebar bukaan muka. */
 export const rambut = (w: string, o: { dahi?: number; bawah?: number; buka?: number; tebal?: number; ikal?: number; poni?: number }) => (_: Rupa, K: Muka): Bagian[] => {

@@ -2,6 +2,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { bahanGaris, bahanTinta, batang, kulit, polos, sendi, TINTA, V3 } from "./tinta";
+import { Busana, TokohBaju } from "./TokohBaju";
 
 export type Rupa = {
   r: number; /** Kepala: lebar, tinggi, rahang (+ lebar di bawah, - runcing). */ kepala: V3;
@@ -9,6 +10,7 @@ export type Rupa = {
   baju: (c: CanvasRenderingContext2D, w: number, h: number) => void; bawah?: { warna: string; tinggi: number; mekar: number };
   alis: number; mata: [number, number]; alas: string; rambut?: string; ikat?: string; hijab?: string; kumis?: string; pipi?: boolean;
   /** Rambut, topi, kacamata, dan hiasan kepala lain; digambar di ruang kepala. */ hias?: React.FC<{ R: Rupa; KEP: Muka }>;
+  /** Pakaian berpotongan; bila diisi, tokoh digambar oleh TokohBaju (docs/ATURAN-VIDEO.md bagian 25). */ busana?: Busana; /** Bulu mata lentik. */ lentik?: boolean;
 };
 export type Pose = { condong?: V3; kepala?: V3; mata?: [number, number]; mulut?: number; senyum?: number; alis?: number; kedip?: number; tangan: [V3, V3]; /** Angin menurut arah tokoh: [ke kanan tokoh, ke depan tokoh]. */ angin?: [number, number]; genggam?: [V3 | null, V3 | null]; siku?: [V3, V3]; kaki?: [V3, V3]; /** Tekuk telapak (radian): + tumit naik, - ujung kaki naik. */ tekukKaki?: [number, number]; /** Geseran pinggul dari berdiri tegak. */ pinggul?: V3; /** Lebar bibir: 1 biasa, kecil untuk O dan U, lebar untuk I dan E. */ bibir?: number };
 
@@ -87,7 +89,9 @@ const Hijab: React.FC<{ R: Rupa; a: ReturnType<typeof rakit>; angin: [number, nu
   return <><Tinta g={b.tudung} bahan={b.m} tebal={0.1 * r} /><Tinta g={b.tepi} bahan={b.m} tebal={0.035 * r} /><Tinta g={b.kain} bahan={b.m} tebal={0.08 * r} /><mesh geometry={b.kelim} material={polos(TINTA)} />{b.lipat.map((g, i) => <mesh key={i} geometry={g} material={polos("#7d2f3a")} />)}</>;
 };
 
-export const Tokoh3D: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number; children?: React.ReactNode }> = ({ rupa: R, pose: P, pos = [0, 0, 0], arah = 0, children }) => {
+type Isi = { rupa: Rupa; pose: Pose; pos?: V3; arah?: number; children?: React.ReactNode };
+export const Tokoh3D: React.FC<Isi> = (p) => (p.rupa.busana ? <TokohBaju {...p} /> : <TokohLama {...p} />);
+const TokohLama: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number; children?: React.ReactNode }> = ({ rupa: R, pose: P, pos = [0, 0, 0], arah = 0, children }) => {
   const { r } = R, [bw, bh] = R.badan, a = useMemo(() => rakit(R), [R]);
   const G = P.pinggul ?? [0, 0, 0], pinggul: V3 = [G[0], R.kaki * r + G[1], G[2]], tekukK = P.tekukKaki ?? [0, 0], bibir = P.bibir ?? 1, cond = P.condong ?? [0, 0, 0], kep = P.kepala ?? [0, 0, 0], mata = P.mata ?? [0, 0], senyum = P.senyum ?? 0.4, mulut = P.mulut ?? 0, alis = P.alis ?? 0, kedip = P.kedip ?? 0;
   const w = useMemo(() => {

@@ -25,8 +25,8 @@ const duaTingkat = () => {
   return tangga;
 };
 
-/** `kilau`: "badan" = satu garis tegak di sisi terang; "ruas" = kilau tipis di sepanjang tangan dan kaki. */
-export const bahanTinta = (o: { warna?: string; map?: THREE.Texture; kilau?: "badan" | "ruas" }) => {
+/** Untuk TokohBaju: "kulit" dan "kain" berbayang muda tanpa pantulan plastik, "garis" = anggota badan hitam bergaris putih tipis. `kilau`: "badan" = satu garis tegak di sisi terang; "ruas" = kilau tipis di sepanjang tangan dan kaki. */
+export const bahanTinta = (o: { warna?: string; map?: THREE.Texture; kilau?: "badan" | "ruas" | "kulit" | "kain" | "garis" | "rambut" }) => {
   const m = new THREE.MeshToonMaterial({ color: o.warna ?? "#fff", map: o.map ?? null, gradientMap: duaTingkat(), toneMapped: false, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, SUASANA);
@@ -35,12 +35,19 @@ export const bahanTinta = (o: { warna?: string; map?: THREE.Texture; kilau?: "ba
   float penuh = dot( BRDF_Lambert( diffuseColor.rgb ) * directionalLights[ 0 ].color, vec3( 1. ) );
   float tr = smoothstep( .3, .7, dot( reflectedLight.directDiffuse, vec3( 1. ) ) / max( penuh, 1e-6 ) );
   vec3 nV = normalize( normal ), arahV = normalize( vViewPosition ), lV = directionalLights[ 0 ].direction;
+${o.kilau === "kulit" ? "  tr = .62 + .38 * tr;" : o.kilau === "kain" ? "  tr = .34 + .66 * tr;" : ""}
   outgoingLight = diffuseColor.rgb * ( mix( uGelap, uTerang, tr ) + uPantul * smoothstep( .05, .45, -inverseTransformDirection( nV, viewMatrix ).y ) * ( 1. - tr * .6 ) );
   ${o.kilau === "badan" ? `float sisi = sign( lV.x + .001 ), gx = nV.x * sisi;
   float garis = smoothstep( .025, .012, abs( gx - .60 - nV.y * .10 ) ) * smoothstep( -.22, -.12, nV.y ) * smoothstep( .62, .5, nV.y ) * tr;
   outgoingLight = mix( outgoingLight, vec3( 1. ), garis * .8 );` : ""}
   ${o.kilau === "ruas" ? `float sp = max( dot( nV, normalize( lV + arahV ) ), 0. );
   outgoingLight += vec3( .30, .27, .30 ) * smoothstep( .90, .95, sp ) * ( .35 + .65 * tr );` : ""}
+  ${o.kilau === "kain" ? `float sk = sign( lV.x + .001 ), kx = nV.x * sk;
+  outgoingLight = mix( outgoingLight, vec3( 1. ), smoothstep( .02, .008, abs( kx - .66 - nV.y * .08 ) ) * smoothstep( -.1, 0., nV.y ) * smoothstep( .5, .4, nV.y ) * .3 );` : ""}
+  ${o.kilau === "rambut" ? `float sr = sign( lV.x + .001 );
+  outgoingLight += vec3( .42 ) * smoothstep( .05, .025, abs( length( vec2( nV.x * sr - .1, nV.y - .1 ) ) - .66 ) ) * smoothstep( .05, .25, nV.x * sr ) * smoothstep( .35, .5, nV.y );` : ""}
+  ${o.kilau === "garis" ? `float sg = max( dot( nV, normalize( lV * .55 + arahV ) ), 0. );
+  outgoingLight = mix( outgoingLight, uTerang, smoothstep( .955, .975, sg ) * .72 );` : ""}
   float tepi = smoothstep( .55, .7, 1. - abs( dot( nV, arahV ) ) ) * smoothstep( .1, .4, dot( nV, lV ) ) * smoothstep( .3, -.3, dot( lV, arahV ) );
   outgoingLight += uTepi * tepi;
 #endif

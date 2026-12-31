@@ -1,0 +1,25 @@
+// Lembar contoh tokoh bagian 25: frame 0 = tiga perempat depan, 1 = belakang, 2 = samping sambil berjalan.
+import React, { useLayoutEffect } from "react";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import * as THREE from "three";
+import { keadaanCahaya } from "../../LightingSystem/DayNightCycle";
+import { Pose, Rupa, Tokoh3D } from "../../tokoh3d/Tokoh3D";
+import { suasanaTinta } from "../../tokoh3d/tinta";
+import * as P from "./pemeran4";
+
+const ORANG: [Rupa, Partial<Pose>][] = [[P.NARA, { senyum: 0.9, mata: [0.7, 0.1], mulut: 0.7 }], [P.DIPO, { alis: 0.9, mata: [-0.8, 0.2], senyum: -0.2 }], [P.SUMI, { alis: -0.7, mata: [0.5, -0.2], senyum: -0.6 }], [P.BONI, { senyum: 1, mata: [-0.6, 0.5] }], [P.LILIS, { senyum: 0.6, mata: [0.6, 0] }], [P.HARIS, { senyum: -0.7, alis: 0.4, mata: [0.8, -0.1] }]];
+const Orang: React.FC<{ i: number; f: number }> = ({ i, f }) => {
+  const [R, wajah] = ORANG[i], { r } = R, arah = [i % 2 ? 0.3 : -0.3, 2.75, 1.2][f];
+  const bahu = (R.kaki + R.badan[1] * 0.77) * r, x = R.badan[0] * r, L = R.lengan * r, turun: Pose["tangan"] = [[-x - 0.1, bahu - L * 0.9, 0.08], [x + 0.1, bahu - L * 0.9, 0.08]];
+  const tangan: Pose["tangan"] = f === 1 ? turun : i === 0 ? [turun[0], [x + L * 0.62, bahu + L * 0.42, 0.12]] : i === 2 ? [[-x - 0.02, bahu - L * 0.58, 0.05], [x + 0.02, bahu - L * 0.58, 0.05]] : i === 5 ? [turun[0], [x + 0.12, bahu + L * 0.12, 0.3]] : turun;
+  const jalan: Partial<Pose> = { kaki: [[-0.3 * x, 0, 0.26], [0.3 * x, 0.05, -0.26]], tekukKaki: [-0.15, 0.5], tangan: [[-x - 0.04, bahu - L * 0.82, -0.22], [x + 0.04, bahu - L * 0.8, 0.26]], condong: [0.06, 0, 0] };
+  return <Tokoh3D rupa={R} arah={arah} pos={[((i % 3) - 1) * 1.16, 0, 0]} pose={{ tangan, ...(i === 2 ? { siku: [[-1, 0, -0.2], [1, 0, -0.2]] } : {}), kepala: [0, f === 0 ? arah * -0.35 : 0, 0], ...wajah, ...(f === 2 ? jalan : {}) }} />;
+};
+const Isi: React.FC<{ baris: number; f: number }> = ({ baris, f }) => {
+  const { camera, advance } = useThree(), k = camera as THREE.PerspectiveCamera;
+  suasanaTinta(keadaanCahaya(9)); k.position.set(0, 1.3, 9.5); k.fov = 13.4; k.lookAt(0, 0.96, 0); k.updateProjectionMatrix(); useLayoutEffect(() => { advance(0); });
+  return <><directionalLight position={[-2.6, 6, 3.4]} intensity={3} castShadow shadow-mapSize={[4096, 4096]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} shadow-normalBias={0.03} /><mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[30, 30]} /><shadowMaterial color="#5b4a7a" opacity={0.3} /></mesh>{[0, 1, 2].map((j) => <Orang key={j} i={baris * 3 + j} f={f} />)}</>;
+};
+export const LembarBaju: React.FC = () => { const f = useCurrentFrame(); return <AbsoluteFill style={{ background: "linear-gradient(#bfe3ee, #f3e6c8)" }}>{[0, 1].map((b) => <div key={b} style={{ position: "absolute", left: 0, top: b * 675 }}><ThreeCanvas width={1080} height={675} shadows frameloop="never" gl={{ antialias: true, preserveDrawingBuffer: true, alpha: true }}><Isi baris={b} f={f} /></ThreeCanvas></div>)}</AbsoluteFill>; };
