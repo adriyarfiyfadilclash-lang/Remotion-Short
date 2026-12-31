@@ -38,9 +38,9 @@
     {"id": "tikus-tanpa-ekor", "judul": "Kenapa Tikus Kota Ini Tanpa Ekor", "tema": "Sayembara ekor tikus di Hanoi, 1902", "catatan": "Diusulkan 31 Des 2026, ditolak: pemilik repo tidak mau kisah zaman dulu"},
     {"id": "sopir-gunungan-pasir", "judul": "Sopir Ini Sengaja Menabrak Gunungan Pasir", "tema": "Jalur penyelamat untuk kendaraan yang remnya blong", "catatan": "Diusulkan 31 Des 2026, tidak dipilih"},
     {"id": "tentara-80-pulang-81", "judul": "Berangkat 80 Tentara, Pulang 81", "tema": "Pasukan Liechtenstein pulang lebih satu orang, 1866 (legenda)", "catatan": "Diusulkan 31 Des 2026, ditolak: pemilik repo tidak mau kisah zaman dulu"},
-    {"id": "tangga-sumur", "judul": "Kakek Ini Mencabut Tangga dari Sumur", "tema": "Gas beracun di sumur: penolong yang ikut turun jadi korban berikutnya", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"},
-    {"id": "jendela-kamar-kos", "judul": "Ibu Kos Ini Menjebol Jendela Kamar", "tema": "Karbon monoksida dari pemanas air gas di kamar tertutup", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"},
-    {"id": "satpam-kaca-mobil", "judul": "Satpam Ini Memecahkan Kaca Mobil Tamu", "tema": "Anak tertinggal di mobil yang cepat panas", "catatan": "Diusulkan 31 Des 2026, menunggu pilihan"}
+    {"id": "tangga-sumur", "judul": "Kakek Ini Mencabut Tangga dari Sumur", "tema": "Gas beracun di sumur: penolong yang ikut turun jadi korban berikutnya", "catatan": "Disetujui 31 Des 2026; sedang dibuat dan dirender di sesi"},
+    {"id": "jendela-kamar-kos", "judul": "Ibu Kos Ini Menjebol Jendela Kamar", "tema": "Karbon monoksida dari pemanas air gas di kamar tertutup", "catatan": "Disetujui 31 Des 2026; sedang dibuat dan dirender di sesi"},
+    {"id": "satpam-kaca-mobil", "judul": "Satpam Ini Memecahkan Kaca Mobil Tamu", "tema": "Anak tertinggal di mobil yang cepat panas", "catatan": "Disetujui 31 Des 2026; sedang dibuat dan dirender di sesi"}
   ],
   "contohJanganDitiru": [
     "awak kapal membuang pelampung",
