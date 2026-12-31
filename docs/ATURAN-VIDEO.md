@@ -811,7 +811,7 @@ Suara dan render **ditolak otomatis** sampai naskah lolos 24.6 dan disetujui pen
 ## 25. Tokoh berganti, bentuk badan, pakaian, isi adegan, dan komedi (saran pengguna, 31 Des 2026)
 Penilaian pengguna atas video kondangan, bintang, dan ketukan: tokohnya "bapak tua bulat" terus dan hanya ganti baju; bentuk tokohnya aneh, padahal di video pantai dan listrik bagus; ceritanya sengaja dipanjangkan sehingga membosankan; komedinya garing; pakaiannya seperti kain plastik yang dibungkuskan dan hanya kepalanya yang keluar. **Gaya tokoh di bagian 0 tidak berubah**; yang diperbaiki bentuk, pakaian, dan ragam orangnya. Bila berbeda dengan bagian 10, 14, 15, 16, atau 24, bagian ini yang dipakai.
 
-Patokan gambar: `docs/patokan-tokoh.jpg`. Baris atas (video pantai dan listrik) **ditiru**, baris bawah (video 3D tinta) **dihindari**.
+Patokan gambar: `docs/patokan-tokoh.jpg`. Baris atas (video pantai dan listrik) **ditiru**, baris bawah (video 3D tinta) **dihindari**. Hasil perbaikannya, yang menjadi patokan tokoh video baru, ada di bagian 25.7.
 
 ### 25.1 Tokoh berbeda di setiap cerita
 - Tokoh utama tidak boleh sesosok dengan tokoh utama 3 video terakhir. Sosok = umur + bentuk tubuh. Mengganti baju, topi, atau warna saja belum dianggap tokoh baru.
@@ -857,3 +857,24 @@ Selain 24.6, `rencana` di naskah berisi dan diperiksa `node scripts/cek-naskah.m
 - `adegan`: `{ "baris": id, "baru": hal baru yang terjadi }` untuk seluruh cerita.
 - `lucu`: `{ "baris": id, "tebakan": A, "kejadian": B }`, minimal 4, termasuk baris terakhir.
 Bentuk badan dan pakaian dinilai dari gambar: sebelum video berikutnya, kirim satu lembar gambar contoh semua tokoh berdiri utuh di samping `docs/patokan-tokoh.jpg`, lalu tunggu persetujuan pengguna.
+
+### 25.7 Tokoh baru sebagai patokan (disimpan atas permintaan pengguna, 31 Des 2026)
+Patokan gambar: `docs/patokan-tokoh-baru.jpg` (depan, disandingkan dengan pantai dan listrik) dan `docs/patokan-tokoh-baru-belakang.jpg` (belakang dan samping saat berjalan). Tokoh video baru memakai bentuk, mata, garis, dan cara berpakaian seperti di gambar ini.
+
+**Bentuk dan gaya**
+- Tetap benda 3D sungguhan supaya tidak gepeng saat kamera berputar, tetapi tampak seperti gambar pantai dan listrik.
+- Kepala putih besar bergaris hitam tebal, bayangan ungu muda tipis berbentuk potongan yang tegas. Bentuk kepala bervariasi: bulat, lonjong, lebar.
+- Mata oval putih besar bergaris hitam, bola mata hitam berkilau yang melirik, alis pendek. Bulu mata untuk perempuan, pipi merah untuk anak atau orang yang ramah. Tanpa hidung.
+- Badan ramping: setengah lebar 0,66-0,8 r pada contoh, paling lebar 0,9 r. Bahu sempit, pinggul membulat.
+- Tangan dan kaki hitam tipis dengan satu garis kilau putih memanjang di tengahnya.
+- Rambut punya bentuk (kuncir, jambul, sanggul), menutup kepala bagian belakang sampai dekat tengkuk, dan berkilau tipis.
+
+**Pakaian**
+- Dibuat sebagai potongan yang terpisah: baju, lengan dengan manset atau keliman, kerah, luaran, celana dua pipa atau rok, sabuk, sepatu atau sandal, lalu aksesori.
+- Semua tepi kain bergaris hitam. Warna datar dengan satu sisi berbayang dan satu garis kilau tipis.
+- Motif tersebar rata (bunga, kotak-kotak, garis, batik), tidak menumpuk di satu tempat.
+- Celana pendek tetap terlihat sebagai celana pendek saat kaki melangkah.
+
+**Enam contoh orangnya**: remaja perempuan berkuncir dua dan hoodie; pemuda kurus tinggi dengan kemeja kotak-kotak terbuka; nenek mungil bersanggul dan kebaya; anak SD bertopi dan ransel; ibu berkerudung dan tunik bunga; pegawai kurus berkacamata dan dasi. Ini contoh cara membuat, bukan pemeran tetap: tiap cerita tetap memakai orang baru menurut 25.1.
+
+**Pemeriksaan gambar**: setiap tokoh baru dilihat dari depan, belakang, dan samping saat berjalan. Tidak boleh ada kain tertembus, celah di ujung kain, garis putus, atau motif menumpuk. Tokoh ini baru diperiksa lewat gambar diam; sebelum video pertama yang memakainya, periksa juga saat bergerak (duduk, menjangkau, berbalik).
