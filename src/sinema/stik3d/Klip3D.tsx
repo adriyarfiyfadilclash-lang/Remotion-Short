@@ -13,6 +13,8 @@ import { ANGIN } from "../dermaga/bahanLukis";
 import { BayanganSentuh } from "../kampung/bahan";
 import { useTungguDunia } from "../UjiGaya";
 
+/** Bayangan sela dimatikan atas permintaan pemilik repo (31 Des 2026) supaya render lebih cepat. */
+const AO = 0;
 export type Suasana = { jam: number; cuaca?: Cuaca; hadap: number; pusat: V3; luas?: number; lantai: string; malam?: number; pantul?: number; pendar?: number };
 const Isi: React.FC<{ f: number; k: Kam; s: Suasana; orang: Orang3[]; angin: number; children: React.ReactNode }> = ({ f, k, s, orang, angin, children }) => {
   const c = useCahaya(), kam = useThree((x) => x.camera) as THREE.PerspectiveCamera;
@@ -25,7 +27,7 @@ const Isi: React.FC<{ f: number; k: Kam; s: Suasana; orang: Orang3[]; angin: num
     {orang.map((o) => <Tokoh3D key={o.id} rupa={o.rupa} pose={o.pose} pos={o.pos} arah={o.arah} />)}
     {orang.flatMap((o) => o.kaki.map((t, i) => <BayanganSentuh key={o.id + i} pos={[t.p[0], o.pos[1] + 0.008, t.p[2]]} uk={[0.95 * o.rupa.r, 1.3 * o.rupa.r]} kuat={0.5 * Math.max(0, 1 - Math.max(0, t.p[1] - o.pos[1]) / 0.2)} />))}
     <PantulanLangit k={c} kuat={s.pantul ?? 0.55} />
-    <Olah fokus={new THREE.Vector3(...k.dari).distanceTo(new THREE.Vector3(...fokus))} kabur={k.kabur ?? 0} ao={0.7} pendar={s.pendar ?? 0.25} garis={0.55} garisLembut warnaKuat={1.05} />
+    <Olah fokus={new THREE.Vector3(...k.dari).distanceTo(new THREE.Vector3(...fokus))} kabur={k.kabur ?? 0} ao={AO} pendar={s.pendar ?? 0.25} garis={0.55} garisLembut warnaKuat={1.05} />
   </>;
 };
 const Gambar: React.FC<{ selesai: (f: number) => void }> = ({ selesai }) => { const f = useCurrentFrame(), advance = useThree((s) => s.advance); useLayoutEffect(() => { advance(f / 30); selesai(f); }); return null; };
