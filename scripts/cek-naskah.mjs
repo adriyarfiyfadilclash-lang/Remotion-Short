@@ -1,0 +1,54 @@
+// Cek naskah sebelum suara dibuat (docs/ATURAN-VIDEO.md bagian 24): node scripts/cek-naskah.mjs <cerita>
+// src/sinema/<cerita>Naskah.json perlu "rencana": { judul, tag: [], hook, gambarPertama, keinginan, ketakutan, hubungan, luka: "id baris sesudah momen luka", tanam: ["id", "id"], akhir, cta: "id" }
+import { readFileSync } from "node:fs";
+
+const c = process.argv[2];
+if (!c) { console.error("Tulis nama ceritanya: node scripts/cek-naskah.mjs <cerita>"); process.exit(1); }
+const baca = (p) => JSON.parse(readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8"));
+const { baris, rencana: r } = baca(`sinema/${c}Naskah.json`);
+const HOOK = ["gerak-aneh", "detik-genting", "tuduhan", "ucapan-lawan-gambar", "akibat-dulu", "benda-janggal", "janji-tokoh", "rahasia-penonton"];
+const AKHIR = ["senjata-makan-tuan", "gambar-lawan-ucapan", "kalimat-lama-arti-baru", "diam-canggung", "makin-parah", "menyambung-ke-awal"];
+const gagal = [], saran = [], rapi = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), kata = (t) => t.trim().split(/\s+/).length;
+if (!r) { console.error(`GAGAL: ${c}Naskah.json belum punya "rencana" (bagian 24.6).`); process.exit(1); }
+for (const k of ["judul", "hook", "gambarPertama", "keinginan", "ketakutan", "hubungan", "luka", "akhir", "cta"]) if (!r[k]) gagal.push(`rencana.${k} belum diisi`);
+const urut = new Map(baris.map((b, i) => [b.id, i])), ada = (id) => urut.has(id);
+const semua = baca("riwayat.json").video, diri = (v) => rapi(v.judul) === rapi(r.judul ?? ""), lalu = semua.filter((v) => v.pola && !diri(v)).slice(-3);
+
+// Hook
+const awal = (baris[0].teks.match(/^[^.!?]+[.!?]*/) ?? [baris[0].teks])[0];
+if (!HOOK.includes(r.hook)) gagal.push(`hook "${r.hook}" bukan salah satu jenis: ${HOOK.join(", ")}`);
+if (lalu.some((v) => v.pola.hook === r.hook)) gagal.push(`jenis hook "${r.hook}" baru dipakai di 3 video terakhir`);
+if (kata(awal) > 12) gagal.push(`kalimat pertama ${kata(awal)} kata, paling banyak 12`);
+if (/^(di|pada|rapat|suatu|ada|setiap|tiap)\b/i.test(awal)) saran.push(`kalimat pertama "${awal}" terdengar seperti pengenalan tempat atau waktu`);
+
+// Rasa
+if (r.luka && !ada(r.luka)) gagal.push(`rencana.luka "${r.luka}" bukan id baris`);
+let beruntun = 0;
+for (const b of baris) { beruntun = b.siapa === "narator" ? beruntun + 1 : 0; if (beruntun === 4) saran.push(`narator bicara 4 baris berturut-turut sampai ${b.id}`); }
+
+// Akhir
+const ujung = baris.at(-1);
+if (!AKHIR.includes(r.akhir)) gagal.push(`akhir "${r.akhir}" bukan salah satu jenis: ${AKHIR.join(", ")}`);
+if (lalu.some((v) => v.pola.akhir === r.akhir)) gagal.push(`jenis akhir "${r.akhir}" baru dipakai di 3 video terakhir`);
+if (ujung.siapa === "narator") gagal.push("baris terakhir diucapkan narator; lelucon tokoh harus menjadi penutup");
+if (kata(ujung.teks) > 6) gagal.push(`ucapan penutup ${kata(ujung.teks)} kata, paling banyak 6`);
+if (r.cta && !ada(r.cta)) gagal.push(`rencana.cta "${r.cta}" bukan id baris`);
+if (r.cta === ujung.id && ujung.siapa === "narator") gagal.push("CTA berada sesudah lelucon terakhir");
+const tanam = (r.tanam ?? []).filter((id) => ada(id) && urut.get(id) < baris.length - 1);
+if (new Set(tanam).size < 2) gagal.push("lelucon akhir harus ditanam minimal di 2 baris sebelumnya (rencana.tanam)");
+
+// Judul dan tag
+const tag = (r.tag ?? []).map((t) => t.replace(/^#/, "").toLowerCase()), teks = `${r.judul ?? ""} ${tag.map((t) => `#${t}`).join(" ")}`, POLA = /^(kenapa )?\S+( \S+){0,2} ini\b/i;
+if (teks.length > 100) gagal.push(`judul dan tag ${teks.length} huruf, maksimal 100`);
+if (tag.length < 3 || tag.length > 5) gagal.push(`${tag.length} tag, harus 3-5`);
+if (r.judul && (kata(r.judul) < 4 || kata(r.judul) > 7)) gagal.push(`judul ${kata(r.judul)} kata, harus 4-7`);
+const lama = new Set(lalu.flatMap((v) => v.pola.tag)), ulang = tag.filter((t) => lama.has(t));
+if (ulang.length > 1) gagal.push(`${ulang.length} tag sama dengan 3 video terakhir: ${ulang.join(", ")} (paling banyak 1)`);
+const kembar = semua.filter(diri);
+if (kembar.some((v) => /dikirim/i.test(v.catatan ?? ""))) gagal.push("judul sudah pernah dipakai");
+const sebelum = semua.filter((v) => !diri(v)).at(-1);
+if (r.judul && POLA.test(r.judul) && sebelum && POLA.test(sebelum.judul)) gagal.push('pola judul "... Ini ..." sama dengan video sebelumnya');
+
+saran.forEach((s) => console.warn(`SARAN: ${s}.`));
+if (gagal.length) { gagal.forEach((g) => console.error(`GAGAL: ${g}.`)); process.exit(1); }
+console.log(`LOLOS: hook ${r.hook}, akhir ${r.akhir}, ${teks.length} huruf: ${teks}`);

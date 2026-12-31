@@ -745,3 +745,55 @@ Prinsip utama: waktu mengubah pencahayaan seluruh dunia animasi, bukan sekadar m
 - Tanpa GPU, refleksi dan cahaya pantulan ditiru dengan cara ringan (lihat 17.11). Jumlah lampu yang membuat bayangan dibatasi; lampu lain hanya memberi cahaya.
 - Jam dan cuaca tiap adegan ditulis di lembar rencana (16.13) dan tetap konsisten antaradegan.
 - Waktu melayani cerita: tidak semua film perlu siklus 24 jam penuh.
+
+## 24. Hook, rasa, komedi akhir, judul, dan tag (saran pengguna, 31 Des 2026)
+Penilaian pengguna atas video warung, denda, dan antrean: bagus, tetapi judul dan tag kurang menarik (tagnya itu-itu saja), ceritanya kurang terasa, komedi akhirnya kurang bagus, dan hook awalnya kurang menarik. Pembuka yang disukai: bapak melompat seperti pocong ("Bapak ini tidak sedang ikut lomba. Dia sedang menyelamatkan nyawanya."). Tiru kekuatannya, jangan mengulang bentuknya. Bila berbeda dengan bagian 1b, 15, atau 16, bagian ini yang dipakai.
+
+### 24.1 Hook 3 detik pertama
+- Gambar pertama sudah berisi kejadian yang aneh, genting, atau lucu, dan tokohnya sedang bergerak. Bukan pengenalan tempat, bukan orang berdiri, bukan "di sebuah ... ada ...".
+- Kalimat pertama paling banyak 12 kata dan bertabrakan dengan gambarnya, sehingga penonton bertanya "kok bisa?". Penjelasan tempat dan tokoh datang sesudahnya.
+- Pada detik 3-15 taruhannya jelas: apa yang hilang bila tokoh gagal.
+- Pilih satu jenis, dan jenis yang sama tidak dipakai lagi dalam 3 video berikutnya:
+  1. `gerak-aneh`: tubuh melakukan hal yang tidak masuk akal (contoh: melompat seperti pocong).
+  2. `detik-genting`: sesuatu hampir terjadi, waktunya terlihat habis.
+  3. `tuduhan`: langsung di tengah pertengkaran, penonton ikut memihak.
+  4. `ucapan-lawan-gambar`: tokoh bilang aman, gambarnya jelas tidak.
+  5. `akibat-dulu`: kekacauan sudah terjadi, sebabnya disembunyikan.
+  6. `benda-janggal`: satu benda di tempat yang salah.
+  7. `janji-tokoh`: tokoh bersumpah atau bertaruh, penonton menunggu ia gagal.
+  8. `rahasia-penonton`: penonton tahu, tokohnya belum tahu.
+- Tulis 5 hook dari jenis berbeda, pilih satu, dan sebutkan alasannya.
+- Contoh perbaikan. Antrean, semula "Di swalayan ini ada tiga antrean", seharusnya: Pak Toni terduduk di tengah kaleng roboh, memegang satu sabun, "Bapak ini cuma mau beli sabun." Denda, semula "Rapat warga dimulai jam tujuh malam", seharusnya: warga berebut memasukkan uang sambil tertawa, "Mereka membayar supaya boleh telat."
+- Cek: gambar pertama dilihat tanpa suara selama 2 detik. Bila tidak menimbulkan pertanyaan, ganti.
+
+### 24.2 Cerita harus terasa
+- Tokoh utama punya satu keinginan sederhana dan satu hal yang ia takutkan. Keduanya terlihat dari tindakan, bukan dijelaskan narator.
+- Ada satu hubungan yang berubah: awalnya retak, di akhir pulih atau berbalik.
+- Ada satu momen luka di tengah cerita, 2-3 detik tanpa narator: wajah dekat, tangan berhenti, musik diam. Jangan langsung ditutup lelucon atau fakta.
+- Masalah memburuk minimal tiga kali karena pilihan tokoh sendiri. Pada titik balik, tokoh memilih sesuatu yang ada harganya.
+- Narator tidak menyebut perasaan atau kesimpulan yang sudah terlihat di gambar.
+- Fakta masuk karena kejadian memaksanya muncul: paling banyak dua blok, masing-masing paling lama 12 detik.
+- Cek: hapus semua kalimat narator lalu baca ulang. Rasa dan konfliknya harus tetap terbaca dari dialog dan tindakan. Tulis satu kata rasa untuk tiap adegan; bila tiga adegan berurutan rasanya sama, ubah.
+
+### 24.3 Komedi akhir
+- **Lelucon terakhir adalah penutup video.** Sesudahnya hanya reaksi diam 1-2 detik, tanpa kalimat narator. Pertanyaan CTA dipindah ke sebelum lelucon terakhir, atau diucapkan tokoh sebagai bagian dari leluconnya. Sembilan video terakhir semuanya ditutup pertanyaan narator sesudah lelucon, sehingga lucunya padam.
+- Lelucon akhir memanen sesuatu yang sudah ditanam minimal dua kali di cerita (benda, kebiasaan, atau kalimat tokoh), lalu membelokkannya. Lupa membawa barang tanpa ditanam lebih dulu bukan kejutan.
+- Penutup diucapkan atau dilakukan tokoh, paling banyak 6 kata, dan kata yang mengejutkan ada di ujung.
+- Lebih baik bila gambarnya yang melucu dan ucapannya datar.
+- Pilih satu jenis, dan jangan sama dengan 3 video terakhir: `senjata-makan-tuan`, `gambar-lawan-ucapan`, `kalimat-lama-arti-baru`, `diam-canggung`, `makin-parah`, `menyambung-ke-awal`.
+- Tulis 5 pilihan akhir. Buang yang bisa ditebak dari pertengahan cerita, lalu pilih yang tetap lucu tanpa suara.
+
+### 24.4 Judul
+- Tulis 10 judul dengan pola berbeda, saring menjadi 3 untuk pengguna, tandai satu saran.
+- Pola "[Orang/Tempat] Ini [melakukan sesuatu]" sudah dipakai di enam judul berturut-turut. Dari tiga pilihan paling banyak satu yang memakainya, dan tidak dipakai bila judul video sebelumnya memakainya.
+- Pola lain: dua hal yang bertabrakan ("Kotak Dendanya Penuh, Kursinya Kosong"), kalimat ucapan tokoh, angka yang tidak masuk akal, larangan aneh, atau benda sebagai pelaku.
+- Judul menyebut benda atau angka yang bisa dibayangkan, dan tidak membocorkan perasaan akhir. "Pak RT Ini Menyesal ..." salah karena menyesalnya adalah akhir cerita.
+
+### 24.5 Tag
+- 3-5 tag. Tiap video wajib punya tag baru dari ceritanya sendiri: satu topik persis, satu situasi yang dialami penonton, satu kelompok penonton atau rasa.
+- Paling banyak satu tag boleh sama dengan 3 video terakhir. Jangan memakai paket tetap seperti #ceritaanimasi #lucu #edukasi.
+- Tag harus benar-benar sesuai isi. Bila alat riset terhubung, cek dulu apakah tag itu dicari orang; bila tidak dicek, katakan.
+- Judul dan tag tetap maksimal 100 huruf digabung.
+
+### 24.6 Pemeriksaan wajib
+Isi `rencana` di berkas naskah, lalu jalankan `node scripts/cek-naskah.mjs <cerita>` **sebelum suara dibuat**, supaya kredit suara tidak terbuang. Yang tidak bisa diukur skrip (lucu, terasa, menarik) dinilai sendiri dengan membaca naskah keras-keras. Tunjukkan hook, akhir, judul, dan tag kepada pengguna bersama ide ceritanya.
