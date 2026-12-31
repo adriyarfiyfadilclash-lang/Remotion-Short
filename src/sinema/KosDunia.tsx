@@ -72,7 +72,7 @@ export const KosDunia: React.FC<{ f: number }> = ({ f }) => {
       {[-4.7, -2.35, 2.45, 5].map((x) => <Tembok key={x} p={[x, 1.35, 1.6]} uk={[0.16, 2.7, 0.16]} warna="#efe5d2" />)}
       <Genteng p={[0, 4.0, -1.6]} lebar={11} panjang={4.0} miring={0.42} warna="#9a5140" /><Tembok p={[0, 2.78, 0.75]} uk={[10.4, 0.06, 1.8]} warna="#d9cdb8" />
       <Lampu p={[-2.0, 2.6, 0.95]} kuat={3.6} jauh={5.5} /><Lampu p={[1.0, 2.6, 0.95]} kuat={4} jauh={6} /><Lampu p={[3.9, 2.6, 0.95]} kuat={2.2} jauh={4.5} />
-      <Pot p={[1.75, 0.03, 0.4]} /><Pot p={[-1.95, 0.03, 1.2]} s={0.85} /><Pot p={[4.6, 0.03, 1.2]} s={1.1} />
+      <Pot p={[2.02, 0.03, 0.32]} s={0.75} /><Pot p={[-1.95, 0.03, 0.27]} s={0.8} /><Pot p={[4.6, 0.03, 1.2]} s={1.1} />
       <group position={[1.35, 0.03, 0.28]}>{[["#d8563e", 0], ["#3a63b8", 0.15]].map(([w, x]) => <Balok key={w} p={[x as number, 0.03, 0]} uk={[0.1, 0.05, 0.25]} jenis="polos" warna={w as string} />)}</group>
       <Tembok p={[-3.35, 0.38, 0.12]} uk={[0.09, 0.76, 0.09]} warna="#8f9aa5" jenis="polos" /><Tali titik={[[-3.35, 0.7, 0.16], [-3.35, 0.72, 0.3], [-3.35, 0.62, 0.34]]} r={0.025} warna="#d9b04a" />
       {saran && <Pemanas p={[-2.0, 1.62, 0.12]} nyala={api(f)} t={t} pipa={false} />}
