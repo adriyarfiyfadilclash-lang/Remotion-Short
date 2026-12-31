@@ -32,19 +32,21 @@ export const buatPanggung = (naskah: Naskah, bicara: Record<string, number[]>, k
   const dialog = () => urut.map(([id]) => ({ id, siapa: B[id].siapa, f: M[id], n: n(id) }));
   const D = dialog(), ucapan = (s: string, f: number) => D.find((d) => d.siapa === s && f >= d.f && f < d.f + d.n);
 
-  const buatOrang = (PERAN: Record<string, Peran>) => {
+  /** `luwes`: berbalik badan memakai waktu sesuai besar sudutnya, dan berganti arah seketika hanya tepat saat tokoh pindah tempat di pergantian gambar. */
+  const buatOrang = (PERAN: Record<string, Peran>, luwes = false) => {
+    const pindah = (P: Peran, t0: number) => (luwes ? P.jalan.find((j) => j.sejak !== undefined && Math.abs(j.sejak - t0) <= 3)?.sejak : undefined);
     const ruas = (P: Peran, f: number): Peran["jalan"][number] => { let j = P.jalan[0]; for (const q of P.jalan) if (f >= (q.sejak ?? q.mulai - 5)) j = q; return j; };
     const dasar = (s: string, f: number) => {
       const P = PERAN[s], J = ruas(P, f), g = J.mundur ? gerakJalan(P.rupa, { ...J, dari: J.ke, ke: J.dari }, J.mulai + J.selesai - f) : gerakJalan(P.rupa, J, f), p = g.pos;
       const ke = (q: [number, number]) => Math.atan2(q[0] - p[0], q[1] - p[1]);
-      let h = ke(P.hadap[0][1]); for (const [t0, q] of P.hadap.slice(1)) h += beda(h, ke(q)) * halus((f - t0 + 5) / 10);
-      return { g, pos: p, arah: h + beda(h, g.arah) * (J.belok ? halus((f - J.mulai + 6) / J.belok) * (1 - halus((f - J.selesai + J.belok * 0.6) / J.belok)) : halus(g.jalan * 1.4)) };
+      let h = ke(P.hadap[0][1]); for (const [t0, q] of P.hadap.slice(1)) { const b = beda(h, ke(q)), s0 = pindah(P, t0); h += b * (s0 !== undefined ? (f >= s0 ? 1 : 0) : halus((f - t0 + 5) / (luwes ? Math.max(10, Math.abs(b) * 9) : 10))); }
+      return { g, pos: p, arah: h + beda(h, g.arah) * (J.belok ? halus((f - J.mulai + 6) / J.belok) * (1 - halus((f - J.selesai + J.belok * 0.6) / J.belok)) : luwes ? (J.sejak !== undefined && J.mulai - J.sejak <= 9 ? 1 : halus((f - J.mulai + 7) / 14)) * (1 - halus((f - J.selesai + 9) / 16)) * (J.selesai < J.mulai || J.mulai < 0 && J.selesai < 0 ? 0 : 1) : halus(g.jalan * 1.4)) };
     };
     const mata = (s: string, f: number): V3 => { const { pos, arah } = dasar(s, f), R = PERAN[s].rupa, y = PERAN[s].gaya ? 0 : 0; void arah; void y; return [pos[0], LANTAI + (R.kaki + R.badan[1] + 0.75) * R.r, pos[1]]; };
     const sudut = (s: string, q: V3, f: number, arah: number, a: V3): [number, number] => { void s; void f; const dx = q[0] - a[0], dz = q[2] - a[2]; return [jepit(beda(arah, Math.atan2(dx, dz)), -1.35, 1.35), Math.atan2(a[1] - q[1], Math.max(0.35, Math.hypot(dx, dz)))]; };
     const mentah = (s: string, f: number): Orang3 => {
       const P = PERAN[s], R = P.rupa, { r } = R, { g, pos, arah } = dasar(s, f), a = mata(s, f), b = P.benih ?? [...s].reduce((x, c) => x * 7 + c.charCodeAt(0), 3) % 61;
-      const pandang = (lama: number, tunda: number) => P.lihat.slice(1).reduce<[number, number]>((v, [t0, q]) => { const u = halus((f - t0 - tunda) / lama), z = sudut(s, q(f), f, arah, a); return [campur(v[0], z[0], u), campur(v[1], z[1], u)]; }, sudut(s, P.lihat[0][1](f), f, arah, a));
+      const pandang = (lama: number, tunda: number) => P.lihat.slice(1).reduce<[number, number]>((v, [t0, q]) => { const s0 = pindah(P, t0), u = s0 !== undefined ? (f >= s0 ? 1 : 0) : halus((f - t0 - tunda) / lama), z = sudut(s, q(f), f, arah, a); return [campur(v[0], z[0], u), campur(v[1], z[1], u)]; }, sudut(s, P.lihat[0][1](f), f, arah, a));
       const KP = pandang(12, 3), MT = pandang(4, 0), u = ucapan(s, f), keras = u ? bicara[u.id][f - u.f] ?? 0 : 0, m = u ? bibirDi(KATA[u.id], bicara[u.id], B[u.id].detik, (f - u.f) / 30) : { mulut: 0, bibir: 1 };
       const kep = jepit(KP[0] * 0.62, -0.7, 0.7), bdn = jepit(KP[0] * 0.18, -0.2, 0.2), napas = Math.sin(f / 13 + b), jeda = 70 + b, kd = Math.min(...P.lihat.slice(1).map((x) => Math.abs(f - x[0] - 2)), Math.abs(((f + b * 7) % jeda) - 3));
       const bahuY = (R.kaki + R.badan[1] * 0.74) * r, bx = R.badan[0] * 0.86 * r, ayun = g.ayun * 0.2 * (r / 0.3);

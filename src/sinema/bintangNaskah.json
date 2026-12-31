@@ -84,211 +84,246 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Dia dapat bintang satu, karena terlalu baik."
+      "teks": "Dia dapat bintang satu, karena terlalu baik.",
+      "detik": 3.11
     },
     {
       "id": "j1",
       "siapa": "jali",
       "rasa": "semangat",
-      "teks": "Pegangan, Kek! Sedikit lagi sampai!"
+      "teks": "Pegangan, Kek! Sedikit lagi sampai!",
+      "detik": 2.51
     },
     {
       "id": "k1",
       "siapa": "kakek",
       "rasa": "senang",
-      "teks": "Kamu ini hebat sekali, Nak."
+      "teks": "Kamu ini hebat sekali, Nak.",
+      "detik": 2.49
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Malamnya, HP Bang Jali berbunyi. Bintang satu."
+      "teks": "Malamnya, HP Bang Jali berbunyi. Bintang satu.",
+      "detik": 3.95
     },
     {
       "id": "j2",
       "siapa": "jali",
       "rasa": "kaget",
-      "teks": "Satu? Orangnya sampai saya gendong, loh!"
+      "teks": "Satu? Orangnya sampai saya gendong, loh!",
+      "detik": 2.9
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "pelan",
-      "teks": "Dua tahun jadi ojek, nilainya selalu sempurna. Bonus bulan ini mau dipakai beli sepatu sekolah anaknya. Sekarang, bonusnya terancam hilang."
+      "teks": "Dua tahun jadi ojek, nilainya selalu sempurna. Bonus bulan ini mau dipakai beli sepatu sekolah anaknya. Sekarang, bonusnya terancam hilang.",
+      "detik": 9.01
     },
     {
       "id": "m1",
       "siapa": "mamat",
       "rasa": "santai",
-      "teks": "Pasti ada yang kamu bikin marah."
+      "teks": "Pasti ada yang kamu bikin marah.",
+      "detik": 2.75
     },
     {
       "id": "j3",
       "siapa": "jali",
       "rasa": "bingung",
-      "teks": "Siapa? Saya bahkan ikut dorong mobil penumpang!"
+      "teks": "Siapa? Saya bahkan ikut dorong mobil penumpang!",
+      "detik": 3.1
     },
     {
       "id": "m2",
       "siapa": "mamat",
       "rasa": "usil",
-      "teks": "Mungkin mukamu."
+      "teks": "Mungkin mukamu.",
+      "detik": 1.58
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Besoknya, Bang Jali jadi lebih ramah. Terlalu ramah."
+      "teks": "Besoknya, Bang Jali jadi lebih ramah. Terlalu ramah.",
+      "detik": 4.66
     },
     {
       "id": "j4",
       "siapa": "jali",
       "rasa": "terlalu ceria",
-      "teks": "Selamat pagi, Kak! Mau permen? Mau tisu? Mau saya nyanyikan?"
+      "teks": "Selamat pagi, Kak! Mau permen? Mau tisu? Mau saya nyanyikan?",
+      "detik": 4.12
     },
     {
       "id": "p1",
       "siapa": "penumpang",
       "rasa": "risih",
-      "teks": "Bang. Saya cuma mau ke pasar."
+      "teks": "Bang. Saya cuma mau ke pasar.",
+      "detik": 3.08
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Sorenya, bintang satu lagi. Dari orang yang sama."
+      "teks": "Sorenya, bintang satu lagi. Dari orang yang sama.",
+      "detik": 3.76
     },
     {
       "id": "j5",
       "siapa": "jali",
       "rasa": "kesal",
-      "teks": "Dua kali! Orang ini dendam sama saya!"
+      "teks": "Dua kali! Orang ini dendam sama saya!",
+      "detik": 2.98
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "tenang",
-      "teks": "Padahal bintang limanya ada tiga ratus. Tapi yang dia lihat cuma yang dua itu. Para peneliti sudah lama tahu, satu penilaian buruk lebih kuat menempel di kepala daripada satu pujian."
+      "teks": "Padahal bintang limanya ada tiga ratus. Tapi yang dia lihat cuma yang dua itu. Para peneliti sudah lama tahu, satu penilaian buruk lebih kuat menempel di kepala daripada satu pujian.",
+      "detik": 11.3
     },
     {
       "id": "k2",
       "siapa": "kakek",
       "rasa": "ceria",
-      "teks": "Nak Jali! Antar Kakek lagi, ya!"
+      "teks": "Nak Jali! Antar Kakek lagi, ya!",
+      "detik": 2.36
     },
     {
       "id": "j6",
       "siapa": "jali",
       "rasa": "lesu",
-      "teks": "Iya, Kek."
+      "teks": "Iya, Kek.",
+      "detik": 1.25
     },
     {
       "id": "k3",
       "siapa": "kakek",
       "rasa": "heran",
-      "teks": "Loh, mana senyumnya? Biasanya sampai kelihatan gigi."
+      "teks": "Loh, mana senyumnya? Biasanya sampai kelihatan gigi.",
+      "detik": 3.98
     },
     {
       "id": "j7",
       "siapa": "jali",
       "rasa": "sedih",
-      "teks": "Ada yang benci sama saya, Kek. Bonus saya hilang. Sepatu anak saya batal dibeli."
+      "teks": "Ada yang benci sama saya, Kek. Bonus saya hilang. Sepatu anak saya batal dibeli.",
+      "detik": 5.66
     },
     {
       "id": "k4",
       "siapa": "kakek",
       "rasa": "marah",
-      "teks": "Siapa orangnya? Sini, biar Kakek marahi!"
+      "teks": "Siapa orangnya? Sini, biar Kakek marahi!",
+      "detik": 2.7
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Sampai di rumah, Kakek mengeluarkan HP. Seperti biasa, dia mau memberi nilai."
+      "teks": "Sampai di rumah, Kakek mengeluarkan HP. Seperti biasa, dia mau memberi nilai.",
+      "detik": 5.4
     },
     {
       "id": "k5",
       "siapa": "kakek",
       "rasa": "bangga",
-      "teks": "Nih. Buat kamu, selalu nomor satu!"
+      "teks": "Nih. Buat kamu, selalu nomor satu!",
+      "detik": 3.24
     },
     {
       "id": "j8",
       "siapa": "jali",
       "rasa": "kaget",
-      "teks": "Kek. Itu bintang satu."
+      "teks": "Kek. Itu bintang satu.",
+      "detik": 1.82
     },
     {
       "id": "k6",
       "siapa": "kakek",
       "rasa": "bangga",
-      "teks": "Iya! Juara satu!"
+      "teks": "Iya! Juara satu!",
+      "detik": 2.2
     },
     {
       "id": "j9",
       "siapa": "jali",
       "rasa": "pelan",
-      "teks": "Kek, yang paling bagus itu lima."
+      "teks": "Kek, yang paling bagus itu lima.",
+      "detik": 2.43
     },
     {
       "id": "k7",
       "siapa": "kakek",
       "rasa": "tidak percaya",
-      "teks": "Lima? Lima itu kan ranking lima!"
+      "teks": "Lima? Lima itu kan ranking lima!",
+      "detik": 2.89
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Dan Kakek tidak sepenuhnya salah. Di sekolah Jerman, nilai satu justru yang paling bagus. Nilai enam yang paling jelek."
+      "teks": "Dan Kakek tidak sepenuhnya salah. Di sekolah Jerman, nilai satu justru yang paling bagus. Nilai enam yang paling jelek.",
+      "detik": 6.75
     },
     {
       "id": "k8",
       "siapa": "kakek",
       "rasa": "menyesal",
-      "teks": "Jadi, yang bikin sepatunya batal itu, Kakek?"
+      "teks": "Jadi, yang bikin sepatunya batal itu, Kakek?",
+      "detik": 3.43
     },
     {
       "id": "j10",
       "siapa": "jali",
       "rasa": "lembut",
-      "teks": "Tidak apa-apa, Kek. Kakek kan tidak tahu."
+      "teks": "Tidak apa-apa, Kek. Kakek kan tidak tahu.",
+      "detik": 2.74
     },
     {
       "id": "n9",
       "siapa": "narator",
       "rasa": "hangat",
-      "teks": "Malam itu, giliran pintu rumah Bang Jali yang diketuk."
+      "teks": "Malam itu, giliran pintu rumah Bang Jali yang diketuk.",
+      "detik": 3.05
     },
     {
       "id": "k9",
       "siapa": "kakek",
       "rasa": "malu",
-      "teks": "Ini buat anakmu. Kakek pilih yang nomor satu. Eh, nomor tiga puluh satu."
+      "teks": "Ini buat anakmu. Kakek pilih yang nomor satu. Eh, nomor tiga puluh satu.",
+      "detik": 5.57
     },
     {
       "id": "j11",
       "siapa": "jali",
       "rasa": "haru",
-      "teks": "Pas, Kek. Pas sekali."
+      "teks": "Pas, Kek. Pas sekali.",
+      "detik": 1.82
     },
     {
       "id": "n10",
       "siapa": "narator",
       "rasa": "bertanya",
-      "teks": "Kalau kamu, lebih ingat satu hinaan, atau tiga ratus pujian?"
+      "teks": "Kalau kamu, lebih ingat satu hinaan, atau tiga ratus pujian?",
+      "detik": 3.99
     },
     {
       "id": "j12",
       "siapa": "jali",
       "rasa": "semangat",
-      "teks": "Sekarang bintang lima ya, Kek!"
+      "teks": "Sekarang bintang lima ya, Kek!",
+      "detik": 1.7
     },
     {
       "id": "k10",
       "siapa": "kakek",
       "rasa": "polos",
-      "teks": "Aduh. Kepencet dua."
+      "teks": "Aduh. Kepencet dua.",
+      "detik": 2.23
     }
   ]
 }

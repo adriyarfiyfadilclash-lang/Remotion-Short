@@ -14,9 +14,9 @@ execFileSync("node", [path.join(akar, "scripts/gerbang.mjs"), "buka", CERITA, "r
 fs.mkdirSync(kerja, { recursive: true });
 const info = path.join(kerja, "cerita.mjs");
 esbuild.buildSync({ entryPoints: [path.join(akar, `src/sinema/${CERITA}Cerita.ts`)], bundle: true, format: "esm", platform: "node", outfile: info });
-const { cerita, dialog, totalCerita } = await import(info);
+const modul = await import(info), { cerita, dialog, totalCerita } = modul;
 const adegan = cerita().map(({ id, mulai, n, tiap = 1 }) => ({ id, mulai, n, tiap }));
-fs.writeFileSync(path.join(kerja, "waktu.json"), JSON.stringify({ total: totalCerita(), dialog: dialog().map(({ id, f, n }) => ({ id, f, n })), adegan }));
+fs.writeFileSync(path.join(kerja, "waktu.json"), JSON.stringify({ total: totalCerita(), dialog: dialog().map(({ id, f, n }) => ({ id, f, n })), adegan, bunyi: modul.bunyi?.() ?? {} }));
 const pilih = process.argv.slice(2), chromiumOptions = { gl: process.env.GL ?? "swangle" }, timeoutInMilliseconds = 300000;
 // Dicicil per potongan kecil: bila terputus, potongan yang sudah selesai tidak diulang
 const CICIL = 48;

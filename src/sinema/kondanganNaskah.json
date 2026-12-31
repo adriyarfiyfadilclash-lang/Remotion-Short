@@ -84,241 +84,281 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Bapak ini menangis di pernikahan orang yang tidak dia kenal."
+      "teks": "Bapak ini menangis di pernikahan orang yang tidak dia kenal.",
+      "detik": 3.96
     },
     {
       "id": "s1",
       "siapa": "nisa",
       "rasa": "bingung",
-      "teks": "Pak, pengantinnya kok beda?"
+      "teks": "Pak, pengantinnya kok beda?",
+      "detik": 2.12
     },
     {
       "id": "b1",
       "siapa": "burhan",
       "rasa": "terharu",
-      "teks": "Itu riasannya tebal. Sepupumu memang jadi pangling."
+      "teks": "Itu riasannya tebal. Sepupumu memang jadi pangling.",
+      "detik": 4.44
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "tenang",
-      "teks": "Setengah jam sebelumnya, Pak Burhan masih di parkiran. Sudah tiga tahun dia tidak bicara dengan adiknya, Rahmat. Hari ini, anak Rahmat menikah."
+      "teks": "Setengah jam sebelumnya, Pak Burhan masih di parkiran. Sudah tiga tahun dia tidak bicara dengan adiknya, Rahmat. Hari ini, anak Rahmat menikah.",
+      "detik": 9.33
     },
     {
       "id": "b2",
       "siapa": "burhan",
       "rasa": "gugup",
-      "teks": "Kita salaman, taruh amplop, lalu pulang."
+      "teks": "Kita salaman, taruh amplop, lalu pulang.",
+      "detik": 3.2
     },
     {
       "id": "s2",
       "siapa": "nisa",
       "rasa": "lembut",
-      "teks": "Bapak takut ketemu Om Rahmat?"
+      "teks": "Bapak takut ketemu Om Rahmat?",
+      "detik": 2.11
     },
     {
       "id": "b3",
       "siapa": "burhan",
       "rasa": "mengelak",
-      "teks": "Tidak. Bapak cuma belum lapar."
+      "teks": "Tidak. Bapak cuma belum lapar.",
+      "detik": 2.4
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "pelan",
-      "teks": "Di amplop itu ada uang lima ratus ribu, dan selembar surat permintaan maaf. Menulisnya butuh empat malam."
+      "teks": "Di amplop itu ada uang lima ratus ribu, dan selembar surat permintaan maaf. Menulisnya butuh empat malam.",
+      "detik": 7.09
     },
     {
       "id": "s3",
       "siapa": "nisa",
       "rasa": "bingung",
-      "teks": "Ini Aula A atau Aula B, Pak?"
+      "teks": "Ini Aula A atau Aula B, Pak?",
+      "detik": 2.4
     },
     {
       "id": "b4",
       "siapa": "burhan",
       "rasa": "yakin",
-      "teks": "Ikuti saja bau rendangnya."
+      "teks": "Ikuti saja bau rendangnya.",
+      "detik": 1.7
     },
     {
       "id": "l1",
       "siapa": "salim",
       "rasa": "gembira",
-      "teks": "Alhamdulillah, ada yang datang! Silakan, Pak, silakan makan!"
+      "teks": "Alhamdulillah, ada yang datang! Silakan, Pak, silakan makan!",
+      "detik": 4.26
     },
     {
       "id": "s4",
       "siapa": "nisa",
       "rasa": "bingung",
-      "teks": "Pengantinnya mana, Pak?"
+      "teks": "Pengantinnya mana, Pak?",
+      "detik": 1.32
     },
     {
       "id": "b5",
       "siapa": "burhan",
       "rasa": "santai",
-      "teks": "Nanti. Yang penting rendangnya ada."
+      "teks": "Nanti. Yang penting rendangnya ada.",
+      "detik": 2.71
     },
     {
       "id": "f1",
       "siapa": "fotografer",
       "rasa": "heboh",
-      "teks": "Foto keluarga! Bapak baju biru, geser ke tengah!"
+      "teks": "Foto keluarga! Bapak baju biru, geser ke tengah!",
+      "detik": 3.27
     },
     {
       "id": "b6",
       "siapa": "burhan",
       "rasa": "malu",
-      "teks": "Saya di pinggir saja."
+      "teks": "Saya di pinggir saja.",
+      "detik": 1.44
     },
     {
       "id": "f2",
       "siapa": "fotografer",
       "rasa": "heboh",
-      "teks": "Tengah lagi, Pak! Nah, senyum!"
+      "teks": "Tengah lagi, Pak! Nah, senyum!",
+      "detik": 2.94
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "haru",
-      "teks": "Berdiri di tengah keluarga orang, Pak Burhan jadi ingat keluarganya sendiri. Dan di situlah dia menangis."
+      "teks": "Berdiri di tengah keluarga orang, Pak Burhan jadi ingat keluarganya sendiri. Dan di situlah dia menangis.",
+      "detik": 6.01
     },
     {
       "id": "s5",
       "siapa": "nisa",
       "rasa": "cemas",
-      "teks": "Pak. Sepupuku namanya Rani, kan? Itu tulisannya Rina."
+      "teks": "Pak. Sepupuku namanya Rani, kan? Itu tulisannya Rina.",
+      "detik": 4.16
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Aula A, Rina dan Deni. Aula B, Rani dan Dedi. Dan amplopnya, sudah masuk kotak yang salah."
+      "teks": "Aula A, Rina dan Deni. Aula B, Rani dan Dedi. Dan amplopnya, sudah masuk kotak yang salah.",
+      "detik": 6.79
     },
     {
       "id": "b7",
       "siapa": "burhan",
       "rasa": "berbisik",
-      "teks": "Kita ambil lagi. Pelan-pelan."
+      "teks": "Kita ambil lagi. Pelan-pelan.",
+      "detik": 2.12
     },
     {
       "id": "s6",
       "siapa": "nisa",
       "rasa": "berbisik",
-      "teks": "Pak, tangannya nyangkut?"
+      "teks": "Pak, tangannya nyangkut?",
+      "detik": 1.66
     },
     {
       "id": "b8",
       "siapa": "burhan",
       "rasa": "panik",
-      "teks": "Bukan. Bapak lagi salaman sama kotaknya."
+      "teks": "Bukan. Bapak lagi salaman sama kotaknya.",
+      "detik": 2.59
     },
     {
       "id": "l2",
       "siapa": "salim",
       "rasa": "heran",
-      "teks": "Pak? Sedang apa?"
+      "teks": "Pak? Sedang apa?",
+      "detik": 1.68
     },
     {
       "id": "s7",
       "siapa": "nisa",
       "rasa": "pelan",
-      "teks": "Pak, lihat kursinya."
+      "teks": "Pak, lihat kursinya.",
+      "detik": 1.61
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "pelan",
-      "teks": "Dua ratus kursi. Yang terisi, sembilan."
+      "teks": "Dua ratus kursi. Yang terisi, sembilan.",
+      "detik": 3.32
     },
     {
       "id": "l3",
       "siapa": "salim",
       "rasa": "sedih",
-      "teks": "Keluarga saya tidak jadi datang, Pak. Bapak tamu pertama yang mau foto sama kami."
+      "teks": "Keluarga saya tidak jadi datang, Pak. Bapak tamu pertama yang mau foto sama kami.",
+      "detik": 5.68
     },
     {
       "id": "b9",
       "siapa": "burhan",
       "rasa": "menyesal",
-      "teks": "Maaf, Pak. Saya sebenarnya salah masuk. Uangnya simpan saja. Saya cuma perlu suratnya."
+      "teks": "Maaf, Pak. Saya sebenarnya salah masuk. Uangnya simpan saja. Saya cuma perlu suratnya.",
+      "detik": 5.41
     },
     {
       "id": "l4",
       "siapa": "salim",
       "rasa": "lembut",
-      "teks": "Surat buat siapa?"
+      "teks": "Surat buat siapa?",
+      "detik": 1.33
     },
     {
       "id": "b10",
       "siapa": "burhan",
       "rasa": "sedih",
-      "teks": "Adik saya. Di aula sebelah. Tapi mungkin, dia sudah tidak mau baca."
+      "teks": "Adik saya. Di aula sebelah. Tapi mungkin, dia sudah tidak mau baca.",
+      "detik": 5.4
     },
     {
       "id": "l5",
       "siapa": "salim",
       "rasa": "sedih",
-      "teks": "Saya juga punya kakak, Pak. Kursinya yang kosong itu."
+      "teks": "Saya juga punya kakak, Pak. Kursinya yang kosong itu.",
+      "detik": 3.42
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "lembut",
-      "teks": "Orang sering mengira, kabar darinya tidak terlalu ditunggu. Penelitian di Amerika menemukan sebaliknya. Yang dihubungi ternyata lebih senang daripada yang kita kira."
+      "teks": "Orang sering mengira, kabar darinya tidak terlalu ditunggu. Penelitian di Amerika menemukan sebaliknya. Yang dihubungi ternyata lebih senang daripada yang kita kira.",
+      "detik": 8.99
     },
     {
       "id": "s8",
       "siapa": "nisa",
       "rasa": "lembut",
-      "teks": "Bapak takut?"
+      "teks": "Bapak takut?",
+      "detik": 1.02
     },
     {
       "id": "b11",
       "siapa": "burhan",
       "rasa": "jujur",
-      "teks": "Takut. Sekali."
+      "teks": "Takut. Sekali.",
+      "detik": 1.73
     },
     {
       "id": "r1",
       "siapa": "rahmat",
       "rasa": "bergetar",
-      "teks": "Tiga tahun, Bang. Tiga tahun."
+      "teks": "Tiga tahun, Bang. Tiga tahun.",
+      "detik": 3.05
     },
     {
       "id": "b12",
       "siapa": "burhan",
       "rasa": "gugup",
-      "teks": "Ini. Tulisannya jelek."
+      "teks": "Ini. Tulisannya jelek.",
+      "detik": 1.97
     },
     {
       "id": "r2",
       "siapa": "rahmat",
       "rasa": "haru",
-      "teks": "Dari dulu juga jelek."
+      "teks": "Dari dulu juga jelek.",
+      "detik": 2.47
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "hangat",
-      "teks": "Sore itu, separuh tamu Aula B pindah makan ke Aula A. Kursinya akhirnya penuh."
+      "teks": "Sore itu, separuh tamu Aula B pindah makan ke Aula A. Kursinya akhirnya penuh.",
+      "detik": 5.34
     },
     {
       "id": "n9",
       "siapa": "narator",
       "rasa": "bertanya",
-      "teks": "Kalau kamu, siapa yang kursinya masih kosong?"
+      "teks": "Kalau kamu, siapa yang kursinya masih kosong?",
+      "detik": 2.26
     },
     {
       "id": "l6",
       "siapa": "salim",
       "rasa": "gembira",
-      "teks": "Pak Burhan! Fotonya sudah jadi!"
+      "teks": "Pak Burhan! Fotonya sudah jadi!",
+      "detik": 2.22
     },
     {
       "id": "s9",
       "siapa": "nisa",
       "rasa": "datar",
-      "teks": "Pengantinnya mana, Pak?"
+      "teks": "Pengantinnya mana, Pak?",
+      "detik": 1.38
     }
   ]
 }

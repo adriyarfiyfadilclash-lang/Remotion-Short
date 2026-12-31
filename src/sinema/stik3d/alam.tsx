@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { V3 } from "../../tokoh3d/tinta";
 import { batang } from "../../tokoh3d/tinta";
 import { daunan, Jenis, lukisan } from "../dermaga/bahanLukis";
-import { Balok, Banyak, fbm, Tiang } from "../dermaga/DermagaDunia";
+import { Balok, Banyak, fbm, Pohon, Tiang } from "../dermaga/DermagaDunia";
 import { acak } from "../kampung/bahan";
 
 const PI = Math.PI;
@@ -41,3 +41,6 @@ export const Tali: React.FC<{ titik: V3[]; r?: number; warna?: string }> = ({ ti
 /** Lampu bohlam di plafon atau dinding, lengkap dengan cahayanya. */
 export const Lampu: React.FC<{ p: V3; kuat?: number; jauh?: number; warna?: string }> = ({ p, kuat = 3, jauh = 6, warna = "#ffc27a" }) => <group position={p}><mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.05, 0.07, 0.08, 16]} /><meshStandardMaterial color="#3b3a40" roughness={0.6} /></mesh><mesh><sphereGeometry args={[0.075, 18, 14]} /><meshBasicMaterial color={new THREE.Color(warna).multiplyScalar(1.4)} toneMapped={false} /></mesh><pointLight position={[0, -0.12, 0.05]} color={warna} intensity={kuat} distance={jauh} decay={1.6} /></group>;
 export { batang };
+
+/** Deretan rumah dan pohon di seberang jalan, menghadap ke arah kita; supaya kaki langit tidak kosong. */
+export const Seberang: React.FC<{ x?: number; z: number; malam?: boolean }> = ({ x = 0, z, malam }) => <group position={[x, 0, z]}>{([[-8.4, "#dcb8a4", "#8a4a38"], [0.6, "#b9d3e0", "#b5532f"], [9.2, "#f0d9a6", "#a8623c"]] as const).map(([a, c, t], i) => <group key={a} position={[a, 0, 0.8 * (i % 2)]} rotation={[0, PI, 0]}><Rumah p={[0, 0, 0]} l={5.8} cat={c} atap={t} />{malam && <Jendela p={[1.39, 1.45, 0.06]} l={1.2} nyala={0.85} />}</group>)}{([[-4.1, 0.2, 6.6, 5], [4.9, 0.4, 7, 13], [-13, -1, 6.4, 9], [13.6, -0.6, 6.8, 2]] as const).map(([a, b, h, s]) => <Pohon key={a} p={[a, 0, b]} t={h} lebar={h * 0.42} benih={s} warna={malam ? "#5d7f5c" : "#7fa050"} daun={620} />)}<Pagar a={[-5.2, -2.2]} b={[-2.6, -2.2]} t={0.8} /><Pagar a={[3.8, -2.2]} b={[6.2, -2.2]} t={0.8} /></group>;

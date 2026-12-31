@@ -245,6 +245,51 @@ elif C == "antrean":
     lagu(m0["o2"], m0["n12"], .4, lembut, [0, 2, 1, 3, 2, None], .34, 3)
     lagu(m0["n12"], m0["k4"], .28, riang, [0, None, 2, 1, None, 3, 2, None], .4, 5)
     lagu(m0["c8"] + .8, akhir - 1.3, .18, riang, [0, 2, 3, 2, 1, 3, 2, 3], .44, 5)
+elif C == "kondangan":
+    # Kondangan: ganjil di awal, riang mencari rendang, kikuk saat salah kotak, HENING di kursi kosong, haru, lalu usil
+    lagu(.2, m0["n2"], .4, lembut, [0, None, 2, None, 1, None], .36, 0)
+    lagu(m0["n2"], m0["n3"], .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
+    lagu(m0["n3"], m0["s3"], .42, lembut, [0, 2, 1, 3, 2, None], .36, 2)
+    lagu(m0["s3"], m0["n4"], .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
+    lagu(m0["n4"], m0["s5"], .44, lembut, [0, 2, 1, 3, 2, None], .36, 3)
+    lagu(m0["n5"], m0["l2"], .26, curiga, [0, None, 2, 1, None, 3, 2, None], .42, 2)
+    lagu(m0["l3"] + 2, m0["n7"], .5, lembut, [0, None, 2, None, 1, None], .3, -3)
+    lagu(m0["n7"], m0["s8"], .4, lembut, [0, 2, 1, 3, 2, None], .34, 2)
+    lagu(m0["r1"] - 1.4, m0["n8"], .38, lembut, [0, 2, 1, 3, 2, 3], .42, 5)
+    lagu(m0["n8"], m0["l6"], .24, riang, [0, 2, 3, 2, 1, 3, 2, 3], .44, 5)
+    lagu(m0["l6"] + .2, m1["l6"] + .3, .2, riang, [0, 2, 3, 2], .42, 7)
+elif C == "ketukan":
+    # Ketukan: tegang tapi usil, sepi saat Bu Ratna bercerita, dingin di dalam rumah, riang saat terbongkar, tegang lagi di akhir
+    dengung(m0["n1"] - .6, m1["n1"], [hz(-26), hz(-20), hz(-14)], .34)
+    lagu(m0["u1"], m0["n2"], .3, curiga, [0, None, 2, None, 1, None], .4, -3)
+    lagu(m0["n2"], m1["n2"] - 3, .42, curiga, [0, None, None, 2, None, 1], .38, -5)
+    lagu(m0["n3"], m1["g3"], .24, curiga, [0, None, 2, 1, None, 3, 2, None], .44, 2)
+    lagu(m0["u3"], m1["g4"], .3, curiga, [0, None, 2, None, 1, None], .38, 0)
+    lagu(m0["n5"], m0["t1"], .3, riang, [0, None, 2, 1, None, 3, 2, None], .4, 2)
+    lagu(m0["t2"], m1["t2"] + .3, .48, lembut, [0, None, 2, None, 1, None], .34, 0)
+    lagu(m0["u4"], m0["n6"], .32, curiga, [0, None, 2, None, 1, None], .38, -2)
+    dengung(m0["n6"], m1["n6"] + .2, [hz(-26), hz(-19), hz(-14)], .34)
+    lagu(m0["n7"], m0["u6"], .27, curiga, [0, None, 2, 1, None, 3, 2, None], .38, 2)
+    lagu(m0["u6"], m0["u7"], .19, riang, [0, 2, 3, 2, 1, 3, 2, 3], .44, 3)
+    lagu(m0["n9"], m0["g8"] - .8, .25, riang, [0, None, 2, 1, None, 3, 2, None], .42, 5)
+    lagu(m0["g9"], m0["n10"], .4, lembut, [0, 2, 1, 3, 2, None], .38, 3)
+    lagu(m0["n10"], m1["n10"] + .1, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
+    lagu(m1["u8"] + .35, m0["e3"] - .2, .12, riang, [0, 1, 2, 3], .48, 7)
+elif C == "bintang":
+    # Bintang: hangat, jatuh saat bintang satu, usil di motor, sedih, kejutan, HENING sebelum pintu diketuk, haru, usil
+    lagu(.15, m0["n2"] - .5, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .44, 5)
+    lagu(m0["j2"], m0["n3"], .34, curiga, [0, None, 2, None, 1, None], .38, 0)
+    lagu(m0["n3"], m0["m1"], .42, lembut, [0, 2, 1, 3, 2, None], .36, 0)
+    lagu(m0["m1"], m0["n4"], .28, curiga, [0, None, 2, 1, None, 3, 2, None], .4, 2)
+    lagu(m0["n4"], m1["j4"] + .2, .18, riang, [0, 2, 3, 2, 1, 3, 2, 3], .46, 7)
+    lagu(m0["n5"], m0["n6"], .3, curiga, [0, 1, 0, 2], .42, -2)
+    lagu(m0["n6"], m0["k2"], .42, lembut, [0, None, 2, None, 1, None], .34, -2)
+    lagu(m0["k2"], m0["j7"], .28, riang, [0, None, 2, 1, None, 3, 2, None], .38, 3)
+    lagu(m0["j7"], m0["n7"], .44, lembut, [0, 2, 1, 3, 2, None], .34, -3)
+    lagu(m0["n7"], m1["k5"] + .1, .26, riang, [0, None, 2, 1, None, 3, 2, None], .4, 3)
+    lagu(m0["k6"], m0["k8"] - .9, .23, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
+    lagu(m0["k9"], m0["n10"], .38, lembut, [0, 2, 1, 3, 2, 3], .42, 5)
+    lagu(m0["n10"], m1["j12"] + .2, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
 elif C == "angin":
     # Angin: riang saat berjalan, berhenti mendadak ketika ember terguling, usil saat Bang Rawi malu
     lagu(.1, m0["guling"] - .35, .22, riang, [0, 2, 3, 2, 1, 3, 2, None], .42, 5)
@@ -281,6 +326,9 @@ sfx = np.pad(sfx, ((0, max(0, n - len(sfx))), (0, 0)))[:n]
 TAMBAHAN = {
     "denda": lambda: [("malam", 0, akhir, 1, -3), ("gumam", m0["n2"], m0["r3"], 4, -5), ("gumam", m0["n13"], m0["r10"], 5, -4), ("tawa", m1["j6"] + .1, None, -1, -9)],
     "antrean": lambda: [("swalayan", 0, akhir, 3, -5), ("kaleng", m1["n7"] + 9 / 30, None, -4, -10)],
+    "kondangan": lambda: [("aula", 0, j["dialog"][3]["f"] / 30, -4, -9), ("gumam", m0["n8"] - .4, m0["l6"], 5, -5)] + [("blitz", max(0, f / 30 - .44), None, 9, 6) for f in j["bunyi"]["blitz"]] + [("tawa", m0["n8"] + .6, None, -6, -12)],
+    "ketukan": lambda: [("malam", 0, akhir, 0, -4)] + [("tok", f / 30, None, 5, 2) for f in j["bunyi"]["ketuk"]] + [("cuci", m0["n8"] + 3.1, m1["g8"] + .2, -1, -9), ("ayam", m0["n8"] + 1.7, None, -3, -8), ("tawa", m0["t3"] + 3.2, None, -10, -16)],
+    "bintang": lambda: [("jalan", m0["n4"] - .2, m0["n5"] - .2, -6, -12), ("motor", m0["n4"] - .2, m0["n5"] - .2, -5, -13)] + [(f"cipak{i % 3 + 1}", f / 30, None, 9, 5) for i, f in enumerate(j["bunyi"]["cipak"])],
 }
 for nama, a, z, keras, lirih in TAMBAHAN.get(C, lambda: [])():
     p = AKAR / f"public/uji/{C}/sfx/{nama}.wav"

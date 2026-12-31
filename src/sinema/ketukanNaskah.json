@@ -84,199 +84,232 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Rumah ini kosong. Tapi, ada yang mengetuk dari dalam."
+      "teks": "Rumah ini kosong. Tapi, ada yang mengetuk dari dalam.",
+      "detik": 3.85
     },
     {
       "id": "u1",
       "siapa": "ucok",
       "rasa": "berbisik takut",
-      "teks": "Pak. Itu bunyinya tiga kali."
+      "teks": "Pak. Itu bunyinya tiga kali.",
+      "detik": 2.49
     },
     {
       "id": "g1",
       "siapa": "gatot",
       "rasa": "sok berani",
-      "teks": "Tenang. Saya tidak takut apa-apa."
+      "teks": "Tenang. Saya tidak takut apa-apa.",
+      "detik": 2.67
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "misterius",
-      "teks": "Sudah seminggu begini. Setiap jam dua malam, tiga ketukan. Lalu, sunyi."
+      "teks": "Sudah seminggu begini. Setiap jam dua malam, tiga ketukan. Lalu, sunyi.",
+      "detik": 5.88
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Ini Pak Gatot, ketua ronda. Katanya, dia pernah mengusir hantu pakai sandal."
+      "teks": "Ini Pak Gatot, ketua ronda. Katanya, dia pernah mengusir hantu pakai sandal.",
+      "detik": 5.22
     },
     {
       "id": "u2",
       "siapa": "ucok",
       "rasa": "polos",
-      "teks": "Kemarin Bapak lari duluan."
+      "teks": "Kemarin Bapak lari duluan.",
+      "detik": 1.69
     },
     {
       "id": "g2",
       "siapa": "gatot",
       "rasa": "tersinggung",
-      "teks": "Itu pemanasan!"
+      "teks": "Itu pemanasan!",
+      "detik": 1.18
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Malam berikutnya, Pak Gatot membawa garam satu kilo."
+      "teks": "Malam berikutnya, Pak Gatot membawa garam satu kilo.",
+      "detik": 3.42
     },
     {
       "id": "g3",
       "siapa": "gatot",
       "rasa": "galak",
-      "teks": "Pergi kamu! Ini kampung baik-baik!"
+      "teks": "Pergi kamu! Ini kampung baik-baik!",
+      "detik": 2.14
     },
     {
       "id": "u3",
       "siapa": "ucok",
       "rasa": "takut",
-      "teks": "Pak, dia menjawab."
+      "teks": "Pak, dia menjawab.",
+      "detik": 1.6
     },
     {
       "id": "g4",
       "siapa": "gatot",
       "rasa": "gemetar",
-      "teks": "Berarti, kurang asin."
+      "teks": "Berarti, kurang asin.",
+      "detik": 2.55
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Besoknya, satu kampung sudah tahu. Dan yang paling susah justru pemilik rumahnya."
+      "teks": "Besoknya, satu kampung sudah tahu. Dan yang paling susah justru pemilik rumahnya.",
+      "detik": 5.25
     },
     {
       "id": "t1",
       "siapa": "ratna",
       "rasa": "sedih",
-      "teks": "Pak Gatot, tolong jangan bilang rumah saya angker. Sudah tiga orang batal mengontrak."
+      "teks": "Pak Gatot, tolong jangan bilang rumah saya angker. Sudah tiga orang batal mengontrak.",
+      "detik": 6.28
     },
     {
       "id": "g5",
       "siapa": "gatot",
       "rasa": "kaku",
-      "teks": "Saya cuma menyampaikan kenyataan, Bu."
+      "teks": "Saya cuma menyampaikan kenyataan, Bu.",
+      "detik": 2.19
     },
     {
       "id": "t2",
       "siapa": "ratna",
       "rasa": "lirih",
-      "teks": "Rumah itu dibangun suami saya. Semasa hidup, dia tidak pernah menakuti siapa pun."
+      "teks": "Rumah itu dibangun suami saya. Semasa hidup, dia tidak pernah menakuti siapa pun.",
+      "detik": 5.97
     },
     {
       "id": "u4",
       "siapa": "ucok",
       "rasa": "tegas",
-      "teks": "Pak. Malam ini, saya mau masuk."
+      "teks": "Pak. Malam ini, saya mau masuk.",
+      "detik": 2.34
     },
     {
       "id": "g6",
       "siapa": "gatot",
       "rasa": "panik",
-      "teks": "Jangan! Kalau kamu hilang, siapa yang menemani saya pulang?"
+      "teks": "Jangan! Kalau kamu hilang, siapa yang menemani saya pulang?",
+      "detik": 3.52
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "berbisik",
-      "teks": "Ucok masuk sendirian. Tidak ada siapa-siapa. Cuma tembok, debu, dan satu pipa air."
+      "teks": "Ucok masuk sendirian. Tidak ada siapa-siapa. Cuma tembok, debu, dan satu pipa air.",
+      "detik": 6.36
     },
     {
       "id": "u5",
       "siapa": "ucok",
       "rasa": "lega",
-      "teks": "Pak! Yang mengetuk pipanya!"
+      "teks": "Pak! Yang mengetuk pipanya!",
+      "detik": 1.7
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "tenang",
-      "teks": "Ini benar-benar ada, namanya pukulan air. Air mengalir deras di dalam pipa, lalu tiba-tiba dihentikan. Airnya menabrak, pipanya tersentak, dan temboknya kena pukul."
+      "teks": "Ini benar-benar ada, namanya pukulan air. Air mengalir deras di dalam pipa, lalu tiba-tiba dihentikan. Airnya menabrak, pipanya tersentak, dan temboknya kena pukul.",
+      "detik": 10.54
     },
     {
       "id": "u6",
       "siapa": "ucok",
       "rasa": "berpikir",
-      "teks": "Berarti, ada yang menutup air tiap jam dua malam."
+      "teks": "Berarti, ada yang menutup air tiap jam dua malam.",
+      "detik": 3.5
     },
     {
       "id": "g7",
       "siapa": "gatot",
       "rasa": "bersemangat",
-      "teks": "Ayo ikuti pipanya! Kita tangkap orangnya!"
+      "teks": "Ayo ikuti pipanya! Kita tangkap orangnya!",
+      "detik": 2.51
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "misterius",
-      "teks": "Pipanya lewat pagar. Lewat kandang ayam. Lalu masuk ke sebuah rumah."
+      "teks": "Pipanya lewat pagar. Lewat kandang ayam. Lalu masuk ke sebuah rumah.",
+      "detik": 4.56
     },
     {
       "id": "u7",
       "siapa": "ucok",
       "rasa": "pelan",
-      "teks": "Pak. Ini kan rumah Bapak."
+      "teks": "Pak. Ini kan rumah Bapak.",
+      "detik": 2.0
     },
     {
       "id": "e1",
       "siapa": "erni",
       "rasa": "heran",
-      "teks": "Loh, Pak? Cuciannya belum selesai!"
+      "teks": "Loh, Pak? Cuciannya belum selesai!",
+      "detik": 2.65
     },
     {
       "id": "n9",
       "siapa": "narator",
       "rasa": "jenaka",
-      "teks": "Mesin cuci. Begitu airnya penuh, katupnya menutup mendadak. Dan airnya satu jalur dengan rumah kosong itu."
+      "teks": "Mesin cuci. Begitu airnya penuh, katupnya menutup mendadak. Dan airnya satu jalur dengan rumah kosong itu.",
+      "detik": 6.86
     },
     {
       "id": "e2",
       "siapa": "erni",
       "rasa": "polos",
-      "teks": "Kan Bapak yang menyetel jam dua. Biar siang tidak rebutan air."
+      "teks": "Kan Bapak yang menyetel jam dua. Biar siang tidak rebutan air.",
+      "detik": 3.94
     },
     {
       "id": "g8",
       "siapa": "gatot",
       "rasa": "malu",
-      "teks": "Jadi, hantunya, saya?"
+      "teks": "Jadi, hantunya, saya?",
+      "detik": 2.57
     },
     {
       "id": "g9",
       "siapa": "gatot",
       "rasa": "menyesal",
-      "teks": "Maaf, Bu Ratna. Rumahnya tidak angker. Yang angker, cucian saya."
+      "teks": "Maaf, Bu Ratna. Rumahnya tidak angker. Yang angker, cucian saya.",
+      "detik": 5.0
     },
     {
       "id": "t3",
       "siapa": "ratna",
       "rasa": "hangat",
-      "teks": "Kalau suami saya masih ada, dia pasti tertawa paling keras."
+      "teks": "Kalau suami saya masih ada, dia pasti tertawa paling keras.",
+      "detik": 4.35
     },
     {
       "id": "n10",
       "siapa": "narator",
       "rasa": "bertanya",
-      "teks": "Kalau rumahmu berbunyi tengah malam, kamu cek pipanya, atau lari duluan?"
+      "teks": "Kalau rumahmu berbunyi tengah malam, kamu cek pipanya, atau lari duluan?",
+      "detik": 4.73
     },
     {
       "id": "u8",
       "siapa": "ucok",
       "rasa": "ragu",
-      "teks": "Pak. Mesin cucinya sudah mati, kan?"
+      "teks": "Pak. Mesin cucinya sudah mati, kan?",
+      "detik": 2.36
     },
     {
       "id": "e3",
       "siapa": "erni",
       "rasa": "berteriak",
-      "teks": "Pak! Sandalnya ketinggalan!"
+      "teks": "Pak! Sandalnya ketinggalan!",
+      "detik": 2.15
     }
   ]
 }
