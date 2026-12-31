@@ -1,0 +1,390 @@
+{
+ "catatan": "Contoh naskah, belum disetujui pemilik repo. Belum ada suara.",
+ "rencana": {
+  "judul": "Empat Puluh Kali Lupa Sandi",
+  "tag": [
+   "neneklucu",
+   "lupasandi",
+   "cucu",
+   "jagogim"
+  ],
+  "hook": "janji-tokoh",
+  "gambarPertama": "Kiki mengerem sepeda sampai rantainya copot di depan pintu Nenek, terengah dan marah, sementara Nenek santai menuang teh ke gelas kedua",
+  "keinginan": "Kiki ingin menang final gim supaya dapat sepeda baru",
+  "ketakutan": "Kiki takut kalah lagi dari MawarBerduri karena waktunya habis untuk Nenek",
+  "hubungan": "Kiki dan Nenek Ros, dari merasa direpotkan menjadi datang sendiri dengan alasan yang dibuat-buat",
+  "luka": "n5",
+  "tanam": [
+   "r1",
+   "r11"
+  ],
+  "akhir": "makin-parah",
+  "cta": "n8",
+  "hookPilihan": [
+   "Ini terakhir kali aku ke sini, Nek!",
+   "Sandinya satu, dua, tiga, empat!",
+   "Nenek bohong! Nenek tidak pernah lupa!",
+   "Sepuluh jari Nenek diplester semua.",
+   "Nenek sama sekali tidak bisa pakai HP."
+  ],
+  "akhirPilihan": [
+   "Kami juga lupa sandi, Nak.",
+   "Nek, aku lupa jalan ke sini.",
+   "Sepeda barunya dipakai Nenek balapan.",
+   "Nenek menagih tarif lima ribu kepada Kiki.",
+   "Bapak Kiki ikut pura-pura lupa sandi."
+  ],
+  "judulPilihan": [
+   "Empat Puluh Kali Lupa Sandi",
+   "Sandinya Cuma 1234, Nenek Tetap Lupa",
+   "Sepuluh Jari Nenek Diplester Semua",
+   "Jangan Hapus Sandi HP Nenek",
+   "Musuh Terberat Kiki Minum Teh",
+   "Dua Gelas Teh, Satu Orang",
+   "Lima Ribu Setiap Kali Lupa",
+   "Nek, Itu di Kepala",
+   "Final Dimulai, Kursinya Malah Kosong",
+   "MawarBerduri Tidak Pernah Kalah"
+  ],
+  "fakta": [
+   {
+    "klaim": "Isolasi sosial diperkirakan menimpa sampai 1 dari 3 lansia",
+    "sumber": "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death"
+   }
+  ],
+  "pemeran": [
+   {
+    "nama": "Kiki",
+    "utama": true,
+    "umur": "remaja",
+    "tubuh": "kurus",
+    "kepala": "lonjong",
+    "rambut": "pendek sebahu dengan jepit petir",
+    "baju": "kaos basket hijau dan celana pendek selutut",
+    "aksesoris": "headphone besar di leher",
+    "sifat": "kompetitif dan perhitungan"
+   },
+   {
+    "nama": "Nenek Ros",
+    "umur": "tua",
+    "tubuh": "sedang",
+    "kepala": "bulat lebar",
+    "rambut": "keriting putih mengembang",
+    "baju": "daster bunga mawar dan kardigan",
+    "aksesoris": "dua kacamata sekaligus",
+    "sifat": "gengsi mengaku rindu, pandai berpura-pura polos"
+   },
+   {
+    "nama": "Nenek Tati",
+    "umur": "tua",
+    "tubuh": "bulat",
+    "kepala": "lebar",
+    "rambut": "kerudung ungu",
+    "baju": "gamis kotak",
+    "aksesoris": "kipas tangan",
+    "sifat": "suka ikut-ikutan"
+   }
+  ],
+  "adegan": [
+   {
+    "baris": "n1",
+    "baru": "Ternyata sudah empat puluh kali bulan ini"
+   },
+   {
+    "baris": "n2",
+    "baru": "Ada final gim dan hadiah sepeda baru"
+   },
+   {
+    "baris": "k3",
+    "baru": "Muncul musuh bernama MawarBerduri"
+   },
+   {
+    "baris": "k4",
+    "baru": "Kiki mulai menagih lima ribu"
+   },
+   {
+    "baris": "r3",
+    "baru": "Nenek malah membeli paket sebulan"
+   },
+   {
+    "baris": "r4",
+    "baru": "Tulisan sebesar pintu tetap gagal"
+   },
+   {
+    "baris": "r5",
+    "baru": "Ada kacamata kedua"
+   },
+   {
+    "baris": "r6",
+    "baru": "Sepuluh jari Nenek diplester"
+   },
+   {
+    "baris": "k8",
+    "baru": "Kiki menghapus sandi, masalahnya selesai"
+   },
+   {
+    "baris": "n5",
+    "baru": "Nenek berhenti menelepon sama sekali"
+   },
+   {
+    "baris": "n6",
+    "baru": "Kiki membuka amplop uang tarif"
+   },
+   {
+    "baris": "k10",
+    "baru": "Uangnya ternyata untuk rantai sepeda Kiki"
+   },
+   {
+    "baris": "n7",
+    "baru": "Kiki meninggalkan final"
+   },
+   {
+    "baris": "k11",
+    "baru": "Kiki memasang lagi sandinya"
+   },
+   {
+    "baris": "r9",
+    "baru": "Nenek sedang menunggu lawan di gim"
+   },
+   {
+    "baris": "k12",
+    "baru": "Nenek adalah MawarBerduri"
+   },
+   {
+    "baris": "r11",
+    "baru": "Alasan sebenarnya Nenek lupa terungkap"
+   },
+   {
+    "baris": "t1",
+    "baru": "Serombongan nenek antre di rumah Kiki"
+   }
+  ],
+  "lucu": [
+   {
+    "baris": "r3",
+    "tebakan": "Nenek kapok karena harus bayar",
+    "kejadian": "Nenek senang dan membeli paket sebulan"
+   },
+   {
+    "baris": "r5",
+    "tebakan": "Nenek ketahuan karena kacamatanya di kepala",
+    "kejadian": "Nenek mencari kacamata yang satunya, padahal ada di leher"
+   },
+   {
+    "baris": "r6",
+    "tebakan": "Sidik jari pasti berhasil",
+    "kejadian": "Sepuluh jarinya terbungkus plester"
+   },
+   {
+    "baris": "r10",
+    "tebakan": "Kiki kehilangan sepeda selamanya",
+    "kejadian": "Nenek yang menang dan menawarkan sepedanya"
+   },
+   {
+    "baris": "t1",
+    "tebakan": "Cerita selesai dengan damai",
+    "kejadian": "Dua belas nenek antre membawa HP di depan rumah"
+   }
+  ]
+ },
+ "baris": [
+  {
+   "id": "k1",
+   "siapa": "kiki",
+   "rasa": "kesal",
+   "teks": "Ini terakhir kali aku ke sini, Nek!"
+  },
+  {
+   "id": "r1",
+   "siapa": "ros",
+   "rasa": "santai",
+   "teks": "Iya. Tapi Nenek lupa sandi lagi."
+  },
+  {
+   "id": "n1",
+   "siapa": "narator",
+   "rasa": "heran",
+   "teks": "Bulan ini, itu sudah yang keempat puluh."
+  },
+  {
+   "id": "k2",
+   "siapa": "kiki",
+   "rasa": "kesal",
+   "teks": "Sandinya satu, dua, tiga, empat!"
+  },
+  {
+   "id": "r2",
+   "siapa": "ros",
+   "rasa": "santai",
+   "teks": "Wah. Susah, ya."
+  },
+  {
+   "id": "n2",
+   "siapa": "narator",
+   "rasa": "tegang",
+   "teks": "Padahal Sabtu ini Kiki masuk final gim sekota. Hadiahnya sepeda baru."
+  },
+  {
+   "id": "k3",
+   "siapa": "kiki",
+   "rasa": "gemas",
+   "teks": "Lawanku MawarBerduri. Aku belum pernah menang!"
+  },
+  {
+   "id": "n3",
+   "siapa": "narator",
+   "rasa": "jail",
+   "teks": "Supaya Nenek kapok, Kiki pasang tarif."
+  },
+  {
+   "id": "k4",
+   "siapa": "kiki",
+   "rasa": "galak",
+   "teks": "Sekali lupa, lima ribu!"
+  },
+  {
+   "id": "r3",
+   "siapa": "ros",
+   "rasa": "ceria",
+   "teks": "Nenek ambil paket sebulan, ya."
+  },
+  {
+   "id": "n4",
+   "siapa": "narator",
+   "rasa": "jail",
+   "teks": "Besoknya, Kiki menulis sandinya sebesar pintu."
+  },
+  {
+   "id": "r4",
+   "siapa": "ros",
+   "rasa": "polos",
+   "teks": "Kacamata Nenek hilang."
+  },
+  {
+   "id": "k5",
+   "siapa": "kiki",
+   "rasa": "datar",
+   "teks": "Itu di kepala, Nek."
+  },
+  {
+   "id": "r5",
+   "siapa": "ros",
+   "rasa": "polos",
+   "teks": "Oh. Yang satunya lagi."
+  },
+  {
+   "id": "k6",
+   "siapa": "kiki",
+   "rasa": "kesal",
+   "teks": "Ya sudah! Pakai sidik jari!"
+  },
+  {
+   "id": "r6",
+   "siapa": "ros",
+   "rasa": "polos",
+   "teks": "Nenek habis mengiris bawang."
+  },
+  {
+   "id": "k7",
+   "siapa": "kiki",
+   "rasa": "tidak percaya",
+   "teks": "Sepuluh jari? Semuanya?"
+  },
+  {
+   "id": "k8",
+   "siapa": "kiki",
+   "rasa": "puas",
+   "teks": "Sandinya kuhapus. Nenek tidak perlu panggil aku lagi."
+  },
+  {
+   "id": "r7",
+   "siapa": "ros",
+   "rasa": "pelan",
+   "teks": "Oh. Iya. Pintar kamu."
+  },
+  {
+   "id": "n5",
+   "siapa": "narator",
+   "rasa": "sepi",
+   "teks": "Seminggu penuh, HP Kiki tidak berbunyi."
+  },
+  {
+   "id": "k9",
+   "siapa": "kiki",
+   "rasa": "gengsi",
+   "teks": "Akhirnya tenang. Kok tenang sekali."
+  },
+  {
+   "id": "n6",
+   "siapa": "narator",
+   "rasa": "pelan",
+   "teks": "Sabtu sore, sepuluh menit sebelum final, Kiki membuka amplop tarif Nenek."
+  },
+  {
+   "id": "k10",
+   "siapa": "kiki",
+   "rasa": "tercekat",
+   "teks": "Untuk rantai sepedamu. Biar kamu cepat sampai."
+  },
+  {
+   "id": "n7",
+   "siapa": "narator",
+   "rasa": "tegang",
+   "teks": "Final dimulai. Kursi Kiki kosong."
+  },
+  {
+   "id": "r8",
+   "siapa": "ros",
+   "rasa": "kaget",
+   "teks": "Lho? HP Nenek kan sudah tidak ada sandinya."
+  },
+  {
+   "id": "k11",
+   "siapa": "kiki",
+   "rasa": "lembut",
+   "teks": "Aku pasang lagi, Nek. Terus aku lupa sandinya."
+  },
+  {
+   "id": "r9",
+   "siapa": "ros",
+   "rasa": "serius",
+   "teks": "Sebentar. Lawan Nenek tidak datang-datang."
+  },
+  {
+   "id": "k12",
+   "siapa": "kiki",
+   "rasa": "kaget",
+   "teks": "Nenek itu MawarBerduri?"
+  },
+  {
+   "id": "r10",
+   "siapa": "ros",
+   "rasa": "bangga",
+   "teks": "Nenek dapat sepeda. Kamu mau?"
+  },
+  {
+   "id": "k13",
+   "siapa": "kiki",
+   "rasa": "protes",
+   "teks": "Berarti Nenek tidak pernah lupa sandi!"
+  },
+  {
+   "id": "r11",
+   "siapa": "ros",
+   "rasa": "malu",
+   "teks": "Kalau tidak lupa, kamu tidak datang."
+  },
+  {
+   "id": "n8",
+   "siapa": "narator",
+   "rasa": "hangat",
+   "teks": "Kata WHO, sampai satu dari tiga lansia terisolasi. Siapa yang suka bertanya hal sepele kepadamu?"
+  },
+  {
+   "id": "t1",
+   "siapa": "tati",
+   "rasa": "polos",
+   "teks": "Kami juga lupa sandi, Nak."
+  }
+ ]
+}
