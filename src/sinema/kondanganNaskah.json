@@ -1,0 +1,324 @@
+{
+  "catatan": "Suara ElevenLabs (eleven_v4), diizinkan pemilik repo 31 Des 2026; isi suara: [nama, voice_id]. detik diisi scripts/rapikan-elevenlabs.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "burhan": [
+      "Asep",
+      "P1r8V2JEuGaOLdQncRiD"
+    ],
+    "nisa": [
+      "Kira",
+      "gmnazjXOFoOcWA59sd5m"
+    ],
+    "salim": [
+      "Mazlan",
+      "GcHP6UfXX0zaHYu0b0ut"
+    ],
+    "fotografer": [
+      "Ziko",
+      "vHWJaL87FEqTxv4YiI38"
+    ],
+    "rahmat": [
+      "Rony",
+      "QajNpk7hJzyw1GBYltVa"
+    ]
+  },
+  "rencana": {
+    "judul": "Sudah Kenyang, Baru Sadar Salah Kondangan",
+    "tag": [
+      "salahkondangan",
+      "amplop",
+      "kakakadik",
+      "bapakbapak"
+    ],
+    "hook": "rahasia-penonton",
+    "gambarPertama": "Pak Burhan berdiri di antara dua mempelai, menangis sambil memegang piring rendang, blitz kamera menyala",
+    "keinginan": "menyerahkan surat maaf kepada adiknya",
+    "ketakutan": "ditolak adiknya di depan semua orang",
+    "hubungan": "Burhan dan adiknya Rahmat, tiga tahun tidak bicara",
+    "luka": "n7",
+    "tanam": [
+      "s4",
+      "f2"
+    ],
+    "akhir": "kalimat-lama-arti-baru",
+    "cta": "n9",
+    "hookPilihan": [
+      "Bapak ini menangis di pernikahan orang yang tidak dia kenal.",
+      "Amplopnya sudah masuk. Kotaknya yang salah.",
+      "Dia makan tiga piring sebelum melihat nama pengantinnya.",
+      "Tenang, Bapak kenal semua orang di sini.",
+      "Pak, kenapa tangan Bapak di dalam kotak amplop?"
+    ],
+    "akhirPilihan": [
+      "Pengantinnya mana, Pak?",
+      "Fotonya bagus, tapi pengantin prianya tidak ada.",
+      "Undangan berikutnya datang, dan namanya salah lagi.",
+      "Rahmat membalas surat: tulisannya lebih jelek.",
+      "Rendangnya masih ada, Pak?"
+    ],
+    "judulPilihan": [
+      "Sudah Kenyang, Baru Sadar Salah Kondangan",
+      "Dua Ratus Kursi, Sembilan Tamu",
+      "Amplop Itu Masuk Kotak yang Salah",
+      "Tamu yang Paling Sedih Tidak Diundang",
+      "Surat Empat Malam di Dalam Amplop",
+      "Ikuti Saja Bau Rendangnya",
+      "Kenapa Tamu Ini Merogoh Kotak Amplop",
+      "Foto Keluarga dengan Orang Asing",
+      "Menangis di Pernikahan Orang Lain",
+      "Aula A atau Aula B, Pak?"
+    ],
+    "fakta": [
+      {
+        "klaim": "Orang yang menghubungi cenderung meremehkan betapa dihargainya kabar itu oleh penerimanya (lebih dari 5.900 peserta)",
+        "sumber": "https://www.apa.org/news/press/releases/2022/07/friends-enjoy-being-reached"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Bapak ini menangis di pernikahan orang yang tidak dia kenal."
+    },
+    {
+      "id": "s1",
+      "siapa": "nisa",
+      "rasa": "bingung",
+      "teks": "Pak, pengantinnya kok beda?"
+    },
+    {
+      "id": "b1",
+      "siapa": "burhan",
+      "rasa": "terharu",
+      "teks": "Itu riasannya tebal. Sepupumu memang jadi pangling."
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "tenang",
+      "teks": "Setengah jam sebelumnya, Pak Burhan masih di parkiran. Sudah tiga tahun dia tidak bicara dengan adiknya, Rahmat. Hari ini, anak Rahmat menikah."
+    },
+    {
+      "id": "b2",
+      "siapa": "burhan",
+      "rasa": "gugup",
+      "teks": "Kita salaman, taruh amplop, lalu pulang."
+    },
+    {
+      "id": "s2",
+      "siapa": "nisa",
+      "rasa": "lembut",
+      "teks": "Bapak takut ketemu Om Rahmat?"
+    },
+    {
+      "id": "b3",
+      "siapa": "burhan",
+      "rasa": "mengelak",
+      "teks": "Tidak. Bapak cuma belum lapar."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Di amplop itu ada uang lima ratus ribu, dan selembar surat permintaan maaf. Menulisnya butuh empat malam."
+    },
+    {
+      "id": "s3",
+      "siapa": "nisa",
+      "rasa": "bingung",
+      "teks": "Ini Aula A atau Aula B, Pak?"
+    },
+    {
+      "id": "b4",
+      "siapa": "burhan",
+      "rasa": "yakin",
+      "teks": "Ikuti saja bau rendangnya."
+    },
+    {
+      "id": "l1",
+      "siapa": "salim",
+      "rasa": "gembira",
+      "teks": "Alhamdulillah, ada yang datang! Silakan, Pak, silakan makan!"
+    },
+    {
+      "id": "s4",
+      "siapa": "nisa",
+      "rasa": "bingung",
+      "teks": "Pengantinnya mana, Pak?"
+    },
+    {
+      "id": "b5",
+      "siapa": "burhan",
+      "rasa": "santai",
+      "teks": "Nanti. Yang penting rendangnya ada."
+    },
+    {
+      "id": "f1",
+      "siapa": "fotografer",
+      "rasa": "heboh",
+      "teks": "Foto keluarga! Bapak baju biru, geser ke tengah!"
+    },
+    {
+      "id": "b6",
+      "siapa": "burhan",
+      "rasa": "malu",
+      "teks": "Saya di pinggir saja."
+    },
+    {
+      "id": "f2",
+      "siapa": "fotografer",
+      "rasa": "heboh",
+      "teks": "Tengah lagi, Pak! Nah, senyum!"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "haru",
+      "teks": "Berdiri di tengah keluarga orang, Pak Burhan jadi ingat keluarganya sendiri. Dan di situlah dia menangis."
+    },
+    {
+      "id": "s5",
+      "siapa": "nisa",
+      "rasa": "cemas",
+      "teks": "Pak. Sepupuku namanya Rani, kan? Itu tulisannya Rina."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "jenaka",
+      "teks": "Aula A, Rina dan Deni. Aula B, Rani dan Dedi. Dan amplopnya, sudah masuk kotak yang salah."
+    },
+    {
+      "id": "b7",
+      "siapa": "burhan",
+      "rasa": "berbisik",
+      "teks": "Kita ambil lagi. Pelan-pelan."
+    },
+    {
+      "id": "s6",
+      "siapa": "nisa",
+      "rasa": "berbisik",
+      "teks": "Pak, tangannya nyangkut?"
+    },
+    {
+      "id": "b8",
+      "siapa": "burhan",
+      "rasa": "panik",
+      "teks": "Bukan. Bapak lagi salaman sama kotaknya."
+    },
+    {
+      "id": "l2",
+      "siapa": "salim",
+      "rasa": "heran",
+      "teks": "Pak? Sedang apa?"
+    },
+    {
+      "id": "s7",
+      "siapa": "nisa",
+      "rasa": "pelan",
+      "teks": "Pak, lihat kursinya."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Dua ratus kursi. Yang terisi, sembilan."
+    },
+    {
+      "id": "l3",
+      "siapa": "salim",
+      "rasa": "sedih",
+      "teks": "Keluarga saya tidak jadi datang, Pak. Bapak tamu pertama yang mau foto sama kami."
+    },
+    {
+      "id": "b9",
+      "siapa": "burhan",
+      "rasa": "menyesal",
+      "teks": "Maaf, Pak. Saya sebenarnya salah masuk. Uangnya simpan saja. Saya cuma perlu suratnya."
+    },
+    {
+      "id": "l4",
+      "siapa": "salim",
+      "rasa": "lembut",
+      "teks": "Surat buat siapa?"
+    },
+    {
+      "id": "b10",
+      "siapa": "burhan",
+      "rasa": "sedih",
+      "teks": "Adik saya. Di aula sebelah. Tapi mungkin, dia sudah tidak mau baca."
+    },
+    {
+      "id": "l5",
+      "siapa": "salim",
+      "rasa": "sedih",
+      "teks": "Saya juga punya kakak, Pak. Kursinya yang kosong itu."
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "lembut",
+      "teks": "Orang sering mengira, kabar darinya tidak terlalu ditunggu. Penelitian di Amerika menemukan sebaliknya. Yang dihubungi ternyata lebih senang daripada yang kita kira."
+    },
+    {
+      "id": "s8",
+      "siapa": "nisa",
+      "rasa": "lembut",
+      "teks": "Bapak takut?"
+    },
+    {
+      "id": "b11",
+      "siapa": "burhan",
+      "rasa": "jujur",
+      "teks": "Takut. Sekali."
+    },
+    {
+      "id": "r1",
+      "siapa": "rahmat",
+      "rasa": "bergetar",
+      "teks": "Tiga tahun, Bang. Tiga tahun."
+    },
+    {
+      "id": "b12",
+      "siapa": "burhan",
+      "rasa": "gugup",
+      "teks": "Ini. Tulisannya jelek."
+    },
+    {
+      "id": "r2",
+      "siapa": "rahmat",
+      "rasa": "haru",
+      "teks": "Dari dulu juga jelek."
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "hangat",
+      "teks": "Sore itu, separuh tamu Aula B pindah makan ke Aula A. Kursinya akhirnya penuh."
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "rasa": "bertanya",
+      "teks": "Kalau kamu, siapa yang kursinya masih kosong?"
+    },
+    {
+      "id": "l6",
+      "siapa": "salim",
+      "rasa": "gembira",
+      "teks": "Pak Burhan! Fotonya sudah jadi!"
+    },
+    {
+      "id": "s9",
+      "siapa": "nisa",
+      "rasa": "datar",
+      "teks": "Pengantinnya mana, Pak?"
+    }
+  ]
+}

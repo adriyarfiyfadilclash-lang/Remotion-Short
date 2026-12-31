@@ -1,0 +1,282 @@
+{
+  "catatan": "Suara ElevenLabs (eleven_v4), diizinkan pemilik repo 31 Des 2026; isi suara: [nama, voice_id]. detik diisi scripts/rapikan-elevenlabs.py. Berkas suara tidak ikut repo publik.",
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "gatot": [
+      "Lek Tomo",
+      "tKZAVYgAT9yREPOvpnKA"
+    ],
+    "ucok": [
+      "Rafandra",
+      "QyA8e1kNBFg3cIlYmwLn"
+    ],
+    "ratna": [
+      "Bu Ratna",
+      "GgTYuqxUd6ia05s49r3I"
+    ],
+    "erni": [
+      "Herna",
+      "Bxb9VuxtvHakalX8jJmI"
+    ]
+  },
+  "rencana": {
+    "judul": "Rumah Kosong Itu Mengetuk Jam Dua",
+    "tag": [
+      "ronda",
+      "rumahkosong",
+      "horortapilucu",
+      "mesincuci"
+    ],
+    "hook": "detik-genting",
+    "gambarPertama": "Dua orang ronda berpelukan ketakutan di depan rumah gelap, senter gemetar, pintu bergetar oleh ketukan",
+    "keinginan": "Pak Gatot ingin dianggap pemberani oleh satu kampung",
+    "ketakutan": "ketahuan bahwa dia paling penakut",
+    "hubungan": "Pak Gatot dan Bu Ratna, dari menuduh menjadi meminta maaf",
+    "luka": "u4",
+    "tanam": [
+      "n3",
+      "u2"
+    ],
+    "akhir": "senjata-makan-tuan",
+    "cta": "n10",
+    "hookPilihan": [
+      "Rumah ini kosong. Tapi, ada yang mengetuk dari dalam.",
+      "Tenang. Saya tidak takut apa-apa.",
+      "Garam satu kilo habis, hantunya masih mengetuk.",
+      "Tiga orang batal mengontrak rumah ini.",
+      "Kalau kamu hilang, siapa yang menemani saya pulang?"
+    ],
+    "akhirPilihan": [
+      "Pak! Sandalnya ketinggalan!",
+      "Ucok menjemur baju di rumah kosong.",
+      "Bu Ratna: Saya setel jam tiga saja.",
+      "Kurang asin, Pak.",
+      "Mesin cucinya diberi garam."
+    ],
+    "judulPilihan": [
+      "Rumah Kosong Itu Mengetuk Jam Dua",
+      "Garam Satu Kilo untuk Tamu Jam Dua",
+      "Tiga Ketukan, Lalu Sunyi",
+      "Ketua Ronda yang Selalu Lari Duluan",
+      "Jangan Ronda di Depan Rumah Itu",
+      "Siapa yang Mengetuk dari Dalam",
+      "Rumah Bu Ratna Tidak Laku-laku",
+      "Kurang Asin, Hantunya Masih Datang",
+      "Kalau Kamu Hilang, Siapa Menemani Pulang",
+      "Penunggu Rumah Itu Punya Jadwal"
+    ],
+    "fakta": [
+      {
+        "klaim": "Katup mesin cuci menutup sangat cepat sehingga air yang mengalir berhenti mendadak dan pipanya tersentak berbunyi (water hammer)",
+        "sumber": "https://home.howstuffworks.com/question89.htm"
+      },
+      {
+        "klaim": "Bunyi pipa saat mesin cuci berhenti mengisi",
+        "sumber": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=23063"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Rumah ini kosong. Tapi, ada yang mengetuk dari dalam."
+    },
+    {
+      "id": "u1",
+      "siapa": "ucok",
+      "rasa": "berbisik takut",
+      "teks": "Pak. Itu bunyinya tiga kali."
+    },
+    {
+      "id": "g1",
+      "siapa": "gatot",
+      "rasa": "sok berani",
+      "teks": "Tenang. Saya tidak takut apa-apa."
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "misterius",
+      "teks": "Sudah seminggu begini. Setiap jam dua malam, tiga ketukan. Lalu, sunyi."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "jenaka",
+      "teks": "Ini Pak Gatot, ketua ronda. Katanya, dia pernah mengusir hantu pakai sandal."
+    },
+    {
+      "id": "u2",
+      "siapa": "ucok",
+      "rasa": "polos",
+      "teks": "Kemarin Bapak lari duluan."
+    },
+    {
+      "id": "g2",
+      "siapa": "gatot",
+      "rasa": "tersinggung",
+      "teks": "Itu pemanasan!"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "jenaka",
+      "teks": "Malam berikutnya, Pak Gatot membawa garam satu kilo."
+    },
+    {
+      "id": "g3",
+      "siapa": "gatot",
+      "rasa": "galak",
+      "teks": "Pergi kamu! Ini kampung baik-baik!"
+    },
+    {
+      "id": "u3",
+      "siapa": "ucok",
+      "rasa": "takut",
+      "teks": "Pak, dia menjawab."
+    },
+    {
+      "id": "g4",
+      "siapa": "gatot",
+      "rasa": "gemetar",
+      "teks": "Berarti, kurang asin."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Besoknya, satu kampung sudah tahu. Dan yang paling susah justru pemilik rumahnya."
+    },
+    {
+      "id": "t1",
+      "siapa": "ratna",
+      "rasa": "sedih",
+      "teks": "Pak Gatot, tolong jangan bilang rumah saya angker. Sudah tiga orang batal mengontrak."
+    },
+    {
+      "id": "g5",
+      "siapa": "gatot",
+      "rasa": "kaku",
+      "teks": "Saya cuma menyampaikan kenyataan, Bu."
+    },
+    {
+      "id": "t2",
+      "siapa": "ratna",
+      "rasa": "lirih",
+      "teks": "Rumah itu dibangun suami saya. Semasa hidup, dia tidak pernah menakuti siapa pun."
+    },
+    {
+      "id": "u4",
+      "siapa": "ucok",
+      "rasa": "tegas",
+      "teks": "Pak. Malam ini, saya mau masuk."
+    },
+    {
+      "id": "g6",
+      "siapa": "gatot",
+      "rasa": "panik",
+      "teks": "Jangan! Kalau kamu hilang, siapa yang menemani saya pulang?"
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "berbisik",
+      "teks": "Ucok masuk sendirian. Tidak ada siapa-siapa. Cuma tembok, debu, dan satu pipa air."
+    },
+    {
+      "id": "u5",
+      "siapa": "ucok",
+      "rasa": "lega",
+      "teks": "Pak! Yang mengetuk pipanya!"
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "tenang",
+      "teks": "Ini benar-benar ada, namanya pukulan air. Air mengalir deras di dalam pipa, lalu tiba-tiba dihentikan. Airnya menabrak, pipanya tersentak, dan temboknya kena pukul."
+    },
+    {
+      "id": "u6",
+      "siapa": "ucok",
+      "rasa": "berpikir",
+      "teks": "Berarti, ada yang menutup air tiap jam dua malam."
+    },
+    {
+      "id": "g7",
+      "siapa": "gatot",
+      "rasa": "bersemangat",
+      "teks": "Ayo ikuti pipanya! Kita tangkap orangnya!"
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "misterius",
+      "teks": "Pipanya lewat pagar. Lewat kandang ayam. Lalu masuk ke sebuah rumah."
+    },
+    {
+      "id": "u7",
+      "siapa": "ucok",
+      "rasa": "pelan",
+      "teks": "Pak. Ini kan rumah Bapak."
+    },
+    {
+      "id": "e1",
+      "siapa": "erni",
+      "rasa": "heran",
+      "teks": "Loh, Pak? Cuciannya belum selesai!"
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "rasa": "jenaka",
+      "teks": "Mesin cuci. Begitu airnya penuh, katupnya menutup mendadak. Dan airnya satu jalur dengan rumah kosong itu."
+    },
+    {
+      "id": "e2",
+      "siapa": "erni",
+      "rasa": "polos",
+      "teks": "Kan Bapak yang menyetel jam dua. Biar siang tidak rebutan air."
+    },
+    {
+      "id": "g8",
+      "siapa": "gatot",
+      "rasa": "malu",
+      "teks": "Jadi, hantunya, saya?"
+    },
+    {
+      "id": "g9",
+      "siapa": "gatot",
+      "rasa": "menyesal",
+      "teks": "Maaf, Bu Ratna. Rumahnya tidak angker. Yang angker, cucian saya."
+    },
+    {
+      "id": "t3",
+      "siapa": "ratna",
+      "rasa": "hangat",
+      "teks": "Kalau suami saya masih ada, dia pasti tertawa paling keras."
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "rasa": "bertanya",
+      "teks": "Kalau rumahmu berbunyi tengah malam, kamu cek pipanya, atau lari duluan?"
+    },
+    {
+      "id": "u8",
+      "siapa": "ucok",
+      "rasa": "ragu",
+      "teks": "Pak. Mesin cucinya sudah mati, kan?"
+    },
+    {
+      "id": "e3",
+      "siapa": "erni",
+      "rasa": "berteriak",
+      "teks": "Pak! Sandalnya ketinggalan!"
+    }
+  ]
+}
