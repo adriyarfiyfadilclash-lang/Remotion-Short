@@ -24,7 +24,9 @@ const potongan = adegan.flatMap((s) => Array.from({ length: Math.ceil(s.n / CICI
 // Remotion membulatkan ke bawah untuk potongan ganjil; gambar terakhirnya lalu ditahan satu frame lebih lama
 const jumlah = (p) => Math.max(1, Math.floor((p.sampai - p.dari + 1) / p.tiap));
 const gambar = (p) => (fs.existsSync(p.dir) ? fs.readdirSync(p.dir).filter((x) => x.endsWith(".jpeg")).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((x) => path.join(p.dir, x)) : []);
-const selesai = (p) => fs.existsSync(path.join(p.dir, "selesai")) && gambar(p).length >= jumlah(p);
+// Penggambar kadang mogok sesaat dan menghasilkan layar kosong; berkasnya hanya beberapa KB (gambar adegan paling sedikit ratusan KB)
+const kosong = (p) => gambar(p).filter((x) => fs.statSync(x).size < 20000);
+const selesai = (p) => fs.existsSync(path.join(p.dir, "selesai")) && gambar(p).length >= jumlah(p) && !kosong(p).length;
 const antre = potongan.filter((p) => (!pilih.length || pilih.includes(p.id)) && !selesai(p));
 if (antre.length) {
   const serveUrl = await bundle({ entryPoint: path.join(akar, "src/sinema/index.tsx") });
@@ -39,6 +41,13 @@ if (antre.length) {
       fs.mkdirSync(p.dir, { recursive: true });
       await renderFrames({ composition, serveUrl, puppeteerInstance, inputProps: {}, frameRange: [p.dari, p.sampai], everyNthFrame: p.tiap, imageFormat: "jpeg", jpegQuality: 95, outputDir: p.dir, concurrency: 1, timeoutInMilliseconds, chromiumOptions, muted: true, onStart: () => undefined, onFrameUpdate: () => undefined });
       if (gambar(p).length < jumlah(p)) throw new Error(`${p.dir}: ${gambar(p).length} gambar, seharusnya ${jumlah(p)}`);
+      if (kosong(p).length) {
+        p.ulang = (p.ulang ?? 0) + 1;
+        console.log(`${p.id} ${path.basename(p.dir)}: ${kosong(p).length} gambar kosong, diulang (${p.ulang})`);
+        if (p.ulang > 3) throw new Error(`${p.dir}: gambar kosong terus`);
+        antre.push(p);
+        continue;
+      }
       fs.writeFileSync(path.join(p.dir, "selesai"), "");
       jadi += jumlah(p);
       const d = (Date.now() - mulai) / 1000;
