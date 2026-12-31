@@ -22,7 +22,7 @@ const SERET = K("n5", 13), TIBA = E("n5") + 36, KEN = M["z2"] - 4, RAIH = K("n5"
 export const pintuBuka = (f: number) => halus((f - K("n5", 10)) / 14) * (f > PECAH ? 1 : 0);
 export const CEK = [M["n6"], E("n8")] as const, REKA = K("n7", 11);
 
-const L = { cam: () => [0.6, 1.4, 6] as V3, pintu: () => [PINTU, 1.3, 0] as V3, jendela: () => [JENDELA.x, 1.3, 0] as V3, dimas: () => [-0.45, 0.4, 3.0] as V3, mirna: () => [-0.3, 1.45, 1] as V3, lampu: () => [-1.8, 2.5, 1.0] as V3, keran: () => [-3.1, 0.7, 0.2] as V3 };
+const L = { cam: () => [0.6, 1.4, 6] as V3, pintu: () => [PINTU, 1.3, 0] as V3, jendela: () => [JENDELA.x, 1.3, 0] as V3, dimas: () => [-0.45, 0.4, 3.0] as V3, mirna: () => [-0.3, 1.45, 1] as V3, lampu: () => [-1.8, 2.5, 1.0] as V3, keran: () => [0.7, 0.75, 1.5] as V3 };
 const ayunPukul = (f: number) => { let v = 0; for (const p of PUKUL) { const x = f - p; if (x > -12 && x <= 0) v = Math.max(v, Math.sin(jepit((x + 12) / 8) * Math.PI * 0.5) * (1 - halus((x + 3) / 3))); } return v; };
 const kena = (f: number) => PUKUL.reduce((v, p) => Math.max(v, f >= p - 1 && f < p + 7 ? 1 - halus((f - p) / 7) : 0), 0);
 const S = 0.62;
@@ -72,7 +72,7 @@ const semua = (f: number): Orang3[] => {
   if (tempat(f) === "dalam") return shotDi(f).id === "d-pemanas" ? [] : [D];
   const luar = f > M["n4"] - 4;
   if (f >= M["n8"] - 6 && f < M["d1"] - 30) return [A.orang("mirna", f)];
-  return [A.orang("mirna", f), ...(f >= M["n2"] - 4 && f < M["m1"] - 6 ? [] : [A.orang("rina", f), A.orang("rizki", f)]), ...(luar ? [D] : [])];
+  return [A.orang("mirna", f), ...(f >= M["n2"] - 4 && f < M["m1"] - 5 ? [] : [A.orang("rina", f), A.orang("rizki", f)]), ...(luar ? [D] : [])];
 };
 /** Benda di tangan: apa yang dipegang Bu Mirna dan Rina. */
 export const bawaan = (f: number) => ({ ulekan: bukaan(f) || (f > M["m3"] - 10 && f < RAIH - 2), buku: f >= M["n2"] - 4 && f < M["m1"] - 5, hp: shotDi(f).id !== "rekam" && shotDi(f).id !== "ralat" && ((f < KEN && !(f > M["z1"] - 10 && f < M["n3"] - 4)) || f >= M["r2"] - 5) });

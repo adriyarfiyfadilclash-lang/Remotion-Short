@@ -55,7 +55,7 @@ const tika = (f: number): Orang3 => {
     return orangPose(P, KB, "anak", TIKA, G, [-0.72, z], campur(campur(1.45, 0.25, dekat), 0.5, lemas), f, { pejam: lemas > 0.6 ? 1 : 0.3 * lemas });
   }
   const s = halus((f - SADAR) / 26), B = { ...BARING(TIKA), angguk: [0.1, 0.35, 0] as V3 };
-  return orangPose(P, KB, "anak", TIKA, { ...campurPose(B, { ...DUDUK(TIKA, 0.04), tangan: [[-0.3, 0.1 * r, 0.12], [0.3, 0.1 * r, 0.12]] }, s), alis: 0.7, senyum: f > M["s5"] + 10 ? 0.8 : -0.1, angguk: [0, campur(0.35, f > M["a1"] ? (f > M["s5"] - 6 ? 0.6 : -0.6) : 0, s), 0] }, f < M["o2"] - 5 ? TEDUH : [1.85, 3.05], f < M["o2"] - 5 ? 0.15 : -0.1, f, { pejam: 1 - halus((f - SADAR + 12) / 10), mata: f > M["s5"] - 6 ? [0.5, 0.3] : [-0.4, 0.3] });
+  return orangPose(P, KB, "anak", TIKA, { ...campurPose(B, { ...DUDUK(TIKA, 0.04), tangan: [[-0.3, 0.1 * r, 0.12], [0.3, 0.1 * r, 0.12]] }, s), alis: 0.7, senyum: f > M["s5"] + 10 ? 0.8 : -0.1, angguk: [0, f >= M["s5"] - 4 ? 0.6 : campur(0.35, -0.6 * halus((f - M["a1"] + 6) / 12), s), 0] }, f < M["o2"] - 5 ? TEDUH : [1.85, 3.05], f < M["o2"] - 5 ? 0.15 : -0.1, f, { pejam: 1 - halus((f - SADAR + 12) / 10), mata: f >= M["s5"] - 4 ? [0.5, 0.3] : [-0.4, 0.3] });
 };
 export const orang = (f: number): Orang3[] => {
   const id = shotDi(f).id, D = [A.orang("bima", f)], S = A.orang("sinta", f), B = A.orang("bos", f);
