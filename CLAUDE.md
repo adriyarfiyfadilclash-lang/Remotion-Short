@@ -6,6 +6,8 @@
 
 **Bikin kesal dulu (bagian 26.8, permintaan pemilik repo 1 Jan 2027)**: setiap konten berikutnya dibuka dengan hal yang ngeselin paling lambat detik ke-6, makin menjadi minimal tiga kali, lalu terbayar. Isi `rencana.kesal`; `cek-naskah.mjs` dan gerbang menolak naskah yang tidak memuatnya.
 
+**Latar lebih 3D, tokoh tetap 2D (bagian 26.9, permintaan pemilik repo 1 Jan 2027)**: konten berikutnya memakai tiga lapis kedalaman, benda bervolume, kamera serong yang bergeser, dan bayangan jelas. Isi `rencana.latar3d`. Tokoh tidak diubah sama sekali.
+
 Yang berubah dari aturan lama:
 
 1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.

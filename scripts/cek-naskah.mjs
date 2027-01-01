@@ -3,6 +3,7 @@
 //   hookPilihan: 5 kalimat, akhirPilihan: 5 kalimat, judulPilihan: 10 judul, fakta: [{ klaim, sumber: "https://..." }],
 //   tekaTeki, salahSangka, bukti, sebab: { baris: ["id", ...], digambar }, tegang: "id baris sesudah momen tegang", bekal, tempat: [1-2 tempat], jam: 0-24,   (bagian 26.7)
 //   kesal: { pelaku, ulah, baris: ["id", "id", "id"], korban, balasan: "id", caraBalas },   (bagian 26.8)
+//   latar3d: { depan, tengah, jauh, kamera },   (bagian 26.9)
 //   pemeran: [{ nama, utama, umur, tubuh, kepala, rambut, baju, aksesoris, sifat }], adegan: [{ baris: "id", baru }], lucu: [{ baris: "id", tebakan, kejadian }] }
 import { readFileSync } from "node:fs";
 
@@ -81,9 +82,10 @@ if (new Set(baru.map((a) => rapi(a.baru ?? ""))).size < baru.length) gagal.push(
 const titik = [0, ...baru.filter((a) => ada(a.baris)).map((a) => waktu[urut.get(a.baris)]).sort((a, b) => a - b), waktu.at(-1)];
 for (let i = 1; i < titik.length; i++) if (titik[i] - titik[i - 1] > 10) gagal.push(`sekitar detik ${Math.round(titik[i - 1])}-${Math.round(titik[i])} tidak ada hal baru (paling lama 10 detik)`);
 
-// Bikin kesal dulu (26.8); enam cerita ini dibuat sebelum aturannya ada
+// Bikin kesal dulu (26.8) dan latar lebih 3D (26.9); enam cerita ini dibuat sebelum aturannya ada
 const BALAS = ["ada-alasannya", "kena-batunya", "ikut-melakukan"], k = r.kesal;
 if (!["rel", "lebah", "wajan", "salju", "pesawat", "petir"].includes(c)) {
+  for (const n of ["depan", "tengah", "jauh", "kamera"]) if ((r.latar3d?.[n] ?? "").trim().length < 10) gagal.push(`rencana.latar3d.${n} belum jelas; tulis benda depan, tempat kejadian, kejauhan, dan gerak kameranya (26.9)`);
   if (!k) gagal.push("rencana.kesal belum diisi; cerita harus dibuka dengan hal yang ngeselin (26.8)");
   else {
     const ulah = [...new Set((k.baris ?? []).filter(ada))].sort((a, b) => urut.get(a) - urut.get(b));

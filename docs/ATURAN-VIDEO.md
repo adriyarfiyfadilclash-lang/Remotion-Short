@@ -950,3 +950,15 @@ Cerita dibuka dengan hal yang ngeselin, baru kemudian bikin penasaran, lalu lega
 6. **Batas**: pelakunya ngeselin, tetapi tetap lucu dan manusiawi. Bukan kekerasan, hinaan fisik, suku, atau agama, dan bukan menyiksa anak, orang tua, atau hewan. Pola yang diistirahatkan (26.5) tetap tidak dipakai, termasuk "disangka jahat ternyata menyelamatkan nyawa".
 
 Di `rencana` naskah, isi `kesal`: `{ pelaku, ulah, baris: [minimal 3 id, makin menjadi], korban, balasan: "id baris saat kesalnya terbayar", caraBalas: "ada-alasannya" | "kena-batunya" | "ikut-melakukan" }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Catat `caraBalas` di `pola` pada `src/riwayat.json`.
+
+### 26.9 Latar lebih 3D, tokoh tetap (permintaan pengguna, 1 Jan 2027; wajib untuk konten berikutnya)
+Hanya latar dan benda yang dibuat lebih 3D. **Tokoh tidak berubah**: tetap 2D menurut 26.1.
+1. **Tiga lapis kedalaman** di adegan tempat: benda dekat di depan kamera (boleh terpotong tepi layar), tempat kejadian, dan kejauhan. Benda depan tidak menutupi muka, tangan yang sedang beraksi, atau teks.
+2. **Benda bervolume**: punya tebal, sisi samping, tepi yang membulat, lekukan, dan sambungan. Dinding, pagar, rak, pohon, dan awan bukan bidang datar bergambar. Gambar datar hanya untuk tulisan papan dan hal yang sangat jauh.
+3. **Ruang terasa dalam**: lantai, jalan, atau lorong memanjang ke belakang; kamera sering serong, tidak selalu lurus menghadap dinding.
+4. **Kamera membuktikan kedalamannya**: bergeser, maju, atau naik pelan sehingga benda dekat bergerak lebih cepat daripada yang jauh. Putarannya secukupnya supaya tokoh 2D tidak terlihat tipis.
+5. **Cahaya membentuk benda**: satu arah cahaya yang jelas, sisi terang dan gelap, bayangan jatuh di lantai dan benda lain, sudut dan kolong lebih gelap, kejauhan lebih pudar.
+6. **Tokoh menyatu**: kaki menapak dengan bayangan, dan sesekali tokoh berada di belakang atau di antara benda.
+7. Tetap bergaya kartun yang distilisasi: tanpa tekstur foto, tanpa model 3D unduhan, tanpa garis hitam tebal di latar. Bagian 19-23 tetap dicabut; lama render tetap dijaga.
+
+Di `rencana` naskah, isi `latar3d`: `{ depan, tengah, jauh, kamera }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Sebelum render, lihat gambar contoh: bila tokohnya disembunyikan, tempatnya harus tetap terasa dalam dan bisa dimasuki.
