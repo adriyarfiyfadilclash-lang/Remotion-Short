@@ -288,181 +288,235 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "misteri",
-      "teks": "Botol ini remuk sendiri. Tidak ada yang menyentuhnya."
+      "teks": "Botol ini remuk sendiri. Tidak ada yang menyentuhnya.",
+      "detik": 3.44
     },
     {
       "id": "d1",
       "siapa": "danu",
       "rasa": "yakin",
-      "teks": "Tante, botolnya dicekik hantu."
+      "teks": "Tante, botolnya dicekik hantu.",
+      "detik": 2.65
     },
     {
       "id": "v1",
       "siapa": "vero",
       "rasa": "ketus",
-      "teks": "Hantu nggak naik pesawat. Tiketnya mahal."
+      "teks": "Hantu nggak naik pesawat. Tiketnya mahal.",
+      "detik": 3.15
     },
     {
       "id": "m1",
       "siapa": "mira",
       "rasa": "sungkan",
-      "teks": "Maaf, ya. Dari tadi dia tenang, kok."
+      "teks": "Maaf, ya. Dari tadi dia tenang, kok.",
+      "detik": 3.16
     },
     {
       "id": "v3",
       "siapa": "vero",
       "rasa": "kesal",
-      "teks": "Bayinya bisa dikecilkan?"
+      "teks": "Bayinya bisa dikecilkan?",
+      "detik": 1.93
     },
     {
       "id": "m2",
       "siapa": "mira",
       "rasa": "gugup",
-      "teks": "Sebentar, saya cari empengnya."
+      "teks": "Sebentar, saya cari empengnya.",
+      "detik": 1.77
     },
     {
       "id": "v4",
       "siapa": "vero",
       "rasa": "menyindir",
-      "teks": "Sudah sebesar ini masih ngempeng?"
+      "teks": "Sudah sebesar ini masih ngempeng?",
+      "detik": 2.29
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "santai",
-      "teks": "Lalu pesawat mulai turun. Dan satu per satu, suara di kabin ini menghilang."
+      "teks": "Lalu pesawat mulai turun. Dan satu per satu, suara di kabin ini menghilang.",
+      "detik": 5.14
     },
     {
       "id": "v5",
       "siapa": "vero",
       "rasa": "berteriak",
-      "teks": "Kenapa semua orang berbisik?"
+      "teks": "Kenapa semua orang berbisik?",
+      "detik": 1.96
     },
     {
       "id": "d2",
       "siapa": "danu",
       "rasa": "datar",
-      "teks": "Tante yang teriak."
+      "teks": "Tante yang teriak.",
+      "detik": 1.43
     },
     {
       "id": "v6",
       "siapa": "vero",
       "rasa": "takut",
-      "teks": "Aduh! Ada yang menusuk telinga saya!"
+      "teks": "Aduh! Ada yang menusuk telinga saya!",
+      "detik": 2.41
     },
     {
       "id": "d3",
       "siapa": "danu",
       "rasa": "yakin",
-      "teks": "Hantunya pindah rumah."
+      "teks": "Hantunya pindah rumah.",
+      "detik": 1.46
     },
     {
       "id": "y1",
       "siapa": "yoga",
       "rasa": "ramah",
-      "teks": "Itu bukan hantu, Bu. Itu udara."
+      "teks": "Itu bukan hantu, Bu. Itu udara.",
+      "detik": 2.87
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Di atas tadi, udara kabin lebih renggang. Tante Vero menutup botolnya di sana."
+      "teks": "Di atas tadi, udara kabin lebih renggang. Tante Vero menutup botolnya di sana.",
+      "detik": 4.47
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "geli",
-      "teks": "Makin turun, udara di luar botol makin rapat. Dia meremas botolnya ramai-ramai."
+      "teks": "Makin turun, udara di luar botol makin rapat. Dia meremas botolnya ramai-ramai.",
+      "detik": 4.99
     },
     {
       "id": "v7",
       "siapa": "vero",
       "rasa": "cemas",
-      "teks": "Terus, hubungannya dengan telinga saya?"
+      "teks": "Terus, hubungannya dengan telinga saya?",
+      "detik": 2.42
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "takjub",
-      "teks": "Di balik gendang telinga juga ada ruang kecil berisi udara. Sekarang gendangnya terdorong ke dalam. Persis botol tadi."
+      "teks": "Di balik gendang telinga juga ada ruang kecil berisi udara. Sekarang gendangnya terdorong ke dalam. Persis botol tadi.",
+      "detik": 6.49
     },
     {
       "id": "v8",
       "siapa": "vero",
       "rasa": "panik",
-      "teks": "Telinga saya mau remuk?!"
+      "teks": "Telinga saya mau remuk?!",
+      "detik": 1.45
     },
     {
       "id": "y2",
       "siapa": "yoga",
       "rasa": "ceria",
-      "teks": "Tenang. Tinggal dibuka pintunya, Bu."
+      "teks": "Tenang. Tinggal dibuka pintunya, Bu.",
+      "detik": 2.91
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tenang",
-      "teks": "Ada pintu kecil dari ruang itu ke belakang hidung. Pintunya terbuka setiap kita menelan atau menguap."
+      "teks": "Ada pintu kecil dari ruang itu ke belakang hidung. Pintunya terbuka setiap kita menelan atau menguap.",
+      "detik": 5.2
     },
     {
       "id": "y3",
       "siapa": "yoga",
       "rasa": "ceria",
-      "teks": "Begini, Bu. Haaaah."
+      "teks": "Begini, Bu. Haaaah.",
+      "detik": 3.86
     },
     {
       "id": "v9",
       "siapa": "vero",
       "rasa": "kesal",
-      "teks": "Saya nggak bisa nguap kalau disuruh!"
+      "teks": "Saya nggak bisa nguap kalau disuruh!",
+      "detik": 2.08
     },
     {
       "id": "d4",
       "siapa": "danu",
       "rasa": "sadar",
-      "teks": "Tante, dedeknya sudah diam."
+      "teks": "Tante, dedeknya sudah diam.",
+      "detik": 2.32
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "hangat",
-      "teks": "Dia tadi tidak rewel. Telinganya mungkin sakit juga, tapi dia tidak bisa bilang. Mengisap empeng membuatnya terus menelan."
+      "teks": "Dia tadi tidak rewel. Telinganya mungkin sakit juga, tapi dia tidak bisa bilang. Mengisap empeng membuatnya terus menelan.",
+      "detik": 7.49
     },
     {
       "id": "v10",
       "siapa": "vero",
       "rasa": "menyesal",
-      "teks": "Jadi, dari tadi kita sakit yang sama."
+      "teks": "Jadi, dari tadi kita sakit yang sama.",
+      "detik": 2.87
     },
     {
       "id": "v11",
       "siapa": "vero",
       "rasa": "lega",
-      "teks": "Plop. Eh. Suaranya balik!"
+      "teks": "Plop. Eh. Suaranya balik!",
+      "detik": 2.53
     },
     {
       "id": "m3",
       "siapa": "mira",
       "rasa": "sungkan",
-      "teks": "Maaf, ya, Tante. Tadi berisik."
+      "teks": "Maaf, ya, Tante. Tadi berisik.",
+      "detik": 2.65
     },
     {
       "id": "v12",
       "siapa": "vero",
       "rasa": "hangat",
-      "teks": "Nggak apa-apa. Suaranya bagus."
+      "teks": "Nggak apa-apa. Suaranya bagus.",
+      "detik": 2.49
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Kalau pesawatmu mulai turun, jangan tidur. Telan, kunyah, atau menguap. Ngomong-ngomong, kamu barusan ikut menguap, tidak?"
+      "teks": "Kalau pesawatmu mulai turun, jangan tidur. Telan, kunyah, atau menguap. Ngomong-ngomong, kamu barusan ikut menguap, tidak?",
+      "detik": 6.77
     },
     {
       "id": "d5",
       "siapa": "danu",
       "rasa": "polos",
-      "teks": "Sudah sebesar ini masih ngempeng?"
+      "teks": "Sudah sebesar ini masih ngempeng?",
+      "detik": 2.11
     }
-  ]
+  ],
+  "suara": {
+    "tokoh": {
+      "narator": [
+        "Senaditya",
+        "BaK0DnU7qd7JbmdDUdwV"
+      ],
+      "vero": [
+        "Putri Maharani",
+        "I7sakys8pBZ1Z5f0UhT9"
+      ],
+      "danu": [
+        "Cahaya",
+        "iWydkXKoiVtvdn4vLKp9"
+      ],
+      "mira": [
+        "Citra",
+        "RbNgJzKAV7jpYJNtCBpj"
+      ],
+      "yoga": [
+        "Ziko",
+        "vHWJaL87FEqTxv4YiI38"
+      ]
+    }
+  }
 }

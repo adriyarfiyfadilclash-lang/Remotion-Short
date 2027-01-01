@@ -3,7 +3,7 @@ import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { bahanTokoh, perbaruiTokoh, useCahaya } from "../LightingSystem";
 import type { V3 } from "../AudioSystem";
-import { Alat, BARU, belakangBadan, busana, depanBadan, kepalaAtas, rambutBelakang, SiapaBaru, wajahTambah } from "./pemeranBaru";
+import { Alat, BARU, belakangBadan, busana, depanBadan, kepalaAtas, mulutTambah, rambutBelakang, SiapaBaru, wajahTambah } from "./pemeranBaru";
 import type { Jari as JariP, Pose as PoseP, Titik } from "./TokohPantai";
 
 export type { Titik } from "./TokohPantai";
@@ -126,6 +126,7 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
       if (N) wajahTambah(N, alat, jauh, kx);
       if (b > 0.08) { c.beginPath(); c.moveTo(fx - w * 0.9, my + l * 0.5); c.quadraticCurveTo(fx, my + 0.018 - l * 0.2, fx + w * 0.9, my + l * 0.5); c.bezierCurveTo(fx + w * 0.8, my - 0.12 * b, fx - w * 0.8, my - 0.12 * b, fx - w * 0.9, my + l * 0.5); c.closePath(); isi("#7d1f26", 0.018); c.save(); c.clip(); c.fillStyle = "#e4736f"; bulat(fx, my - 0.1 * b, 0.042, 0.028); c.fill(); if (kecil) { c.fillStyle = "#fff"; c.fillRect(fx - 0.028, my - 0.002, 0.056, 0.026); } c.restore(); }
       else coret(TINTA, 0.02, [fx - w, my + l * 0.6], [fx, my - l], [fx + w, my + l * 0.6]);
+      if (N) mulutTambah(N, alat, my);
       if (siapa === "broto") for (const d of [-1, 1]) { c.beginPath(); c.moveTo(fx, my + 0.05); c.quadraticCurveTo(fx + d * 0.07, my + 0.07, fx + d * 0.115 * jauh, my + 0.035); c.quadraticCurveTo(fx + d * 0.16 * jauh, my + 0.03, fx + d * 0.15 * jauh, my + 0.085); c.quadraticCurveTo(fx + d * 0.13 * jauh, my + 0.01, fx + d * 0.06, my + 0.025); c.closePath(); isi("#2b2320", 0.01); }
       if (siapa === "karso") for (const d of [-1, 1]) { c.beginPath(); c.moveTo(fx, my + 0.065); c.quadraticCurveTo(fx + d * 0.08, my + 0.08, fx + d * 0.14 * jauh, my - 0.02); c.quadraticCurveTo(fx + d * 0.07, my + 0.02, fx, my + 0.03); c.closePath(); isi("#f1eee6", 0.018); }
       if (kecil || siapa === "ratna" || siapa === "pasar") for (const d of [-1, 1]) { bulat(fx + d * jx * 0.56 * jauh, my + 0.035, 0.034, 0.02); c.fillStyle = "rgba(240,120,130,.45)"; c.fill(); }

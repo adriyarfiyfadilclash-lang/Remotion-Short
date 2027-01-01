@@ -284,169 +284,221 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "misteri",
-      "teks": "Mereka tertawa. Awan di belakangnya tidak."
+      "teks": "Mereka tertawa. Awan di belakangnya tidak.",
+      "detik": 3.59
     },
     {
       "id": "v1",
       "siapa": "vika",
       "rasa": "heboh",
-      "teks": "Jo, rekam! Ini pasti sejuta penonton!"
+      "teks": "Jo, rekam! Ini pasti sejuta penonton!",
+      "detik": 4.49
     },
     {
       "id": "j1",
       "siapa": "jojo",
       "rasa": "geli",
-      "teks": "Kak, lenganku kayak dikerubung semut."
+      "teks": "Kak, lenganku kayak dikerubung semut.",
+      "detik": 3.51
     },
     {
       "id": "o1",
       "siapa": "opa",
       "rasa": "bangga",
-      "teks": "Rambut saya biasa saja."
+      "teks": "Rambut saya biasa saja.",
+      "detik": 2.53
     },
     {
       "id": "v2",
       "siapa": "vika",
       "rasa": "yakin",
-      "teks": "Ini cuma listrik statis. Kayak balon digosok ke rambut."
+      "teks": "Ini cuma listrik statis. Kayak balon digosok ke rambut.",
+      "detik": 3.66
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "tenang",
-      "teks": "Vika hampir benar. Ini memang listrik. Tapi yang sedang digosok bukan balon."
+      "teks": "Vika hampir benar. Ini memang listrik. Tapi yang sedang digosok bukan balon.",
+      "detik": 5.78
     },
     {
       "id": "b1",
       "siapa": "rio",
       "rasa": "terburu-buru",
-      "teks": "Masuk! Sekarang!"
+      "teks": "Masuk! Sekarang!",
+      "detik": 1.38
     },
     {
       "id": "v3",
       "siapa": "vika",
       "rasa": "santai",
-      "teks": "Bentar, Bang. Hujan aja belum."
+      "teks": "Bentar, Bang. Hujan aja belum.",
+      "detik": 2.25
     },
     {
       "id": "b3",
       "siapa": "rio",
       "rasa": "tegang",
-      "teks": "Lihat kemoceng saya. Dia menunjuk siapa?"
+      "teks": "Lihat kemoceng saya. Dia menunjuk siapa?",
+      "detik": 2.9
     },
     {
       "id": "j2",
       "siapa": "jojo",
       "rasa": "pelan",
-      "teks": "Awan."
+      "teks": "Awan.",
+      "detik": 0.93
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Di dalam awan itu, jutaan butir es saling tabrak. Dasarnya jadi penuh listrik, dan dia memanggil lawannya dari bawah."
+      "teks": "Di dalam awan itu, jutaan butir es saling tabrak. Dasarnya jadi penuh listrik, dan dia memanggil lawannya dari bawah.",
+      "detik": 7.15
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Lawannya naik lewat gedung, lewat tiang, lalu berhenti di ujung tertinggi."
+      "teks": "Lawannya naik lewat gedung, lewat tiang, lalu berhenti di ujung tertinggi.",
+      "detik": 4.67
     },
     {
       "id": "j3",
       "siapa": "jojo",
       "rasa": "bingung",
-      "teks": "Jadi, rambut Kakak lagi melambai ke awan?"
+      "teks": "Jadi, rambut Kakak lagi melambai ke awan?",
+      "detik": 2.84
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Lebih parah. Awan menjulurkan tangga dari atas, benda tinggi menjulurkan tangga dari bawah. Begitu keduanya bertemu, petir lewat."
+      "teks": "Lebih parah. Awan menjulurkan tangga dari atas, benda tinggi menjulurkan tangga dari bawah. Begitu keduanya bertemu, petir lewat.",
+      "detik": 9.21
     },
     {
       "id": "v4",
       "siapa": "vika",
       "rasa": "cemas",
-      "teks": "Tangga yang paling tinggi di sini di mana?"
+      "teks": "Tangga yang paling tinggi di sini di mana?",
+      "detik": 2.1
     },
     {
       "id": "b4",
       "siapa": "rio",
       "rasa": "datar",
-      "teks": "Lagi Mbak pegang."
+      "teks": "Lagi Mbak pegang.",
+      "detik": 1.28
     },
     {
       "id": "o2",
       "siapa": "opa",
       "rasa": "lega",
-      "teks": "Untung saya botak."
+      "teks": "Untung saya botak.",
+      "detik": 2.47
     },
     {
       "id": "b5",
       "siapa": "rio",
       "rasa": "tegas",
-      "teks": "Botak juga tiang, Opa!"
+      "teks": "Botak juga tiang, Opa!",
+      "detik": 1.48
     },
     {
       "id": "j4",
       "siapa": "jojo",
       "rasa": "panik",
-      "teks": "Aku tiarap aja! Atau di bawah payung!"
+      "teks": "Aku tiarap aja! Atau di bawah payung!",
+      "detik": 2.53
     },
     {
       "id": "b6",
       "siapa": "rio",
       "rasa": "berteriak",
-      "teks": "Jangan! Payung nggak ada dindingnya! Ke dalam!"
+      "teks": "Jangan! Payung nggak ada dindingnya! Ke dalam!",
+      "detik": 2.81
     },
     {
       "id": "v5",
       "siapa": "vika",
       "rasa": "bimbang",
-      "teks": "Tripodnya masih merekam!"
+      "teks": "Tripodnya masih merekam!",
+      "detik": 1.82
     },
     {
       "id": "o3",
       "siapa": "opa",
       "rasa": "tenang",
-      "teks": "Penontonnya sejuta. Vikanya satu."
+      "teks": "Penontonnya sejuta. Vikanya satu.",
+      "detik": 3.39
     },
     {
       "id": "j5",
       "siapa": "jojo",
       "rasa": "gemetar",
-      "teks": "Kak. Tadi Kakak berdiri di situ."
+      "teks": "Kak. Tadi Kakak berdiri di situ.",
+      "detik": 2.69
     },
     {
       "id": "v6",
       "siapa": "vika",
       "rasa": "terkejut",
-      "teks": "Lima detik yang lalu."
+      "teks": "Lima detik yang lalu.",
+      "detik": 1.52
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegas",
-      "teks": "Jangan menunggu rambut berdiri. Petir sering datang tanpa permisi. Begitu dengar guntur, masuk, lalu tunggu tiga puluh menit sesudah guntur terakhir."
+      "teks": "Jangan menunggu rambut berdiri. Petir sering datang tanpa permisi. Begitu dengar guntur, masuk, lalu tunggu tiga puluh menit sesudah guntur terakhir.",
+      "detik": 8.65
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Kalau rambutmu tiba-tiba berdiri, kamu cari pintu, atau cari kamera?"
+      "teks": "Kalau rambutmu tiba-tiba berdiri, kamu cari pintu, atau cari kamera?",
+      "detik": 4.28
     },
     {
       "id": "v7",
       "siapa": "vika",
       "rasa": "penuh harap",
-      "teks": "Videonya sempat terkirim! Apa kata orang?"
+      "teks": "Videonya sempat terkirim! Apa kata orang?",
+      "detik": 2.62
     },
     {
       "id": "j6",
       "siapa": "jojo",
       "rasa": "datar",
-      "teks": "Katanya editannya jelek, Kak."
+      "teks": "Katanya editannya jelek, Kak.",
+      "detik": 1.71
     }
-  ]
+  ],
+  "suara": {
+    "tokoh": {
+      "narator": [
+        "Senaditya",
+        "BaK0DnU7qd7JbmdDUdwV"
+      ],
+      "vika": [
+        "Aita",
+        "ffTJE9l3Kt2ipEM32UOc"
+      ],
+      "jojo": [
+        "Arki",
+        "YEhb4KpvHK2LWkaOlZ0X"
+      ],
+      "opa": [
+        "Eyang",
+        "tX4zpyB6s34no1FgD0Mm"
+      ],
+      "rio": [
+        "Zan",
+        "zmqLb9Ysr8fUvDD7hXK8"
+      ]
+    }
+  }
 }

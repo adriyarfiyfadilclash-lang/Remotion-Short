@@ -275,163 +275,214 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "santai",
-      "teks": "Pemuda ini bilang dia baik-baik saja."
+      "teks": "Pemuda ini bilang dia baik-baik saja.",
+      "detik": 3.38
     },
     {
       "id": "r1",
       "siapa": "raka",
       "rasa": "pelat-yakin",
-      "teks": "Aku thantai, kok."
+      "teks": "Aku thantai, kok.",
+      "detik": 1.72
     },
     {
       "id": "c1",
       "siapa": "cici",
       "rasa": "polos",
-      "teks": "Kak, lidahnya nempel."
+      "teks": "Kak, lidahnya nempel.",
+      "detik": 2.11
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "geli",
-      "teks": "Lima menit lalu dia bertaruh satu es krim. Katanya, lidahnya lebih kuat daripada besi."
+      "teks": "Lima menit lalu dia bertaruh satu es krim. Katanya, lidahnya lebih kuat daripada besi.",
+      "detik": 5.23
     },
     {
       "id": "r2",
       "siapa": "raka",
       "rasa": "pelat-santai",
-      "teks": "Tarik aja. Pathti lepath."
+      "teks": "Tarik aja. Pathti lepath.",
+      "detik": 2.48
     },
     {
       "id": "o1",
       "siapa": "oma",
       "rasa": "berteriak",
-      "teks": "Jangan ditarik! Nanti lidahnya ketinggalan!"
+      "teks": "Jangan ditarik! Nanti lidahnya ketinggalan!",
+      "detik": 3.42
     },
     {
       "id": "c2",
       "siapa": "cici",
       "rasa": "bingung",
-      "teks": "Tadi dia jilat pagar kayu. Kok, nggak apa-apa?"
+      "teks": "Tadi dia jilat pagar kayu. Kok, nggak apa-apa?",
+      "detik": 3.47
     },
     {
       "id": "c4",
       "siapa": "cici",
       "rasa": "takjub",
-      "teks": "Sarung tangan basah pun nempelnya cuma di besi!"
+      "teks": "Sarung tangan basah pun nempelnya cuma di besi!",
+      "detik": 2.78
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Kayu menerima panas pelan-pelan, seperti orang mengantre. Besi lain. Dia menyambar semuanya sekaligus."
+      "teks": "Kayu menerima panas pelan-pelan, seperti orang mengantre. Besi lain. Dia menyambar semuanya sekaligus.",
+      "detik": 6.31
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "serius",
-      "teks": "Lidah Raka kalah cepat mengirim panas baru. Ludahnya membeku. Jadi, yang menggigitnya bukan besi, tapi ludahnya sendiri."
+      "teks": "Lidah Raka kalah cepat mengirim panas baru. Ludahnya membeku. Jadi, yang menggigitnya bukan besi, tapi ludahnya sendiri.",
+      "detik": 7.32
     },
     {
       "id": "r3",
       "siapa": "raka",
       "rasa": "pelat-sedih",
-      "teks": "Dikhianati ludah thendiri."
+      "teks": "Dikhianati ludah thendiri.",
+      "detik": 2.32
     },
     {
       "id": "p1",
       "siapa": "anton",
       "rasa": "datar",
-      "teks": "Permisi. Jam sembilan palang ini naik."
+      "teks": "Permisi. Jam sembilan palang ini naik.",
+      "detik": 2.73
     },
     {
       "id": "c5",
       "siapa": "cici",
       "rasa": "cemas",
-      "teks": "Naik setinggi apa, Pak?"
+      "teks": "Naik setinggi apa, Pak?",
+      "detik": 1.71
     },
     {
       "id": "p2",
       "siapa": "anton",
       "rasa": "bangga",
-      "teks": "Tinggi. Pemandangannya bagus."
+      "teks": "Tinggi. Pemandangannya bagus.",
+      "detik": 2.37
     },
     {
       "id": "r4",
       "siapa": "raka",
       "rasa": "pelat-panik",
-      "teks": "Lepathin aku! Thekarang!"
+      "teks": "Lepathin aku! Thekarang!",
+      "detik": 1.94
     },
     {
       "id": "c6",
       "siapa": "cici",
       "rasa": "yakin",
-      "teks": "Aku siram air dingin, ya!"
+      "teks": "Aku siram air dingin, ya!",
+      "detik": 1.4
     },
     {
       "id": "r5",
       "siapa": "raka",
       "rasa": "pelat-marah",
-      "teks": "Bibirku ikut nempel!"
+      "teks": "Bibirku ikut nempel!",
+      "detik": 1.53
     },
     {
       "id": "o2",
       "siapa": "oma",
       "rasa": "tenang",
-      "teks": "Minggir. Oma punya teh mendidih."
+      "teks": "Minggir. Oma punya teh mendidih.",
+      "detik": 2.58
     },
     {
       "id": "c7",
       "siapa": "cici",
       "rasa": "panik",
-      "teks": "Jangan mendidih, Oma! Nanti jadi semur lidah!"
+      "teks": "Jangan mendidih, Oma! Nanti jadi semur lidah!",
+      "detik": 3.18
     },
     {
       "id": "p3",
       "siapa": "anton",
       "rasa": "penasaran",
-      "teks": "Masa, sih, besi bisa menggigit?"
+      "teks": "Masa, sih, besi bisa menggigit?",
+      "detik": 2.15
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegas",
-      "teks": "Yang dibutuhkan air hangat, bukan panas. Disiram pelan, sambil Raka mengembuskan napas. Esnya menyerah, lidahnya lepas sendiri."
+      "teks": "Yang dibutuhkan air hangat, bukan panas. Disiram pelan, sambil Raka mengembuskan napas. Esnya menyerah, lidahnya lepas sendiri.",
+      "detik": 8.27
     },
     {
       "id": "r6",
       "siapa": "raka",
       "rasa": "lega",
-      "teks": "Aku bebas!"
+      "teks": "Aku bebas!",
+      "detik": 1.6
     },
     {
       "id": "c8",
       "siapa": "cici",
       "rasa": "usil",
-      "teks": "Jadi, siapa yang kalah?"
+      "teks": "Jadi, siapa yang kalah?",
+      "detik": 2.16
     },
     {
       "id": "r7",
       "siapa": "raka",
       "rasa": "gengsi",
-      "teks": "Seri."
+      "teks": "Seri.",
+      "detik": 0.93
     },
     {
       "id": "p4",
       "siapa": "anton",
       "rasa": "penasaran",
-      "teks": "Saya masih nggak percaya."
+      "teks": "Saya masih nggak percaya.",
+      "detik": 1.54
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Kalau temanmu menempel di besi beku, kamu mau menariknya, atau mencari teh?"
+      "teks": "Kalau temanmu menempel di besi beku, kamu mau menariknya, atau mencari teh?",
+      "detik": 4.24
     },
     {
       "id": "p5",
       "siapa": "anton",
       "rasa": "pelat-datar",
-      "teks": "Thaya thantai, kok."
+      "teks": "Thaya thantai, kok.",
+      "detik": 1.77
     }
-  ]
+  ],
+  "suara": {
+    "tokoh": {
+      "narator": [
+        "Senaditya",
+        "BaK0DnU7qd7JbmdDUdwV"
+      ],
+      "raka": [
+        "Rafandra",
+        "QyA8e1kNBFg3cIlYmwLn"
+      ],
+      "cici": [
+        "Shamalia",
+        "oqYhZuLUylaRj6bAUBpK"
+      ],
+      "oma": [
+        "Tuminah",
+        "nEu1CRXDjHpQT7G4E6sZ"
+      ],
+      "anton": [
+        "Mizani",
+        "xChNffR8mWkGIrdSUYsg"
+      ]
+    }
+  }
 }
