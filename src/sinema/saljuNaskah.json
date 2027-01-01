@@ -1,0 +1,437 @@
+{
+  "catatan": "Ditulis 1 Jan 2027 dengan patokan pantai dan listrik (bagian 26), tempat di luar desa. Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Jangan Tarik, Nanti Lidahnya Ketinggalan",
+    "tag": [
+      "salju",
+      "lidahnempel",
+      "taruhan",
+      "liburan"
+    ],
+    "hook": "ucapan-lawan-gambar",
+    "gambarPertama": "Di lereng salju yang ramai, seorang remaja membungkuk dengan lidah menempel di palang besi, kedua jempolnya teracung",
+    "keinginan": "Raka ingin menang taruhan es krim dari adiknya",
+    "ketakutan": "Raka takut dicap kalah oleh adik kecilnya",
+    "tekaTeki": "Kenapa lidah bisa terkunci di besi, padahal pagar kayu yang sama dinginnya tidak apa-apa?",
+    "salahSangka": "Semua orang mengira lidahnya cukup ditarik atau disiram air",
+    "bukti": "Sarung tangan basah yang sama jatuh dari pagar kayu, tetapi menggantung di palang besi",
+    "sebab": {
+      "baris": [
+        "c4",
+        "n3",
+        "n4",
+        "n5"
+      ],
+      "digambar": "Kamera masuk ke lapisan ludah di antara lidah dan besi: butir panas jingga disedot lari ke dalam besi, lalu kristal es biru tumbuh dan mencengkeram kedua sisinya; di kayu butir panasnya mengantre pelan"
+    },
+    "tegang": "r6",
+    "bekal": "Lidah atau kulit menempel di besi beku: jangan ditarik, siram air hangat (bukan panas) pelan-pelan, dan embuskan napas hangat",
+    "tempat": [
+      "resor ski di lereng gunung bersalju dengan kereta gantung"
+    ],
+    "jam": 8.9,
+    "akhir": "menyambung-ke-awal",
+    "cta": "n6",
+    "tanam": [
+      "r1",
+      "p4"
+    ],
+    "hookPilihan": [
+      "Pemuda ini bilang dia baik-baik saja. (ucapan-lawan-gambar, DIPILIH: gambarnya langsung membantah dan lucu tanpa suara)",
+      "Jangan ditarik! Nanti lidahnya ketinggalan! (detik-genting)",
+      "Taruhannya cuma es krim. (janji-tokoh)",
+      "Palang ini naik jam sembilan. Lidahnya ikut. (rahasia-penonton)",
+      "Siapa yang menjilat palang saya? (tuduhan)"
+    ],
+    "akhirPilihan": [
+      "Petugas yang penasaran ikut menempel dan memakai kalimat Raka (DIPILIH)",
+      "Raka memilih es krim, lalu lidahnya menempel lagi",
+      "Cici menempelkan sarung tangan Raka di palang sebagai piala",
+      "Oma menjual teh penyelamat lidah",
+      "Palangnya diberi papan: dilarang menjilat"
+    ],
+    "judulPilihan": [
+      "Jangan Tarik, Nanti Lidahnya Ketinggalan",
+      "Taruhan Es Krim Berakhir di Palang Besi",
+      "Lidahnya Masuk Jam Sembilan",
+      "Besi Ini Tidak Mau Melepas Lidahnya",
+      "Kalah Taruhan Melawan Palang",
+      "Kayu Boleh Dijilat, Besi Jangan",
+      "Palangnya Naik, Lidahnya Ikut",
+      "Yang Menahan Lidahnya Bukan Besi",
+      "Secangkir Teh untuk Satu Lidah",
+      "Satu Jilatan, Satu Lereng Menonton"
+    ],
+    "fakta": [
+      {
+        "klaim": "Besi mengambil panas lidah lebih cepat daripada tubuh menggantinya, ludah membeku di pori lidah dan besi",
+        "sumber": "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html"
+      },
+      {
+        "klaim": "Kayu menghantar panas jauh lebih lambat sehingga biasanya tidak menempel",
+        "sumber": "http://www.todayifoundout.com/index.php/2015/01/doesnt-tongue-quickly-stick-plastic-wood-freezing-temperatures-metal"
+      },
+      {
+        "klaim": "Siram air hangat, bukan panas, lalu lepaskan perlahan",
+        "sumber": "https://www.redcross.ca/blog/2017/3/winter-first-aid-kissing-a-post"
+      },
+      {
+        "klaim": "Jangan ditarik; embuskan napas hangat atau pakai sedikit air suam-suam kuku",
+        "sumber": "https://partner.sciencenorway.no/natural-sciences-ntnu-research/getting-your-tongue-stuck-the-science-behind-a-very-cold-mistake/2643787"
+      },
+      {
+        "klaim": "Air dingin bisa ikut membeku dan memperluas bagian yang menempel",
+        "sumber": "https://edu-free.com/article/why-tongue-sticks-to-frozen-metal-pole-guide"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Raka",
+        "umur": "remaja",
+        "tubuh": "sedang",
+        "kepala": "bulat telur",
+        "rambut": "jambul keluar dari penutup telinga merah",
+        "baju": "jaket gembung hijau limau",
+        "aksesoris": "sarung tangan bertali",
+        "sifat": "Sok jago, tidak pernah mau mengaku kalah",
+        "utama": true
+      },
+      {
+        "nama": "Cici",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat",
+        "rambut": "kuncir dua di bawah kupluk kelinci",
+        "baju": "baju ski ungu",
+        "aksesoris": "kacamata ski kebesaran",
+        "sifat": "Polos, jujur, dan senang mencatat kekalahan kakaknya"
+      },
+      {
+        "nama": "Oma Mei",
+        "umur": "tua",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "rambut perak pendek dengan selendang tebal",
+        "baju": "mantel panjang merah bata",
+        "aksesoris": "termos teh",
+        "sifat": "Menganggap semua masalah bisa selesai dengan teh"
+      },
+      {
+        "nama": "Pak Anton",
+        "umur": "dewasa",
+        "tubuh": "bulat",
+        "kepala": "lebar",
+        "rambut": "topi bulu dengan penutup telinga",
+        "baju": "rompi petugas kuning",
+        "aksesoris": "jam saku dan peluit",
+        "sifat": "Tunduk pada jadwal, tetapi diam-diam penasaran"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "r2",
+        "tebakan": "Raka minta tolong",
+        "kejadian": "Ia menyuruh adiknya menarik, dan lidahnya melar"
+      },
+      {
+        "baris": "r3",
+        "tebakan": "Raka menyalahkan besi",
+        "kejadian": "Ia merasa dikhianati ludahnya sendiri"
+      },
+      {
+        "baris": "p2",
+        "tebakan": "Petugas menghentikan palang",
+        "kejadian": "Ia malah memuji pemandangan di atas"
+      },
+      {
+        "baris": "c7",
+        "tebakan": "Teh panas menyelamatkan",
+        "kejadian": "Adiknya takut lidah kakaknya jadi semur"
+      },
+      {
+        "baris": "r7",
+        "tebakan": "Raka mengaku kalah",
+        "kejadian": "Ia bilang seri"
+      },
+      {
+        "baris": "p5",
+        "tebakan": "Petugas menertawakan Raka",
+        "kejadian": "Petugas sendiri menempel dan memakai kalimat yang sama"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Raka membungkuk, lidahnya menempel di palang besi, dua jempolnya teracung"
+      },
+      {
+        "baris": "r1",
+        "baru": "Orang-orang yang antre ski menoleh satu per satu"
+      },
+      {
+        "baris": "c1",
+        "baru": "Cici mengangkat kacamata skinya dan mengetuk palang: ting"
+      },
+      {
+        "baris": "n2",
+        "baru": "Mundur sebentar: Raka menjilat pagar kayu dengan gaya, lalu pindah ke palang besi"
+      },
+      {
+        "baris": "r2",
+        "baru": "Cici memegang kaki kakaknya dan menarik; lidah Raka memanjang seperti karet"
+      },
+      {
+        "baris": "o1",
+        "baru": "Oma Mei meluncur turun di atas papan salju sambil memeluk termos"
+      },
+      {
+        "baris": "c2",
+        "baru": "Cici menunjuk pagar kayu yang berselimut salju"
+      },
+      {
+        "baris": "c4",
+        "baru": "Dari kayu sarung tangannya jatuh, di palang ia menggantung kaku"
+      },
+      {
+        "baris": "n3",
+        "baru": "Kamera menyelam ke ujung lidah: butir panas jingga berbaris di kayu, tetapi tersedot habis ke dalam besi"
+      },
+      {
+        "baris": "n4",
+        "baru": "Kristal es biru tumbuh seperti gigi, mencengkeram lidah dan besi"
+      },
+      {
+        "baris": "r3",
+        "baru": "Kamera terlempar keluar, air mata Raka membeku di pipi"
+      },
+      {
+        "baris": "p1",
+        "baru": "Pak Anton datang melihat jam sakunya"
+      },
+      {
+        "baris": "c5",
+        "baru": "Kamera mendongak: ujung palang akan setinggi tiang bendera"
+      },
+      {
+        "baris": "p2",
+        "baru": "Jam di menara pos menunjuk sembilan kurang satu"
+      },
+      {
+        "baris": "r4",
+        "baru": "Raka memeluk palang, kakinya berlari di tempat"
+      },
+      {
+        "baris": "c6",
+        "baru": "Cici menuang botolnya; airnya langsung jadi es"
+      },
+      {
+        "baris": "r5",
+        "baru": "Sekarang bibirnya juga menempel, seperti sedang mencium palang"
+      },
+      {
+        "baris": "o2",
+        "baru": "Oma membuka termos, uapnya mengepul setinggi kepala"
+      },
+      {
+        "baris": "c7",
+        "baru": "Cici menahan termos dan menuang tehnya ke tutup supaya suam"
+      },
+      {
+        "baris": "p3",
+        "baru": "Pak Anton mendekatkan mukanya ke palang, lampu pos berubah hijau"
+      },
+      {
+        "baris": "n5",
+        "baru": "Teh suam mengalir di palang, kristal es mundur satu per satu, palang mulai bergetar"
+      },
+      {
+        "baris": "r6",
+        "baru": "Tanpa narator: palang terangkat, Raka berjinjit, tergantung, lalu es retak dan ia jatuh ke tumpukan salju"
+      },
+      {
+        "baris": "c8",
+        "baru": "Cici sudah membuka buku catatan taruhannya"
+      },
+      {
+        "baris": "r7",
+        "baru": "Raka menyerahkan uang es krim sambil membuang muka"
+      },
+      {
+        "baris": "p4",
+        "baru": "Semua pergi; Pak Anton melirik kiri dan kanan, lalu memandang palang"
+      },
+      {
+        "baris": "n6",
+        "baru": "Kamera naik di atas lereng, kereta gantung lewat di depan gunung"
+      },
+      {
+        "baris": "p5",
+        "baru": "Palang naik tinggi, Pak Anton tergantung di ujungnya sambil melihat jam saku"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Pemuda ini bilang dia baik-baik saja."
+    },
+    {
+      "id": "r1",
+      "siapa": "raka",
+      "rasa": "pelat-yakin",
+      "teks": "Aku thantai, kok."
+    },
+    {
+      "id": "c1",
+      "siapa": "cici",
+      "rasa": "polos",
+      "teks": "Kak, lidahnya nempel."
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Lima menit lalu dia bertaruh satu es krim. Katanya, lidahnya lebih kuat daripada besi."
+    },
+    {
+      "id": "r2",
+      "siapa": "raka",
+      "rasa": "pelat-santai",
+      "teks": "Tarik aja. Pathti lepath."
+    },
+    {
+      "id": "o1",
+      "siapa": "oma",
+      "rasa": "berteriak",
+      "teks": "Jangan ditarik! Nanti lidahnya ketinggalan!"
+    },
+    {
+      "id": "c2",
+      "siapa": "cici",
+      "rasa": "bingung",
+      "teks": "Tadi dia jilat pagar kayu. Kok, nggak apa-apa?"
+    },
+    {
+      "id": "c4",
+      "siapa": "cici",
+      "rasa": "takjub",
+      "teks": "Sarung tangan basah pun nempelnya cuma di besi!"
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Kayu menerima panas pelan-pelan, seperti orang mengantre. Besi lain. Dia menyambar semuanya sekaligus."
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "serius",
+      "teks": "Lidah Raka kalah cepat mengirim panas baru. Ludahnya membeku. Jadi, yang menggigitnya bukan besi, tapi ludahnya sendiri."
+    },
+    {
+      "id": "r3",
+      "siapa": "raka",
+      "rasa": "pelat-sedih",
+      "teks": "Dikhianati ludah thendiri."
+    },
+    {
+      "id": "p1",
+      "siapa": "anton",
+      "rasa": "datar",
+      "teks": "Permisi. Jam sembilan palang ini naik."
+    },
+    {
+      "id": "c5",
+      "siapa": "cici",
+      "rasa": "cemas",
+      "teks": "Naik setinggi apa, Pak?"
+    },
+    {
+      "id": "p2",
+      "siapa": "anton",
+      "rasa": "bangga",
+      "teks": "Tinggi. Pemandangannya bagus."
+    },
+    {
+      "id": "r4",
+      "siapa": "raka",
+      "rasa": "pelat-panik",
+      "teks": "Lepathin aku! Thekarang!"
+    },
+    {
+      "id": "c6",
+      "siapa": "cici",
+      "rasa": "yakin",
+      "teks": "Aku siram air dingin, ya!"
+    },
+    {
+      "id": "r5",
+      "siapa": "raka",
+      "rasa": "pelat-marah",
+      "teks": "Bibirku ikut nempel!"
+    },
+    {
+      "id": "o2",
+      "siapa": "oma",
+      "rasa": "tenang",
+      "teks": "Minggir. Oma punya teh mendidih."
+    },
+    {
+      "id": "c7",
+      "siapa": "cici",
+      "rasa": "panik",
+      "teks": "Jangan mendidih, Oma! Nanti jadi semur lidah!"
+    },
+    {
+      "id": "p3",
+      "siapa": "anton",
+      "rasa": "penasaran",
+      "teks": "Masa, sih, besi bisa menggigit?"
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegas",
+      "teks": "Yang dibutuhkan air hangat, bukan panas. Disiram pelan, sambil Raka mengembuskan napas. Esnya menyerah, lidahnya lepas sendiri."
+    },
+    {
+      "id": "r6",
+      "siapa": "raka",
+      "rasa": "lega",
+      "teks": "Aku bebas!"
+    },
+    {
+      "id": "c8",
+      "siapa": "cici",
+      "rasa": "usil",
+      "teks": "Jadi, siapa yang kalah?"
+    },
+    {
+      "id": "r7",
+      "siapa": "raka",
+      "rasa": "gengsi",
+      "teks": "Seri."
+    },
+    {
+      "id": "p4",
+      "siapa": "anton",
+      "rasa": "penasaran",
+      "teks": "Saya masih nggak percaya."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Kalau temanmu menempel di besi beku, kamu mau menariknya, atau mencari teh?"
+    },
+    {
+      "id": "p5",
+      "siapa": "anton",
+      "rasa": "pelat-datar",
+      "teks": "Thaya thantai, kok."
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "catatan": "Ditulis 1 Jan 2027 dengan patokan pantai dan listrik (bagian 26), tempat di luar desa. Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Rambutnya Berdiri, Jangan Difoto Dulu",
+    "tag": [
+      "petir",
+      "anakkonten",
+      "gedungtinggi",
+      "cuacaekstrem"
+    ],
+    "hook": "rahasia-penonton",
+    "gambarPertama": "Di taman atap gedung tinggi, dua anak muda tertawa berswafoto dengan rambut berdiri tegak ke langit; di belakang mereka awan hitam raksasa berkedip",
+    "keinginan": "Vika ingin videonya ditonton sejuta orang",
+    "ketakutan": "Vika takut kontennya tidak dilihat siapa pun",
+    "tekaTeki": "Kenapa rambut mereka berdiri sendiri, dan kenapa itu kabar buruk?",
+    "salahSangka": "Vika mengira cuma listrik statis seperti balon yang digosok",
+    "bukti": "Semua rumbai kemoceng pembersih kaca mengembang dan menunjuk ke awan yang sama, ke mana pun diputar",
+    "sebab": {
+      "baris": [
+        "b3",
+        "n3",
+        "n8",
+        "n4",
+        "b4"
+      ],
+      "digambar": "Kamera masuk ke awan: butir es bertabrakan dan memercik; cahaya biru berkumpul di dasar awan, cahaya jingga merambat naik di dalam gedung, lewat tiang dan pagar, sampai ujung rambut Vika; dua tangga cahaya dari atas dan bawah saling menjulur"
+    },
+    "tegang": "j5",
+    "bekal": "Begitu terdengar guntur, masuk ke bangunan tertutup; tunggu 30 menit sesudah guntur terakhir; jangan menunggu rambut berdiri",
+    "tempat": [
+      "taman di atap gedung tinggi di tengah kota besar"
+    ],
+    "jam": 15.6,
+    "akhir": "senjata-makan-tuan",
+    "cta": "n6",
+    "tanam": [
+      "v1",
+      "v4"
+    ],
+    "hookPilihan": [
+      "Mereka tertawa. Awan di belakangnya tidak. (rahasia-penonton, DIPILIH: penonton melihat bahayanya lebih dulu)",
+      "Jangan difoto! Lari! (detik-genting)",
+      "Cuma listrik statis, kok. (ucapan-lawan-gambar)",
+      "Kemoceng ini menunjuk ke langit. (benda-janggal)",
+      "Tripodnya gosong. Orangnya di mana? (akibat-dulu)"
+    ],
+    "akhirPilihan": [
+      "Videonya memang viral, tetapi dikira editan jelek (DIPILIH)",
+      "Rambut Vika tidak pernah turun lagi",
+      "Opa membeli wig lalu wig itu berdiri",
+      "Jojo menjual kemoceng pendeteksi petir",
+      "Petirnya lupa direkam"
+    ],
+    "judulPilihan": [
+      "Rambutnya Berdiri, Jangan Difoto Dulu",
+      "Awan Itu Memilih Rambut Siapa",
+      "Kemoceng Ini Menunjuk ke Awan",
+      "Untung Opa Ini Botak",
+      "Sejuta Penonton, Satu Petir",
+      "Kalau Rambutmu Berdiri, Lari",
+      "Petir Dijemput dari Bawah",
+      "Tripodnya Gosong Lima Detik Kemudian",
+      "Siaran Langsung dari Lantai Empat Puluh",
+      "Langit Mengajak Salaman"
+    ],
+    "fakta": [
+      {
+        "klaim": "Rambut berdiri saat badai berarti bahaya tersambar segera; cari tempat berlindung",
+        "sumber": "https://www.weather.gov/media/hun/outreach/brochures/LightningSafetyBrochure.pdf"
+      },
+      {
+        "klaim": "Butir es bertabrakan di awan dan memisahkan muatan",
+        "sumber": "https://www.weather.gov/safety/lightning-science-electrification"
+      },
+      {
+        "klaim": "Muatan lawan berkumpul di benda tinggi; aliran dari bawah menyambut yang turun dari awan",
+        "sumber": "https://www.weather.gov/fgz/Lightning"
+      },
+      {
+        "klaim": "Banyak sambaran datang tanpa peringatan; rambut berdiri bukan tanda yang bisa diandalkan",
+        "sumber": "https://www.theweathernetwork.com/en/news/science/explainers/hair-suddenly-standing-straight-up-take-cover-immediately-lightning"
+      },
+      {
+        "klaim": "Dengar guntur, masuk bangunan tertutup, tunggu minimal 30 menit sesudah guntur terakhir",
+        "sumber": "https://www.weather.gov/safety/lightning-tips"
+      },
+      {
+        "klaim": "Tempat berteduh yang terbuka tidak aman",
+        "sumber": "https://www.weather.gov/safety/lightning-safety-overview"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Vika",
+        "umur": "muda",
+        "tubuh": "sedang",
+        "kepala": "bulat telur",
+        "rambut": "hitam lurus sepinggang dengan ujung merah muda",
+        "baju": "overall denim dan kaos neon",
+        "aksesoris": "tongsis dengan lampu cincin",
+        "sifat": "Segala hal dilihat sebagai konten",
+        "utama": true
+      },
+      {
+        "nama": "Jojo",
+        "umur": "remaja",
+        "tubuh": "bulat",
+        "kepala": "bulat",
+        "rambut": "kribo besar",
+        "baju": "kemeja pantai bergambar nanas",
+        "aksesoris": "tripod dan kantong keripik",
+        "sifat": "Penurut, lambat curiga, selalu mengunyah"
+      },
+      {
+        "nama": "Opa Han",
+        "umur": "tua",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "botak mengilap dengan alis putih panjang",
+        "baju": "baju senam taici putih",
+        "aksesoris": "kipas besar",
+        "sifat": "Tenang berlebihan dan bangga pada kepalanya yang botak"
+      },
+      {
+        "nama": "Bang Rio",
+        "umur": "dewasa",
+        "tubuh": "sedang",
+        "kepala": "kotak",
+        "rambut": "helm proyek biru",
+        "baju": "seragam pembersih kaca dengan tali pengaman",
+        "aksesoris": "kemoceng berumbai",
+        "sifat": "Bicara pendek karena selalu terburu-buru"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "o1",
+        "tebakan": "Rambut Opa ikut berdiri",
+        "kejadian": "Opa botak, dan ia bangga"
+      },
+      {
+        "baris": "b4",
+        "tebakan": "Benda tertinggi adalah tiang gedung",
+        "kejadian": "Tongsis yang sedang dipegang Vika"
+      },
+      {
+        "baris": "b5",
+        "tebakan": "Opa memang aman",
+        "kejadian": "Botak juga dihitung sebagai tiang"
+      },
+      {
+        "baris": "j4",
+        "tebakan": "Jojo selamat di bawah payung",
+        "kejadian": "Perutnya tidak muat dan tempatnya tetap berbahaya"
+      },
+      {
+        "baris": "o3",
+        "tebakan": "Opa berjalan lambat",
+        "kejadian": "Taicinya jadi secepat kilat"
+      },
+      {
+        "baris": "j6",
+        "tebakan": "Videonya dipuji sejuta orang",
+        "kejadian": "Kejadian yang nyaris merenggut nyawa dikira editan jelek"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Rambut Vika dan kribo Jojo berdiri tegak, awan hitam berkedip tanpa suara di belakang mereka"
+      },
+      {
+        "baris": "v1",
+        "baru": "Vika berputar, rambutnya tetap menunjuk ke langit"
+      },
+      {
+        "baris": "j1",
+        "baru": "Keripik Jojo melayang pelan dari kantongnya dan menempel di tangannya"
+      },
+      {
+        "baris": "o1",
+        "baru": "Opa Han melakukan taici di belakang, kepalanya mengilap"
+      },
+      {
+        "baris": "v2",
+        "baru": "Vika memeragakan balon dengan topi temannya"
+      },
+      {
+        "baris": "n2",
+        "baru": "Kamera mendongak pelan dari rambutnya sampai dasar awan yang memenuhi layar"
+      },
+      {
+        "baris": "b1",
+        "baru": "Bang Rio melompat dari gondola pembersih kaca, embernya tertinggal berayun"
+      },
+      {
+        "baris": "v3",
+        "baru": "Di kejauhan gedung lain sudah hilang ditelan hujan"
+      },
+      {
+        "baris": "b3",
+        "baru": "Rumbainya mengembang; diputar ke mana pun, semuanya menunjuk awan yang sama"
+      },
+      {
+        "baris": "j2",
+        "baru": "Kunyahan Jojo berhenti untuk pertama kali"
+      },
+      {
+        "baris": "n3",
+        "baru": "Kamera menembus awan: butir es bertabrakan dan memercik, cahaya biru menumpuk di dasarnya"
+      },
+      {
+        "baris": "n8",
+        "baru": "Kamera terjun ke jalan, lalu mengikuti cahaya jingga memanjat lantai demi lantai sampai ke ujung rambut Vika"
+      },
+      {
+        "baris": "j3",
+        "baru": "Helai rambut Vika bergoyang seperti tangan"
+      },
+      {
+        "baris": "n4",
+        "baru": "Dua tangga cahaya saling meraba di udara, ujungnya belum bersentuhan"
+      },
+      {
+        "baris": "v4",
+        "baru": "Vika mengangkat tongsisnya makin tinggi supaya semua masuk gambar"
+      },
+      {
+        "baris": "b4",
+        "baru": "Semua mata naik ke ujung tongsis"
+      },
+      {
+        "baris": "o2",
+        "baru": "Opa Han mengelus kepalanya"
+      },
+      {
+        "baris": "b5",
+        "baru": "Opa Han langsung menutup kepalanya dengan kipas"
+      },
+      {
+        "baris": "j4",
+        "baru": "Jojo berguling ke bawah payung taman, perutnya tidak muat"
+      },
+      {
+        "baris": "b6",
+        "baru": "Bang Rio menarik kaki Jojo keluar"
+      },
+      {
+        "baris": "v5",
+        "baru": "Vika berhenti di tengah jalan dan menoleh ke tripod di tepi atap"
+      },
+      {
+        "baris": "o3",
+        "baru": "Opa Han lewat dengan langkah taici yang sangat cepat"
+      },
+      {
+        "baris": "j5",
+        "baru": "Tanpa narator: mereka mendorong pintu yang bertulisan TARIK, pintu terbuka, menutup, lalu layar putih; tripodnya tinggal tiga kaki yang berasap"
+      },
+      {
+        "baris": "v6",
+        "baru": "Rambut Vika turun perlahan menutupi wajahnya"
+      },
+      {
+        "baris": "n5",
+        "baru": "Hujan menyapu atap; penangkal petir gedung menyambut kilat kedua"
+      },
+      {
+        "baris": "n6",
+        "baru": "Di balik kaca, keempatnya duduk berjajar dengan rambut acak-acakan"
+      },
+      {
+        "baris": "v7",
+        "baru": "Matahari muncul lagi; Vika menggoyang-goyang Jojo"
+      },
+      {
+        "baris": "j6",
+        "baru": "Opa Han tertawa sampai kipasnya jatuh; rambut Vika lemas"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "misteri",
+      "teks": "Mereka tertawa. Awan di belakangnya tidak."
+    },
+    {
+      "id": "v1",
+      "siapa": "vika",
+      "rasa": "heboh",
+      "teks": "Jo, rekam! Ini pasti sejuta penonton!"
+    },
+    {
+      "id": "j1",
+      "siapa": "jojo",
+      "rasa": "geli",
+      "teks": "Kak, lenganku kayak dikerubung semut."
+    },
+    {
+      "id": "o1",
+      "siapa": "opa",
+      "rasa": "bangga",
+      "teks": "Rambut saya biasa saja."
+    },
+    {
+      "id": "v2",
+      "siapa": "vika",
+      "rasa": "yakin",
+      "teks": "Ini cuma listrik statis. Kayak balon digosok ke rambut."
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "tenang",
+      "teks": "Vika hampir benar. Ini memang listrik. Tapi yang sedang digosok bukan balon."
+    },
+    {
+      "id": "b1",
+      "siapa": "rio",
+      "rasa": "terburu-buru",
+      "teks": "Masuk! Sekarang!"
+    },
+    {
+      "id": "v3",
+      "siapa": "vika",
+      "rasa": "santai",
+      "teks": "Bentar, Bang. Hujan aja belum."
+    },
+    {
+      "id": "b3",
+      "siapa": "rio",
+      "rasa": "tegang",
+      "teks": "Lihat kemoceng saya. Dia menunjuk siapa?"
+    },
+    {
+      "id": "j2",
+      "siapa": "jojo",
+      "rasa": "pelan",
+      "teks": "Awan."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Di dalam awan itu, jutaan butir es saling tabrak. Dasarnya jadi penuh listrik, dan dia memanggil lawannya dari bawah."
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Lawannya naik lewat gedung, lewat tiang, lalu berhenti di ujung tertinggi."
+    },
+    {
+      "id": "j3",
+      "siapa": "jojo",
+      "rasa": "bingung",
+      "teks": "Jadi, rambut Kakak lagi melambai ke awan?"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Lebih parah. Awan menjulurkan tangga dari atas, benda tinggi menjulurkan tangga dari bawah. Begitu keduanya bertemu, petir lewat."
+    },
+    {
+      "id": "v4",
+      "siapa": "vika",
+      "rasa": "cemas",
+      "teks": "Tangga yang paling tinggi di sini di mana?"
+    },
+    {
+      "id": "b4",
+      "siapa": "rio",
+      "rasa": "datar",
+      "teks": "Lagi Mbak pegang."
+    },
+    {
+      "id": "o2",
+      "siapa": "opa",
+      "rasa": "lega",
+      "teks": "Untung saya botak."
+    },
+    {
+      "id": "b5",
+      "siapa": "rio",
+      "rasa": "tegas",
+      "teks": "Botak juga tiang, Opa!"
+    },
+    {
+      "id": "j4",
+      "siapa": "jojo",
+      "rasa": "panik",
+      "teks": "Aku tiarap aja! Atau di bawah payung!"
+    },
+    {
+      "id": "b6",
+      "siapa": "rio",
+      "rasa": "berteriak",
+      "teks": "Jangan! Payung nggak ada dindingnya! Ke dalam!"
+    },
+    {
+      "id": "v5",
+      "siapa": "vika",
+      "rasa": "bimbang",
+      "teks": "Tripodnya masih merekam!"
+    },
+    {
+      "id": "o3",
+      "siapa": "opa",
+      "rasa": "tenang",
+      "teks": "Penontonnya sejuta. Vikanya satu."
+    },
+    {
+      "id": "j5",
+      "siapa": "jojo",
+      "rasa": "gemetar",
+      "teks": "Kak. Tadi Kakak berdiri di situ."
+    },
+    {
+      "id": "v6",
+      "siapa": "vika",
+      "rasa": "terkejut",
+      "teks": "Lima detik yang lalu."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegas",
+      "teks": "Jangan menunggu rambut berdiri. Petir sering datang tanpa permisi. Begitu dengar guntur, masuk, lalu tunggu tiga puluh menit sesudah guntur terakhir."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Kalau rambutmu tiba-tiba berdiri, kamu cari pintu, atau cari kamera?"
+    },
+    {
+      "id": "v7",
+      "siapa": "vika",
+      "rasa": "penuh harap",
+      "teks": "Videonya sempat terkirim! Apa kata orang?"
+    },
+    {
+      "id": "j6",
+      "siapa": "jojo",
+      "rasa": "datar",
+      "teks": "Katanya editannya jelek, Kak."
+    }
+  ]
+}

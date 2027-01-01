@@ -1,0 +1,468 @@
+{
+  "catatan": "Ditulis 1 Jan 2027 dengan patokan pantai dan listrik (bagian 26), tempat di luar desa. Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Botolnya Remuk, Tidak Ada yang Menyentuh",
+    "tag": [
+      "pesawat",
+      "telingasakit",
+      "bayinangis",
+      "menguap"
+    ],
+    "hook": "benda-janggal",
+    "gambarPertama": "Di meja lipat kabin pesawat, sebuah botol plastik kosong berderak dan meremukkan dirinya sendiri, dua penumpang menempel ke kursi ketakutan",
+    "keinginan": "Tante Vero ingin penerbangan yang tenang",
+    "ketakutan": "Tante Vero takut telinganya rusak",
+    "tekaTeki": "Siapa yang meremukkan botol itu, dan kenapa telinga semua orang ikut sakit?",
+    "salahSangka": "Danu yakin ada hantu, Tante Vero yakin bayinya hanya rewel",
+    "bukti": "Botol yang ditutup di ketinggian remuk sendiri ketika pesawat turun, tanpa disentuh",
+    "sebab": {
+      "baris": [
+        "n3",
+        "n8",
+        "n4",
+        "n5",
+        "y3"
+      ],
+      "digambar": "Udara kabin terlihat sebagai butir-butir biru yang makin rapat dan mendorong dinding botol; kamera lalu terbang masuk ke telinga Tante Vero, gendangnya melengkung ke dalam seperti dinding botol, sampai pintu kecil di baliknya terbuka dan butir biru masuk"
+    },
+    "tegang": "v11",
+    "bekal": "Saat pesawat turun jangan tidur; menelan, mengunyah, atau menguap supaya telinga tidak sakit, dan beri bayi empeng atau susu",
+    "tempat": [
+      "kabin pesawat di atas lautan awan sore"
+    ],
+    "jam": 16.8,
+    "akhir": "kalimat-lama-arti-baru",
+    "cta": "n7",
+    "tanam": [
+      "v4",
+      "m2"
+    ],
+    "hookPilihan": [
+      "Botol ini remuk sendiri. (benda-janggal, DIPILIH: bendanya bergerak tanpa disentuh, misterinya langsung jalan)",
+      "Kenapa semua orang di pesawat ini berbisik? (rahasia-penonton)",
+      "Satu kabin menguap bersamaan. (gerak-aneh)",
+      "Bayinya bisa dikecilkan? (ucapan-lawan-gambar)",
+      "Ada yang menusuk telinga saya! (detik-genting)"
+    ],
+    "akhirPilihan": [
+      "Tante Vero mengempeng, Danu membalas dengan kalimatnya sendiri (DIPILIH)",
+      "Hantu botolnya ternyata minta bagasi",
+      "Tante Vero membeli tiket di sebelah bayi itu lagi",
+      "Kaptennya ikut menguap lewat pengeras suara",
+      "Danu menutup botol baru untuk memelihara hantu"
+    ],
+    "judulPilihan": [
+      "Botolnya Remuk, Tidak Ada yang Menyentuh",
+      "Satu Kabin Menguap Gara-Gara Bayi",
+      "Bayi Ini Paling Pintar di Pesawat",
+      "Ada Hantu di Kursi 17A",
+      "Jangan Tidur Saat Pesawat Turun",
+      "Telinganya Sakit, Botolnya Ikut Remuk",
+      "Bisakah Bayinya Dikecilkan?",
+      "Yang Menangis Ternyata Benar",
+      "Pintu Kecil di Belakang Hidung",
+      "Hantu Tidak Punya Tiket"
+    ],
+    "fakta": [
+      {
+        "klaim": "Botol yang ditutup di ketinggian remuk saat pesawat turun karena tekanan kabin naik",
+        "sumber": "https://davidson.weizmann.ac.il/en/online/askexpert/things-happen-during-flights"
+      },
+      {
+        "klaim": "Saat turun, gendang telinga terdorong ke dalam; menelan atau menguap membuka saluran Eustachius",
+        "sumber": "https://www.mayoclinic.org/diseases-conditions/airplane-ear/symptoms-causes/syc-20351701"
+      },
+      {
+        "klaim": "Banyak bayi menangis menjelang mendarat karena tekanan kabin naik; empeng atau susu membantu",
+        "sumber": "https://kidshealth.org/en/parents/flying-ears.html"
+      },
+      {
+        "klaim": "Jangan tidur di bagian akhir penerbangan; sering menelan saat turun",
+        "sumber": "https://med.stanford.edu/ohns/OHNS-healthcare/earinstitute/conditions-we-treat/eustachian-tube-dysfunction.html"
+      },
+      {
+        "klaim": "Melihat orang menguap bisa memicu orang lain menguap",
+        "sumber": "https://my.clevelandclinic.org/health/body/yawning"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Tante Vero",
+        "umur": "dewasa",
+        "tubuh": "sedang",
+        "kepala": "hati",
+        "rambut": "sanggul tinggi merah tembaga dengan kacamata hitam di atasnya",
+        "baju": "blazer macan tutul",
+        "aksesoris": "bantal leher merah muda",
+        "sifat": "Gampang terganggu dan merasa paling benar",
+        "utama": true
+      },
+      {
+        "nama": "Danu",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat",
+        "rambut": "topi pilot dari kertas",
+        "baju": "kaos bergambar roket",
+        "aksesoris": "buku catatan detektif hantu",
+        "sifat": "Yakin semua hal aneh adalah hantu"
+      },
+      {
+        "nama": "Mbak Mira",
+        "umur": "muda",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "bob pendek berjepit stroberi",
+        "baju": "kaos lengan panjang garis biru",
+        "aksesoris": "gendongan berisi bayi Bubu",
+        "sifat": "Sungkan, selalu minta maaf duluan"
+      },
+      {
+        "nama": "Kak Yoga",
+        "umur": "muda",
+        "tubuh": "sedang",
+        "kepala": "kotak membulat",
+        "rambut": "klimis belah samping",
+        "baju": "seragam pramugara biru dengan syal kuning",
+        "aksesoris": "baki permen",
+        "sifat": "Tersenyum dalam keadaan apa pun"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "v1",
+        "tebakan": "Tante Vero takut hantu",
+        "kejadian": "Ia membantah karena harga tiket, padahal tangannya gemetar"
+      },
+      {
+        "baris": "v3",
+        "tebakan": "Ia meminta bayi ditenangkan",
+        "kejadian": "Ia mencari tombol volume untuk bayi"
+      },
+      {
+        "baris": "d2",
+        "tebakan": "Semua orang memang berbisik",
+        "kejadian": "Tante Vero yang berteriak karena telinganya tersumbat"
+      },
+      {
+        "baris": "y2",
+        "tebakan": "Pintu pesawat dibuka",
+        "kejadian": "Maksudnya pintu kecil di telinga"
+      },
+      {
+        "baris": "v9",
+        "tebakan": "Ia ikut menguap",
+        "kejadian": "Ia tidak bisa menguap kalau disuruh"
+      },
+      {
+        "baris": "d5",
+        "tebakan": "Tante Vero menyindir lagi",
+        "kejadian": "Ia sendiri yang mengempeng, Danu memakai kalimatnya"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Botol kosong di meja lipat berderak: krek, krek"
+      },
+      {
+        "baris": "d1",
+        "baru": "Danu mencatat kejadian itu di buku detektifnya"
+      },
+      {
+        "baris": "v1",
+        "baru": "Tante Vero menggeser botol itu dengan ujung sumpit, tangannya gemetar"
+      },
+      {
+        "baris": "m1",
+        "baru": "Bayi di kursi seberang tiba-tiba menangis sekencang sirene"
+      },
+      {
+        "baris": "v3",
+        "baru": "Tante Vero mencari tombol volume di sandaran kursinya"
+      },
+      {
+        "baris": "m2",
+        "baru": "Mbak Mira membongkar tas, isinya beterbangan"
+      },
+      {
+        "baris": "v4",
+        "baru": "Tante Vero menggeleng sambil memasang bantal lehernya"
+      },
+      {
+        "baris": "n2",
+        "baru": "Awan naik melewati jendela; semua bunyi perlahan teredam seperti di dalam air"
+      },
+      {
+        "baris": "v5",
+        "baru": "Mulut semua orang bergerak tanpa suara, rambut Danu tertiup teriakan Tante Vero"
+      },
+      {
+        "baris": "d2",
+        "baru": "Seluruh kabin menoleh ke kursi mereka"
+      },
+      {
+        "baris": "v6",
+        "baru": "Tante Vero memegang telinganya, botol di sebelahnya berderak lagi bersamaan"
+      },
+      {
+        "baris": "d3",
+        "baru": "Danu menempelkan telinganya ke telinga Tante Vero"
+      },
+      {
+        "baris": "y1",
+        "baru": "Kak Yoga muncul dari balik tirai dengan senyum terlalu lebar"
+      },
+      {
+        "baris": "n3",
+        "baru": "Mundur sebentar: Tante Vero memutar tutup botol rapat-rapat, beberapa butir biru yang santai terkunci di dalam"
+      },
+      {
+        "baris": "n8",
+        "baru": "Butir-butir biru berdesakan masuk ke kabin dan menduduki botol dari segala arah"
+      },
+      {
+        "baris": "v7",
+        "baru": "Satu butir biru hinggap di anting Tante Vero"
+      },
+      {
+        "baris": "n4",
+        "baru": "Kamera terbang masuk ke lorong telinga, gendangnya melengkung dan berderit"
+      },
+      {
+        "baris": "v8",
+        "baru": "Kamera terlempar keluar, Tante Vero melepas bantal lehernya"
+      },
+      {
+        "baris": "y2",
+        "baru": "Danu langsung menoleh ke pintu darurat; Kak Yoga memutar kepalanya kembali"
+      },
+      {
+        "baris": "n5",
+        "baru": "Di dalam telinga, pintu kecil berkedip seperti mata yang mengantuk"
+      },
+      {
+        "baris": "y3",
+        "baru": "Kak Yoga memeragakan menguap, tiga baris penumpang di belakangnya ikut"
+      },
+      {
+        "baris": "v9",
+        "baru": "Tante Vero membuka mulut lebar-lebar, yang keluar cuma angin"
+      },
+      {
+        "baris": "d4",
+        "baru": "Bayi itu mengisap empengnya dengan tenang"
+      },
+      {
+        "baris": "n6",
+        "baru": "Tampak di telinga bayi: pintu kecilnya terbuka dan menutup seirama empeng"
+      },
+      {
+        "baris": "v10",
+        "baru": "Tante Vero dan bayi saling pandang dari seberang lorong"
+      },
+      {
+        "baris": "v11",
+        "baru": "Tanpa narator: pesawat menukik, permen terakhir menggelinding menjauh, Tante Vero meringis, bayi menguap kecil, lalu Tante Vero ikut menguap sebesar singa dan semua bunyi kembali"
+      },
+      {
+        "baris": "m3",
+        "baru": "Bayi tertawa, untuk pertama kali terdengar jernih"
+      },
+      {
+        "baris": "v12",
+        "baru": "Tante Vero meminjamkan kacamata hitamnya ke bayi"
+      },
+      {
+        "baris": "n7",
+        "baru": "Satu kabin menguap bergelombang dari depan ke belakang, menghadap penonton"
+      },
+      {
+        "baris": "d5",
+        "baru": "Roda menyentuh landasan; Tante Vero duduk anggun dengan empeng di mulut"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "misteri",
+      "teks": "Botol ini remuk sendiri. Tidak ada yang menyentuhnya."
+    },
+    {
+      "id": "d1",
+      "siapa": "danu",
+      "rasa": "yakin",
+      "teks": "Tante, botolnya dicekik hantu."
+    },
+    {
+      "id": "v1",
+      "siapa": "vero",
+      "rasa": "ketus",
+      "teks": "Hantu nggak naik pesawat. Tiketnya mahal."
+    },
+    {
+      "id": "m1",
+      "siapa": "mira",
+      "rasa": "sungkan",
+      "teks": "Maaf, ya. Dari tadi dia tenang, kok."
+    },
+    {
+      "id": "v3",
+      "siapa": "vero",
+      "rasa": "kesal",
+      "teks": "Bayinya bisa dikecilkan?"
+    },
+    {
+      "id": "m2",
+      "siapa": "mira",
+      "rasa": "gugup",
+      "teks": "Sebentar, saya cari empengnya."
+    },
+    {
+      "id": "v4",
+      "siapa": "vero",
+      "rasa": "menyindir",
+      "teks": "Sudah sebesar ini masih ngempeng?"
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Lalu pesawat mulai turun. Dan satu per satu, suara di kabin ini menghilang."
+    },
+    {
+      "id": "v5",
+      "siapa": "vero",
+      "rasa": "berteriak",
+      "teks": "Kenapa semua orang berbisik?"
+    },
+    {
+      "id": "d2",
+      "siapa": "danu",
+      "rasa": "datar",
+      "teks": "Tante yang teriak."
+    },
+    {
+      "id": "v6",
+      "siapa": "vero",
+      "rasa": "takut",
+      "teks": "Aduh! Ada yang menusuk telinga saya!"
+    },
+    {
+      "id": "d3",
+      "siapa": "danu",
+      "rasa": "yakin",
+      "teks": "Hantunya pindah rumah."
+    },
+    {
+      "id": "y1",
+      "siapa": "yoga",
+      "rasa": "ramah",
+      "teks": "Itu bukan hantu, Bu. Itu udara."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Di atas tadi, udara kabin lebih renggang. Tante Vero menutup botolnya di sana."
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Makin turun, udara di luar botol makin rapat. Dia meremas botolnya ramai-ramai."
+    },
+    {
+      "id": "v7",
+      "siapa": "vero",
+      "rasa": "cemas",
+      "teks": "Terus, hubungannya dengan telinga saya?"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "takjub",
+      "teks": "Di balik gendang telinga juga ada ruang kecil berisi udara. Sekarang gendangnya terdorong ke dalam. Persis botol tadi."
+    },
+    {
+      "id": "v8",
+      "siapa": "vero",
+      "rasa": "panik",
+      "teks": "Telinga saya mau remuk?!"
+    },
+    {
+      "id": "y2",
+      "siapa": "yoga",
+      "rasa": "ceria",
+      "teks": "Tenang. Tinggal dibuka pintunya, Bu."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tenang",
+      "teks": "Ada pintu kecil dari ruang itu ke belakang hidung. Pintunya terbuka setiap kita menelan atau menguap."
+    },
+    {
+      "id": "y3",
+      "siapa": "yoga",
+      "rasa": "ceria",
+      "teks": "Begini, Bu. Haaaah."
+    },
+    {
+      "id": "v9",
+      "siapa": "vero",
+      "rasa": "kesal",
+      "teks": "Saya nggak bisa nguap kalau disuruh!"
+    },
+    {
+      "id": "d4",
+      "siapa": "danu",
+      "rasa": "sadar",
+      "teks": "Tante, dedeknya sudah diam."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "hangat",
+      "teks": "Dia tadi tidak rewel. Telinganya mungkin sakit juga, tapi dia tidak bisa bilang. Mengisap empeng membuatnya terus menelan."
+    },
+    {
+      "id": "v10",
+      "siapa": "vero",
+      "rasa": "menyesal",
+      "teks": "Jadi, dari tadi kita sakit yang sama."
+    },
+    {
+      "id": "v11",
+      "siapa": "vero",
+      "rasa": "lega",
+      "teks": "Plop. Eh. Suaranya balik!"
+    },
+    {
+      "id": "m3",
+      "siapa": "mira",
+      "rasa": "sungkan",
+      "teks": "Maaf, ya, Tante. Tadi berisik."
+    },
+    {
+      "id": "v12",
+      "siapa": "vero",
+      "rasa": "hangat",
+      "teks": "Nggak apa-apa. Suaranya bagus."
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Kalau pesawatmu mulai turun, jangan tidur. Telan, kunyah, atau menguap. Ngomong-ngomong, kamu barusan ikut menguap, tidak?"
+    },
+    {
+      "id": "d5",
+      "siapa": "danu",
+      "rasa": "polos",
+      "teks": "Sudah sebesar ini masih ngempeng?"
+    }
+  ]
+}
