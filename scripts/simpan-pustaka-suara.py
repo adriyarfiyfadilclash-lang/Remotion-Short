@@ -23,7 +23,7 @@ katalog = json.loads(kat.read_text("utf8")) if kat.exists() else []
 katalog = [k for k in katalog if k["cerita"] != C or k["jenis"] != "suara"]
 for no, b in enumerate(j["baris"], 1):
     s, rasa = b["siapa"], label["rasa"].get(b["id"]) or b.get("rasa", "biasa")
-    tokoh, pengisi = label["tokoh"][s], j["suara"][s]
+    tokoh, pengisi = label["tokoh"][s], j["suara"].get("tokoh", j["suara"])[s]
     awal = f"{no:02d}_{rasa}_" + "-".join(siput(b["teks"]).split("-")[:6])
     pakai = AKAR / f"public/uji/{C}/{b['id']}.wav"
     daftar = [(pakai, "dipakai", "")]

@@ -537,5 +537,40 @@
    "r4": "datar",
    "m6": "geli"
   }
+ },
+ "salju": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "raka": "Raka",
+   "cici": "Cici",
+   "oma": "Oma",
+   "anton": "Pak Anton"
+  },
+  "rasa": {}
+ },
+ "pesawat": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "vero": "Tante Vero",
+   "danu": "Danu",
+   "mira": "Mbak Mira",
+   "yoga": "Yoga"
+  },
+  "rasa": {}
+ },
+ "petir": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "vika": "Vika",
+   "jojo": "Jojo",
+   "opa": "Opa Han",
+   "rio": "Bang Rio"
+  },
+  "rasa": {
+   "v7": "penuh-harap"
+  }
  }
 }
