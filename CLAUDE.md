@@ -8,6 +8,8 @@
 
 **Latar lebih 3D, tokoh tetap 2D (bagian 26.9, permintaan pemilik repo 1 Jan 2027)**: konten berikutnya memakai tiga lapis kedalaman, benda bervolume, kamera serong yang bergeser, dan bayangan jelas. Isi `rencana.latar3d`. Tokoh tidak diubah sama sekali.
 
+**Sepuluh teknik latar (bagian 26.10, permintaan pemilik repo 1 Jan 2027)**: displacement, tekstur prosedural, daun berlubang, instancing, bayangan lembut, cahaya tembus, pantulan, riak, kabut bervolume, dan pendar, minimal empat per video, **hanya untuk latar**. Pakai `src/sinema/latarKaya.tsx` dan prop `cahaya` di `KlipStik` (contoh `ContohLatar.tsx`); isi `rencana.latar3d.teknik`. `cahaya` tidak diisi = tampilan video lama, jangan diubah. Setel `hadap` supaya matahari di belakang-samping tokoh.
+
 Yang berubah dari aturan lama:
 
 1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.

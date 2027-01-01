@@ -959,6 +959,23 @@ Hanya latar dan benda yang dibuat lebih 3D. **Tokoh tidak berubah**: tetap 2D me
 4. **Kamera membuktikan kedalamannya**: bergeser, maju, atau naik pelan sehingga benda dekat bergerak lebih cepat daripada yang jauh. Putarannya secukupnya supaya tokoh 2D tidak terlihat tipis.
 5. **Cahaya membentuk benda**: satu arah cahaya yang jelas, sisi terang dan gelap, bayangan jatuh di lantai dan benda lain, sudut dan kolong lebih gelap, kejauhan lebih pudar.
 6. **Tokoh menyatu**: kaki menapak dengan bayangan, dan sesekali tokoh berada di belakang atau di antara benda.
-7. Tetap bergaya kartun yang distilisasi: tanpa tekstur foto, tanpa model 3D unduhan, tanpa garis hitam tebal di latar. Bagian 19-23 tetap dicabut; lama render tetap dijaga.
+7. Tetap bergaya kartun yang distilisasi: tanpa tekstur foto, tanpa model 3D unduhan, tanpa garis hitam tebal di latar. Sepuluh teknik latar dipakai lagi dalam versi ringan (26.10); selebihnya bagian 19-23 tetap dicabut; lama render tetap dijaga.
 
-Di `rencana` naskah, isi `latar3d`: `{ depan, tengah, jauh, kamera }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Sebelum render, lihat gambar contoh: bila tokohnya disembunyikan, tempatnya harus tetap terasa dalam dan bisa dimasuki.
+Di `rencana` naskah, isi `latar3d`: `{ depan, tengah, jauh, kamera, teknik }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Sebelum render, lihat gambar contoh: bila tokohnya disembunyikan, tempatnya harus tetap terasa dalam dan bisa dimasuki.
+
+### 26.10 Sepuluh teknik latar (permintaan pengguna, 1 Jan 2027; wajib untuk konten berikutnya)
+Hanya untuk latar dan benda, bukan tokoh. Setiap video memakai minimal empat yang cocok dengan tempatnya; tidak perlu dipaksakan semua. Kodenya di `src/sinema/latarKaya.tsx`, contohnya `src/sinema/ContohLatar.tsx`.
+1. **Displacement**: batu, jalan, tanah, dan atap yang dekat kamera benar-benar menonjol (`LantaiBatu`).
+2. **Procedural texture**: corak, noda, lumut, dan rembesan dibuat dari kode berbenih, bukan foto (`LantaiBatu`, `plester`).
+3. **Alpha-cut foliage**: daun dari rumpun berlubang, bukan gumpalan polos (`Dedaunan`).
+4. **Instancing**: benda yang banyak digambar sekali jalan dengan variasi berbenih (`Dedaunan`).
+5. **Soft shadow**: bayangan tajam di dekat benda dan makin lembut di kejauhan (`cahaya.lembut` di `KlipStik`).
+6. **Subsurface scattering**: daun, kain, dan tenda menyala saat matahari di belakangnya (`tembus`).
+7. **Planar reflection**: genangan, lantai mengilap, dan air memantulkan benda sungguhan (`Genangan`; satu per gambar karena dunianya digambar dua kali).
+8. **Animated normal**: riak air bergeser menurut nomor frame (`Genangan`).
+9. **Volumetric fog**: kabut dan berkas cahaya mengikuti bayangan matahari, mulai di belakang tokoh supaya warnanya tidak berubah (`cahaya.sinar`).
+10. **Emissive + bloom**: lampu, etalase, layar, dan jendela menyala dan berpendar secukupnya (`Untaian`, `cahaya.pendar`).
+
+Lama render pada contoh itu sekitar 3,8 detik per gambar, sebelumnya 2,1 (720x1280, satu per satu). Bila terlalu lama, kurangi `Genangan` dan jumlah daun lebih dulu.
+
+Isi `latar3d.teknik` dengan nama yang dipakai: `displacement`, `prosedural`, `daun`, `instancing`, `bayangan`, `tembus`, `pantulan`, `riak`, `kabut`, `pendar`.
