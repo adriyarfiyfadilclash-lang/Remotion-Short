@@ -345,5 +345,37 @@
    "u8": "ragu",
    "e3": "berteriak"
   }
+ },
+ "sendok": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "caca": "Caca",
+   "rendi": "Kak Rendi",
+   "ibu": "Ibu Caca"
+  },
+  "rasa": {}
+ },
+ "joget": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "raka": "Raka",
+   "yon": "Mang Yon",
+   "sinta": "Sinta",
+   "direktur": "Direktur"
+  },
+  "rasa": {}
+ },
+ "piring": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "wida": "Bu Wida",
+   "nining": "Bu Nining",
+   "aji": "Aji",
+   "dina": "Dina"
+  },
+  "rasa": {}
  }
 }
