@@ -4,6 +4,8 @@
 
 **PATOKAN UTAMA sejak 1 Jan 2027 (bagian 26, menang atas semua yang lain di berkas ini)**: semua video baru meniru video pantai dan listrik (`CERITA=pantai`, `kabel`; gambar `docs/patokan-pantai-listrik.jpg`) dalam cerita, tokoh, latar, dan cahaya. Tokoh **2D** lewat `stikAlat.ts`, `KlipStik.tsx`, `TokohKampung.tsx`, `pemeranBaru.ts`, `AkhirStik.tsx`; latar 3D dengan `<Pencahayaan ... nyata>`. Pemilik repo menolak tokoh 3D ("seperti ayam goreng yang berjalan") dan cerita nomor, kepala, botak. `src/tokoh3d` dan `src/sinema/stik3d` hanya untuk video lama; gerbang menolak cerita baru yang memakainya. Petunjuk di bawah yang menyuruh memakai tokoh 3D tinta, `TokohBaju`, `LembarBaju`, atau `panggung.ts` sudah tidak berlaku.
 
+**Bikin kesal dulu (bagian 26.8, permintaan pemilik repo 1 Jan 2027)**: setiap konten berikutnya dibuka dengan hal yang ngeselin paling lambat detik ke-6, makin menjadi minimal tiga kali, lalu terbayar. Isi `rencana.kesal`; `cek-naskah.mjs` dan gerbang menolak naskah yang tidak memuatnya.
+
 Yang berubah dari aturan lama:
 
 1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.

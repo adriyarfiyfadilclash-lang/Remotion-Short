@@ -939,3 +939,14 @@ Yang dihindari karena dinilai garing: cerita sedih yang hanya mengandalkan air m
 ### 26.7 Pemeriksaan
 - `rencana` di naskah berisi `tekaTeki`, `salahSangka`, `bukti`, `sebab` (`{ baris: [...], digambar }`), `tegang`, `bekal`, `tempat`, dan `jam`; diperiksa `node scripts/cek-naskah.mjs <cerita>`.
 - Sebelum menganimasikan: satu gambar berisi semua tokoh di tempat kejadiannya, disandingkan dengan `docs/patokan-pantai-listrik.jpg`, lalu tunggu persetujuan pengguna.
+
+### 26.8 Bikin kesal dulu (permintaan pengguna, 1 Jan 2027; wajib untuk konten berikutnya)
+Cerita dibuka dengan hal yang ngeselin, baru kemudian bikin penasaran, lalu lega atau tertawa.
+1. **Ngeselin sejak awal.** Ulahnya mulai paling lambat detik ke-6 dan terlihat di gambar, bukan cuma diceritakan narator. Ini sekaligus menjadi teka-teki gambar pertama (26.4 nomor 1).
+2. **Kesal yang dikenal semua orang**: menyerobot antrean, menyetel video keras-keras di tempat umum, mengambil kursi orang, janji "lima menit lagi", menyuruh tetapi tidak membantu, sok tahu, atau menyalahkan orang lain. Contoh ini bukan daftar wajib.
+3. **Makin menjadi.** Minimal tiga kali ulah yang meningkat sebelum sebabnya dijelaskan. Ada korban yang sabarnya habis, dan reaksinya mewakili penonton ("Ya ampun, orang ini!").
+4. **Ada sebab nyatanya.** Ulah itu berhubungan langsung dengan `sebab` (26.4 nomor 5), bukan tempelan supaya ramai.
+5. **Harus terbayar.** Pilih satu: ternyata ada alasannya, pelakunya kena batunya sendiri, atau yang marah ternyata ikut melakukannya. Penonton tidak boleh ditinggal kesal. Cara membayarnya berganti dari video ke video.
+6. **Batas**: pelakunya ngeselin, tetapi tetap lucu dan manusiawi. Bukan kekerasan, hinaan fisik, suku, atau agama, dan bukan menyiksa anak, orang tua, atau hewan. Pola yang diistirahatkan (26.5) tetap tidak dipakai, termasuk "disangka jahat ternyata menyelamatkan nyawa".
+
+Di `rencana` naskah, isi `kesal`: `{ pelaku, ulah, baris: [minimal 3 id, makin menjadi], korban, balasan: "id baris saat kesalnya terbayar", caraBalas: "ada-alasannya" | "kena-batunya" | "ikut-melakukan" }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Catat `caraBalas` di `pola` pada `src/riwayat.json`.

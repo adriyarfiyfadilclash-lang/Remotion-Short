@@ -2,6 +2,7 @@
 // src/sinema/<cerita>Naskah.json perlu "rencana": { judul, tag: [], hook, gambarPertama, keinginan, ketakutan, tanam: ["id", "id"], akhir, cta: "id",
 //   hookPilihan: 5 kalimat, akhirPilihan: 5 kalimat, judulPilihan: 10 judul, fakta: [{ klaim, sumber: "https://..." }],
 //   tekaTeki, salahSangka, bukti, sebab: { baris: ["id", ...], digambar }, tegang: "id baris sesudah momen tegang", bekal, tempat: [1-2 tempat], jam: 0-24,   (bagian 26.7)
+//   kesal: { pelaku, ulah, baris: ["id", "id", "id"], korban, balasan: "id", caraBalas },   (bagian 26.8)
 //   pemeran: [{ nama, utama, umur, tubuh, kepala, rambut, baju, aksesoris, sifat }], adegan: [{ baris: "id", baru }], lucu: [{ baris: "id", tebakan, kejadian }] }
 import { readFileSync } from "node:fs";
 
@@ -79,6 +80,24 @@ for (const a of baru) if (!ada(a.baris)) gagal.push(`rencana.adegan "${a.baris}"
 if (new Set(baru.map((a) => rapi(a.baru ?? ""))).size < baru.length) gagal.push("rencana.adegan menyebut hal baru yang sama dua kali");
 const titik = [0, ...baru.filter((a) => ada(a.baris)).map((a) => waktu[urut.get(a.baris)]).sort((a, b) => a - b), waktu.at(-1)];
 for (let i = 1; i < titik.length; i++) if (titik[i] - titik[i - 1] > 10) gagal.push(`sekitar detik ${Math.round(titik[i - 1])}-${Math.round(titik[i])} tidak ada hal baru (paling lama 10 detik)`);
+
+// Bikin kesal dulu (26.8); enam cerita ini dibuat sebelum aturannya ada
+const BALAS = ["ada-alasannya", "kena-batunya", "ikut-melakukan"], k = r.kesal;
+if (!["rel", "lebah", "wajan", "salju", "pesawat", "petir"].includes(c)) {
+  if (!k) gagal.push("rencana.kesal belum diisi; cerita harus dibuka dengan hal yang ngeselin (26.8)");
+  else {
+    const ulah = [...new Set((k.baris ?? []).filter(ada))].sort((a, b) => urut.get(a) - urut.get(b));
+    for (const n of ["pelaku", "korban"]) if (!k[n]?.trim()) gagal.push(`rencana.kesal.${n} belum diisi`);
+    if ((k.ulah ?? "").trim().length < 15) gagal.push("rencana.kesal.ulah: tulis ulah ngeselin yang terlihat di gambar");
+    if (ulah.length < 3) gagal.push("rencana.kesal.baris harus menunjuk minimal 3 baris ulah yang makin menjadi");
+    if (ulah.length && waktu[urut.get(ulah[0])] > 6) gagal.push(`ulah ngeselin baru mulai detik ${Math.round(waktu[urut.get(ulah[0])])}, paling lambat detik 6`);
+    if (ulah.length >= 3 && jelas.length && urut.get(ulah[2]) >= Math.min(...jelas.map((id) => urut.get(id)))) gagal.push("tiga ulah ngeselin harus terjadi sebelum sebabnya dijelaskan");
+    if (!ada(k.balasan)) gagal.push("rencana.kesal.balasan harus id baris saat kesalnya terbayar");
+    else if (ulah.length && urut.get(k.balasan) <= urut.get(ulah.at(-1))) gagal.push("rencana.kesal.balasan harus sesudah ulah terakhir");
+    if (!BALAS.includes(k.caraBalas)) gagal.push(`rencana.kesal.caraBalas bukan salah satu: ${BALAS.join(", ")}`);
+    if (lalu.at(-1)?.pola.caraBalas === k.caraBalas && k.caraBalas) gagal.push(`cara membayar kesal "${k.caraBalas}" sama dengan video sebelumnya`);
+  }
+}
 
 // Komedi (25.5)
 const lucu = (r.lucu ?? []).filter((l) => ada(l.baris) && l.tebakan?.trim() && l.kejadian?.trim());
