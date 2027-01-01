@@ -1,0 +1,468 @@
+{
+  "catatan": "Ditulis 1 Jan 2027 dengan patokan pantai dan listrik (bagian 26). Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Tiap Disiram, Apinya Makin Besar",
+    "tag": [
+      "minyakpanas",
+      "gorengan",
+      "kakilima",
+      "damkar"
+    ],
+    "hook": "janji-tokoh",
+    "gambarPertama": "Bu Menik bertolak pinggang membelakangi wajan yang menyala setinggi badannya, sementara pembeli mulai mengambil gorengan",
+    "keinginan": "Bu Menik ingin membuktikan dirinya ahli dan tidak rugi",
+    "ketakutan": "Bu Menik takut malu di depan pelanggan",
+    "tekaTeki": "Kenapa api ini makin besar setiap kali disiram air?",
+    "salahSangka": "Semua orang yakin airnya kurang banyak",
+    "bukti": "Satu tetes air saja sudah membuat api meloncat",
+    "sebab": {
+      "baris": [
+        "n4",
+        "n5",
+        "n10",
+        "n6",
+        "n7"
+      ],
+      "digambar": "Kamera menyelam bersama satu tetes ke dalam wajan: tetes biru tenggelam, meletus jadi uap putih, mendorong minyak menyala ke atas; panah udara biru terputus saat ditutup"
+    },
+    "tegang": "p3",
+    "bekal": "Minyak terbakar: matikan kompor, geser tutup dari samping, tunggu dingin; jangan disiram atau dipindah",
+    "tempat": [
+      "lapangan tepi sungai dengan gerobak gorengan"
+    ],
+    "jam": 16.8,
+    "akhir": "makin-parah",
+    "cta": "n9",
+    "tanam": [
+      "p3",
+      "n7"
+    ],
+    "hookPilihan": [
+      "Kalau api ini tidak padam, gorengannya gratis! (janji-tokoh, DIPILIH: penonton dan pembeli menunggu ia gagal)",
+      "Jangan siram! Nanti apinya terbang! (tuduhan)",
+      "Anak ini menghalangi orang memadamkan api. (gerak-aneh)",
+      "Satu tetes air, satu bola api. (benda-janggal)",
+      "Airnya seember. Mereka belum tahu. (rahasia-penonton)"
+    ],
+    "akhirPilihan": [
+      "Topi Pak Sarip menyala, kepalanya ditutup tutup panci (DIPILIH)",
+      "Dodo menagih gorengan gratis tiap hari",
+      "Es Pak Sarip habis meleleh",
+      "Bu Menik ganti jualan es",
+      "Rara memberi surat tilang api"
+    ],
+    "judulPilihan": [
+      "Tiap Disiram, Apinya Makin Besar",
+      "Satu Tetes Air, Satu Bola Api",
+      "Kalau Tidak Padam, Gorengannya Gratis",
+      "Jangan Siram Wajan Bu Menik",
+      "Apinya Kenyang Minum Air",
+      "Seember Es Lawan Satu Wajan",
+      "Tutupnya Dipakai Jadi Piring",
+      "Api Ini Takut pada Tutup",
+      "Penjual Ini Kalah Taruhan dengan Api",
+      "Yang Dikira Obat Malah Bensin"
+    ],
+    "fakta": [
+      {
+        "klaim": "Air lebih berat daripada minyak, tenggelam, langsung menjadi uap, dan melempar minyak menyala",
+        "sumber": "https://www.popmama.com/big-kid/10-12-years-old/verina-intan-l/bahaya-menyiram-air-ke-minyak-terbakar-dan-solusi-mengatasinya"
+      },
+      {
+        "klaim": "Matikan kompor, geser tutup ke atas wajan, jangan dipindah, biarkan tertutup sampai dingin",
+        "sumber": "https://cambridgema.gov/en/cfd/News/2023/05/cookingfiresafety"
+      },
+      {
+        "klaim": "Api yang tidak terkendali: tinggalkan dan panggil pemadam",
+        "sumber": "https://cambridgema.gov/en/cfd/News/2023/05/cookingfiresafety"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Bu Menik",
+        "umur": "dewasa",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "kerudung kuning dengan poni keluar",
+        "baju": "kaos panjang dan celemek",
+        "aksesoris": "sutil di pinggang",
+        "sifat": "Sok ahli dan gengsi mengaku salah",
+        "utama": true
+      },
+      {
+        "nama": "Dodo",
+        "umur": "remaja",
+        "tubuh": "bulat",
+        "kepala": "lebar",
+        "rambut": "mangkuk",
+        "baju": "kaos sepak bola",
+        "aksesoris": "tutup wajan",
+        "sifat": "Lapar dan perhitungan, tidak peduli keadaan"
+      },
+      {
+        "nama": "Pak Sarip",
+        "umur": "tua",
+        "tubuh": "sedang",
+        "kepala": "kotak",
+        "rambut": "topi rajut dengan jenggot putih",
+        "baju": "rompi dan sarung",
+        "aksesoris": "ember es",
+        "sifat": "Baik hati tetapi bergerak sebelum berpikir"
+      },
+      {
+        "nama": "Rara",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat",
+        "rambut": "helm pemadam mainan",
+        "baju": "jas hujan merah",
+        "aksesoris": "peluit",
+        "sifat": "Serius sekali seperti komandan"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "d2",
+        "tebakan": "Dodo ikut panik",
+        "kejadian": "Dodo senang karena gorengannya jadi gratis"
+      },
+      {
+        "baris": "p3",
+        "tebakan": "Pak Sarip berteriak",
+        "kejadian": "Ia bilang topinya hangat dengan tenang"
+      },
+      {
+        "baris": "d3",
+        "tebakan": "Dodo berteriak kebakaran",
+        "kejadian": "Ia mengabarkan tenda ikut digoreng sambil mengunyah"
+      },
+      {
+        "baris": "d4",
+        "tebakan": "Tutupnya hilang",
+        "kejadian": "Tutup itu sejak awal dipakai Dodo jadi piring"
+      },
+      {
+        "baris": "m6",
+        "tebakan": "Topinya disiram air",
+        "kejadian": "Kepalanya ditutup seperti wajan, dengan pesan yang sama"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "m1",
+        "baru": "Bu Menik bertolak pinggang, wajannya menyala setinggi badan"
+      },
+      {
+        "baris": "d1",
+        "baru": "Dodo langsung mengambil tutup wajan untuk jadi piring"
+      },
+      {
+        "baris": "n1",
+        "baru": "Gayung diayun seperti pahlawan"
+      },
+      {
+        "baris": "d2",
+        "baru": "Bola api menyambar, poni Bu Menik berdiri"
+      },
+      {
+        "baris": "m2",
+        "baru": "Bu Menik menyalahkan gayungnya"
+      },
+      {
+        "baris": "n2",
+        "baru": "Siraman kedua, api menjilat papan harga"
+      },
+      {
+        "baris": "p1",
+        "baru": "Tukang es datang berlari membawa ember penuh"
+      },
+      {
+        "baris": "r1",
+        "baru": "Anak kecil berhelm pemadam merentangkan tangan"
+      },
+      {
+        "baris": "n3",
+        "baru": "Satu tetes jatuh sangat pelan, semua orang mengikutinya dengan mata"
+      },
+      {
+        "baris": "p3",
+        "baru": "Api meloncat ke udara, ujung topi Pak Sarip berasap"
+      },
+      {
+        "baris": "m7",
+        "baru": "Bu Menik membungkuk mengintip wajannya"
+      },
+      {
+        "baris": "n4",
+        "baru": "Waktu diputar balik, kamera menyelam bersama tetes biru ke dalam minyak keemasan"
+      },
+      {
+        "baris": "n5",
+        "baru": "Tetes menyentuh dasar, diam sekejap, lalu meletus putih"
+      },
+      {
+        "baris": "n10",
+        "baru": "Kamera terlempar keluar bersama minyak menyala, melewati muka Bu Menik"
+      },
+      {
+        "baris": "m3",
+        "baru": "Bu Menik menurunkan gayungnya"
+      },
+      {
+        "baris": "d3",
+        "baru": "Tepi tenda mulai terbakar"
+      },
+      {
+        "baris": "p4",
+        "baru": "Pak Sarip meraih gagang wajan"
+      },
+      {
+        "baris": "r3",
+        "baru": "Rara menahan Pak Sarip, minyak bergoyang di bibir wajan"
+      },
+      {
+        "baris": "m8",
+        "baru": "Bu Menik menarik napas panjang bersiap meniup"
+      },
+      {
+        "baris": "r5",
+        "baru": "Rara menutup mulut Bu Menik, apinya condong mengikuti napasnya"
+      },
+      {
+        "baris": "n6",
+        "baru": "Aliran udara biru terlihat berputar masuk ke api dari segala sisi"
+      },
+      {
+        "baris": "m4",
+        "baru": "Semua mencari di bawah gerobak"
+      },
+      {
+        "baris": "d4",
+        "baru": "Dodo menuang gorengannya dan menyerahkan tutup"
+      },
+      {
+        "baris": "n7",
+        "baru": "Panah udara terputus, api mengecil lalu hilang"
+      },
+      {
+        "baris": "d5",
+        "baru": "Dodo mengembalikan gorengannya satu per satu"
+      },
+      {
+        "baris": "m5",
+        "baru": "Bu Menik mengaku kalah dan menepuk helm Rara"
+      },
+      {
+        "baris": "n8",
+        "baru": "Tepi tenda dipadamkan petugas"
+      },
+      {
+        "baris": "n9",
+        "baru": "Semua menoleh pelan ke arah penonton"
+      },
+      {
+        "baris": "r4",
+        "baru": "Api kecil di topi Pak Sarip ternyata tumbuh"
+      },
+      {
+        "baris": "m6",
+        "baru": "Bu Menik menutup kepala Pak Sarip dengan tutup panci"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "m1",
+      "siapa": "menik",
+      "rasa": "lantang",
+      "teks": "Kalau api ini tidak padam, gorengannya gratis!"
+    },
+    {
+      "id": "d1",
+      "siapa": "dodo",
+      "rasa": "berharap",
+      "teks": "Semuanya, Bu?"
+    },
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Bu Menik percaya diri. Yang terbakar cuma satu wajan. Airnya satu gayung."
+    },
+    {
+      "id": "d2",
+      "siapa": "dodo",
+      "rasa": "senang",
+      "teks": "Jadi gratis, ya, Bu?"
+    },
+    {
+      "id": "m2",
+      "siapa": "menik",
+      "rasa": "gengsi",
+      "teks": "Airnya kurang banyak!"
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "heran",
+      "teks": "Kedengarannya masuk akal. Tapi tiap kali disiram, apinya malah makin tinggi."
+    },
+    {
+      "id": "p1",
+      "siapa": "sarip",
+      "rasa": "semangat",
+      "teks": "Pakai air es saya, Bu! Seember!"
+    },
+    {
+      "id": "r1",
+      "siapa": "rara",
+      "rasa": "berteriak",
+      "teks": "Jangan! Nanti apinya terbang!"
+    },
+    {
+      "id": "p2",
+      "siapa": "sarip",
+      "rasa": "menertawakan",
+      "teks": "Mana ada api terbang."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "berbisik",
+      "teks": "Lalu, satu tetes jatuh dari ember itu."
+    },
+    {
+      "id": "p3",
+      "siapa": "sarip",
+      "rasa": "pelan kaget",
+      "teks": "Topi saya hangat."
+    },
+    {
+      "id": "m7",
+      "siapa": "menik",
+      "rasa": "bingung",
+      "teks": "Satu tetes, kok, bisa segitu?"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "mengajak",
+      "teks": "Ayo ikuti tetesnya. Air lebih berat daripada minyak, jadi dia tidak memadamkan apa-apa. Dia tenggelam."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Lalu dia mendarat di dasar wajan, yang panasnya jauh di atas titik didih. Dia tidak sempat mendidih. Dia meledak jadi uap."
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Uap itu melempar minyak yang menyala ke udara. Itu baru satu tetes. Tadi Bu Menik menyiram segayung."
+    },
+    {
+      "id": "m3",
+      "siapa": "menik",
+      "rasa": "malu",
+      "teks": "Jadi, dari tadi saya memberi makan apinya?"
+    },
+    {
+      "id": "r2",
+      "siapa": "rara",
+      "rasa": "serius",
+      "teks": "Iya, Bu. Sampai kenyang."
+    },
+    {
+      "id": "d3",
+      "siapa": "dodo",
+      "rasa": "sambil mengunyah",
+      "teks": "Bu, tendanya ikut digoreng."
+    },
+    {
+      "id": "p4",
+      "siapa": "sarip",
+      "rasa": "panik",
+      "teks": "Wajannya saya angkat, ya!"
+    },
+    {
+      "id": "r3",
+      "siapa": "rara",
+      "rasa": "tegas",
+      "teks": "Jangan dipindah! Nanti tumpah!"
+    },
+    {
+      "id": "m8",
+      "siapa": "menik",
+      "rasa": "bingung",
+      "teks": "Terus diapakan? Ditiup?"
+    },
+    {
+      "id": "r5",
+      "siapa": "rara",
+      "rasa": "datar",
+      "teks": "Ibu kira ini lilin ulang tahun?"
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "tenang",
+      "teks": "Justru itu makanannya. Api ini hidup dari udara di sekitarnya. Putuskan jalannya, dia mati sendiri."
+    },
+    {
+      "id": "m4",
+      "siapa": "menik",
+      "rasa": "panik",
+      "teks": "Tutup wajannya mana?"
+    },
+    {
+      "id": "d4",
+      "siapa": "dodo",
+      "rasa": "bersalah",
+      "teks": "Ini, Bu. Saya jadikan piring."
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "jelas",
+      "teks": "Matikan kompor. Geser tutupnya dari samping. Biarkan sampai dingin, jangan diintip."
+    },
+    {
+      "id": "d5",
+      "siapa": "dodo",
+      "rasa": "sedih",
+      "teks": "Padam, Bu? Jadi bayar?"
+    },
+    {
+      "id": "m5",
+      "siapa": "menik",
+      "rasa": "lega",
+      "teks": "Gratis. Ibu memang kalah."
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "serius",
+      "teks": "Kalau apinya sudah ke mana-mana, tinggalkan, lalu panggil pemadam."
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Jujur saja. Tadi kamu juga mau mengambil air, kan?"
+    },
+    {
+      "id": "r4",
+      "siapa": "rara",
+      "rasa": "datar",
+      "teks": "Pak, topinya masih menyala."
+    },
+    {
+      "id": "m6",
+      "siapa": "menik",
+      "rasa": "datar",
+      "teks": "Ditutup, Pak. Jangan diintip."
+    }
+  ],
+  "suara": {}
+}

@@ -915,6 +915,10 @@ Penilaian pengguna atas video nomor, kepala, dan botak (serta gaya tokoh 3D sebe
 4. **Satu benda membuktikannya** di depan mata (bebek hanyut melawan angin; kabel di atap angkot).
 5. **Sebab aslinya nyata**: alam, tubuh, benda, atau teknologi, dan bersumber. Ini mesin ceritanya, bukan selipan fakta.
 6. **Sebab itu digambar di dalam dunia**: panah di air, kilat di badan, riak di tanah, kamera dari atas. Tidak memakai kartu yang menutupi layar.
+   - **Penjelasan lahir dari cerita** (permintaan pengguna, 1 Jan 2027: "natural penjelasannya, bukan cuma menempel kayak gambar kertas di atas layar"). Tokoh bertanya, salah mencoba, atau memeragakan; barulah narator menyambung. Penjelasan tidak pernah memotong cerita untuk memberi pelajaran.
+   - Kalimatnya seperti orang bercerita: satu perumpamaan yang lucu atau gampang dibayangkan ("seperti burung yang hinggap di kabel"), kata "dia" untuk benda, tanpa istilah yang tidak perlu.
+   - Penonton diajak ikut: kamera menyelam, terbang, atau melihat dari mata benda itu. Paling lama dua atau tiga kalimat, lalu tokoh bereaksi dan ceritanya maju.
+   - Dilarang: kartu, papan, atau gambar datar yang ditempel di layar, dan angka tanpa kejadian.
 7. **Keadaan makin genting** karena pilihan tokoh, lalu caranya keluar dari masalah diperagakan tokoh.
 8. **Penonton pulang membawa sesuatu yang bisa dipakai besok.**
 9. **Lucunya datang dari tokoh yang serius di tengah keadaan genting**, lewat kalimat pendek dan gerak tubuh. Tidak ada lelucon yang berdiri sendiri.

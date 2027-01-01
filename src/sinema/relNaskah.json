@@ -1,0 +1,436 @@
+{
+  "catatan": "Ditulis 1 Jan 2027 dengan patokan pantai dan listrik (bagian 26). Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Kereta Datang, Mereka Malah Mendekat",
+    "tag": [
+      "perlintasan",
+      "keretaapi",
+      "durian",
+      "mobilmogok"
+    ],
+    "hook": "gerak-aneh",
+    "gambarPertama": "Nenek berkebaya mengangkat kainnya, berlari menyongsong kereta bersama sopir dan bocah; di belakang mereka pikap penuh durian melintang di rel",
+    "keinginan": "Dadang ingin menyelamatkan duriannya senilai dua juta",
+    "ketakutan": "Dadang takut pulang tanpa uang",
+    "tekaTeki": "Kenapa orang justru berlari ke arah kereta yang datang?",
+    "salahSangka": "Kiki dan penonton mengira paling aman lari menjauh searah laju kereta",
+    "bukti": "Durian yang terlempar menghujani tempat yang tadi mau dituju Kiki",
+    "sebab": {
+      "baris": [
+        "n4",
+        "n10",
+        "s7",
+        "k6",
+        "n5",
+        "n6",
+        "k4",
+        "n7"
+      ],
+      "digambar": "Nenek memeragakan dengan menendang satu durian; panah merah menyebar di tanah mengikuti jalur durian itu, jalur hijau menyala di rumput, lalu durian betul-betul terlempar"
+    },
+    "tegang": "k4",
+    "bekal": "Mogok di rel: tinggalkan mobil, jauhi rel serong ke arah datangnya kereta, hubungi petugas",
+    "tempat": [
+      "perlintasan kecil tanpa palang di tepi sawah"
+    ],
+    "jam": 16,
+    "akhir": "gambar-lawan-ucapan",
+    "cta": "n9",
+    "tanam": [
+      "s4",
+      "k4"
+    ],
+    "hookPilihan": [
+      "Kereta datang. Tiga orang ini malah lari ke arahnya. (gerak-aneh, DIPILIH: gambarnya langsung mustahil)",
+      "Turun, atau ikut jadi durian! (tuduhan)",
+      "Kenapa ada lima puluh durian di atas tiang sinyal? (benda-janggal)",
+      "Sumpah, sekali lagi pasti hidup! (janji-tokoh)",
+      "Mereka belum tahu, keretanya sudah di tikungan. (rahasia-penonton)"
+    ],
+    "akhirPilihan": [
+      "Dadang bilang sudah aman, durian terakhir jatuh dari tiang (DIPILIH)",
+      "Kiki membuka warung durian pecah",
+      "Masinis turun dan menawar duriannya",
+      "Mesin pikap ringsek tiba-tiba hidup",
+      "Nenek menjual pecel rasa durian"
+    ],
+    "judulPilihan": [
+      "Kereta Datang, Mereka Malah Mendekat",
+      "Jangan Lari ke Sana, Nanti Dikejar Durian",
+      "Nenek Ini Lari ke Arah Kereta",
+      "Lima Puluh Durian di Tiang Sinyal",
+      "Salah Lari Lima Langkah dari Rel",
+      "Durian Dua Juta di Atas Rel",
+      "Dompet Bisa Dibeli, Dadang Cuma Satu",
+      "Mogok di Tempat Paling Salah",
+      "Arah Lari yang Dikira Gila",
+      "Yang Menjauh Justru Kena"
+    ],
+    "fakta": [
+      {
+        "klaim": "Keluar dari mobil, jauhi rel, dan bergerak serong 45 derajat ke arah datangnya kereta supaya tidak terkena pecahan",
+        "sumber": "https://new.oli.org/sites/default/files/2019-10/What-To-Do-at-a-Crossing_LessonPlan.pdf"
+      },
+      {
+        "klaim": "Pecahan terlempar searah laju kereta",
+        "sumber": "https://laist.com/news/kpcc-archive/faq-you-re-stuck-on-train-tracks-what-do-you-do"
+      },
+      {
+        "klaim": "Simulasi KAI: dari 100 km/jam butuh sekitar 505 meter untuk berhenti, tergantung keadaan",
+        "sumber": "https://ekonomi.bisnis.com/read/20260721/98/1989709/alasan-kereta-api-tak-bisa-mengerem-mendadak-simak-penjelasannya"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Nek Sumi",
+        "umur": "tua",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "sanggul putih dengan tusuk konde",
+        "baju": "kebaya kutu baru dan kain jarik",
+        "aksesoris": "bakul pecel",
+        "sifat": "Tegas dan bicaranya seperti membentak, padahal sayang",
+        "utama": true
+      },
+      {
+        "nama": "Bang Dadang",
+        "umur": "dewasa",
+        "tubuh": "bulat",
+        "kepala": "lebar",
+        "rambut": "cepak dengan topi jerami",
+        "baju": "kaos singlet dan celana pendek",
+        "aksesoris": "kunci pikap bergantungan durian",
+        "sifat": "Sayang barang melebihi nyawa"
+      },
+      {
+        "nama": "Kiki",
+        "umur": "anak",
+        "tubuh": "sedang",
+        "kepala": "bulat",
+        "rambut": "jambul tegak",
+        "baju": "kaos bergaris",
+        "aksesoris": "ketapel di saku",
+        "sifat": "Selalu lari duluan sebelum berpikir"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "d3",
+        "tebakan": "Pikapnya bergeser sedikit",
+        "kejadian": "Sandalnya yang maju, pikapnya diam"
+      },
+      {
+        "baris": "s3",
+        "tebakan": "Nenek membantu mendorong",
+        "kejadian": "Nenek bertanya datar, lampu kereta muncul di belakangnya"
+      },
+      {
+        "baris": "s4",
+        "tebakan": "Peringatan biasa",
+        "kejadian": "Ancaman dikejar durian, dan nanti sungguh terjadi"
+      },
+      {
+        "baris": "k6",
+        "tebakan": "Kiki membantah",
+        "kejadian": "Kiki sadar durian mendarat persis di tempat pilihannya"
+      },
+      {
+        "baris": "n7",
+        "tebakan": "Jalan kosong",
+        "kejadian": "Tempat itu sudah tertancap durian"
+      },
+      {
+        "baris": "d6",
+        "tebakan": "Cerita selesai dengan tenang",
+        "kejadian": "Durian terakhir jatuh tepat di belakangnya"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Tiga orang berlari menyongsong kereta"
+      },
+      {
+        "baris": "s1",
+        "baru": "Nenek sengaja memilih arah itu"
+      },
+      {
+        "baris": "n2",
+        "baru": "Pikap durian mogok di atas rel"
+      },
+      {
+        "baris": "d1",
+        "baru": "Dadang terus memutar kunci, mesin cuma batuk"
+      },
+      {
+        "baris": "d2",
+        "baru": "Dadang memeluk duriannya, menolak turun"
+      },
+      {
+        "baris": "k2",
+        "baru": "Kerikil di samping rel mulai berloncatan"
+      },
+      {
+        "baris": "n3",
+        "baru": "Nenek menempelkan telapak ke rel dan wajahnya berubah"
+      },
+      {
+        "baris": "k5",
+        "baru": "Kiki melambai ke lampu kereta yang muncul di tikungan"
+      },
+      {
+        "baris": "n4",
+        "baru": "Roda kereta mengerem dan memercikkan api, keretanya tetap meluncur"
+      },
+      {
+        "baris": "n10",
+        "baru": "Kamera terbang menyusuri rel melewati lima lapangan bola, berhenti tepat di pikap"
+      },
+      {
+        "baris": "d3",
+        "baru": "Dadang mendorong, sandalnya yang maju, mobilnya tidak"
+      },
+      {
+        "baris": "s3",
+        "baru": "Klakson kereta memotong ucapan Dadang"
+      },
+      {
+        "baris": "k3",
+        "baru": "Kiki menunjuk arah yang searah laju kereta"
+      },
+      {
+        "baris": "s4",
+        "baru": "Nenek menarik kerah Kiki"
+      },
+      {
+        "baris": "s7",
+        "baru": "Mereka sudah di tepi rel; Nenek menendang satu durian yang jatuh, durian menggelinding jauh ke depan"
+      },
+      {
+        "baris": "k6",
+        "baru": "Durian itu berhenti persis di tempat yang ditunjuk Kiki"
+      },
+      {
+        "baris": "n5",
+        "baru": "Panah merah menyebar di tanah mengikuti jalur durian tadi, makin banyak dan makin lebar"
+      },
+      {
+        "baris": "n6",
+        "baru": "Jalur hijau menyala di rumput di bawah kaki mereka, sama dengan gambar pembuka"
+      },
+      {
+        "baris": "d4",
+        "baru": "Dadang berbalik ke pikap saat klakson berbunyi"
+      },
+      {
+        "baris": "s5",
+        "baru": "Nenek memegang tangan Dadang, ia akhirnya ikut lari"
+      },
+      {
+        "baris": "k4",
+        "baru": "Pikap terpental, durian menghujani jalan"
+      },
+      {
+        "baris": "n7",
+        "baru": "Jalan di sisi sana tertancap puluhan durian"
+      },
+      {
+        "baris": "d5",
+        "baru": "Dadang duduk memegang satu kulit durian"
+      },
+      {
+        "baris": "s6",
+        "baru": "Nenek menyodorkan pecel, Dadang tersenyum"
+      },
+      {
+        "baris": "n8",
+        "baru": "Petugas datang memasang bendera merah"
+      },
+      {
+        "baris": "n9",
+        "baru": "Ketiganya menoleh ke pikap yang ringsek"
+      },
+      {
+        "baris": "d6",
+        "baru": "Satu durian terakhir di tiang sinyal bergoyang tepat di atas Dadang"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Kereta datang. Tiga orang ini malah lari ke arahnya."
+    },
+    {
+      "id": "k1",
+      "siapa": "kiki",
+      "rasa": "panik",
+      "teks": "Nek! Keretanya di depan kita!"
+    },
+    {
+      "id": "s1",
+      "siapa": "sumi",
+      "rasa": "tegas",
+      "teks": "Justru itu! Ikut Nenek!"
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Dua menit sebelumnya, pikap ini masih penuh durian. Lalu, tepat di atas rel, mesinnya mati."
+    },
+    {
+      "id": "d1",
+      "siapa": "dadang",
+      "rasa": "sok tenang",
+      "teks": "Tenang. Sekali lagi pasti hidup."
+    },
+    {
+      "id": "s2",
+      "siapa": "sumi",
+      "rasa": "tegas",
+      "teks": "Turun, Dang. Sekarang."
+    },
+    {
+      "id": "d2",
+      "siapa": "dadang",
+      "rasa": "sayang barang",
+      "teks": "Nek, ini durian dua juta!"
+    },
+    {
+      "id": "k2",
+      "siapa": "kiki",
+      "rasa": "heran",
+      "teks": "Bang, kok kerikilnya goyang?"
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Tiga puluh tahun Nek Sumi jualan pecel di stasiun. Dia hafal getaran itu."
+    },
+    {
+      "id": "k5",
+      "siapa": "kiki",
+      "rasa": "berharap",
+      "teks": "Masinisnya lihat kita, kan? Tinggal direm!"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Masinisnya sudah mengerem. Tapi kereta itu seperti bapak-bapak di perosotan. Sekali meluncur, susah berhenti."
+    },
+    {
+      "id": "n10",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Dari seratus kilometer per jam, ia baru berhenti setelah sekitar lima ratus meter. Hampir lima lapangan bola."
+    },
+    {
+      "id": "d3",
+      "siapa": "dadang",
+      "rasa": "ngotot",
+      "teks": "Kalau begitu, saya dorong!"
+    },
+    {
+      "id": "s3",
+      "siapa": "sumi",
+      "rasa": "datar",
+      "teks": "Didorong atau ditabrak, duluan mana?"
+    },
+    {
+      "id": "k3",
+      "siapa": "kiki",
+      "rasa": "panik",
+      "teks": "Ayo lari ke sana, Nek! Menjauh!"
+    },
+    {
+      "id": "s4",
+      "siapa": "sumi",
+      "rasa": "berteriak",
+      "teks": "Jangan ke situ! Nanti dikejar durian!"
+    },
+    {
+      "id": "s7",
+      "siapa": "sumi",
+      "rasa": "cepat",
+      "teks": "Lihat. Durian ini Nenek tendang. Jatuhnya ke mana?"
+    },
+    {
+      "id": "k6",
+      "siapa": "kiki",
+      "rasa": "baru sadar",
+      "teks": "Ke tempat yang mau saya tuju."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "serius",
+      "teks": "Nah. Sebentar lagi, yang menendang bukan kaki Nenek. Semua yang ada di rel akan terlempar searah laju kereta."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "tegas",
+      "teks": "Jadi mereka lari menjauhi rel, serong ke arah datangnya kereta. Kelihatannya gila. Padahal pecahannya terbang ke sisi yang lain."
+    },
+    {
+      "id": "d4",
+      "siapa": "dadang",
+      "rasa": "panik",
+      "teks": "Dompet saya ketinggalan!"
+    },
+    {
+      "id": "s5",
+      "siapa": "sumi",
+      "rasa": "lirih tegas",
+      "teks": "Dompet bisa dibeli. Dadang cuma satu."
+    },
+    {
+      "id": "k4",
+      "siapa": "kiki",
+      "rasa": "melongo",
+      "teks": "Nek, duriannya terbang."
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "lega",
+      "teks": "Semua selamat. Dan tempat yang tadi mau dituju Kiki, sekarang kebun durian."
+    },
+    {
+      "id": "d5",
+      "siapa": "dadang",
+      "rasa": "lemas",
+      "teks": "Dua juta, Nek."
+    },
+    {
+      "id": "s6",
+      "siapa": "sumi",
+      "rasa": "hangat",
+      "teks": "Kamu lebih mahal."
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "jelas",
+      "teks": "Kalau mogok di rel, tinggalkan mobilnya, jauhi rel, lalu hubungi petugas kereta."
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "rasa": "bertanya",
+      "teks": "Kalau kamu di pikap itu, apa yang paling susah kamu tinggalkan?"
+    },
+    {
+      "id": "d6",
+      "siapa": "dadang",
+      "rasa": "lega",
+      "teks": "Sudah aman, Nek."
+    }
+  ],
+  "suara": {}
+}

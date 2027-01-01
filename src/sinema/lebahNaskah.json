@@ -1,0 +1,453 @@
+{
+  "catatan": "Ditulis 1 Jan 2027 dengan patokan pantai dan listrik (bagian 26). Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Bau Pisang, Tapi Tidak Ada Pisang",
+    "tag": [
+      "lebah",
+      "disengatlebah",
+      "kebunpisang",
+      "misteri"
+    ],
+    "hook": "tuduhan",
+    "gambarPertama": "Bu Tarsih mengacungkan tandan pisang yang tinggal batangnya dan mengendus baju Wawan yang mundur ketakutan; seekor lebah berputar di belakangnya",
+    "keinginan": "Wawan ingin membuktikan dirinya bukan pencuri",
+    "ketakutan": "Wawan takut dicap maling sekampung",
+    "tekaTeki": "Kenapa Wawan bau pisang padahal tidak menyentuh pisang?",
+    "salahSangka": "Bu Tarsih yakin bau itu bukti pencurian, Wawan yakin satu lebah tidak berbahaya",
+    "bukti": "Lebah yang terus bertambah dan selalu hinggap di titik sengatan yang sama",
+    "sebab": {
+      "baris": [
+        "n3",
+        "n4",
+        "n9",
+        "w4",
+        "n5",
+        "n6"
+      ],
+      "digambar": "Dunia dilihat dari mata lebah: semuanya kelabu, hanya bahu Wawan menyala kuning. Kabut kuning keluar dari titik sengatan di bahu, memanjang mengikuti larinya Wawan, dan lebah terbang menyusuri jalur kabut itu"
+    },
+    "tegang": "m2",
+    "bekal": "Dikejar lebah: lari, lindungi muka, masuk ruangan tertutup, jangan menepuk, jangan ke air",
+    "tempat": [
+      "kebun pisang dengan kolam ikan"
+    ],
+    "jam": 8.5,
+    "akhir": "diam-canggung",
+    "cta": "n8",
+    "tanam": [
+      "m1",
+      "m5"
+    ],
+    "hookPilihan": [
+      "Siapa yang makan pisang saya? (tuduhan, DIPILIH: penonton langsung memihak dan menebak)",
+      "Dia bau pisang, padahal tidak makan pisang. (benda-janggal)",
+      "Lari, pisang! Lari! (gerak-aneh)",
+      "Satu lebah saja, saya tidak takut! (janji-tokoh)",
+      "Kamu tahu siapa pelakunya. Dia belum. (rahasia-penonton)"
+    ],
+    "akhirPilihan": [
+      "Kulit pisang menjuntai dari topi Mbah Darmo (DIPILIH)",
+      "Bu Tarsih ternyata lupa sudah menjual pisangnya",
+      "Lebah ikut naik mobil pulang",
+      "Wawan disuruh membayar pisang juga",
+      "Tini menuduh monyet"
+    ],
+    "judulPilihan": [
+      "Bau Pisang, Tapi Tidak Ada Pisang",
+      "Lari, Pisang! Lari!",
+      "Siapa yang Makan Pisang Bu Tarsih",
+      "Satu Lebah, Lalu Dua Puluh",
+      "Jangan Sembunyi di Kolam",
+      "Lebah Itu Mengejar Bau",
+      "Sembilan Pisang Hilang di Hari Minggu",
+      "Pemuda Ini Dikira Pisang",
+      "Satu Tepukan yang Memanggil Ratusan",
+      "Maling Pisang Tanpa Pisang"
+    ],
+    "fakta": [
+      {
+        "klaim": "Zat utama bau tanda bahaya sengat lebah adalah isopentil asetat, yang berbau pisang",
+        "sumber": "https://www.chm.bris.ac.uk/motm/ethylacetate/bee.htm"
+      },
+      {
+        "klaim": "Bau dari bekas sengatan mengajak lebah lain menyengat di dekatnya",
+        "sumber": "https://www.chm.bris.ac.uk/motm/ethylacetate/bee.htm"
+      },
+      {
+        "klaim": "Jangan masuk air, lebah bisa menunggu di atasnya",
+        "sumber": "https://www.mentalfloss.com/columns/survival-tactics/never-jump-into-water-to-avoid-bee-attack"
+      },
+      {
+        "klaim": "Lindungi kepala, lari ke tempat tertutup, sengat jangan dicubit",
+        "sumber": "https://www.sandiego.gov/sites/default/files/africanized_honey_bees.pdf"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Wawan",
+        "umur": "muda",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "gondrong diikat",
+        "baju": "kemeja pantai kebesaran",
+        "aksesoris": "gulungan benang layangan",
+        "sifat": "Gengsi, tidak pernah mau mengaku takut",
+        "utama": true
+      },
+      {
+        "nama": "Bu Tarsih",
+        "umur": "dewasa",
+        "tubuh": "bulat",
+        "kepala": "bulat",
+        "rambut": "kerudung ungu",
+        "baju": "daster batik",
+        "aksesoris": "kunci mobil di leher",
+        "sifat": "Galak dan sangat menjaga kebersihan mobilnya"
+      },
+      {
+        "nama": "Mbah Darmo",
+        "umur": "tua",
+        "tubuh": "sedang",
+        "kepala": "kotak",
+        "rambut": "uban tipis di bawah topi berjaring",
+        "baju": "kemeja lengan panjang",
+        "aksesoris": "pengasap lebah",
+        "sifat": "Tenang soal lebah, gugup soal pisang"
+      },
+      {
+        "nama": "Tini",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat lebar",
+        "rambut": "kepang dua",
+        "baju": "baju monyet",
+        "aksesoris": "kaca pembesar",
+        "sifat": "Terlalu jujur, mengatakan semua yang ia lihat"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "i2",
+        "tebakan": "Wawan akhirnya sadar",
+        "kejadian": "Tini bertanya datar soal dua puluh lebah yang cuma lewat"
+      },
+      {
+        "baris": "t3",
+        "tebakan": "Bu Tarsih memanggil namanya",
+        "kejadian": "Wawan dipanggil pisang"
+      },
+      {
+        "baris": "w6",
+        "tebakan": "Lebahnya sudah bubar",
+        "kejadian": "Puluhan lebah menunggu tepat di depan matanya"
+      },
+      {
+        "baris": "t4",
+        "tebakan": "Bu Tarsih cepat membuka pintu",
+        "kejadian": "Bu Tarsih menyuruh mengelap kaki dulu saat lebah mengejar"
+      },
+      {
+        "baris": "i3",
+        "tebakan": "Pencurinya tidak ketemu",
+        "kejadian": "Kulit pisang keluar dari topi orang yang sejak awal membantah"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "t1",
+        "baru": "Tandan pisang tinggal batangnya, Bu Tarsih menunjuk Wawan"
+      },
+      {
+        "baris": "m1",
+        "baru": "Mbah Darmo menjawab padahal tidak ditanya"
+      },
+      {
+        "baris": "t2",
+        "baru": "Bu Tarsih mengendus bahu Wawan"
+      },
+      {
+        "baris": "n1",
+        "baru": "Wawan mencium bajunya sendiri dan bingung"
+      },
+      {
+        "baris": "n2",
+        "baru": "Kilas pendek: layangan, kotak lebah, lalu plak"
+      },
+      {
+        "baris": "w2",
+        "baru": "Wawan menepuk bahunya dengan gagah"
+      },
+      {
+        "baris": "i1",
+        "baru": "Lebah kedua hinggap di bahu yang sama"
+      },
+      {
+        "baris": "i2",
+        "baru": "Rombongan kecil berputar tepat di atas kepala Wawan"
+      },
+      {
+        "baris": "m2",
+        "baru": "Dengung membesar, semua membeku, awan gelap naik dari kotak lebah"
+      },
+      {
+        "baris": "w8",
+        "baru": "Semua lebah menghadap ke satu titik di bahu Wawan"
+      },
+      {
+        "baris": "n3",
+        "baru": "Kamera mendekat ke bahu, kabut kuning mengepul dari bekas sengatan"
+      },
+      {
+        "baris": "n4",
+        "baru": "Dunia menjadi kelabu seperti dilihat lebah, hanya bahu Wawan yang menyala kuning"
+      },
+      {
+        "baris": "n9",
+        "baru": "Dua sengatan lagi, kabut kuning melebar sampai ke kotak lebah"
+      },
+      {
+        "baris": "w4",
+        "baru": "Wawan menatap bahunya yang berkabut kuning"
+      },
+      {
+        "baris": "t3",
+        "baru": "Kejar-kejaran melintasi kebun"
+      },
+      {
+        "baris": "w5",
+        "baru": "Wawan melompat ke kolam ikan"
+      },
+      {
+        "baris": "m3",
+        "baru": "Permukaan kolam tertutup, lebah berputar di atasnya"
+      },
+      {
+        "baris": "n5",
+        "baru": "Gelembung udara tinggal satu"
+      },
+      {
+        "baris": "w6",
+        "baru": "Hanya mata Wawan yang muncul, puluhan lebah menatapnya"
+      },
+      {
+        "baris": "m4",
+        "baru": "Mbah menunjuk mobil Bu Tarsih di ujung kebun"
+      },
+      {
+        "baris": "t4",
+        "baru": "Bu Tarsih menahan pintu mobilnya yang baru dicuci"
+      },
+      {
+        "baris": "n6",
+        "baru": "Pintu dibanting, lebah mengetuk kaca lalu bubar"
+      },
+      {
+        "baris": "n7",
+        "baru": "Tini mengerok sengat dengan kartu, muka Wawan bengkak sebelah"
+      },
+      {
+        "baris": "t5",
+        "baru": "Bu Tarsih minta maaf dan memberi handuk"
+      },
+      {
+        "baris": "w7",
+        "baru": "Semua saling menatap di dalam mobil sempit"
+      },
+      {
+        "baris": "m5",
+        "baru": "Mbah menarik topinya rapat-rapat"
+      },
+      {
+        "baris": "n8",
+        "baru": "Mobil dilihat dari atas, satu lebah masih duduk di kaca"
+      },
+      {
+        "baris": "i3",
+        "baru": "Kulit pisang menjuntai dari topi Mbah Darmo, semua diam"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "t1",
+      "siapa": "tarsih",
+      "rasa": "marah",
+      "teks": "Siapa yang makan pisang saya?"
+    },
+    {
+      "id": "w1",
+      "siapa": "wawan",
+      "rasa": "panik",
+      "teks": "Bukan saya, Bu! Sumpah!"
+    },
+    {
+      "id": "m1",
+      "siapa": "darmo",
+      "rasa": "terlalu cepat",
+      "teks": "Saya juga tidak lihat apa-apa."
+    },
+    {
+      "id": "t2",
+      "siapa": "tarsih",
+      "rasa": "curiga",
+      "teks": "Terus, kenapa bajumu bau pisang?"
+    },
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "heran",
+      "teks": "Wawan memang bau pisang. Anehnya, dia belum menyentuh satu pun."
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "santai",
+      "teks": "Lima menit lalu, layangannya jatuh dekat kotak lebah. Satu lebah menyengat bahunya."
+    },
+    {
+      "id": "w2",
+      "siapa": "wawan",
+      "rasa": "sombong",
+      "teks": "Cuma satu lebah, kok. Kecil."
+    },
+    {
+      "id": "i1",
+      "siapa": "tini",
+      "rasa": "datar",
+      "teks": "Kak, sekarang dua."
+    },
+    {
+      "id": "w3",
+      "siapa": "wawan",
+      "rasa": "sok santai",
+      "teks": "Itu cuma lewat."
+    },
+    {
+      "id": "i2",
+      "siapa": "tini",
+      "rasa": "datar",
+      "teks": "Yang dua puluh ini juga lewat?"
+    },
+    {
+      "id": "m2",
+      "siapa": "darmo",
+      "rasa": "pelan tegang",
+      "teks": "Wan. Jangan ditepuk lagi."
+    },
+    {
+      "id": "w8",
+      "siapa": "wawan",
+      "rasa": "berbisik",
+      "teks": "Kok mereka tahu bahu saya yang mana?"
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "misterius",
+      "teks": "Karena lebah pertama meninggalkan pesan. Waktu menyengat, dia melepas bau tanda bahaya, dan zat utamanya memang berbau pisang."
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "serius",
+      "teks": "Kita cuma mencium pisang. Lebah mencium bendera perang. Tulisannya: musuh di sini."
+    },
+    {
+      "id": "n9",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Tiap ada yang menyengat lagi, benderanya makin besar."
+    },
+    {
+      "id": "w4",
+      "siapa": "wawan",
+      "rasa": "ngeri",
+      "teks": "Jadi, pisangnya itu saya?"
+    },
+    {
+      "id": "t3",
+      "siapa": "tarsih",
+      "rasa": "berteriak",
+      "teks": "Lari, pisang! Lari!"
+    },
+    {
+      "id": "w5",
+      "siapa": "wawan",
+      "rasa": "semangat",
+      "teks": "Kolam! Saya aman di kolam!"
+    },
+    {
+      "id": "m3",
+      "siapa": "darmo",
+      "rasa": "berteriak",
+      "teks": "Jangan ke air!"
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Lebah bisa menunggu di atas air. Napas Wawan tidak."
+    },
+    {
+      "id": "w6",
+      "siapa": "wawan",
+      "rasa": "berbisik",
+      "teks": "Sudah pergi, kan?"
+    },
+    {
+      "id": "m4",
+      "siapa": "darmo",
+      "rasa": "tegas",
+      "teks": "Lindungi muka! Masuk mobil!"
+    },
+    {
+      "id": "t4",
+      "siapa": "tarsih",
+      "rasa": "refleks",
+      "teks": "Eh, kakinya dilap dulu!"
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "jelas",
+      "teks": "Ini yang benar. Lari terus, lindungi muka, masuk ruangan tertutup. Jangan ditepuk, jangan berhenti."
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "jelas",
+      "teks": "Sengatnya segera dikerok, jangan dicubit. Kalau sesak napas atau sengatannya belasan, langsung ke dokter."
+    },
+    {
+      "id": "t5",
+      "siapa": "tarsih",
+      "rasa": "malu",
+      "teks": "Maaf, ya, Wan. Ternyata bukan kamu."
+    },
+    {
+      "id": "w7",
+      "siapa": "wawan",
+      "rasa": "bingung",
+      "teks": "Terus, yang makan siapa?"
+    },
+    {
+      "id": "m5",
+      "siapa": "darmo",
+      "rasa": "gugup",
+      "teks": "Sudah, pisang jangan dibahas."
+    },
+    {
+      "id": "n8",
+      "siapa": "narator",
+      "rasa": "bertanya",
+      "teks": "Kalau kamu dikejar lebah, tadi kamu pilih kolam atau mobil?"
+    },
+    {
+      "id": "i3",
+      "siapa": "tini",
+      "rasa": "polos",
+      "teks": "Mbah, itu kulit apa?"
+    }
+  ],
+  "suara": {}
+}

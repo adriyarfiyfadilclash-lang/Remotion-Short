@@ -33,14 +33,14 @@ const jelas = [...new Set((r.sebab?.baris ?? []).filter(ada))];
 if (r.sebab && jelas.length < 3) gagal.push("rencana.sebab.baris harus menunjuk minimal 3 baris yang menjelaskan atau memeragakan sebab aslinya");
 if (r.sebab && (r.sebab.digambar ?? "").trim().length < 25) gagal.push("rencana.sebab.digambar: tulis bagaimana sebabnya terlihat di dalam dunia (panah, kilat, riak, kamera dari atas)");
 if (/\bkartu\b/i.test(r.sebab?.digambar ?? "")) gagal.push("sebab tidak boleh dijelaskan lewat kartu; gambar di dalam dunianya");
+if (jelas.length) { const p = Math.min(...jelas.map((id) => urut.get(id))); if (p === 0 || baris[p - 1].siapa === "narator" && baris[p].siapa === "narator") gagal.push(`penjelasan ${baris[p].id} muncul begitu saja; harus dipicu pertanyaan atau perbuatan tokoh tepat sebelumnya`); }
+for (let i = 3; i < baris.length; i++) if (baris.slice(i - 3, i + 1).every((b) => b.siapa === "narator")) gagal.push(`narator menjelaskan 4 baris tanpa reaksi tokoh sampai ${baris[i].id}`);
 if (r.tempat && (!Array.isArray(r.tempat) || r.tempat.length < 1 || r.tempat.length > 2)) gagal.push("rencana.tempat berisi 1 atau 2 tempat; ceritanya satu kejadian yang terus berjalan");
 if (r.jam !== undefined && !(r.jam >= 0 && r.jam <= 24)) gagal.push("rencana.jam harus 0-24");
 else if (r.jam < 6 || r.jam > 17.5) saran.push("ceritanya malam; patokannya luar ruangan pagi atau sore, jadi tunjukkan gambar contohnya dulu");
 const jumlah = baris.reduce((a, b) => a + kata(b.teks), 0), porsi = baris.filter((b) => b.siapa === "narator").reduce((a, b) => a + kata(b.teks), 0) / jumlah;
 if (jumlah < 180 || jumlah > 320) saran.push(`${jumlah} kata; pantai 201, listrik 282`);
 if (porsi < 0.35 || porsi > 0.8) saran.push(`narator ${Math.round(porsi * 100)}%; pantai 43%, listrik 76%`);
-let beruntun = 0;
-for (const b of baris) { beruntun = b.siapa === "narator" ? beruntun + 1 : 0; if (beruntun === 4) saran.push(`narator bicara 4 baris berturut-turut sampai ${b.id}`); }
 
 // Akhir
 const tutup = baris.at(-1).siapa === "narator" && r.cta === baris.at(-1).id, ujung = tutup ? baris.at(-2) : baris.at(-1); // penutup boleh satu pertanyaan narator sesudah lelucon tokoh (26.5)
