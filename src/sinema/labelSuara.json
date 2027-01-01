@@ -377,5 +377,39 @@
    "dina": "Dina"
   },
   "rasa": {}
+ },
+ "nomor": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "jali": "Bang Jali",
+   "tari": "Tari",
+   "ujang": "Ujang"
+  },
+  "rasa": {}
+ },
+ "kepala": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "ibu": "Ibu Ratmi",
+   "kecil": "Bayu Kecil",
+   "bayu": "Bayu",
+   "yati": "Bulik Yati",
+   "tarno": "Mas Tarno"
+  },
+  "rasa": {}
+ },
+ "botak": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "ucup": "Ucup",
+   "mira": "Mira",
+   "guru": "Bu Rini",
+   "kepsek": "Kepala Sekolah",
+   "salma": "Salma"
+  },
+  "rasa": {}
  }
 }

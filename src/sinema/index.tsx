@@ -42,6 +42,12 @@ import { totalCerita as totalKetukan } from "./ketukanCerita";
 import { BintangAkhir, DuniaBintang } from "./KlipBintang";
 import { DuniaPiring, PiringAkhir } from "./KlipPiring";
 import { totalCerita as totalPiring } from "./piringCerita";
+import { DuniaBotak, BotakAkhir } from "./KlipBotak";
+import { totalCerita as totalBotak } from "./botakCerita";
+import { DuniaKepala, KepalaAkhir } from "./KlipKepala";
+import { totalCerita as totalKepala } from "./kepalaCerita";
+import { DuniaNomor, NomorAkhir } from "./KlipNomor";
+import { totalCerita as totalNomor } from "./nomorCerita";
 import { DuniaJoget, JogetAkhir } from "./KlipJoget";
 import { totalCerita as totalJoget } from "./jogetCerita";
 import { DuniaSendok, SendokAkhir } from "./KlipSendok";
@@ -58,7 +64,7 @@ import { LembarTokoh } from "./LembarTokoh";
 import { LembarTinta } from "../tokoh3d/LembarTinta";
 import { ContohTinta, SUDUT_TINTA } from "./ContohTinta";
 import { LembarPemeran } from "./stik3d/LembarPemeran";
-import { LembarBaju, LembarPemeran5 } from "./stik3d/LembarBaju";
+import { LembarBaju, LembarPemeran5, LembarPemeran6 } from "./stik3d/LembarBaju";
 import { UjiLatar } from "./UjiLatar";
 import { ADEGAN_UJI, UjiSandal } from "./UjiSandal";
 import { TOTAL_UJI, UjiGaya } from "./UjiGaya";
@@ -99,6 +105,12 @@ registerRoot(() => (
     <Composition id="KetukanAkhir" component={KetukanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKetukan()} />
     <Composition id="DuniaPiring" component={DuniaPiring} width={720} height={1280} fps={30} durationInFrames={totalPiring()} />
     <Composition id="PiringAkhir" component={PiringAkhir} width={1080} height={1920} fps={30} durationInFrames={totalPiring()} />
+    <Composition id="DuniaNomor" component={DuniaNomor} width={720} height={1280} fps={30} durationInFrames={totalNomor()} />
+    <Composition id="NomorAkhir" component={NomorAkhir} width={1080} height={1920} fps={30} durationInFrames={totalNomor()} />
+    <Composition id="DuniaKepala" component={DuniaKepala} width={720} height={1280} fps={30} durationInFrames={totalKepala()} />
+    <Composition id="KepalaAkhir" component={KepalaAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKepala()} />
+    <Composition id="DuniaBotak" component={DuniaBotak} width={720} height={1280} fps={30} durationInFrames={totalBotak()} />
+    <Composition id="BotakAkhir" component={BotakAkhir} width={1080} height={1920} fps={30} durationInFrames={totalBotak()} />
     <Composition id="DuniaJoget" component={DuniaJoget} width={720} height={1280} fps={30} durationInFrames={totalJoget()} />
     <Composition id="JogetAkhir" component={JogetAkhir} width={1080} height={1920} fps={30} durationInFrames={totalJoget()} />
     <Composition id="DuniaSendok" component={DuniaSendok} width={720} height={1280} fps={30} durationInFrames={totalSendok()} />
@@ -113,6 +125,7 @@ registerRoot(() => (
     <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={17} />
     <Composition id="LembarBaju" component={LembarBaju} width={1080} height={1350} fps={30} durationInFrames={3} />
     <Composition id="LembarPemeran5" component={LembarPemeran5} width={1200} height={1800} fps={30} durationInFrames={3} />
+    <Composition id="LembarPemeran6" component={LembarPemeran6} width={1200} height={1800} fps={30} durationInFrames={9} />
     <Composition id="LembarTinta" component={LembarTinta} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="ContohTinta" component={ContohTinta} width={1080} height={1920} fps={30} durationInFrames={SUDUT_TINTA.length * 10} />
     <Composition id="ContohDunia" component={ContohDunia} width={1600} height={1400} fps={30} durationInFrames={4} />

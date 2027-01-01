@@ -1,0 +1,426 @@
+{
+  "catatan": "Ditulis 1 Jan 2027. Suara ElevenLabs eleven_v4.",
+  "rencana": {
+    "judul": "Satu Kelas Botak di Hari Senin",
+    "tag": [
+      "setiakawan",
+      "temansekelas",
+      "pejuangkanker",
+      "gurusd"
+    ],
+    "hook": "akibat-dulu",
+    "gambarPertama": "Pintu kelas terbuka, Bu Guru menjatuhkan buku, seisi kelas menoleh bersamaan dan semuanya botak mengilap",
+    "keinginan": "Ucup ingin temannya berani masuk sekolah lagi",
+    "ketakutan": "Ucup takut bangku Salma kosong selamanya",
+    "hubungan": "Kepala sekolah dan murid-murid botak, dari dihukum menjadi sama-sama melepas penutup kepala",
+    "luka": "s3",
+    "tanam": [
+      "k1",
+      "u2",
+      "u6"
+    ],
+    "akhir": "senjata-makan-tuan",
+    "cta": "n7",
+    "hookPilihan": [
+      "Hari Senin, satu kelas ini mendadak botak.",
+      "Siapa yang mulai? Saya, Bu. Saya, Bu!",
+      "Cukuran kambing itu habis baterainya.",
+      "Aku jamin nggak ada yang lihat kepalamu.",
+      "Pak, mahkotanya miring."
+    ],
+    "akhirPilihan": [
+      "Ya sudah. Bapak juga gerah.",
+      "Bu Guru datang botak besoknya.",
+      "Kambing kakeknya ikut masuk kelas.",
+      "Salma satu-satunya yang berambut enam bulan kemudian.",
+      "Kepala sekolah mencukur kumisnya."
+    ],
+    "judulPilihan": [
+      "Satu Kelas Botak di Hari Senin",
+      "Pak, Mahkotanya Miring",
+      "Cukuran Kambing untuk Satu Kelas",
+      "Gerah di Hari Hujan",
+      "Dilarang Gundul di Sekolah Kami",
+      "Rambut dari TK Dicukur Semenit",
+      "Tujuh Bulan Bangku Itu Kosong",
+      "Siapa yang Mulai Botak Duluan",
+      "Aku Sembuh, Rambutku yang Belum",
+      "Jaminan Ucup: Nggak Ada yang Lihat"
+    ],
+    "fakta": [
+      {
+        "klaim": "Obat kemoterapi menyerang sel yang tumbuh cepat termasuk akar rambut; rambut tumbuh kembali sekitar 3 sampai 6 bulan sesudah pengobatan",
+        "sumber": "https://www.mayoclinic.org/tests-procedures/chemotherapy/in-depth/hair-loss/art-20046920"
+      },
+      {
+        "klaim": "80 murid sebuah SD di Broomfield, Colorado mencukur habis rambutnya untuk Marlee Pack, 2016",
+        "sumber": "https://www.today.com/news/80-students-shave-heads-support-classmate-cancer-returning-school-t86291"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Ucup",
+        "umur": "anak",
+        "tubuh": "sedang",
+        "kepala": "bulat bertelinga lebar",
+        "rambut": "keriting tebal, lalu botak",
+        "baju": "seragam SD dengan dasi miring",
+        "aksesoris": "plester di kepala",
+        "sifat": "nekat, menjawab seadanya",
+        "utama": true
+      },
+      {
+        "nama": "Salma",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "lonjong kecil",
+        "rambut": "botak tertutup kupluk rajut",
+        "baju": "seragam SD kebesaran",
+        "aksesoris": "gelang rumah sakit",
+        "sifat": "malu dilihat orang"
+      },
+      {
+        "nama": "Mira",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat",
+        "rambut": "kepang dua sampai pinggang, lalu botak",
+        "baju": "seragam SD dengan rompi",
+        "aksesoris": "pita biru",
+        "sifat": "sayang sekali pada rambutnya"
+      },
+      {
+        "nama": "Bu Guru Rini",
+        "umur": "muda",
+        "tubuh": "sedang",
+        "kepala": "hati",
+        "rambut": "bob sebahu dengan bando",
+        "baju": "blus kuning dan rok panjang",
+        "aksesoris": "tumpukan buku",
+        "sifat": "galak sebentar, cepat terharu"
+      },
+      {
+        "nama": "Pak Kepala Sekolah",
+        "umur": "tua",
+        "tubuh": "kurus",
+        "kepala": "kotak tinggi",
+        "rambut": "rambut palsu belah pinggir",
+        "baju": "safari cokelat",
+        "aksesoris": "penggaris kayu",
+        "sifat": "gila aturan, menyimpan rahasia"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Satu kelas ternyata botak semua"
+      },
+      {
+        "baris": "g1",
+        "baru": "Bu Guru mencari siapa yang memulai"
+      },
+      {
+        "baris": "m1",
+        "baru": "Mereka berebut mengaku bersalah"
+      },
+      {
+        "baris": "k1",
+        "baru": "Kepala sekolah melarang murid gundul"
+      },
+      {
+        "baris": "u2",
+        "baru": "Rambut kepala sekolah ternyata miring"
+      },
+      {
+        "baris": "n2",
+        "baru": "Mereka merahasiakan alasannya"
+      },
+      {
+        "baris": "n3",
+        "baru": "Bangku Salma sudah tujuh bulan kosong"
+      },
+      {
+        "baris": "s1",
+        "baru": "Salma batal masuk sekolah"
+      },
+      {
+        "baris": "s2",
+        "baru": "Salma sembuh tetapi rambutnya belum"
+      },
+      {
+        "baris": "s3",
+        "baru": "Salma takut semua orang melihat kepalanya"
+      },
+      {
+        "baris": "n4",
+        "baru": "Kenapa obat kanker merontokkan rambut"
+      },
+      {
+        "baris": "u4",
+        "baru": "Ucup berani memberi jaminan"
+      },
+      {
+        "baris": "n5",
+        "baru": "Jaminannya cukuran kambing milik kakek"
+      },
+      {
+        "baris": "m2",
+        "baru": "Mira harus memilih rambut yang dipanjangkan sejak TK"
+      },
+      {
+        "baris": "m3",
+        "baru": "Mira memilih botak"
+      },
+      {
+        "baris": "n6",
+        "baru": "Salma datang dan pintu terbuka"
+      },
+      {
+        "baris": "u6",
+        "baru": "Ucup beralasan gerah padahal hujan deras"
+      },
+      {
+        "baris": "g2",
+        "baru": "Bu Guru ikut berbohong sambil menangis"
+      },
+      {
+        "baris": "n7",
+        "baru": "Hal ini pernah terjadi sungguhan di Colorado"
+      },
+      {
+        "baris": "k3",
+        "baru": "Kepala sekolah melepas rambut palsunya"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "u2",
+        "tebakan": "Ucup minta maaf",
+        "kejadian": "Ucup melaporkan mahkota kepala sekolah yang miring"
+      },
+      {
+        "baris": "n5",
+        "tebakan": "Ucup membawa ke tukang cukur",
+        "kejadian": "Ia memakai cukuran kambing kakeknya"
+      },
+      {
+        "baris": "u6",
+        "tebakan": "Ucup mengaku demi Salma",
+        "kejadian": "Ucup bilang gerah, di luar hujan deras"
+      },
+      {
+        "baris": "g2",
+        "tebakan": "Bu Guru memarahi mereka",
+        "kejadian": "Bu Guru berkipas sambil menangis dan ikut bilang gerah"
+      },
+      {
+        "baris": "k3",
+        "tebakan": "Kepala sekolah menghukum mereka",
+        "kejadian": "Ia melepas rambut palsunya sendiri"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "heran",
+      "teks": "Hari Senin, satu kelas ini mendadak botak.",
+      "detik": 3.13
+    },
+    {
+      "id": "g1",
+      "siapa": "guru",
+      "rasa": "marah",
+      "teks": "Siapa yang mulai?!",
+      "detik": 1.38
+    },
+    {
+      "id": "u1",
+      "siapa": "ucup",
+      "rasa": "tenang",
+      "teks": "Saya, Bu.",
+      "detik": 1.01
+    },
+    {
+      "id": "m1",
+      "siapa": "mira",
+      "rasa": "berani",
+      "teks": "Bukan! Saya, Bu!",
+      "detik": 1.9
+    },
+    {
+      "id": "k1",
+      "siapa": "kepsek",
+      "rasa": "galak",
+      "teks": "Rambut itu mahkota! Di sekolah ini, dilarang gundul!",
+      "detik": 3.8
+    },
+    {
+      "id": "u2",
+      "siapa": "ucup",
+      "rasa": "polos",
+      "teks": "Pak. Mahkotanya miring.",
+      "detik": 2.05
+    },
+    {
+      "id": "k2",
+      "siapa": "kepsek",
+      "rasa": "gugup",
+      "teks": "Jangan mengalihkan pembicaraan!",
+      "detik": 1.85
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "misterius",
+      "teks": "Tidak ada yang mau bilang kenapa. Padahal hari Jumat, rambut mereka masih lengkap.",
+      "detik": 5.11
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Jumat itu, Ucup mengantar PR ke rumah Salma. Bangku Salma sudah tujuh bulan kosong.",
+      "detik": 6.07
+    },
+    {
+      "id": "s1",
+      "siapa": "salma",
+      "rasa": "pelan",
+      "teks": "Bilang Bu Guru, Senin aku nggak jadi masuk.",
+      "detik": 3.37
+    },
+    {
+      "id": "u3",
+      "siapa": "ucup",
+      "rasa": "bingung",
+      "teks": "Lho? Katanya sudah sembuh.",
+      "detik": 1.94
+    },
+    {
+      "id": "s2",
+      "siapa": "salma",
+      "rasa": "lirih",
+      "teks": "Aku sudah. Rambutku yang belum.",
+      "detik": 3.06
+    },
+    {
+      "id": "s3",
+      "siapa": "salma",
+      "rasa": "menahan-tangis",
+      "teks": "Nanti semua orang lihat kepalaku, Cup.",
+      "detik": 2.59
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "tenang",
+      "teks": "Obat kanker mengejar sel yang tumbuh cepat. Akar rambut ikut kena. Tumbuhnya lagi bisa tiga sampai enam bulan.",
+      "detik": 6.81
+    },
+    {
+      "id": "u4",
+      "siapa": "ucup",
+      "rasa": "yakin",
+      "teks": "Masuk saja. Aku jamin, nggak ada yang lihat kepalamu.",
+      "detik": 3.64
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Jaminannya cuma satu. Cukuran kambing milik kakeknya.",
+      "detik": 3.39
+    },
+    {
+      "id": "m2",
+      "siapa": "mira",
+      "rasa": "ragu",
+      "teks": "Rambutku ini dari TK, Cup.",
+      "detik": 3.9
+    },
+    {
+      "id": "u5",
+      "siapa": "ucup",
+      "rasa": "lembut",
+      "teks": "Kamu nggak usah ikut, Mir.",
+      "detik": 1.66
+    },
+    {
+      "id": "m3",
+      "siapa": "mira",
+      "rasa": "nekat",
+      "teks": "Cukur. Sebelum aku berubah pikiran.",
+      "detik": 2.56
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "tegang",
+      "teks": "Senin, jam tujuh lewat lima. Pintu kelas itu terbuka.",
+      "detik": 4.2
+    },
+    {
+      "id": "s4",
+      "siapa": "salma",
+      "rasa": "tercekat",
+      "teks": "Kalian... kenapa?",
+      "detik": 1.91
+    },
+    {
+      "id": "u6",
+      "siapa": "ucup",
+      "rasa": "santai",
+      "teks": "Gerah, Sal.",
+      "detik": 1.36
+    },
+    {
+      "id": "g2",
+      "siapa": "guru",
+      "rasa": "menahan-tangis",
+      "teks": "Iya. Ibu juga gerah.",
+      "detik": 3.4
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "hangat",
+      "teks": "Di Colorado, delapan puluh murid pernah botak demi satu teman. Siapa yang mau botak untukmu?",
+      "detik": 5.22
+    },
+    {
+      "id": "k3",
+      "siapa": "kepsek",
+      "rasa": "pasrah",
+      "teks": "Ya sudah. Bapak juga gerah.",
+      "detik": 3.41
+    }
+  ],
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "ucup": [
+      "Nari",
+      "6nEhxjntlx1cOSMRPVrn"
+    ],
+    "salma": [
+      "Naya",
+      "zd0hd2egR1Q6EzSLTzCp"
+    ],
+    "mira": [
+      "Shofi",
+      "gIFgpRs0J1b5sQObnQX9"
+    ],
+    "guru": [
+      "Defasyalala",
+      "JaUVfDrFcfwGIsv8X2kN"
+    ],
+    "kepsek": [
+      "Mazlan",
+      "GcHP6UfXX0zaHYu0b0ut"
+    ]
+  }
+}

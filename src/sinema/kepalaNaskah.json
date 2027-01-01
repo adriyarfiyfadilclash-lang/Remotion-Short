@@ -1,0 +1,420 @@
+{
+  "catatan": "Ditulis 1 Jan 2027. Suara ElevenLabs eleven_v4.",
+  "rencana": {
+    "judul": "Hadiah Gaji Pertama: Sepuluh Kepala Ayam",
+    "tag": [
+      "gajipertama",
+      "ibu",
+      "kasihibu",
+      "ayamgoreng"
+    ],
+    "hook": "ucapan-lawan-gambar",
+    "gambarPertama": "Ibu kurus menelan ludah menatap satu paha ayam, perutnya berbunyi, tangannya mendorong paha itu ke piring anaknya",
+    "keinginan": "Bayu ingin membelikan ibunya makanan yang paling ia sukai",
+    "ketakutan": "Bayu takut tidak pernah bisa membalas ibunya",
+    "hubungan": "Bayu dan Ibu, dari anak yang percaya begitu saja menjadi anak yang ikut berbohong demi ibunya",
+    "luka": "b5",
+    "tanam": [
+      "i2",
+      "b1"
+    ],
+    "akhir": "kalimat-lama-arti-baru",
+    "cta": "n6",
+    "hookPilihan": [
+      "Ibu nggak lapar. Ibu sukanya kepala.",
+      "Sepuluh kepala ayam, pakai pita merah.",
+      "Sejak kapan kamu doyan kepala?",
+      "Bayu baru saja menyakiti ibunya dengan hadiah.",
+      "Tetangga geser lemari setiap jam makan."
+    ],
+    "akhirPilihan": [
+      "Tetangga geser lemari lagi, ya?",
+      "Bulik Yati merebut pahanya.",
+      "Kucing mengambil kepalanya.",
+      "Ibu mengaku tidak doyan kepala.",
+      "Bayu ketahuan karena perutnya berbunyi dua kali."
+    ],
+    "judulPilihan": [
+      "Hadiah Gaji Pertama: Sepuluh Kepala Ayam",
+      "Ibu Bilang Sukanya Kepala Ayam",
+      "Tetangga Geser Lemari Setiap Makan Malam",
+      "Dua Belas Tahun Percaya pada Kepala",
+      "Kepala Ayam Itu Biasanya untuk Kucing",
+      "Rebutan Paha Sampai Piringnya Pecah",
+      "Satu Paha untuk Dua Orang Kenyang",
+      "Ibu Sudah Kenyang, Perutnya Belum",
+      "Sejak Kapan Ibu Suka Kepala",
+      "Hadiah yang Membuat Ibu Diam"
+    ],
+    "fakta": [
+      {
+        "klaim": "Survei Barnardos di Irlandia, Oktober 2022: 29 persen orang tua pernah melewatkan makan atau mengurangi porsi supaya anaknya cukup makan",
+        "sumber": "https://www.barnardos.ie/wp-content/uploads/2023/11/Barnardos-Food-Poverty-Report-A4-2023.pdf"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Bayu",
+        "umur": "remaja",
+        "tubuh": "sedang",
+        "kepala": "bulat telur",
+        "rambut": "poni menyamping tebal",
+        "baju": "seragam minimarket hijau",
+        "aksesoris": "tanda nama baru",
+        "sifat": "polos, selalu percaya ibunya",
+        "utama": true
+      },
+      {
+        "nama": "Bayu kecil",
+        "umur": "anak",
+        "tubuh": "kurus",
+        "kepala": "bulat besar",
+        "rambut": "mangkuk rapi",
+        "baju": "kaus singlet dan celana SD merah",
+        "aksesoris": "gigi ompong",
+        "sifat": "banyak bertanya"
+      },
+      {
+        "nama": "Ibu Ratmi",
+        "umur": "dewasa",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "digelung rendah dengan helai lepas",
+        "baju": "daster batik dan kardigan",
+        "aksesoris": "serbet di bahu",
+        "sifat": "pandai menutupi lapar"
+      },
+      {
+        "nama": "Bulik Yati",
+        "umur": "dewasa",
+        "tubuh": "bulat",
+        "kepala": "lebar",
+        "rambut": "kerudung ungu",
+        "baju": "gamis kembang besar",
+        "aksesoris": "tas belanja",
+        "sifat": "mulutnya tidak bisa dijaga"
+      },
+      {
+        "nama": "Mas Tarno",
+        "umur": "muda",
+        "tubuh": "sedang",
+        "kepala": "kotak",
+        "rambut": "topi koki miring",
+        "baju": "celemek merah",
+        "aksesoris": "penjepit gorengan",
+        "sifat": "bicara apa adanya"
+      }
+    ],
+    "adegan": [
+      {
+        "baris": "i1",
+        "baru": "Ibu memberi paha satu-satunya ke Bayu"
+      },
+      {
+        "baris": "i2",
+        "baru": "Bunyi perut Ibu disebut tetangga geser lemari"
+      },
+      {
+        "baris": "n1",
+        "baru": "Kepala ayam ternyata gratis dari penjual"
+      },
+      {
+        "baris": "i3",
+        "baru": "Ibu senang karena makannya jadi lama"
+      },
+      {
+        "baris": "n2",
+        "baru": "Dua belas tahun lewat dan Bayu tetap percaya"
+      },
+      {
+        "baris": "b1",
+        "baru": "Bayu besar mengira lemari tetangga belum pas"
+      },
+      {
+        "baris": "b2",
+        "baru": "Bayu membeli sepuluh kepala dengan gaji pertama"
+      },
+      {
+        "baris": "m1",
+        "baru": "Penjual bilang kepala biasanya untuk kucing"
+      },
+      {
+        "baris": "b4",
+        "baru": "Kado sepuluh kepala berpita dibuka di meja"
+      },
+      {
+        "baris": "n4",
+        "baru": "Ibu memakan hadiah itu satu demi satu"
+      },
+      {
+        "baris": "y1",
+        "baru": "Bulik Yati heran Ibu doyan kepala"
+      },
+      {
+        "baris": "y2",
+        "baru": "Masa kecil Ibu yang berebut paha terbongkar"
+      },
+      {
+        "baris": "b5",
+        "baru": "Bayu sadar ibunya berbohong selama ini"
+      },
+      {
+        "baris": "i7",
+        "baru": "Ibu menjelaskan kenyang yang sebenarnya"
+      },
+      {
+        "baris": "n5",
+        "baru": "Banyak orang tua melakukan hal yang sama"
+      },
+      {
+        "baris": "n7",
+        "baru": "Bayu pulang membawa satu paha terakhir"
+      },
+      {
+        "baris": "b6",
+        "baru": "Bayu memakai kebohongan Ibu"
+      },
+      {
+        "baris": "i9",
+        "baru": "Ibu mengenali bunyi perut anaknya"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "i2",
+        "tebakan": "Ibu mengaku lapar",
+        "kejadian": "Ibu menyalahkan tetangga yang geser lemari"
+      },
+      {
+        "baris": "b1",
+        "tebakan": "Bayu besar sudah paham",
+        "kejadian": "Bayu heran lemari tetangga belum pas juga"
+      },
+      {
+        "baris": "b3",
+        "tebakan": "Bayu malu membeli makanan kucing",
+        "kejadian": "Bayu tersinggung membela kesukaan ibunya"
+      },
+      {
+        "baris": "y2",
+        "tebakan": "Bulik memuji Ibu",
+        "kejadian": "Bulik membongkar perkelahian rebutan paha"
+      },
+      {
+        "baris": "i9",
+        "tebakan": "Ibu menangis dan menerima pahanya",
+        "kejadian": "Ibu membalas dengan alasan tetangganya sendiri"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "i1",
+      "siapa": "ibu",
+      "rasa": "lembut",
+      "teks": "Ibu nggak lapar. Ibu sukanya kepala.",
+      "detik": 3.35
+    },
+    {
+      "id": "k1",
+      "siapa": "kecil",
+      "rasa": "polos",
+      "teks": "Bu, itu bunyi apa?",
+      "detik": 2.07
+    },
+    {
+      "id": "i2",
+      "siapa": "ibu",
+      "rasa": "gugup",
+      "teks": "Tetangga. Lagi geser lemari.",
+      "detik": 2.29
+    },
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "hangat",
+      "teks": "Sebulan sekali, mereka beli ayam. Satu potong. Kepalanya gratis dari penjualnya.",
+      "detik": 5.52
+    },
+    {
+      "id": "k2",
+      "siapa": "kecil",
+      "rasa": "heran",
+      "teks": "Kepala kan nggak ada dagingnya?",
+      "detik": 2.19
+    },
+    {
+      "id": "i3",
+      "siapa": "ibu",
+      "rasa": "ceria",
+      "teks": "Justru itu. Makannya jadi lama.",
+      "detik": 2.75
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Bayu percaya. Dua belas tahun dia percaya.",
+      "detik": 3.15
+    },
+    {
+      "id": "b1",
+      "siapa": "bayu",
+      "rasa": "heran",
+      "teks": "Bu, lemari tetangga kok belum pas juga?",
+      "detik": 2.87
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "semangat",
+      "teks": "Lalu, gaji pertamanya turun. Bayu tahu persis mau beli apa.",
+      "detik": 4.12
+    },
+    {
+      "id": "b2",
+      "siapa": "bayu",
+      "rasa": "bangga",
+      "teks": "Mas, kepala ayam. Sepuluh! Yang paling bagus!",
+      "detik": 3.63
+    },
+    {
+      "id": "m1",
+      "siapa": "tarno",
+      "rasa": "heran",
+      "teks": "Kepala? Itu biasanya saya kasih kucing, Mas.",
+      "detik": 3.1
+    },
+    {
+      "id": "b3",
+      "siapa": "bayu",
+      "rasa": "tersinggung",
+      "teks": "Enak saja! Itu kesukaan ibu saya.",
+      "detik": 2.66
+    },
+    {
+      "id": "b4",
+      "siapa": "bayu",
+      "rasa": "gembira",
+      "teks": "Selamat makan, Bu! Semuanya buat Ibu!",
+      "detik": 2.62
+    },
+    {
+      "id": "i5",
+      "siapa": "ibu",
+      "rasa": "terharu",
+      "teks": "Wah. Kesukaan Ibu.",
+      "detik": 2.32
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "datar",
+      "teks": "Ibu makan satu. Lalu dua. Lalu, Bulik Yati datang.",
+      "detik": 4.63
+    },
+    {
+      "id": "y1",
+      "siapa": "yati",
+      "rasa": "kaget",
+      "teks": "Lho, Mbak? Sejak kapan doyan kepala?",
+      "detik": 2.78
+    },
+    {
+      "id": "y2",
+      "siapa": "yati",
+      "rasa": "geli",
+      "teks": "Dulu kita rebutan paha, sampai piringnya pecah!",
+      "detik": 4.47
+    },
+    {
+      "id": "i6",
+      "siapa": "ibu",
+      "rasa": "tertahan",
+      "teks": "Yati. Sudah.",
+      "detik": 1.49
+    },
+    {
+      "id": "b5",
+      "siapa": "bayu",
+      "rasa": "tercekat",
+      "teks": "Jadi, dari dulu Ibu bohong?",
+      "detik": 2.37
+    },
+    {
+      "id": "i7",
+      "siapa": "ibu",
+      "rasa": "lembut",
+      "teks": "Nggak. Ibu memang kenyang. Lihat kamu makan.",
+      "detik": 3.85
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Di Irlandia, hampir tiga dari sepuluh orang tua pernah mengurangi makan, supaya anaknya cukup.",
+      "detik": 5.64
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "hangat",
+      "teks": "Ibumu, pernah bilang sudah kenyang?",
+      "detik": 2.16
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "pelan",
+      "teks": "Besoknya, Bayu pulang membawa satu potong. Uangnya tinggal segitu.",
+      "detik": 4.28
+    },
+    {
+      "id": "i8",
+      "siapa": "ibu",
+      "rasa": "curiga",
+      "teks": "Paha? Punyamu mana?",
+      "detik": 1.74
+    },
+    {
+      "id": "b6",
+      "siapa": "bayu",
+      "rasa": "pura-pura-santai",
+      "teks": "Bayu nggak lapar. Bayu sukanya kepala.",
+      "detik": 2.62
+    },
+    {
+      "id": "i9",
+      "siapa": "ibu",
+      "rasa": "geli-haru",
+      "teks": "Tetangga geser lemari lagi, ya?",
+      "detik": 2.55
+    }
+  ],
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "ibu": [
+      "Indah",
+      "m6elNOMAsoqePTs244dg"
+    ],
+    "kecil": [
+      "Cahaya",
+      "iWydkXKoiVtvdn4vLKp9"
+    ],
+    "bayu": [
+      "Rafandra",
+      "QyA8e1kNBFg3cIlYmwLn"
+    ],
+    "yati": [
+      "Putri Maharani",
+      "I7sakys8pBZ1Z5f0UhT9"
+    ],
+    "tarno": [
+      "Dakocan",
+      "plgKUYgnlZ1DCNh54DwJ"
+    ]
+  }
+}

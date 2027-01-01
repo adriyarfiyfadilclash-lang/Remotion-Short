@@ -7,12 +7,14 @@ export const TINTA = "#17110f";
 
 /** Warna sisi terang, sisi bayangan, dan cahaya tepi; dipakai bersama oleh semua tokoh di adegan. */
 const SUASANA = { uTerang: { value: new THREE.Color(1, 0.97, 0.92) }, uGelap: { value: new THREE.Color(0.5, 0.42, 0.7) }, uTepi: { value: new THREE.Color(0, 0, 0) }, /** Warna yang dipantulkan lantai ke bagian bawah tubuh. */ uPantul: { value: new THREE.Color(0, 0, 0) } };
-export const suasanaTinta = (k: Keadaan, malam = 0, lantai = "#000000") => {
+export const suasanaTinta = (k: Keadaan, malam = 0, lantai = "#000000", lampu?: string) => {
   const m = new THREE.Color().setRGB(...k.utama.warna, THREE.SRGBColorSpace), l = new THREE.Color().setRGB(...k.langit.warna, THREE.SRGBColorSpace);
   SUASANA.uTerang.value.setRGB(1, 1, 1).lerp(m, 0.42).multiplyScalar(1 - malam * 0.35);
   SUASANA.uGelap.value.setRGB(0.47, 0.39, 0.66).lerp(l.multiplyScalar(0.55), 0.22).multiplyScalar(1 - malam * 0.4);
   SUASANA.uTepi.value.copy(m).multiplyScalar(0.55);
   SUASANA.uPantul.value.set(lantai).multiply(m).multiplyScalar(0.5 * (1 - malam));
+  // Malam di bawah lampu: kulit ikut warna lampu, bukan warna bulan.
+  if (lampu) { const q = new THREE.Color(lampu); SUASANA.uTerang.value.setRGB(1, 1, 1).lerp(q, 0.34).multiplyScalar(1 - malam * 0.3); SUASANA.uGelap.value.setRGB(0.5, 0.4, 0.6).lerp(q, 0.12).multiplyScalar(1 - malam * 0.4); SUASANA.uTepi.value.copy(q).multiplyScalar(0.4); SUASANA.uPantul.value.set(lantai).multiply(q).multiplyScalar(0.4); }
 };
 
 let tangga: THREE.DataTexture | null = null;

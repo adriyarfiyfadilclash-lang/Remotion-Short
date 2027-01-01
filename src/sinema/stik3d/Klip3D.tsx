@@ -15,10 +15,10 @@ import { useTungguDunia } from "../UjiGaya";
 
 /** Bayangan sela dimatikan atas permintaan pemilik repo (31 Des 2026) supaya render lebih cepat. */
 const AO = 0;
-export type Suasana = { jam: number; cuaca?: Cuaca; hadap: number; pusat: V3; luas?: number; lantai: string; malam?: number; pantul?: number; pendar?: number };
+export type Suasana = { jam: number; cuaca?: Cuaca; hadap: number; pusat: V3; luas?: number; lantai: string; malam?: number; pantul?: number; pendar?: number; /** Warna lampu yang menerangi tokoh pada malam hari. */ lampu?: string };
 const Isi: React.FC<{ f: number; k: Kam; s: Suasana; orang: Orang3[]; angin: number; children: React.ReactNode }> = ({ f, k, s, orang, angin, children }) => {
   const c = useCahaya(), kam = useThree((x) => x.camera) as THREE.PerspectiveCamera;
-  suasanaTinta(c, s.malam ?? 0, s.lantai);
+  suasanaTinta(c, s.malam ?? 0, s.lantai, s.lampu);
   ANGIN.uT.value = f / 30; ANGIN.uKuat.value = angin; ANGIN.uAir.value = 0; ANGIN.uSinar.value.set(...c.utama.arah); ANGIN.uWarnaSinar.value.copy(W(c.utama.warna)).multiplyScalar(0.25 + 0.2 * c.utama.kuat);
   kam.position.set(...k.dari); kam.fov = k.fov; kam.lookAt(...k.ke); kam.updateProjectionMatrix(); kam.updateMatrixWorld();
   const fokus = k.fokus ?? k.ke;

@@ -30,3 +30,7 @@ export const bukaMuka = (O: Orang3[], k: Kam): Orang3[] => O.map((o) => { const 
 
 /** Bingkai tegak selebar `w` meter pada kedalaman z, berpusat di x. `geser` = kamera digeser ke samping supaya tidak datar; `arah` -1 = kamera di sisi -z. */
 export const bingkai = (x: number, w: number, z: number, o: { fov?: number; y?: number; yk?: number; geser?: number; maju?: number; arah?: 1 | -1; kabur?: number; goyang?: (g: number) => number; x2?: number } = {}) => (n: number): ((g: number) => Kam) => { const fov = o.fov ?? 50, d = w / 2 / Math.tan(SETENGAH(fov)), s = o.arah ?? 1, y = o.y ?? 0.9, yk = o.yk ?? 1.4, x2 = o.x2 ?? x, t = (q: number, j: number): V3 => [q + (o.geser ?? 0), yk, z + s * j]; return kamera(t(x, d * (1 + (o.maju ?? 0.08))), t(x2, d), [x, y, z], [x2, y, z], fov, n, { kabur: o.kabur ?? 4, goyang: o.goyang }); };
+
+/** Sikap duduk yang ditulis bertingkat (toleh, tunduk, rasa, tangan) diratakan selama `n` frame, tanpa menyeberang ke gambar sebelum `dari`. */
+export type Sikap = { rasa: [number, number]; toleh: number; tunduk: number; t: [V3, V3]; pejam: number };
+export const ratakan = (g: (f: number) => Sikap, f: number, dari: number, n = 11): Sikap => { const a = Array.from({ length: n }, (_, i) => g(Math.max(dari, f - i))), r = (h: (s: Sikap) => number) => a.reduce((x, s) => x + h(s), 0) / n, t = [0, 1].map((k) => [0, 1, 2].map((j) => r((s) => s.t[k][j]))) as [V3, V3]; return { rasa: [r((s) => s.rasa[0]), r((s) => s.rasa[1])], toleh: r((s) => s.toleh), tunduk: r((s) => s.tunduk), t, pejam: r((s) => s.pejam) }; };
