@@ -1,3 +1,6 @@
+import { DuniaPetir } from "./KlipPetir";
+import { PetirAkhir } from "./PetirAkhir";
+import { totalCerita as totalPetir } from "./petirCerita";
 import { DuniaPesawat } from "./KlipPesawat";
 import { PesawatAkhir } from "./PesawatAkhir";
 import { totalCerita as totalPesawat } from "./pesawatCerita";
@@ -144,6 +147,8 @@ registerRoot(() => (
     <Composition id="SaljuAkhir" component={SaljuAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSalju()} />
     <Composition id="DuniaPesawat" component={DuniaPesawat} width={720} height={1280} fps={30} durationInFrames={totalPesawat()} />
     <Composition id="PesawatAkhir" component={PesawatAkhir} width={1080} height={1920} fps={30} durationInFrames={totalPesawat()} />
+    <Composition id="DuniaPetir" component={DuniaPetir} width={720} height={1280} fps={30} durationInFrames={totalPetir()} />
+    <Composition id="PetirAkhir" component={PetirAkhir} width={1080} height={1920} fps={30} durationInFrames={totalPetir()} />
     <Composition id="DuniaWajan" component={DuniaWajan} width={720} height={1280} fps={30} durationInFrames={totalWajan()} />
     <Composition id="WajanAkhir" component={WajanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalWajan()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />

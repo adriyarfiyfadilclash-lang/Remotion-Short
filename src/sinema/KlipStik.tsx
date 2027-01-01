@@ -24,7 +24,7 @@ const LapisAtas: React.FC<{ kam: KameraP; children: React.ReactNode }> = ({ kam,
 const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah", saring, Lapis }: P<E>) => {
   const f = useCurrentFrame(), { width, height } = useVideoConfig(), selesai = useTungguDunia();
   const s = shotDi(f), g = f - s.mulai, kam = s.kamera(g), tengah = s.kamera(s.n / 2).dari, orang = s.orang(g), nanti = s.orang(s.n / 2), J = jam(s.id, g, s.n), malam = J < 5 || J > 19;
-  const arah = orang.map((_, i) => { const a = arahKe(tengah, nanti[i].pos); return nanti[i].pos[1] > 0.05 ? Math.max(-0.1, Math.min(0.1, a)) : a; }); // sopir di balik pintu tidak boleh berputar menembusnya
+  const arah = orang.map((o, i) => { const q = nanti[i]?.siapa === o.siapa ? nanti[i] : nanti.find((x) => x.siapa === o.siapa) ?? o, a = arahKe(tengah, q.pos); return q.pos[1] > 0.05 ? Math.max(-0.1, Math.min(0.1, a)) : a; }); // sopir di balik pintu tidak boleh berputar menembusnya
   const tangan: Tangan = (siapa, i) => { const n = typeof siapa === "number" ? siapa : orang.findIndex((o) => o.siapa === siapa), o = orang[n]; if (!o) throw new Error(`${s.id}: ${siapa} tidak ada`); const u = RUPA[o.siapa].u, [x, y] = o.s.tangan[i]; return [o.pos[0] + Math.cos(arah[n]) * x * u, o.pos[1] + y * u, o.pos[2] - Math.sin(arah[n]) * x * u]; };
   const kelabu = saring?.(s.id, g);
   return (
