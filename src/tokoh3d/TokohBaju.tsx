@@ -79,6 +79,7 @@ const rakit = (R: Rupa) => {
   return {
     KEP, P, oval, pita, lebar, bagian, tinta, hias: mB, gKepala: kulit((u, v) => KEP(-PI + 2 * PI * u, -PI / 2 + PI * v), 60, 40),
     mKulit: bahanTinta({ warna: "#ffffff", kilau: "kulit" }), mRuas: bahanTinta({ warna: "#17110f", kilau: "garis" }), mCelana: polosKain(celana?.warna ?? "#444"), mLipat: polosKain(celana?.lipat ?? celana?.warna ?? "#444"),
+    mTutup: new THREE.MeshBasicMaterial({ color: new THREE.Color((L && L.lengan > 0 ? L.warna : A.warna)).multiplyScalar(0.55), side: THREE.DoubleSide }),
     mLengan: polosKain(L && L.lengan > 0 ? L.warna : A.warna), mLenganA: polosKain(A.warna), mUjung: polosKain((L && L.lengan > 0 ? L.ujung : A.ujung) ?? (L && L.lengan > 0 ? L.warna : A.warna)), mRok: B.rok && kain(B.rok.warna, B.rok.corak),
     gSepatu: S.jenis === "sepatu" ? kaki(0.2, 0.25, 0.07) : kaki(0.14, 0.14, 0.09), gSol: kaki(0.225, 0.075, 0.035), mSepatu: bahanTinta({ warna: S.jenis === "sepatu" ? S.warna : "#17110f" }), mSol: bahanTinta({ warna: S.sol ?? S.warna }), mSol2: bahanTinta({ warna: S.warna2 ?? S.sol ?? S.warna }),
     gTaliSandal: S.jenis === "sandal" ? [-1, 1].map((s) => batang([[0, 0.21 * r, 0.2 * r], [s * 0.1 * r, 0.2 * r, 0.06 * r], [s * 0.18 * r, 0.09 * r, -0.04 * r]], 0.035 * r, 8)) : [],
@@ -109,6 +110,9 @@ const Kerudung: React.FC<{ R: Rupa; a: ReturnType<typeof rakit>; angin: [number,
   }, [R, a, r, ax, az1]);
   return <><Tinta g={b.tudung} bahan={b.m} tebal={0.095 * r} /><Tinta g={b.tepi} bahan={b.m} tebal={0.035 * r} /><Tinta g={b.kain} bahan={b.m} tebal={0.075 * r} /><mesh geometry={b.kelim} material={polos(TINTA)} /></>;
 };
+
+/** Bagian dalam ujung lengan baju: menutup lubangnya supaya tidak terlihat sebagai cincin hitam saat tangan mengarah ke kamera. */
+const tutupLengan = (ring: V3[]) => { const n = ring.length, c = [0, 1, 2].map((k) => ring.reduce((a, q) => a + q[k], 0) / n), v: number[] = []; ring.forEach((q, i) => { const w = ring[(i + 1) % n]; v.push(...c, ...q, ...w); }); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g; };
 
 export const TokohBaju: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: number; children?: React.ReactNode }> = ({ rupa: R, pose: P, pos = [0, 0, 0], arah = 0, children }) => {
   const { r } = R, [bw, bh] = R.badan, B = R.busana!, a = useMemo(() => rakit(R), [R]);
@@ -142,7 +146,7 @@ export const TokohBaju: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: numb
     const Lu = B.luar && B.luar.lengan > 0 ? B.luar : undefined, lb = B.atas.lebar ?? 0.17;
     const baju = Lu ? lenganBaju(Lu.lengan, lb + 0.02) : B.atas.lengan > 0 ? lenganBaju(B.atas.lengan, lb) : [], dalam = Lu && B.atas.lengan > Lu.lengan ? lenganBaju(B.atas.lengan, lb - 0.03) : [];
     const c = B.celana, celana = c ? tungkai.map((t) => pipa([dunia([t.s * 0.3 * bw * r, 0.42 * r, 0]), t.h, t.sendi, t.ujung], c.panjang * 0.96, (v) => ((c.lebar ?? 0.19) + 0.13 * (1 - v) ** 3 + (c.panjang < 0.7 ? 0.05 * v : 0)) * r)) : [];
-    return { g: [...lengan.map((l) => batang([l.bahu, l.sendi, l.ujung], R1)), ...tungkai.map((t) => batang([t.h, t.sendi, t.ujung], R1))], jari, bulat: [...lengan.map((l) => l.ujung), ...tungkai.map((t) => t.ujung)], tungkai, baju, dalam, celana, cincin: [...baju, ...dalam, ...celana].map((x) => tali(x.ujung, 0.056 * r, true)), manset: [...((Lu?.ujung ?? B.atas.ujung) ? baju : []), ...(c?.lipat ? celana : [])].map((x) => tali(x.manset, 0.03 * r, true)) };
+    return { g: [...lengan.map((l) => batang([l.bahu, l.sendi, l.ujung], R1)), ...tungkai.map((t) => batang([t.h, t.sendi, t.ujung], R1))], jari, bulat: [...lengan.map((l) => l.ujung), ...tungkai.map((t) => t.ujung)], tungkai, baju, dalam, celana, tutup: [...baju, ...dalam].map((x) => tutupLengan(x.ujung)), cincin: [...baju, ...dalam, ...celana].map((x) => tali(x.ujung, 0.056 * r, true)), manset: [...((Lu?.ujung ?? B.atas.ujung) ? baju : []), ...(c?.lipat ? celana : [])].map((x) => tali(x.manset, 0.03 * r, true)) };
   }, [R, a, JSON.stringify(P)]);
   const kecil = useMemo(() => new THREE.SphereGeometry(0.115 * r, 16, 14), [r]), tKep: V3 = [0, (bh + R.kepala[1] - 0.17) * r, 0.04 * r], kz = P.kaki ? Math.max(Math.abs(P.kaki[0][2] - G[2]), Math.abs(P.kaki[1][2] - G[2])) / r : 0;
   return (
@@ -166,6 +170,7 @@ export const TokohBaju: React.FC<{ rupa: Rupa; pose: Pose; pos?: V3; arah?: numb
       {ruas.celana.map((x, i) => <Tinta key={i} g={x.g} bahan={a.mCelana} tebal={0.06 * r} />)}
       {ruas.dalam.map((x, i) => <Tinta key={i} g={x.g} bahan={a.mLenganA} tebal={0.055 * r} />)}
       {ruas.baju.map((x, i) => <Tinta key={i} g={x.g} bahan={a.mLengan} tebal={0.06 * r} />)}
+      {ruas.tutup.map((g, i) => <mesh key={i} geometry={g} material={a.mTutup} />)}
       {[...ruas.cincin, ...ruas.manset].map((g, i) => <mesh key={i} geometry={g} material={mB.hitam} />)}
       {ruas.tungkai.map((t, i) => <group key={i} position={t.f} rotation={[t.tk, t.s * 0.3 * (1 - Math.min(1, Math.abs(t.tk) * 3)), 0]}><Tinta g={a.gSol} bahan={i ? a.mSol2 : a.mSol} tebal={0.045 * r} /><Tinta g={a.gSepatu} bahan={a.mSepatu} tebal={B.sepatu.jenis === "sepatu" ? 0.045 * r : 0} />{a.gTaliSandal.map((g, j) => <Tinta key={j} g={g} bahan={i ? a.mSol2 : a.mSol} tebal={0.018 * r} />)}</group>)}
       {children}

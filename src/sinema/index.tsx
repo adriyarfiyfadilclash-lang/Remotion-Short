@@ -40,6 +40,10 @@ import { totalCerita as totalKondangan } from "./kondanganCerita";
 import { KetukanAkhir, DuniaKetukan } from "./KlipKetukan";
 import { totalCerita as totalKetukan } from "./ketukanCerita";
 import { BintangAkhir, DuniaBintang } from "./KlipBintang";
+import { DuniaJoget, JogetAkhir } from "./KlipJoget";
+import { totalCerita as totalJoget } from "./jogetCerita";
+import { DuniaSendok, SendokAkhir } from "./KlipSendok";
+import { totalCerita as totalSendok } from "./sendokCerita";
 import { totalCerita as totalBintang } from "./bintangCerita";
 import { DendaAkhir, DuniaDenda } from "./KlipDenda";
 import { totalCerita as totalDenda } from "./dendaCerita";
@@ -91,6 +95,10 @@ registerRoot(() => (
     <Composition id="KondanganAkhir" component={KondanganAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKondangan()} />
     <Composition id="DuniaKetukan" component={DuniaKetukan} width={720} height={1280} fps={30} durationInFrames={totalKetukan()} />
     <Composition id="KetukanAkhir" component={KetukanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalKetukan()} />
+    <Composition id="DuniaJoget" component={DuniaJoget} width={720} height={1280} fps={30} durationInFrames={totalJoget()} />
+    <Composition id="JogetAkhir" component={JogetAkhir} width={1080} height={1920} fps={30} durationInFrames={totalJoget()} />
+    <Composition id="DuniaSendok" component={DuniaSendok} width={720} height={1280} fps={30} durationInFrames={totalSendok()} />
+    <Composition id="SendokAkhir" component={SendokAkhir} width={1080} height={1920} fps={30} durationInFrames={totalSendok()} />
     <Composition id="DuniaBintang" component={DuniaBintang} width={720} height={1280} fps={30} durationInFrames={totalBintang()} />
     <Composition id="BintangAkhir" component={BintangAkhir} width={1080} height={1920} fps={30} durationInFrames={totalBintang()} />
     <Composition id="DuniaDenda" component={DuniaDenda} width={720} height={1280} fps={30} durationInFrames={totalDenda()} />
