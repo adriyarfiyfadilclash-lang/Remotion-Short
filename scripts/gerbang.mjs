@@ -14,6 +14,18 @@ const json = (u) => JSON.parse(readFileSync(u, "utf8")), berkas = (c) => new URL
 const rapi = (t) => t.toLowerCase().replace(/\[[^\]]*\]/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const kunci = (n) => createHash("sha256").update(JSON.stringify([n.rencana, n.baris.map((b) => [b.id, b.siapa, b.teks])])).digest("hex").slice(0, 16);
 
+/** Gaya wajib (bagian 26): tokoh 2D seperti pantai dan listrik. Ditelusuri lewat semua impor dari berkas gambarnya. */
+function gaya(c) {
+  const C = c[0].toUpperCase() + c.slice(1), antre = [`Klip${C}.tsx`, `${C}Dunia.tsx`, `${c}Cerita.ts`].map((f) => new URL(`src/sinema/${f}`, akar)).filter(existsSync), lihat = new Set();
+  if (!antre.length) return `gambar cerita "${c}" belum dibuat`;
+  while (antre.length) {
+    const u = antre.pop(); if (lihat.has(u.pathname)) continue; lihat.add(u.pathname);
+    if (/\/src\/(tokoh3d|sinema\/stik3d)\//.test(u.pathname)) return `cerita "${c}" memakai tokoh atau benda 3D bergaya tinta (${u.pathname.split("/src/")[1]}); pakai tokoh 2D seperti pantai dan listrik (bagian 26)`;
+    for (const [, d] of readFileSync(u, "utf8").matchAll(/from\s+"(\.[^"]+)"/g)) { const s = ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((e) => new URL(d + e, u)).find((x) => /\.tsx?$/.test(x.pathname) && existsSync(x)); if (s) antre.push(s); }
+  }
+  return [...lihat].some((p) => /\/Tokoh(Kampung|Pantai)\.tsx$/.test(p)) ? null : `cerita "${c}" tidak memakai TokohKampung atau TokohPantai (bagian 26)`;
+}
+
 /** Alasan ditolak, atau null bila boleh. */
 function tolak(c, tahap) {
   if (LAMA.includes(c)) return null;
@@ -24,6 +36,7 @@ function tolak(c, tahap) {
   if (tahap === "render") {
     const v = json(new URL("src/riwayat.json", akar)).video.find((x) => rapi(x.judul) === rapi(n.rencana.judul));
     if (!v?.pola) return `judul "${n.rencana.judul}" beserta "pola" (hook, akhir, tag) belum dicatat di src/riwayat.json`;
+    return gaya(c);
   }
   return null;
 }

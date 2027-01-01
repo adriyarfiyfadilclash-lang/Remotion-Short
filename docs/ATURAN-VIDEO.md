@@ -1,5 +1,7 @@
 # Aturan video
 
+**Patokan utama sejak 1 Jan 2027: bagian 26 (gaya dan cerita video pantai dan listrik). Bagian 26 menang atas semua bagian lain.**
+
 ## 0. Gaya gambar (TERKUNCI, disetujui pengguna)
 Patokan: `PATOKAN-GAYA.png` dan dua video contoh (Samurai dan Bank). Aturan lain hanya MENAMBAH detail dan kualitas gerak. Bila bertentangan, bagian ini yang menang, kecuali tampilan latar: untuk itu bagian 17 yang menang. Gaya hanya berubah bila pengguna memintanya dengan jelas.
 
@@ -767,6 +769,7 @@ Penilaian pengguna atas video warung, denda, dan antrean: bagus, tetapi judul da
 - Cek: gambar pertama dilihat tanpa suara selama 2 detik. Bila tidak menimbulkan pertanyaan, ganti.
 
 ### 24.2 Cerita harus terasa
+*(Sebagian diganti bagian 26.5: momen luka dan batas fakta tidak berlaku lagi.)*
 - Tokoh utama punya satu keinginan sederhana dan satu hal yang ia takutkan. Keduanya terlihat dari tindakan, bukan dijelaskan narator.
 - Ada satu hubungan yang berubah: awalnya retak, di akhir pulih atau berbalik.
 - Ada satu momen luka di tengah cerita, 2-3 detik tanpa narator: wajah dekat, tangan berhenti, musik diam. Jangan langsung ditutup lelucon atau fakta.
@@ -776,6 +779,7 @@ Penilaian pengguna atas video warung, denda, dan antrean: bagus, tetapi judul da
 - Cek: hapus semua kalimat narator lalu baca ulang. Rasa dan konfliknya harus tetap terbaca dari dialog dan tindakan. Tulis satu kata rasa untuk tiap adegan; bila tiga adegan berurutan rasanya sama, ubah.
 
 ### 24.3 Komedi akhir
+*(Penutup boleh pertanyaan narator sesudah lelucon tokoh; lihat 26.5.)*
 - **Lelucon terakhir adalah penutup video.** Sesudahnya hanya reaksi diam 1-2 detik, tanpa kalimat narator. Pertanyaan CTA dipindah ke sebelum lelucon terakhir, atau diucapkan tokoh sebagai bagian dari leluconnya. Sembilan video terakhir semuanya ditutup pertanyaan narator sesudah lelucon, sehingga lucunya padam.
 - Lelucon akhir memanen sesuatu yang sudah ditanam minimal dua kali di cerita (benda, kebiasaan, atau kalimat tokoh), lalu membelokkannya. Lupa membawa barang tanpa ditanam lebih dulu bukan kejutan.
 - Penutup diucapkan atau dilakukan tokoh, paling banyak 6 kata, dan kata yang mengejutkan ada di ujung.
@@ -811,7 +815,7 @@ Suara dan render **ditolak otomatis** sampai naskah lolos 24.6 dan disetujui pen
 ## 25. Tokoh berganti, bentuk badan, pakaian, isi adegan, dan komedi (saran pengguna, 31 Des 2026)
 Penilaian pengguna atas video kondangan, bintang, dan ketukan: tokohnya "bapak tua bulat" terus dan hanya ganti baju; bentuk tokohnya aneh, padahal di video pantai dan listrik bagus; ceritanya sengaja dipanjangkan sehingga membosankan; komedinya garing; pakaiannya seperti kain plastik yang dibungkuskan dan hanya kepalanya yang keluar. **Gaya tokoh di bagian 0 tidak berubah**; yang diperbaiki bentuk, pakaian, dan ragam orangnya. Bila berbeda dengan bagian 10, 14, 15, 16, atau 24, bagian ini yang dipakai.
 
-Patokan gambar: `docs/patokan-tokoh.jpg`. Baris atas (video pantai dan listrik) **ditiru**, baris bawah (video 3D tinta) **dihindari**. Hasil perbaikannya, yang menjadi patokan tokoh video baru, ada di bagian 25.7.
+Patokan gambar: `docs/patokan-tokoh.jpg`. Baris atas (video pantai dan listrik) **ditiru**, baris bawah (video 3D tinta) **dihindari**. Hasil perbaikannya di bagian 25.7 sudah dicabut; patokannya sekarang bagian 26.
 
 ### 25.1 Tokoh berbeda di setiap cerita
 - Tokoh utama tidak boleh sesosok dengan tokoh utama 3 video terakhir. Sosok = umur + bentuk tubuh. Mengganti baju, topi, atau warna saja belum dianggap tokoh baru.
@@ -829,6 +833,7 @@ Ukuran memakai jari-jari kepala (r), diambil dari tokoh pantai dan listrik.
 - Dilarang: badan lebih lebar dari kepala, kaki pendek yang tertutup kain, tokoh menutupi hampir seluruh layar sehingga hanya kepala dan kain yang tampak.
 
 ### 25.3 Pakaian harus terlihat dipakai
+*(Tidak berlaku lagi; diganti 26.1.)*
 - Pakaian mengikuti badan dan punya bagian yang jelas: kerah atau garis leher, **lengan baju** dengan ujungnya, keliman bawah, lalu celana, rok, atau sarung sebagai potongan sendiri.
 - Celana berupa dua pipa yang mengikuti kaki. Kain bawah yang melebar kaku hanya untuk rok, gaun, dan gamis; laki-laki bercelana tidak memakainya.
 - Tiap pakaian punya minimal dua rincian yang cocok dengan jenisnya: saku, kancing, ritsleting, lipatan di siku dan pinggang, motif, sabuk, emblem.
@@ -858,7 +863,8 @@ Selain 24.6, `rencana` di naskah berisi dan diperiksa `node scripts/cek-naskah.m
 - `lucu`: `{ "baris": id, "tebakan": A, "kejadian": B }`, minimal 4, termasuk baris terakhir.
 Bentuk badan dan pakaian dinilai dari gambar: sebelum video berikutnya, kirim satu lembar gambar contoh semua tokoh berdiri utuh di samping `docs/patokan-tokoh.jpg`, lalu tunggu persetujuan pengguna.
 
-### 25.7 Tokoh baru sebagai patokan (disimpan atas permintaan pengguna, 31 Des 2026)
+### 25.7 Tokoh baru sebagai patokan (DICABUT 1 Jan 2027)
+**Ditolak pengguna ("kayak seperti ayam goreng yang berjalan"). Jangan dipakai; tokoh mengikuti 26.1. Isinya disimpan hanya sebagai catatan.**
 Patokan gambar: `docs/patokan-tokoh-baru.jpg` (depan, disandingkan dengan pantai dan listrik) dan `docs/patokan-tokoh-baru-belakang.jpg` (belakang dan samping saat berjalan). Tokoh video baru memakai bentuk, mata, garis, dan cara berpakaian seperti di gambar ini.
 
 **Bentuk dan gaya**
@@ -878,3 +884,54 @@ Patokan gambar: `docs/patokan-tokoh-baru.jpg` (depan, disandingkan dengan pantai
 **Enam contoh orangnya**: remaja perempuan berkuncir dua dan hoodie; pemuda kurus tinggi dengan kemeja kotak-kotak terbuka; nenek mungil bersanggul dan kebaya; anak SD bertopi dan ransel; ibu berkerudung dan tunik bunga; pegawai kurus berkacamata dan dasi. Ini contoh cara membuat, bukan pemeran tetap: tiap cerita tetap memakai orang baru menurut 25.1.
 
 **Pemeriksaan gambar**: setiap tokoh baru dilihat dari depan, belakang, dan samping saat berjalan. Tidak boleh ada kain tertembus, celah di ujung kain, garis putus, atau motif menumpuk. Tokoh ini baru diperiksa lewat gambar diam; sebelum video pertama yang memakainya, periksa juga saat bergerak (duduk, menjangkau, berbalik).
+
+## 26. Patokan utama: video pantai dan listrik (diputuskan pengguna, 1 Jan 2027)
+Penilaian pengguna atas video nomor, kepala, dan botak (serta gaya tokoh 3D sebelumnya): jelek, aneh, "seperti ayam goreng yang berjalan". Patokannya "Kenapa Pantai Paling Tenang Malah Ditutup" dan "Kenapa Bapak Ini Lari Seperti Pocong": ceritanya, gaya tokohnya, latarnya, dan cahayanya. **Bagian ini menang atas semua bagian lain**, termasuk 24 dan 25. Patokan gambar: `docs/patokan-pantai-listrik.jpg` (tiga baris atas pantai, tiga baris bawah listrik). Yang ditiru cara bercerita dan tampilannya, bukan kejadian, tokoh, atau leluconnya.
+
+### 26.1 Gaya tokoh: 2 dimensi, tanpa kecuali
+- Tokoh digambar datar (2D) lalu berdiri di dunia 3D dan menghadap kamera. Tokoh 3D dalam bentuk apa pun **dilarang**, termasuk "3D bergaya tinta" dan tokoh berbaju per potongan di 25.7.
+- Kepala putih besar bergaris hitam tebal dengan bayangan ungu muda. Mata bulat putih bergaris hitam dengan pupil yang melirik. Mimik terbaca dari alis, mata, dan mulut.
+- Badan kacang kecil di bawah kepala. Tangan dan kaki garis hitam tipis dengan kilau putih; kaki panjang dan selalu terlihat.
+- Pakaian adalah warna dan motif di dalam bentuk badan, ditambah satu atau dua benda yang langsung dikenali (rompi, dasi, tas, handuk, peluit). Lengan dan celana per potongan tidak diperlukan. Cara ini menggantikan 25.3.
+- Tiap orang dikenali dari satu benda di kepalanya (topi pantai, topi pet, caping, kuncir, sanggul), lalu warnanya.
+- Tokoh tetap berganti di setiap cerita menurut 25.1.
+
+### 26.2 Latar dan cahaya
+- Latar 3D sungguhan yang luas: ada benda dekat, tempat kejadian, dan kejauhan (laut, sawah, gunung, langit berawan). Langit terlihat di sebagian besar gambar.
+- Utamakan luar ruangan pada pagi atau sore. Di dalam ruangan atau malam hanya bila ceritanya memang menuntut, dan satu gambar contohnya ditunjukkan dulu.
+- Matahari jelas arahnya: bayangan tokoh dan pohon jatuh di tanah, warna hangat, kejauhan sedikit berkabut.
+- Selalu ada yang hidup: air, daun, rumput, burung, awan, asap.
+- Latar tidak bergaris hitam tebal; garis hitam tebal hanya milik tokoh.
+
+### 26.3 Bingkai
+- Sebagian besar gambar menampilkan badan utuh beserta tempatnya. Tinggi tokoh umumnya sekitar 25-45% layar; gambar dekat paling besar sekitar 70%, dan hanya sebentar untuk reaksi.
+- Tokoh yang sedang bicara dan lawannya sering tampak bersama, supaya reaksinya terlihat.
+- Ganti gambar sekitar 3-4 detik. Sesekali kamera naik tinggi atau turun ke tanah untuk memperlihatkan sebabnya.
+
+### 26.4 Resep cerita
+1. **Satu teka-teki yang terlihat di gambar pertama**: sesuatu yang biasa tetapi terbalik (air paling tenang malah dilarang; bapak melompat dengan kaki rapat).
+2. **Satu kejadian, satu tempat, terus berjalan.** Tidak melompat bertahun-tahun, tidak berpindah-pindah rumah.
+3. **Salah sangka yang masuk akal**: seorang tokoh yakin pada jawaban yang salah, dan penonton ikut percaya.
+4. **Satu benda membuktikannya** di depan mata (bebek hanyut melawan angin; kabel di atap angkot).
+5. **Sebab aslinya nyata**: alam, tubuh, benda, atau teknologi, dan bersumber. Ini mesin ceritanya, bukan selipan fakta.
+6. **Sebab itu digambar di dalam dunia**: panah di air, kilat di badan, riak di tanah, kamera dari atas. Tidak memakai kartu yang menutupi layar.
+7. **Keadaan makin genting** karena pilihan tokoh, lalu caranya keluar dari masalah diperagakan tokoh.
+8. **Penonton pulang membawa sesuatu yang bisa dipakai besok.**
+9. **Lucunya datang dari tokoh yang serius di tengah keadaan genting**, lewat kalimat pendek dan gerak tubuh. Tidak ada lelucon yang berdiri sendiri.
+10. **Salah sangka di awal dibalas di akhir** dengan satu kalimat pendek tokoh ("Payungnya memang punya saya, Bu." "Sudah telanjur enak, Pak."). Sesudahnya boleh satu pertanyaan narator yang mengajak penonton memilih dan kembali ke gambar pertama.
+
+Yang dihindari karena dinilai garing: cerita sedih yang hanya mengandalkan air mata, tokoh yang hanya duduk dan mengobrol, fakta yang ditempel di kartu, serta cerita tanpa bahaya atau teka-teki nyata.
+
+### 26.5 Yang berubah dari bagian lain
+- 24.2: "momen luka" tidak wajib lagi; gantinya satu **momen tegang** tanpa narator. Batas dua blok fakta 12 detik dicabut, asalkan penjelasannya berupa kejadian yang terlihat.
+- 24.3: penutup boleh pertanyaan narator **bila** tepat sebelumnya ada lelucon tokoh paling banyak 6 kata.
+- 25.3 dan 25.7: diganti 26.1.
+- Tetap berlaku: judul dan tag (24.4, 24.5), gerbang persetujuan (24.7), tokoh berganti (25.1), setiap adegan membawa hal baru (25.4), serta pola yang sedang diistirahatkan (orang pingsan, kaca pecah, disangka jahat ternyata menyelamatkan nyawa).
+
+### 26.6 Mesin
+- Pakai mesin kedua video itu: `src/sinema/stikAlat.ts` (gerak dan jadwal), `KlipStik.tsx` (kamera, cahaya, bayangan), `TokohKampung.tsx` dan `pemeranBaru.ts` (tokoh 2D), `AkhirStik.tsx` (teks). Contoh dunia: `PantaiDunia.tsx`, `KabelDunia.tsx`.
+- `scripts/gerbang.mjs` menolak render cerita baru yang memakai `src/tokoh3d` atau `src/sinema/stik3d`, atau yang tidak memakai tokoh 2D itu.
+
+### 26.7 Pemeriksaan
+- `rencana` di naskah berisi `tekaTeki`, `salahSangka`, `bukti`, `sebab` (`{ baris: [...], digambar }`), `tegang`, `bekal`, `tempat`, dan `jam`; diperiksa `node scripts/cek-naskah.mjs <cerita>`.
+- Sebelum menganimasikan: satu gambar berisi semua tokoh di tempat kejadiannya, disandingkan dengan `docs/patokan-pantai-listrik.jpg`, lalu tunggu persetujuan pengguna.

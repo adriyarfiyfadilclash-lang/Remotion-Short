@@ -9,6 +9,15 @@ Aturan lengkap (bagian 0-22, 40 poin animasi, Hybrid 2.5D, naskah dan komedi, pe
 
 File patokan yang disebut aturan (PATOKAN-GAYA.png, PATOKAN-GERAK.mp4, Contoh_Gerak_Paus.mp4, kapal-pulau/film/kemas2.py, tiga/paus/proyek/src/kotak/hidup.ts) belum tentu ada. Bila tidak ada, bilang ke Arke dan minta dikirim; jangan mengarang isinya.
 
+## PATOKAN UTAMA: video pantai dan listrik (bagian 26, diputuskan Arke 1 Jan 2027, MENANG ATAS SEMUA)
+Arke menolak gaya tokoh 3D dan cerita sedih ("seperti ayam goreng yang berjalan"). Semua video baru meniru "Kenapa Pantai Paling Tenang Malah Ditutup" dan "Kenapa Bapak Ini Lari Seperti Pocong": cerita, tokoh, latar, dan cahayanya. Rincian di bagian 26 `docs/ATURAN-VIDEO.md`, gambarnya `docs/patokan-pantai-listrik.jpg`. Tiru caranya, jangan mengulang kejadian atau tokohnya.
+- **Tokoh 2D** di dunia 3D: kepala putih besar, mata bulat putih yang melirik, badan kacang kecil, tangan dan kaki garis tipis yang panjang. Pakaian = warna dan motif di dalam badan + satu atau dua benda pengenal. Topi atau rambut membedakan orangnya.
+- **Latar 3D luas** dengan langit, kejauhan, dan matahari yang jelas arahnya. Utamakan luar ruangan pagi atau sore. Air, daun, rumput, awan bergerak. Garis hitam tebal hanya milik tokoh.
+- **Bingkai**: badan utuh beserta tempatnya (tokoh 25-45% tinggi layar), dekat hanya sebentar, ganti gambar 3-4 detik.
+- **Resep cerita**: teka-teki terbalik di gambar pertama; satu kejadian di satu tempat; salah sangka yang masuk akal; satu benda membuktikannya; sebab nyata yang bersumber dan **digambar di dalam dunia** (panah, kilat, riak), bukan kartu; makin genting; cara keluarnya diperagakan; penonton dapat bekal; lucu dari tokoh yang serius; salah sangka awal dibalas di akhir.
+- **Hindari**: cerita sedih bermodal air mata, tokoh duduk mengobrol, fakta di kartu, cerita tanpa bahaya atau teka-teki.
+- **Mesin**: `stikAlat.ts`, `KlipStik.tsx`, `TokohKampung.tsx`, `pemeranBaru.ts`, `AkhirStik.tsx`. `src/tokoh3d` dan `src/sinema/stik3d` tidak dipakai lagi; gerbang menolaknya.
+
 ## 0. Gaya gambar (TERKUNCI)
 - Kepala putih besar (bentuk boleh bervariasi per tokoh), bayangan ungu muda kanan bawah. Kulit selalu putih.
 - Badan bentuk kacang tanpa leher, lebar penuh 1,2-1,8 r (lebih sempit daripada kepala), tinggi 2-2,5 r.
@@ -18,7 +27,7 @@ File patokan yang disebut aturan (PATOKAN-GAYA.png, PATOKAN-GERAK.mp4, Contoh_Ge
 - Simbol komik boleh: urat marah, keringat, garis kaget.
 - Latar 3D sungguhan, bervolume, minimal 8 benda, satu sumber cahaya kuat, bayangan ungu kebiruan, minimal 3 gerakan latar per adegan.
 - Subtitle 1-3 kata, putih tebal bergaris hitam, sekitar 70% tinggi layar.
-- Dilarang: kulit berwarna, hidung, leher, tangan/kaki berdaging, gaya balok/anime/kartun 3D plastik, model 3D unduhan, menyalin tokoh video contoh. Tokoh dibuat 3D bergaya tinta, bukan bidang 2D datar.
+- Dilarang: kulit berwarna, hidung, leher, tangan/kaki berdaging, gaya balok/anime/kartun 3D plastik, model 3D unduhan, menyalin tokoh video contoh. **Tokoh selalu 2D datar; tokoh 3D dilarang dalam bentuk apa pun.**
 - Tiap tokoh atau tempat baru: buat satu gambar dulu, kirim ke Arke untuk disetujui sebelum dianimasikan.
 
 ## 0b. Gaya gerak (TERKUNCI)
@@ -38,19 +47,17 @@ File patokan yang disebut aturan (PATOKAN-GAYA.png, PATOKAN-GERAK.mp4, Contoh_Ge
 ## Hook, rasa, komedi akhir, judul, tag (bagian 24, saran Arke 31 Des 2026, WAJIB)
 Rincian, contoh, dan daftar jenis ada di bagian 24 `docs/ATURAN-VIDEO.md`. Bila berbeda dengan bagian lain skill ini, bagian ini yang dipakai.
 - Hook: gambar pertama langsung kejadian aneh, genting, atau lucu yang bergerak; kalimat pertama paling banyak 12 kata dan bertabrakan dengan gambarnya. Tidak dibuka dengan pengenalan tempat. Tulis 5 hook, pilih satu; jenisnya berbeda dari 3 video terakhir (jangan pocong terus).
-- Rasa: satu keinginan, satu ketakutan, satu hubungan yang berubah, dan satu momen luka 2-3 detik tanpa narator. Narator tidak menjelaskan yang sudah terlihat.
-- Komedi akhir: lelucon terakhir menutup video, lalu reaksi diam 1-2 detik. CTA sebelum lelucon itu atau menjadi bagiannya. Lelucon memanen hal yang ditanam minimal dua kali, diucapkan tokoh, paling banyak 6 kata. Tulis 5 pilihan akhir.
+- Rasa: satu keinginan, satu ketakutan, dan satu momen tegang tanpa narator. Narator tidak menjelaskan yang sudah terlihat.
+- Komedi akhir: lelucon terakhir menutup video, lalu reaksi diam 1-2 detik. CTA sebelum lelucon itu, atau satu pertanyaan narator tepat sesudahnya seperti di pantai dan listrik. Lelucon memanen hal yang ditanam minimal dua kali, diucapkan tokoh, paling banyak 6 kata. Tulis 5 pilihan akhir.
 - Judul: tulis 10, saring jadi 3. Pola "Si Anu Ini ..." paling banyak satu dari tiga. Jangan membocorkan akhir.
 - Tag: 3-5, khusus untuk cerita itu; paling banyak satu sama dengan 3 video terakhir. Jangan paket tetap #ceritaanimasi #lucu #edukasi.
 - Sebelum membuat suara: isi `rencana` di naskah, jalankan `node scripts/cek-naskah.mjs <cerita>`.
 - Gerbang (24.7): tunjukkan naskah lengkap ke Arke dan tunggu jawabannya sebelum suara; render perlu perintah tersendiri. Catat persetujuan lewat `node scripts/gerbang.mjs setuju`, hanya dengan kata-kata yang benar-benar ia ucapkan. Jangan mencari jalan melewati gerbang.
 
 ## Tokoh berganti, bentuk, pakaian, isi adegan, komedi (bagian 25, saran Arke 31 Des 2026, WAJIB)
-Rincian ada di bagian 25 `docs/ATURAN-VIDEO.md`, patokan gambarnya `docs/patokan-tokoh.jpg` (baris atas ditiru, baris bawah dihindari). Gaya tokoh tetap terkunci. Bila berbeda dengan bagian lain skill ini, bagian ini yang dipakai.
+Rincian ada di bagian 25 `docs/ATURAN-VIDEO.md`, patokan gambarnya `docs/patokan-pantai-listrik.jpg`. Gaya tokoh tetap terkunci. Bila berbeda dengan bagian lain skill ini, bagian ini yang dipakai.
 - Tokoh: tokoh utama tidak sesosok (umur + bentuk tubuh) dengan 3 video terakhir. Ganti baju saja tidak cukup; kepala, rambut, jenis pakaian, dan aksesori juga berbeda. "Bapak bulat berkumis" diistirahatkan sampai Arke meminta.
 - Bentuk: seperti video pantai dan listrik. Badan lebih sempit daripada kepala (1,2-1,8 r), kacang ramping, kaki panjang terlihat minimal 1,2 r, lengan terpisah dari badan, mata bulat putih besar yang melirik.
-- **Patokan tokoh baru (25.7, disimpan 31 Des 2026)**: tiru `docs/patokan-tokoh-baru.jpg` (depan) dan `docs/patokan-tokoh-baru-belakang.jpg` (belakang, samping berjalan). Mata oval putih besar yang melirik, badan ramping berbahu sempit, kaki terlihat, garis kilau putih di tangan dan kaki, rambut berbentuk. Pakaian dibuat per potongan (baju, lengan, kerah, luaran, celana atau rok, sabuk, sepatu, aksesori) dengan tepi bergaris hitam dan motif rata. Enam orang di gambar itu contoh cara membuat, bukan pemeran tetap. Mesin: `src/tokoh3d/TokohBaju.tsx` (`busana` pada `Rupa`), contoh `src/sinema/stik3d/pemeran4.tsx`, lembar periksa komposisi `LembarBaju`.
-- Pakaian: terlihat dipakai, bukan kain pembungkus. Ada kerah, lengan baju, keliman, celana dua pipa, dan minimal dua rincian. Kain bawah melebar hanya untuk rok, gaun, gamis. Tidak mengilap seperti plastik.
 - Panjang: mengikuti cerita, tidak dipanjang-panjangkan dan tidak diburu-buru. Setiap adegan membawa hal baru, paling lama 10 detik tanpa hal baru. Adegan yang bisa dihapus tanpa merusak cerita dibuang.
 - Komedi: dari sifat tokoh yang bertabrakan dengan keadaan, makin parah sampai tiga kali, terlihat dari perbuatan dan wajah, tidak dijelaskan. Hindari salah pencet, salah dengar, dan barang ketinggalan sebagai lelucon utama. Tulis 10 calon, lalu tunjukkan yang terpilih ke Arke bersama naskah.
 - Isi `pemeran`, `adegan`, dan `lucu` di `rencana`; kirim satu lembar gambar tokoh utuh dan tunggu persetujuan sebelum menganimasikan.
