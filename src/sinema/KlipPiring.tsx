@@ -1,0 +1,28 @@
+// Gambar dan lapisan akhir "Piring Tetangga Pulang Bawa Kambing".
+import React from "react";
+import { interpolate, useCurrentFrame } from "remotion";
+import { AkhirStik, Letup } from "./AkhirStik";
+import { DUA, DULU, dialog, KEMBAR, MASA, orang, PAGAR1, PAGI, RM, RN, SEBERANG, shotDi, tempat, TIGA, TUMPENG, waktu, W } from "./piringCerita";
+import { PiringDunia } from "./PiringDunia";
+import { Klip3D } from "./stik3d/Klip3D";
+import { masuk } from "./stik3d/lapis";
+import kata from "./piringKata.json";
+
+export const DuniaPiring: React.FC = () => <Klip3D shotDi={shotDi} orang={orang} angin={(f) => (tempat(f) === "teras" ? 0.35 : 0.03)} suasana={(f) => { const T = tempat(f), w = waktu(f); if (T !== "teras") { const pusat: [number, number, number] = [T === "makanN" ? RN : RM, 0, 1]; return f < TUMPENG + 400 && w !== "malam" ? { jam: 16.2, hadap: 2.7, pusat, luas: 8, lantai: "#e8cfa4", pantul: 0.75, pendar: 0.2 } : { jam: 17.6, hadap: 2.6, pusat, luas: 8, lantai: "#e8c99a", malam: 0.06, pantul: 0.4, pendar: 0.4 }; } const u = { pusat: [f >= PAGAR1 && f < TUMPENG || f >= SEBERANG && f < PAGI ? 3 : 0, 0, 2.5] as [number, number, number], luas: 9 }; return w === "malam" ? { ...u, jam: 19.2, hadap: 2.2, lantai: "#c9a67c", malam: 0.14, pantul: 0.35, pendar: 0.45 } : w === "sore" ? { ...u, jam: 16.7, hadap: 2.4, lantai: "#d9b487", pantul: 0.5, pendar: 0.3 } : { ...u, jam: 8.8, hadap: 0.5, lantai: "#d0b88a", pantul: 0.6, pendar: 0.2 }; }} isi={(f) => <PiringDunia f={f} />} />;
+const J = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+/** Papan skor balas-membalas: tiap kiriman menambah satu. */
+const Skor: React.FC<{ f: number; dari: number; w: number; n: number; baru: 1 | -1 }> = ({ f, dari, w, n, baru }) => <div style={{ position: "absolute", left: 130, top: 170, width: 820, transform: masuk(f, dari), background: "#17110f", border: "10px solid #fff6e4", outline: "10px solid #17110f", borderRadius: 30, display: "flex", fontFamily: "Lilita", color: "#fff6e4", textAlign: "center", padding: "12px 0 14px" }}>{([["BU WIDA", w, baru > 0, "#7fd0a0"], ["BU NINING", n, baru < 0, "#ffb070"]] as const).map(([a, b, c, q]) => <div key={a} style={{ flex: 1 }}><div style={{ fontSize: 46, color: q }}>{a}</div><div style={{ fontSize: 120, lineHeight: "112px", transform: c ? `scale(${interpolate(f - dari, [0, 6, 11], [1.9, 0.9, 1], J)})` : undefined }}>{b}</div></div>)}</div>;
+/** 578 kartu Natal terkirim, 117 balasan. Satu kotak kecil mewakili satu kartu. */
+const Kartu: React.FC<{ f: number; s: (i: number) => number }> = ({ f, s }) => { const a = Math.round(interpolate(f, [s(3), s(7)], [0, 578], J)), b = Math.round(interpolate(f, [s(9), s(12)], [0, 117], J)); return <svg width={960} height={900} viewBox="0 0 960 900"><rect x={6} y={6} width={948} height={888} rx={50} fill="#fff6e4" stroke="#17110f" strokeWidth={12} /><text x={480} y={96} textAnchor="middle" fontFamily="Lilita" fontSize={70} fill="#17110f">{a} kartu ke orang asing</text>{Array.from({ length: a }, (_, i) => { const balas = (i * 211) % 578 < b, x = 62 + (i % 34) * 24.8, y = 138 + Math.floor(i / 34) * 32; return <g key={i} transform={`translate(${x} ${y})`}><rect width={20} height={25} rx={3} fill={balas ? "#d8433e" : "#cfe0e8"} stroke="#17110f" strokeWidth={2.5} />{balas && <path d="M10 18C2 12 4 6 10 9C16 6 18 12 10 18Z" fill="#fff" />}</g>; })}{f >= s(9) && <text x={480} y={800} textAnchor="middle" fontFamily="Lilita" fontSize={92} fill="#c9403a">{b} membalas</text>}<text x={480} y={856} textAnchor="middle" fontFamily="Lilita" fontSize={34} fill="#5a4a40">Penelitian Kunz & Woolcott, 1976</text></svg>; };
+export const PiringAkhir: React.FC = () => { const f = useCurrentFrame(), { K, M, E } = W, di = (a: number, b: number) => f >= a && f < b, s = (id: string) => (i: number) => K(id, i);
+  return <AkhirStik nama="piring" dialog={dialog()} kata={kata} warna={{ narator: "#ffd84d", wida: "#9fe0a8", nining: "#ffb870", aji: "#9fd0ff", dina: "#d6c2ff" }}>
+    {di(DULU + 2, K("n2", 5) - 2) && <Letup f={f} dari={DULU + 2} atas={200} uk={112} warna="#2f6f8c">2 minggu lalu</Letup>}{di(K("n2", 5), MASA) && <Letup f={f} dari={K("n2", 5)} atas={200} uk={140} warna="#d9822b">5 BAKWAN</Letup>}
+    {di(K("n3", 5) - 2, M["g1"] - 9) && <Skor f={f} dari={K("n3", 5) - 2} w={1} n={1} baru={1} />}{di(K("g1", 3) - 2, E("g1") + 10) && <Letup f={f} dari={K("g1", 3) - 2} atas={210} uk={130} warna="#c9403a">MENANTANG?!</Letup>}
+    {di(M["n4"] - 2, DUA) && <Skor f={f} dari={M["n4"] - 2} w={1} n={2} baru={-1} />}{di(DUA, TIGA) && <Skor f={f} dari={DUA} w={2} n={2} baru={1} />}{di(TIGA, TUMPENG) && <Skor f={f} dari={TIGA} w={2} n={3} baru={-1} />}
+    {di(M["w3"], E("w3") + 18) && <Letup f={f} dari={M["w3"]} atas={210} uk={150} warna="#3f7fc4">PIRINGNYA.</Letup>}{di(K("w5", 2), E("w5") + 14) && <Letup f={f} dari={K("w5", 2)} atas={190} uk={190} warna="#c9403a">SAPI!</Letup>}
+    {di(K("n6", 9) - 2, A0m(M["a4"])) && <Letup f={f} dari={K("n6", 9) - 2} atas={220} uk={150} warna="#c9403a">DIJUAL?</Letup>}
+    {di(M["n9"] - 4, M["g4"] - 8) && <div style={{ position: "absolute", left: 60, top: 170, transform: masuk(f, M["n9"] - 4) }}><Kartu f={f} s={s("n9")} /></div>}
+    {di(K("n10", 2) - 2, E("n10") + 18) && <Letup f={f} dari={K("n10", 2) - 2} atas={210} uk={96} warna="#c9403a">Pernah membalas<br />karena tidak enak?</Letup>}{f >= K("a5", 3) - 2 && f < E("a5") + 62 && <Letup f={f} dari={K("a5", 3) - 2} atas={210} uk={150} warna="#2f8f5f">KEMBAR TIGA!</Letup>}{f >= E("a5") + 66 && <Letup f={f} dari={E("a5") + 66} atas={210} uk={104} warna="#c9403a">Siapa yang balas?</Letup>}
+  </AkhirStik>; };
+const A0m = (m: number) => m - 4;
+void KEMBAR;
