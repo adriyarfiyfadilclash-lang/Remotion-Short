@@ -261,176 +261,222 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Kereta datang. Tiga orang ini malah lari ke arahnya."
+      "teks": "Kereta datang. Tiga orang ini malah lari ke arahnya.",
+      "detik": 3.03
     },
     {
       "id": "k1",
       "siapa": "kiki",
       "rasa": "panik",
-      "teks": "Nek! Keretanya di depan kita!"
+      "teks": "Nek! Keretanya di depan kita!",
+      "detik": 2.13
     },
     {
       "id": "s1",
       "siapa": "sumi",
       "rasa": "tegas",
-      "teks": "Justru itu! Ikut Nenek!"
+      "teks": "Justru itu! Ikut Nenek!",
+      "detik": 2.43
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "santai",
-      "teks": "Dua menit sebelumnya, pikap ini masih penuh durian. Lalu, tepat di atas rel, mesinnya mati."
+      "teks": "Dua menit sebelumnya, pikap ini masih penuh durian. Lalu, tepat di atas rel, mesinnya mati.",
+      "detik": 6.33
     },
     {
       "id": "d1",
       "siapa": "dadang",
       "rasa": "sok tenang",
-      "teks": "Tenang. Sekali lagi pasti hidup."
+      "teks": "Tenang. Sekali lagi pasti hidup.",
+      "detik": 3.04
     },
     {
       "id": "s2",
       "siapa": "sumi",
       "rasa": "tegas",
-      "teks": "Turun, Dang. Sekarang."
+      "teks": "Turun, Dang. Sekarang.",
+      "detik": 1.61
     },
     {
       "id": "d2",
       "siapa": "dadang",
       "rasa": "sayang barang",
-      "teks": "Nek, ini durian dua juta!"
+      "teks": "Nek, ini durian dua juta!",
+      "detik": 2.57
     },
     {
       "id": "k2",
       "siapa": "kiki",
       "rasa": "heran",
-      "teks": "Bang, kok kerikilnya goyang?"
+      "teks": "Bang, kok kerikilnya goyang?",
+      "detik": 2.25
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "pelan",
-      "teks": "Tiga puluh tahun Nek Sumi jualan pecel di stasiun. Dia hafal getaran itu."
+      "teks": "Tiga puluh tahun Nek Sumi jualan pecel di stasiun. Dia hafal getaran itu.",
+      "detik": 4.32
     },
     {
       "id": "k5",
       "siapa": "kiki",
       "rasa": "berharap",
-      "teks": "Masinisnya lihat kita, kan? Tinggal direm!"
+      "teks": "Masinisnya lihat kita, kan? Tinggal direm!",
+      "detik": 2.45
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Masinisnya sudah mengerem. Tapi kereta itu seperti bapak-bapak di perosotan. Sekali meluncur, susah berhenti."
+      "teks": "Masinisnya sudah mengerem. Tapi kereta itu seperti bapak-bapak di perosotan. Sekali meluncur, susah berhenti.",
+      "detik": 6.11
     },
     {
       "id": "n10",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Dari seratus kilometer per jam, ia baru berhenti setelah sekitar lima ratus meter. Hampir lima lapangan bola."
+      "teks": "Dari seratus kilometer per jam, ia baru berhenti setelah sekitar lima ratus meter. Hampir lima lapangan bola.",
+      "detik": 5.85
     },
     {
       "id": "d3",
       "siapa": "dadang",
       "rasa": "ngotot",
-      "teks": "Kalau begitu, saya dorong!"
+      "teks": "Kalau begitu, saya dorong!",
+      "detik": 2.37
     },
     {
       "id": "s3",
       "siapa": "sumi",
       "rasa": "datar",
-      "teks": "Didorong atau ditabrak, duluan mana?"
+      "teks": "Didorong atau ditabrak, duluan mana?",
+      "detik": 2.82
     },
     {
       "id": "k3",
       "siapa": "kiki",
       "rasa": "panik",
-      "teks": "Ayo lari ke sana, Nek! Menjauh!"
+      "teks": "Ayo lari ke sana, Nek! Menjauh!",
+      "detik": 1.9
     },
     {
       "id": "s4",
       "siapa": "sumi",
       "rasa": "berteriak",
-      "teks": "Jangan ke situ! Nanti dikejar durian!"
+      "teks": "Jangan ke situ! Nanti dikejar durian!",
+      "detik": 2.85
     },
     {
       "id": "s7",
       "siapa": "sumi",
       "rasa": "cepat",
-      "teks": "Lihat. Durian ini Nenek tendang. Jatuhnya ke mana?"
+      "teks": "Lihat. Durian ini Nenek tendang. Jatuhnya ke mana?",
+      "detik": 3.56
     },
     {
       "id": "k6",
       "siapa": "kiki",
       "rasa": "baru sadar",
-      "teks": "Ke tempat yang mau saya tuju."
+      "teks": "Ke tempat yang mau saya tuju.",
+      "detik": 2.32
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "serius",
-      "teks": "Nah. Sebentar lagi, yang menendang bukan kaki Nenek. Semua yang ada di rel akan terlempar searah laju kereta."
+      "teks": "Nah. Sebentar lagi, yang menendang bukan kaki Nenek. Semua yang ada di rel akan terlempar searah laju kereta.",
+      "detik": 6.75
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "tegas",
-      "teks": "Jadi mereka lari menjauhi rel, serong ke arah datangnya kereta. Kelihatannya gila. Padahal pecahannya terbang ke sisi yang lain."
+      "teks": "Jadi mereka lari menjauhi rel, serong ke arah datangnya kereta. Kelihatannya gila. Padahal pecahannya terbang ke sisi yang lain.",
+      "detik": 7.06
     },
     {
       "id": "d4",
       "siapa": "dadang",
       "rasa": "panik",
-      "teks": "Dompet saya ketinggalan!"
+      "teks": "Dompet saya ketinggalan!",
+      "detik": 1.63
     },
     {
       "id": "s5",
       "siapa": "sumi",
       "rasa": "lirih tegas",
-      "teks": "Dompet bisa dibeli. Dadang cuma satu."
+      "teks": "Dompet bisa dibeli. Dadang cuma satu.",
+      "detik": 3.4
     },
     {
       "id": "k4",
       "siapa": "kiki",
       "rasa": "melongo",
-      "teks": "Nek, duriannya terbang."
+      "teks": "Nek, duriannya terbang.",
+      "detik": 2.24
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "lega",
-      "teks": "Semua selamat. Dan tempat yang tadi mau dituju Kiki, sekarang kebun durian."
+      "teks": "Semua selamat. Dan tempat yang tadi mau dituju Kiki, sekarang kebun durian.",
+      "detik": 4.69
     },
     {
       "id": "d5",
       "siapa": "dadang",
       "rasa": "lemas",
-      "teks": "Dua juta, Nek."
+      "teks": "Dua juta, Nek.",
+      "detik": 1.47
     },
     {
       "id": "s6",
       "siapa": "sumi",
       "rasa": "hangat",
-      "teks": "Kamu lebih mahal."
+      "teks": "Kamu lebih mahal.",
+      "detik": 1.55
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "jelas",
-      "teks": "Kalau mogok di rel, tinggalkan mobilnya, jauhi rel, lalu hubungi petugas kereta."
+      "teks": "Kalau mogok di rel, tinggalkan mobilnya, jauhi rel, lalu hubungi petugas kereta.",
+      "detik": 4.72
     },
     {
       "id": "n9",
       "siapa": "narator",
       "rasa": "bertanya",
-      "teks": "Kalau kamu di pikap itu, apa yang paling susah kamu tinggalkan?"
+      "teks": "Kalau kamu di pikap itu, apa yang paling susah kamu tinggalkan?",
+      "detik": 3.13
     },
     {
       "id": "d6",
       "siapa": "dadang",
       "rasa": "lega",
-      "teks": "Sudah aman, Nek."
+      "teks": "Sudah aman, Nek.",
+      "detik": 1.31
     }
   ],
-  "suara": {}
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "sumi": [
+      "Bu Ratna",
+      "GgTYuqxUd6ia05s49r3I"
+    ],
+    "dadang": [
+      "Dakocan",
+      "plgKUYgnlZ1DCNh54DwJ"
+    ],
+    "kiki": [
+      "Nari",
+      "6nEhxjntlx1cOSMRPVrn"
+    ]
+  }
 }

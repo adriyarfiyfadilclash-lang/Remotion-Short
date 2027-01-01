@@ -8,7 +8,7 @@ import type { Jari as JariP, Pose as PoseP, Titik } from "./TokohPantai";
 
 export type { Titik } from "./TokohPantai";
 export type Jari = JariP | "dua";
-export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari] };
+export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number };
 export type Siapa = "jupri" | "karso" | "tito" | "ojek" | "pasar" | "ratna" | "broto" | "nisa" | "tamuA" | "tamuB" | "tamuC" | SiapaBaru;
 type C2 = CanvasRenderingContext2D;
 /** u = ukuran di dunia; kepala [setengah lebar, setengah tinggi, kotak 0..1, dagu 0..1]; L = lebar badan. */
@@ -65,7 +65,7 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
   const motif = (w: string, w2: string, b: number, a: number, p = 0.1) => { for (let i = -5; i < 6; i++) for (let j = 0; b + j * p * 0.75 < a; j++) { c.save(); c.translate(i * p + (j % 2) * p * 0.5 + x * 0.7, b + j * p * 0.75 + y); c.rotate(0.785); c.fillStyle = w; c.fillRect(-0.02, -0.02, 0.04, 0.04); c.fillStyle = w2; c.fillRect(-0.009, -0.009, 0.018, 0.018); c.restore(); } };
   /** Kerudung: membingkai muka dan menutup bahu. */
   const kerudung = (w: string, tua: string) => { c.beginPath(); c.ellipse(0, 0.01, jx + 0.055, jy + 0.05, 0, -0.35, Math.PI + 0.35); c.bezierCurveTo(-jx - 0.1, -0.24, -jx - 0.04 + a1, -jy - 0.17, -0.02 + a1, -jy - 0.2); c.bezierCurveTo(jx + 0.04 + a1, -jy - 0.17, jx + 0.1, -0.24, jx + 0.05, -0.1); c.closePath(); if (!blk) { const mx = kx * 0.045; c.ellipse(mx, -0.015, jx * 0.87, jy * 0.87, 0, 0, 7, true); } c.fillStyle = w; c.fill("evenodd"); c.lineWidth = 0.028; c.strokeStyle = TINTA; c.stroke(); coret(tua, 0.016, [-0.14 + kx * 0.05, -jy * 0.98], [-0.02, -jy - 0.09], [0.16 + a1, -jy - 0.1]); coret(tua, 0.014, [0.16, -jy * 0.95], [0.1, -jy - 0.05], [0.0, -jy - 0.06]); coret("rgba(255,255,255,.4)", 0.015, [sisi * 0.12, jy + 0.015], [sisi * 0.22, jy - 0.02], [sisi * (jx - 0.01), jy * 0.62]); };
-  const alat: Alat = { c, tinta: TINTA, isi, coret, bulat, alur, petak, kerudung, x, y, bx, a1, blk, kx, jx, jy, sisi, fx: kx * jx * 0.46, fy: ky * 0.06 - 0.02 + (R.u < 0.72 ? -0.03 : 0), L };
+  const alat: Alat = { c, tinta: TINTA, isi, coret, bulat, alur, petak, kerudung, x, y, bx, a1, blk, kx, jx, jy, sisi, fx: kx * jx * 0.46, fy: ky * 0.06 - 0.02 + (R.u < 0.72 ? -0.03 : 0), L, poni: s.poni };
   if (N) { if (!blk) belakangBadan(N, alat); kepala(() => rambutBelakang(N, alat)); }
   badan(); c.save(); c.clip();
   if (N) busana(N, alat);
@@ -101,7 +101,9 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
   // Kepala
   const kilau = (r: number) => { c.beginPath(); c.ellipse(0, 0, jx + r, jy + r, 0, sisi > 0 ? 0.95 : 1.8, sisi > 0 ? 1.32 : 2.18); c.lineWidth = 0.014; c.strokeStyle = "rgba(255,255,255,.4)"; c.stroke(); };
   kepala(() => {
+    if (s.bengkak) { bulat(jx * 0.72, -0.09, 0.15 * s.bengkak, 0.14 * s.bengkak); isi("#fff0ee", 0.033); }
     muka(); isi("#fffdf8", 0.033);
+    if (s.bengkak) { bulat(jx * 0.68, -0.09, 0.145 * s.bengkak, 0.13 * s.bengkak); c.fillStyle = "#fbd6d2"; c.fill(); bulat(jx * 0.74, -0.07, 0.03, 0.03); c.fillStyle = "#e0685c"; c.fill(); }
     c.save(); muka(-0.016); c.clip(); c.fillStyle = "rgba(142,122,196,.34)"; c.beginPath(); c.rect(-1, -1, 2, 2); c.moveTo(sisi * 0.07 + jx * 1.04, 0.055); c.ellipse(sisi * 0.07, 0.055, jx * 1.04, jy * 1.02, 0, 0, 7, true); c.fill("evenodd"); c.restore();
     const kecil = R.u < 0.72, fx = kx * jx * 0.46, fy = ky * 0.06 - 0.02 + (kecil ? -0.03 : siapa === "broto" ? 0.005 : 0), jauh = 1 - Math.abs(kx) * 0.24;
     if (!blk) {

@@ -88,5 +88,35 @@
       "kunci": "98af455828365169",
       "kata": "Sekarang buat 3 konten dengan judul dan tema yang berbeda. Tetap gunakan 11 Labs untuk voice dan sound effects, serta ceritanya buat lebih menarik, karena cerita sebelumnya agak garing sih, ceritanya nggak ngena, nggak nyantol di hati, kurang ada yang namanya melekat atau ngena perasaan. Untuk konten berikutnya tolong buat ya. | Setelah itu langsung render videonya."
     }
+  },
+  "rel": {
+    "suara": {
+      "kunci": "8a72452b5b0c4558",
+      "kata": "Oke, setuju. Render ketiga ceritanya."
+    },
+    "render": {
+      "kunci": "8a72452b5b0c4558",
+      "kata": "Oke, setuju. Render ketiga ceritanya."
+    }
+  },
+  "lebah": {
+    "suara": {
+      "kunci": "6be9f18005cf1419",
+      "kata": "Oke, setuju. Render ketiga ceritanya."
+    },
+    "render": {
+      "kunci": "6be9f18005cf1419",
+      "kata": "Oke, setuju. Render ketiga ceritanya."
+    }
+  },
+  "wajan": {
+    "suara": {
+      "kunci": "a6e704a0dbaa1884",
+      "kata": "Oke, setuju. Render ketiga ceritanya."
+    },
+    "render": {
+      "kunci": "a6e704a0dbaa1884",
+      "kata": "Oke, setuju. Render ketiga ceritanya."
+    }
   }
 }

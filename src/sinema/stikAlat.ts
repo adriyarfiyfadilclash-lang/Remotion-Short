@@ -53,7 +53,7 @@ const pose = (siapa: Siapa, g: number, o: Ubah, benih = 0): Pose => {
     condong: (o.condong ?? 0) + 0.008 * napas, naik: (o.naik ?? 0) + 0.006 * napas + 0.012 * tekan, kaki: o.kaki ?? [[-0.13, 0], [0.13, 0]],
     tangan: T.map(([x, y], i) => [x + (i ? 1 : -1) * goyang * 0.5, y + goyang + 0.03 * tekan]) as [Titik, Titik], jari: o.jari ?? ["genggam", "genggam"],
     kepala: [(o.kepala ?? [0, 0])[0], (o.kepala ?? [0, 0])[1] + 0.22 * tekan - 0.05], mata: o.mata ?? o.kepala ?? [0, 0], belakang: o.belakang ?? 0, miring: (o.miring ?? 0) + 0.02 * Math.sin(g / 19 + b) + 0.03 * tekan * Math.sin(g / 6),
-    buka: (o.buka ?? 1) * kedip, alis: (o.alis ?? 0) + 0.35 * tekan, alisMiring: o.alisMiring ?? 0, senyum: o.senyum ?? 0.25, mulut: m, kaget: o.kaget ?? 0, keringat: o.keringat ?? 0, angin: 0.035 * Math.sin(g / 8 + b) + 0.02 * Math.sin(g / 3.7 + b * 2) + (o.angin ?? 0.03),
+    buka: (o.buka ?? 1) * kedip, alis: (o.alis ?? 0) + 0.35 * tekan, alisMiring: o.alisMiring ?? 0, senyum: o.senyum ?? 0.25, mulut: m, kaget: o.kaget ?? 0, keringat: o.keringat ?? 0, angin: 0.035 * Math.sin(g / 8 + b) + 0.02 * Math.sin(g / 3.7 + b * 2) + (o.angin ?? 0.03), poni: o.poni, bengkak: o.bengkak,
   };
 };
 

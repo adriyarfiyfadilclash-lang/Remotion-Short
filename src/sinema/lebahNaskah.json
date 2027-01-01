@@ -272,182 +272,233 @@
       "id": "t1",
       "siapa": "tarsih",
       "rasa": "marah",
-      "teks": "Siapa yang makan pisang saya?"
+      "teks": "Siapa yang makan pisang saya?",
+      "detik": 1.6
     },
     {
       "id": "w1",
       "siapa": "wawan",
       "rasa": "panik",
-      "teks": "Bukan saya, Bu! Sumpah!"
+      "teks": "Bukan saya, Bu! Sumpah!",
+      "detik": 1.94
     },
     {
       "id": "m1",
       "siapa": "darmo",
       "rasa": "terlalu cepat",
-      "teks": "Saya juga tidak lihat apa-apa."
+      "teks": "Saya juga tidak lihat apa-apa.",
+      "detik": 1.78
     },
     {
       "id": "t2",
       "siapa": "tarsih",
       "rasa": "curiga",
-      "teks": "Terus, kenapa bajumu bau pisang?"
+      "teks": "Terus, kenapa bajumu bau pisang?",
+      "detik": 2.32
     },
     {
       "id": "n1",
       "siapa": "narator",
       "rasa": "heran",
-      "teks": "Wawan memang bau pisang. Anehnya, dia belum menyentuh satu pun."
+      "teks": "Wawan memang bau pisang. Anehnya, dia belum menyentuh satu pun.",
+      "detik": 4.47
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "santai",
-      "teks": "Lima menit lalu, layangannya jatuh dekat kotak lebah. Satu lebah menyengat bahunya."
+      "teks": "Lima menit lalu, layangannya jatuh dekat kotak lebah. Satu lebah menyengat bahunya.",
+      "detik": 5.06
     },
     {
       "id": "w2",
       "siapa": "wawan",
       "rasa": "sombong",
-      "teks": "Cuma satu lebah, kok. Kecil."
+      "teks": "Cuma satu lebah, kok. Kecil.",
+      "detik": 2.31
     },
     {
       "id": "i1",
       "siapa": "tini",
       "rasa": "datar",
-      "teks": "Kak, sekarang dua."
+      "teks": "Kak, sekarang dua.",
+      "detik": 1.75
     },
     {
       "id": "w3",
       "siapa": "wawan",
       "rasa": "sok santai",
-      "teks": "Itu cuma lewat."
+      "teks": "Itu cuma lewat.",
+      "detik": 1.37
     },
     {
       "id": "i2",
       "siapa": "tini",
       "rasa": "datar",
-      "teks": "Yang dua puluh ini juga lewat?"
+      "teks": "Yang dua puluh ini juga lewat?",
+      "detik": 1.78
     },
     {
       "id": "m2",
       "siapa": "darmo",
       "rasa": "pelan tegang",
-      "teks": "Wan. Jangan ditepuk lagi."
+      "teks": "Wan. Jangan ditepuk lagi.",
+      "detik": 2.15
     },
     {
       "id": "w8",
       "siapa": "wawan",
       "rasa": "berbisik",
-      "teks": "Kok mereka tahu bahu saya yang mana?"
+      "teks": "Kok mereka tahu bahu saya yang mana?",
+      "detik": 2.09
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "misterius",
-      "teks": "Karena lebah pertama meninggalkan pesan. Waktu menyengat, dia melepas bau tanda bahaya, dan zat utamanya memang berbau pisang."
+      "teks": "Karena lebah pertama meninggalkan pesan. Waktu menyengat, dia melepas bau tanda bahaya, dan zat utamanya memang berbau pisang.",
+      "detik": 8.05
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "serius",
-      "teks": "Kita cuma mencium pisang. Lebah mencium bendera perang. Tulisannya: musuh di sini."
+      "teks": "Kita cuma mencium pisang. Lebah mencium bendera perang. Tulisannya: musuh di sini.",
+      "detik": 5.5
     },
     {
       "id": "n9",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Tiap ada yang menyengat lagi, benderanya makin besar."
+      "teks": "Tiap ada yang menyengat lagi, benderanya makin besar.",
+      "detik": 3.08
     },
     {
       "id": "w4",
       "siapa": "wawan",
       "rasa": "ngeri",
-      "teks": "Jadi, pisangnya itu saya?"
+      "teks": "Jadi, pisangnya itu saya?",
+      "detik": 2.22
     },
     {
       "id": "t3",
       "siapa": "tarsih",
       "rasa": "berteriak",
-      "teks": "Lari, pisang! Lari!"
+      "teks": "Lari, pisang! Lari!",
+      "detik": 2.18
     },
     {
       "id": "w5",
       "siapa": "wawan",
       "rasa": "semangat",
-      "teks": "Kolam! Saya aman di kolam!"
+      "teks": "Kolam! Saya aman di kolam!",
+      "detik": 2.15
     },
     {
       "id": "m3",
       "siapa": "darmo",
       "rasa": "berteriak",
-      "teks": "Jangan ke air!"
+      "teks": "Jangan ke air!",
+      "detik": 1.24
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Lebah bisa menunggu di atas air. Napas Wawan tidak."
+      "teks": "Lebah bisa menunggu di atas air. Napas Wawan tidak.",
+      "detik": 3.54
     },
     {
       "id": "w6",
       "siapa": "wawan",
       "rasa": "berbisik",
-      "teks": "Sudah pergi, kan?"
+      "teks": "Sudah pergi, kan?",
+      "detik": 2.13
     },
     {
       "id": "m4",
       "siapa": "darmo",
       "rasa": "tegas",
-      "teks": "Lindungi muka! Masuk mobil!"
+      "teks": "Lindungi muka! Masuk mobil!",
+      "detik": 1.96
     },
     {
       "id": "t4",
       "siapa": "tarsih",
       "rasa": "refleks",
-      "teks": "Eh, kakinya dilap dulu!"
+      "teks": "Eh, kakinya dilap dulu!",
+      "detik": 1.92
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "jelas",
-      "teks": "Ini yang benar. Lari terus, lindungi muka, masuk ruangan tertutup. Jangan ditepuk, jangan berhenti."
+      "teks": "Ini yang benar. Lari terus, lindungi muka, masuk ruangan tertutup. Jangan ditepuk, jangan berhenti.",
+      "detik": 5.85
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "jelas",
-      "teks": "Sengatnya segera dikerok, jangan dicubit. Kalau sesak napas atau sengatannya belasan, langsung ke dokter."
+      "teks": "Sengatnya segera dikerok, jangan dicubit. Kalau sesak napas atau sengatannya belasan, langsung ke dokter.",
+      "detik": 5.77
     },
     {
       "id": "t5",
       "siapa": "tarsih",
       "rasa": "malu",
-      "teks": "Maaf, ya, Wan. Ternyata bukan kamu."
+      "teks": "Maaf, ya, Wan. Ternyata bukan kamu.",
+      "detik": 2.68
     },
     {
       "id": "w7",
       "siapa": "wawan",
       "rasa": "bingung",
-      "teks": "Terus, yang makan siapa?"
+      "teks": "Terus, yang makan siapa?",
+      "detik": 1.72
     },
     {
       "id": "m5",
       "siapa": "darmo",
       "rasa": "gugup",
-      "teks": "Sudah, pisang jangan dibahas."
+      "teks": "Sudah, pisang jangan dibahas.",
+      "detik": 2.43
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "bertanya",
-      "teks": "Kalau kamu dikejar lebah, tadi kamu pilih kolam atau mobil?"
+      "teks": "Kalau kamu dikejar lebah, tadi kamu pilih kolam atau mobil?",
+      "detik": 3.35
     },
     {
       "id": "i3",
       "siapa": "tini",
       "rasa": "polos",
-      "teks": "Mbah, itu kulit apa?"
+      "teks": "Mbah, itu kulit apa?",
+      "detik": 1.91
     }
   ],
-  "suara": {}
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "tarsih": [
+      "Herna",
+      "Bxb9VuxtvHakalX8jJmI"
+    ],
+    "wawan": [
+      "Rijki",
+      "UFHqTMrq8xJwvZqvLPBv"
+    ],
+    "darmo": [
+      "Bowo",
+      "LxiqOV1uxBCgYTeitAHf"
+    ],
+    "tini": [
+      "Kira",
+      "gmnazjXOFoOcWA59sd5m"
+    ]
+  }
 }

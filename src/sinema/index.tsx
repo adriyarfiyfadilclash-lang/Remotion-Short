@@ -1,3 +1,12 @@
+import { DuniaWajan } from "./KlipWajan";
+import { WajanAkhir } from "./WajanAkhir";
+import { totalCerita as totalWajan } from "./wajanCerita";
+import { DuniaLebah } from "./KlipLebah";
+import { LebahAkhir } from "./LebahAkhir";
+import { totalCerita as totalLebah } from "./lebahCerita";
+import { DuniaRel } from "./KlipRel";
+import { RelAkhir } from "./RelAkhir";
+import { totalCerita as totalRel } from "./relCerita";
 // Pintu masuk terpisah untuk video cerita, supaya video jantung tidak ikut terganggu.
 import React from "react";
 import { Composition, registerRoot } from "remotion";
@@ -121,6 +130,12 @@ registerRoot(() => (
     <Composition id="DendaAkhir" component={DendaAkhir} width={1080} height={1920} fps={30} durationInFrames={totalDenda()} />
     <Composition id="DuniaAntrean" component={DuniaAntrean} width={720} height={1280} fps={30} durationInFrames={totalAntrean()} />
     <Composition id="AntreanAkhir" component={AntreanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalAntrean()} />
+    <Composition id="DuniaRel" component={DuniaRel} width={720} height={1280} fps={30} durationInFrames={totalRel()} />
+    <Composition id="RelAkhir" component={RelAkhir} width={1080} height={1920} fps={30} durationInFrames={totalRel()} />
+    <Composition id="DuniaLebah" component={DuniaLebah} width={720} height={1280} fps={30} durationInFrames={totalLebah()} />
+    <Composition id="LebahAkhir" component={LebahAkhir} width={1080} height={1920} fps={30} durationInFrames={totalLebah()} />
+    <Composition id="DuniaWajan" component={DuniaWajan} width={720} height={1280} fps={30} durationInFrames={totalWajan()} />
+    <Composition id="WajanAkhir" component={WajanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalWajan()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
     <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={17} />
     <Composition id="LembarBaju" component={LembarBaju} width={1080} height={1350} fps={30} durationInFrames={3} />

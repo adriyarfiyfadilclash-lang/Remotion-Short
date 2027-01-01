@@ -17,17 +17,19 @@ const Suasana: React.FC<{ kuat: number }> = ({ kuat }) => <PantulanLangit k={use
 export type Tangan = (siapa: Siapa | number, i: 0 | 1) => V3;
 /** Isi dunia menurut adegan. `tangan` = letak tangan tokoh di dunia, untuk benda yang dipegang. */
 export type Isi<E> = React.FC<{ s: Jadi<E>; b?: E; f: number; g: number; tangan: Tangan }>;
-type P<E> = { shotDi: (f: number) => Jadi<E>; jam: (id: string, g: number, n: number) => number; Isi: Isi<E>; kabur?: number; cuaca?: Cuaca };
+type P<E> = { shotDi: (f: number) => Jadi<E>; jam: (id: string, g: number, n: number) => number; Isi: Isi<E>; kabur?: number; cuaca?: Cuaca; /** Saringan warna untuk seluruh dunia (CSS) di adegan tertentu, misalnya pandangan mata lebah yang kelabu. */ saring?: (id: string, g: number) => string | undefined; /** Benda yang digambar di atas saringan itu, jadi warnanya tetap. */ Lapis?: Isi<E> };
 export const huruf = () => new FontFace("Lilita", `url(${staticFile("font/lilita-one.woff2")}) format("woff2")`).load().then((f) => { (document.fonts as unknown as Set<FontFace>).add(f); });
 
-const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah" }: P<E>) => {
+const LapisAtas: React.FC<{ kam: KameraP; children: React.ReactNode }> = ({ kam, children }) => { const { width, height } = useVideoConfig(), selesai = useTungguDunia(); return <AbsoluteFill><ThreeCanvas width={width} height={height} frameloop="never" camera={{ fov: 45, near: 0.1, far: 400 }} gl={{ alpha: true, preserveDrawingBuffer: true }}><Kamera s={kam} />{children}<GambarSekali selesai={selesai} /></ThreeCanvas></AbsoluteFill>; };
+const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah", saring, Lapis }: P<E>) => {
   const f = useCurrentFrame(), { width, height } = useVideoConfig(), selesai = useTungguDunia();
   const s = shotDi(f), g = f - s.mulai, kam = s.kamera(g), tengah = s.kamera(s.n / 2).dari, orang = s.orang(g), nanti = s.orang(s.n / 2), J = jam(s.id, g, s.n), malam = J < 5 || J > 19;
   const arah = orang.map((_, i) => { const a = arahKe(tengah, nanti[i].pos); return nanti[i].pos[1] > 0.05 ? Math.max(-0.1, Math.min(0.1, a)) : a; }); // sopir di balik pintu tidak boleh berputar menembusnya
   const tangan: Tangan = (siapa, i) => { const n = typeof siapa === "number" ? siapa : orang.findIndex((o) => o.siapa === siapa), o = orang[n]; if (!o) throw new Error(`${s.id}: ${siapa} tidak ada`); const u = RUPA[o.siapa].u, [x, y] = o.s.tangan[i]; return [o.pos[0] + Math.cos(arah[n]) * x * u, o.pos[1] + y * u, o.pos[2] - Math.sin(arah[n]) * x * u]; };
+  const kelabu = saring?.(s.id, g);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <ThreeCanvas width={width} height={height} shadows frameloop="never" camera={{ fov: 45, near: 0.1, far: 400 }} gl={{ antialias: false, preserveDrawingBuffer: true }}>
+      <ThreeCanvas style={{ filter: kelabu }} width={width} height={height} shadows frameloop="never" camera={{ fov: 45, near: 0.1, far: 400 }} gl={{ antialias: false, preserveDrawingBuffer: true }}>
         <Pencahayaan jam={J} cuaca={cuaca} nyata>
           <Kamera s={kam} />
           <Isi s={s} b={s.benda(g)} f={f} g={g} tangan={tangan} />
@@ -40,6 +42,7 @@ const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah" }: P<E>) => {
           <GambarSekali selesai={selesai} />
         </Pencahayaan>
       </ThreeCanvas>
+      {Lapis && kelabu && <LapisAtas kam={kam}><Lapis s={s} b={s.benda(g)} f={f} g={g} tangan={tangan} /></LapisAtas>}
     </AbsoluteFill>
   );
 };

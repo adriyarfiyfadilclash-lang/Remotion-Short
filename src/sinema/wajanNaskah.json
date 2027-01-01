@@ -275,194 +275,247 @@
       "id": "m1",
       "siapa": "menik",
       "rasa": "lantang",
-      "teks": "Kalau api ini tidak padam, gorengannya gratis!"
+      "teks": "Kalau api ini tidak padam, gorengannya gratis!",
+      "detik": 3.44
     },
     {
       "id": "d1",
       "siapa": "dodo",
       "rasa": "berharap",
-      "teks": "Semuanya, Bu?"
+      "teks": "Semuanya, Bu?",
+      "detik": 1.24
     },
     {
       "id": "n1",
       "siapa": "narator",
       "rasa": "santai",
-      "teks": "Bu Menik percaya diri. Yang terbakar cuma satu wajan. Airnya satu gayung."
+      "teks": "Bu Menik percaya diri. Yang terbakar cuma satu wajan. Airnya satu gayung.",
+      "detik": 6.17
     },
     {
       "id": "d2",
       "siapa": "dodo",
       "rasa": "senang",
-      "teks": "Jadi gratis, ya, Bu?"
+      "teks": "Jadi gratis, ya, Bu?",
+      "detik": 1.27
     },
     {
       "id": "m2",
       "siapa": "menik",
       "rasa": "gengsi",
-      "teks": "Airnya kurang banyak!"
+      "teks": "Airnya kurang banyak!",
+      "detik": 2.14
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "heran",
-      "teks": "Kedengarannya masuk akal. Tapi tiap kali disiram, apinya malah makin tinggi."
+      "teks": "Kedengarannya masuk akal. Tapi tiap kali disiram, apinya malah makin tinggi.",
+      "detik": 4.95
     },
     {
       "id": "p1",
       "siapa": "sarip",
       "rasa": "semangat",
-      "teks": "Pakai air es saya, Bu! Seember!"
+      "teks": "Pakai air es saya, Bu! Seember!",
+      "detik": 2.24
     },
     {
       "id": "r1",
       "siapa": "rara",
       "rasa": "berteriak",
-      "teks": "Jangan! Nanti apinya terbang!"
+      "teks": "Jangan! Nanti apinya terbang!",
+      "detik": 2.51
     },
     {
       "id": "p2",
       "siapa": "sarip",
       "rasa": "menertawakan",
-      "teks": "Mana ada api terbang."
+      "teks": "Mana ada api terbang.",
+      "detik": 2.26
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "berbisik",
-      "teks": "Lalu, satu tetes jatuh dari ember itu."
+      "teks": "Lalu, satu tetes jatuh dari ember itu.",
+      "detik": 3.14
     },
     {
       "id": "p3",
       "siapa": "sarip",
       "rasa": "pelan kaget",
-      "teks": "Topi saya hangat."
+      "teks": "Topi saya hangat.",
+      "detik": 2.23
     },
     {
       "id": "m7",
       "siapa": "menik",
       "rasa": "bingung",
-      "teks": "Satu tetes, kok, bisa segitu?"
+      "teks": "Satu tetes, kok, bisa segitu?",
+      "detik": 2.6
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "mengajak",
-      "teks": "Ayo ikuti tetesnya. Air lebih berat daripada minyak, jadi dia tidak memadamkan apa-apa. Dia tenggelam."
+      "teks": "Ayo ikuti tetesnya. Air lebih berat daripada minyak, jadi dia tidak memadamkan apa-apa. Dia tenggelam.",
+      "detik": 6.28
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegang",
-      "teks": "Lalu dia mendarat di dasar wajan, yang panasnya jauh di atas titik didih. Dia tidak sempat mendidih. Dia meledak jadi uap."
+      "teks": "Lalu dia mendarat di dasar wajan, yang panasnya jauh di atas titik didih. Dia tidak sempat mendidih. Dia meledak jadi uap.",
+      "detik": 7.1
     },
     {
       "id": "n10",
       "siapa": "narator",
       "rasa": "geli",
-      "teks": "Uap itu melempar minyak yang menyala ke udara. Itu baru satu tetes. Tadi Bu Menik menyiram segayung."
+      "teks": "Uap itu melempar minyak yang menyala ke udara. Itu baru satu tetes. Tadi Bu Menik menyiram segayung.",
+      "detik": 6.68
     },
     {
       "id": "m3",
       "siapa": "menik",
       "rasa": "malu",
-      "teks": "Jadi, dari tadi saya memberi makan apinya?"
+      "teks": "Jadi, dari tadi saya memberi makan apinya?",
+      "detik": 3.0
     },
     {
       "id": "r2",
       "siapa": "rara",
       "rasa": "serius",
-      "teks": "Iya, Bu. Sampai kenyang."
+      "teks": "Iya, Bu. Sampai kenyang.",
+      "detik": 2.46
     },
     {
       "id": "d3",
       "siapa": "dodo",
       "rasa": "sambil mengunyah",
-      "teks": "Bu, tendanya ikut digoreng."
+      "teks": "Bu, tendanya ikut digoreng.",
+      "detik": 2.18
     },
     {
       "id": "p4",
       "siapa": "sarip",
       "rasa": "panik",
-      "teks": "Wajannya saya angkat, ya!"
+      "teks": "Wajannya saya angkat, ya!",
+      "detik": 1.41
     },
     {
       "id": "r3",
       "siapa": "rara",
       "rasa": "tegas",
-      "teks": "Jangan dipindah! Nanti tumpah!"
+      "teks": "Jangan dipindah! Nanti tumpah!",
+      "detik": 2.48
     },
     {
       "id": "m8",
       "siapa": "menik",
       "rasa": "bingung",
-      "teks": "Terus diapakan? Ditiup?"
+      "teks": "Terus diapakan? Ditiup?",
+      "detik": 1.72
     },
     {
       "id": "r5",
       "siapa": "rara",
       "rasa": "datar",
-      "teks": "Ibu kira ini lilin ulang tahun?"
+      "teks": "Ibu kira ini lilin ulang tahun?",
+      "detik": 2.43
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "tenang",
-      "teks": "Justru itu makanannya. Api ini hidup dari udara di sekitarnya. Putuskan jalannya, dia mati sendiri."
+      "teks": "Justru itu makanannya. Api ini hidup dari udara di sekitarnya. Putuskan jalannya, dia mati sendiri.",
+      "detik": 6.42
     },
     {
       "id": "m4",
       "siapa": "menik",
       "rasa": "panik",
-      "teks": "Tutup wajannya mana?"
+      "teks": "Tutup wajannya mana?",
+      "detik": 1.18
     },
     {
       "id": "d4",
       "siapa": "dodo",
       "rasa": "bersalah",
-      "teks": "Ini, Bu. Saya jadikan piring."
+      "teks": "Ini, Bu. Saya jadikan piring.",
+      "detik": 1.95
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "jelas",
-      "teks": "Matikan kompor. Geser tutupnya dari samping. Biarkan sampai dingin, jangan diintip."
+      "teks": "Matikan kompor. Geser tutupnya dari samping. Biarkan sampai dingin, jangan diintip.",
+      "detik": 4.82
     },
     {
       "id": "d5",
       "siapa": "dodo",
       "rasa": "sedih",
-      "teks": "Padam, Bu? Jadi bayar?"
+      "teks": "Padam, Bu? Jadi bayar?",
+      "detik": 2.03
     },
     {
       "id": "m5",
       "siapa": "menik",
       "rasa": "lega",
-      "teks": "Gratis. Ibu memang kalah."
+      "teks": "Gratis. Ibu memang kalah.",
+      "detik": 2.83
     },
     {
       "id": "n8",
       "siapa": "narator",
       "rasa": "serius",
-      "teks": "Kalau apinya sudah ke mana-mana, tinggalkan, lalu panggil pemadam."
+      "teks": "Kalau apinya sudah ke mana-mana, tinggalkan, lalu panggil pemadam.",
+      "detik": 3.77
     },
     {
       "id": "n9",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Jujur saja. Tadi kamu juga mau mengambil air, kan?"
+      "teks": "Jujur saja. Tadi kamu juga mau mengambil air, kan?",
+      "detik": 3.27
     },
     {
       "id": "r4",
       "siapa": "rara",
       "rasa": "datar",
-      "teks": "Pak, topinya masih menyala."
+      "teks": "Pak, topinya masih menyala.",
+      "detik": 2.05
     },
     {
       "id": "m6",
       "siapa": "menik",
       "rasa": "datar",
-      "teks": "Ditutup, Pak. Jangan diintip."
+      "teks": "Ditutup, Pak. Jangan diintip.",
+      "detik": 2.33
     }
   ],
-  "suara": {}
+  "suara": {
+    "narator": [
+      "Senaditya",
+      "BaK0DnU7qd7JbmdDUdwV"
+    ],
+    "menik": [
+      "Ibu Iis",
+      "lPCdVUbwBSRKcNACLeVv"
+    ],
+    "dodo": [
+      "Arki",
+      "YEhb4KpvHK2LWkaOlZ0X"
+    ],
+    "sarip": [
+      "Asep",
+      "P1r8V2JEuGaOLdQncRiD"
+    ],
+    "rara": [
+      "Cahaya",
+      "iWydkXKoiVtvdn4vLKp9"
+    ]
+  }
 }
