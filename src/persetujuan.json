@@ -123,16 +123,28 @@
     "suara": {
       "kunci": "a33b28fb234beb1c",
       "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
+    },
+    "render": {
+      "kunci": "a33b28fb234beb1c",
+      "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
     }
   },
   "pesawat": {
     "suara": {
       "kunci": "ffe593dbd92020ba",
       "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
+    },
+    "render": {
+      "kunci": "ffe593dbd92020ba",
+      "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
     }
   },
   "petir": {
     "suara": {
+      "kunci": "c9b9cfbcb59cd833",
+      "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
+    },
+    "render": {
       "kunci": "c9b9cfbcb59cd833",
       "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
     }

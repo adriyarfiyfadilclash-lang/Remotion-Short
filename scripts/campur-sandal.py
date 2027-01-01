@@ -49,7 +49,29 @@ def dengung(a, b, nada, kuat, naik=1.2, turun=1.2):
 
 
 hz = lambda k: 220 * 2 ** (k / 12)  # A3 = 0
-if C == "sandal":
+# Cerita yang musiknya dibuat dengan ElevenLabs (public/uji/<cerita>/musik, tidak ikut repo), bukan karangan di berkas ini
+MUSIK = {
+    # Salju: riang, pelan saat menyelam, jam berdetak saat palang akan naik, HENING saat es retak, riang lagi
+    "salju": lambda: [("riang", 0, m0["masuk"] + .6, 0, 0), ("riang", m0["masuk"] + .6, m0["jamsembilan"] - .1, -7, m0["masuk"] + .6), ("tegang", m0["jamsembilan"], m0["retak"] + .1, 0, 0), ("riang", m0["jatuh"] + 1.0, akhir, 0, 4)],
+    # Pesawat: usil (teredam sejak telinga tersumbat), TANPA musik saat menukik sampai plop, hangat sesudah suara kembali
+    "pesawat": lambda: [("usil", 0, m0["samasakit"] - .2, 0, 0), ("hangat", m0["samasakit"], m0["menukik"] + .2, 2, 0), ("hangat", m0["balik"] + .1, akhir, 0, 8)],
+}
+
+
+def rekam(nama, a, z, kuat, mulai=0, naik=.25, turun=.35):
+    """Potongan musik dari detik `mulai` berkasnya, dipasang di a..z dengan tepi halus."""
+    v = baca(AKAR / f"public/uji/{C}/musik/{nama}.wav", 2)
+    v = v / np.sqrt((v ** 2).mean()) * .1 * db(kuat)
+    L = int((min(z, akhir) - a) * SR)
+    v = np.tile(v, ((int(mulai * SR) + L) // len(v) + 1, 1))[int(mulai * SR):][:L] * np.interp(np.arange(L) / SR, [0, naik, (L / SR) - turun, L / SR], [0, 1, 1, 0])[:, None]
+    i = int(a * SR)
+    musik[i:i + L] += v[:len(musik) - i]
+
+
+if C in MUSIK:
+    for bagian in MUSIK[C]():
+        rekam(*bagian)
+elif C == "sandal":
     # Curiga: denyut rendah berselang, makin rapat sampai karung kosong; lalu benar-benar hening
     t, b9 = .3, m0["menoleh"]
     pola, i = [0, 3, 0, 5, 0, 3, -2, 0], 0
@@ -434,7 +456,7 @@ elif C == "pantai":
     dengung(m0["peluk"], m0["karena"] + 1, [hz(-19), hz(-12), hz(-7)], .22)
     lagu(m0["karena"] + .5, m0["maaf"], .42, lembut, [0, 2, 1, 3, 2, None], .34)
     lagu(m0["pilih"] - .55, akhir - 1.3, .24, riang, [0, 2, 3, 2, 1, 3, 2, None], .42)
-if C != "sandal":
+if C != "sandal" and C not in MUSIK:
     for q, v in enumerate([0, 4, 7, 12]):
         petik(akhir - 1.2 + q * .08, hz(5 + v), .5, 1.2, .5)
 musik = musik[:n]
@@ -454,6 +476,8 @@ sfx = baca(AKAR / f"public/audio/{C}.wav", 2)
 sfx = np.pad(sfx, ((0, max(0, n - len(sfx))), (0, 0)))[:n]
 # SFX ElevenLabs (public/uji/<cerita>/sfx, tidak ikut repo): nama, mulai, sampai (None = sekali main), dB saat hening, dB saat ada ucapan
 TAMBAHAN = {
+    "pesawat": lambda: [("kabin", 0, akhir, 3, -5)] + [("remuk", f / 30, None, 7, 2) for f in j["bunyi"]["remuk"]] + [("tangis", a / 30, b / 30, -5, -13) for a, b in j["bunyi"]["tangis"]] + [("ding", f / 30, None, 1, -3) for f in j["bunyi"]["ding"]] + [("uapbayi", f / 30, None, 10, 6) for f in j["bunyi"]["uapbayi"]] + [("uap", f / 30, None, 12, 8) for f in j["bunyi"]["uap"]] + [("uapramai", f / 30, None, 7, 2) for f in j["bunyi"]["ramai"]] + [("tawa", f / 30, None, 4, -5) for f in j["bunyi"]["tawa"]] + [("mendarat", f / 30, None, 7, 2) for f in j["bunyi"]["mendarat"]],
+    "salju": lambda: [("lereng", 0, j["bunyi"]["mikro"][0] / 30, 2, -4), ("lereng", j["bunyi"]["mikro"][1] / 30, akhir, 2, -4)] + [("karet", f / 30, None, 4, -2) for f in j["bunyi"]["karet"]] + [("luncur", f / 30, None, 3, -1) for f in j["bunyi"]["luncur"]] + [("beku", f / 30, None, 5, 0) for f in j["bunyi"]["beku"] + j["bunyi"]["retak"]] + [("palang", f / 30, None, 5, 0) for f in j["bunyi"]["palang"]] + [("jatuh", f / 30, None, 7, 3) for f in j["bunyi"]["jatuh"]] + [("teh", f / 30, None, 4, -2) for f in j["bunyi"]["teh"]],
     "rel": lambda: [("siang", m0["datang"], m0["rem"], -2, -8), ("siang", m0["selamat"], akhir, -1, -6)] + [("kereta", a / 30, b / 30, [-3, 3][k], [-11, -5][k]) for a, b, k in j["bunyi"]["kereta"]] + [("klakson", f / 30, None, 0, -8) for f in j["bunyi"]["klakson"]] + [("rem", f / 30, None, 1, -8) for f in j["bunyi"]["rem"]] + [("brak", j["bunyi"]["brak"] / 30, None, 7, 4)] + [("starter", f / 30, None, 3, -4) for f in j["bunyi"]["starter"]] + [("duriannya", f / 30, None, 3, -4) for f in j["bunyi"]["durian"]],
     "lebah": lambda: [("siang", 0, akhir, -1, -7)] + [("lebah", a / 30, b / 30, [-10, -3, 2][k], [-16, -11, -8][k]) for a, b, k in j["bunyi"]["dengung"]] + [("cebur", j["bunyi"]["cebur"] / 30, None, 6, 2)] + [("pintu", f / 30, None, 5, 0) for f in j["bunyi"]["pintu"]],
     "wajan": lambda: [("siang", 0, m0["selam"], -3, -9), ("siang", m0["keluar"], akhir, -3, -9)] + [("api", a / 30, b / 30, -3, -11) for a, b in j["bunyi"]["api"]] + [("wus", f / 30, None, 5, 1) for f in j["bunyi"]["wus"]] + [("wus", j["bunyi"]["letus"] / 30, None, 6, 2), ("selam", j["bunyi"]["selam"][0] / 30, j["bunyi"]["selam"][1] / 30, 0, -7)] + [("goreng", a / 30, b / 30, 0, -8) for a, b in j["bunyi"]["goreng"]] + [("tutup", f / 30, None, 5, 0) for f in j["bunyi"]["tutup"]],
@@ -481,7 +505,17 @@ for nama, a, z, keras, lirih in TAMBAHAN.get(C, lambda: [])():
     i = int(a * SR)
     e = min(len(v), n - i)
     sfx[i:i + e] += v[:e] * db(keras + (lirih - keras) * turun[i:i + e])[:, None]
-x = ucap + sfx * .8 + musik * (db(-13 - 7 * turun))[:, None]
+latar = sfx * .8 + musik * (db(-13 - 7 * turun))[:, None]
+if "redam" in j.get("bunyi", {}):
+    # Telinga tersumbat: bunyi sekitar tinggal dengung rendah, ucapan tokoh sedikit redup, lalu kembali seketika
+    def rendah(v, potong):
+        q = np.fft.rfft(v, axis=0)
+        return np.fft.irfft(q / np.sqrt(1 + (np.fft.rfftfreq(len(v), 1 / SR) / potong) ** 6)[:, None], len(v), axis=0)
+    a, b = (f / 30 for f in j["bunyi"]["redam"])
+    k = np.interp(np.arange(n) / SR, [a, a + 2.4, b - .02, b], [0, 1, 1, 0])[:, None]
+    latar = latar * (1 - k) + rendah(latar, 420) * k * 1.25
+    ucap = ucap * (1 - .5 * k) + rendah(ucap, 1500) * .5 * k
+x = ucap + latar
 x[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
 o = AKAR / f"out/{C}"
 o.mkdir(parents=True, exist_ok=True)
