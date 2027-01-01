@@ -1,6 +1,6 @@
 # Tiap Disiram, Apinya Makin Besar
 
-**Naskah menunggu persetujuan pemilik repo** (1 Jan 2027). Patokan: video pantai dan listrik (bagian 26). `CERITA=wajan`.
+**Disetujui pemilik repo 1 Jan 2027** ("Oke, setuju. Render ketiga ceritanya."), suara dan SFX ElevenLabs, dirender di sesi. Patokan: video pantai dan listrik (bagian 26). `CERITA=wajan`.
 
 - **Teka-teki**: Kenapa api ini makin besar setiap kali disiram air?
 - **Salah sangka**: Semua orang yakin airnya kurang banyak

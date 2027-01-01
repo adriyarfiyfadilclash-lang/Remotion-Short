@@ -1,6 +1,6 @@
 # Bau Pisang, Tapi Tidak Ada Pisang
 
-**Naskah menunggu persetujuan pemilik repo** (1 Jan 2027). Patokan: video pantai dan listrik (bagian 26). `CERITA=lebah`.
+**Disetujui pemilik repo 1 Jan 2027** ("Oke, setuju. Render ketiga ceritanya."), suara dan SFX ElevenLabs, dirender di sesi. Patokan: video pantai dan listrik (bagian 26). `CERITA=lebah`.
 
 - **Teka-teki**: Kenapa Wawan bau pisang padahal tidak menyentuh pisang?
 - **Salah sangka**: Bu Tarsih yakin bau itu bukti pencurian, Wawan yakin satu lebah tidak berbahaya

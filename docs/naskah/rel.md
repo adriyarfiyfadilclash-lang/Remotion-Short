@@ -1,6 +1,6 @@
 # Kereta Datang, Mereka Malah Mendekat
 
-**Naskah menunggu persetujuan pemilik repo** (1 Jan 2027). Patokan: video pantai dan listrik (bagian 26). `CERITA=rel`.
+**Disetujui pemilik repo 1 Jan 2027** ("Oke, setuju. Render ketiga ceritanya."), suara dan SFX ElevenLabs, dirender di sesi. Patokan: video pantai dan listrik (bagian 26). `CERITA=rel`.
 
 - **Teka-teki**: Kenapa orang justru berlari ke arah kereta yang datang?
 - **Salah sangka**: Kiki dan penonton mengira paling aman lari menjauh searah laju kereta
