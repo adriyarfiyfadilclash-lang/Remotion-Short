@@ -6,6 +6,7 @@
 //   latar3d: { depan, tengah, jauh, kamera, teknik: [minimal 4] },   (bagian 26.9 dan 26.10)
 //   hidup: { "kamera-cerita": "...", "latar-hidup": "...", minimal 4 dari 6 },   (bagian 26.11)
 //   gerak: { "adegan": "aksi dan sebabnya", minimal 3 },   (bagian 26.12)
+//   pemeran[].rupa: nama tokoh di pemeranBaru.ts yang punya "pakaian"   (bagian 26.13)
 //   pemeran: [{ nama, utama, umur, tubuh, kepala, rambut, baju, aksesoris, sifat }], adegan: [{ baris: "id", baru }], lucu: [{ baris: "id", tebakan, kejadian }] }
 import { readFileSync } from "node:fs";
 
@@ -95,6 +96,15 @@ if (!["rel", "lebah", "wajan", "salju", "pesawat", "petir"].includes(c)) {
   for (const [t, isi] of hidup) { if (!HIDUP.includes(t)) gagal.push(`rencana.hidup "${t}" tidak dikenal; pilih dari: ${HIDUP.join(", ")}`); if (`${isi ?? ""}`.trim().length < 15) gagal.push(`rencana.hidup.${t}: tulis di adegan mana dan karena kejadian apa (26.11)`); }
   if (hidup.filter(([t]) => HIDUP.includes(t)).length < 4) gagal.push("rencana.hidup: pilih minimal 4 dari 6 (26.11)");
   for (const t of ["kamera-cerita", "latar-hidup"]) if (!r.hidup?.[t]) gagal.push(`rencana.hidup.${t} wajib ada (26.11)`);
+  // Pakaian (26.13): dibaca dari keterangan rupa di pemeranBaru.ts
+  const baris2 = readFileSync(new URL("../src/sinema/pemeranBaru.ts", import.meta.url), "utf8").split("\n"), dipakai = new Map(), rupaLalu = new Set(lalu.flatMap((v) => v.pola.rupa ?? []));
+  for (const p of pemeran) {
+    const b = p.rupa && baris2.find((x) => x.startsWith(`  ${p.rupa}: {`)); if (!b) { gagal.push(`pemeran ${p.nama ?? "?"}: isi "rupa" dengan nama tokoh yang ada di pemeranBaru.ts (26.13)`); continue; }
+    if (!b.includes("pakaian: {")) { gagal.push(`${p.nama}: rupa "${p.rupa}" masih cetakan badan lama tanpa baju sungguhan; beri "pakaian" (26.13)`); continue; }
+    if (rupaLalu.has(p.rupa)) gagal.push(`${p.nama}: rupa "${p.rupa}" dipakai di 3 video terakhir (26.13)`);
+    const ambil = (x) => b.match(x)?.[1] ?? "-", luar = ambil(/luar: \{ jenis: "(\w+)"/), baju = `${luar === "-" ? `${ambil(/lengan: "(\w+)"/)}/${ambil(/kerah: "(\w+)"/)}` : luar} + ${ambil(/bawah: \{ jenis: "(\w+)"/)}`, rambut = `rambut ${ambil(/rambut: \["(\w+)"/)}`;
+    for (const k of [baju, rambut]) { if (dipakai.has(k)) gagal.push(`${p.nama} dan ${dipakai.get(k)} sama-sama ${k} (26.13)`); dipakai.set(k, p.nama); }
+  }
   const gerak = Object.entries(r.gerak ?? {}); if (gerak.length < 3) gagal.push("rencana.gerak: tulis minimal 3 adegan dengan aksi tubuhnya (26.12)");
   for (const [t, isi] of gerak) if (`${isi ?? ""}`.trim().length < 15) gagal.push(`rencana.gerak.${t}: tulis aksi apa dan karena kejadian apa (26.12)`);
   if (!k) gagal.push("rencana.kesal belum diisi; cerita harus dibuka dengan hal yang ngeselin (26.8)");

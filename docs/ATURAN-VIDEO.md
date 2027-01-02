@@ -1023,3 +1023,15 @@ Yang berubah hanya **gerakannya**. Gaya animasi dan gambar tokoh tetap menurut 2
 15. **Active ragdoll**: saat terdorong, badan terhuyung dan kaki melangkah menahan. Baru untuk dorongan dari samping; jatuh sampai ke tanah belum ada.
 
 Semua tokoh yang berjalan, berlari, melompat, menjangkau, atau terdorong di video baru memakai `buatGerak` di `src/sinema/stikGerak.ts` (bukan `jalan` dan `lari` yang lama). Kelima belas teknik di atas menyala sendiri; cerita cukup menulis `aksi` dan `sikap`. Isi `rencana.gerak`: `{ "adegan": "aksi apa dan karena kejadian apa" }`, minimal tiga adegan. `node scripts/cek-adegan.mjs <cerita>` menolak kaki yang meluncur, menembus tanah, atau tidak sampai ke tanah; berkas cerita harus mengekspor `RUPA`. Contoh bergerak: `src/sinema/gerakCerita.ts` dan `KlipGerak.tsx`.
+
+### 26.13 Tokoh dan pakaian tidak boleh itu-itu saja (permintaan pengguna, 2 Jan 2027; wajib untuk konten berikutnya)
+Teguran pengguna: pakaian tokohnya hampir sama semua, ada yang terlihat asal, dan pakaian laki-laki dan perempuan tidak ada bedanya. Penyebabnya satu cetakan badan yang hanya diwarnai ulang. **Gaya tokoh di 26.1 tetap** (2D, kepala putih besar, garis tinta, tangan dan pergelangan kaki garis tipis); yang berubah potongan bajunya. Bagian ini menang atas kalimat 26.1 "lengan dan celana per potongan tidak diperlukan".
+1. **Baju sungguhan**: tiap tokoh punya atasan dengan **lengan dan kerah**, **bawahan** sendiri (celana, celana pendek, rok, kulot, gaun, kain), dan **sepatu** yang cocok. Tidak ada lagi badan polos yang dicat dua warna dengan tangan telanjang.
+2. **Laki-laki dan perempuan langsung terbaca** tanpa melihat wajah. Laki-laki: bahu lebar, pinggang lurus, lengan dan celana longgar. Perempuan: bahu kecil, pinggang ramping, pinggul terlihat, potongan blus, rok, gaun, tunik, atau celana perempuan; ditambah bulu mata, bibir, dan anting atau hijab. Anak memakai potongan anak, bukan baju dewasa yang dikecilkan.
+3. **Pakaian lahir dari orang dan tempatnya**: pekerjaan, umur, cuaca, dan acara. Koki berbaju koki, orang kantor berjas atau blazer dengan kartu tanda, ke gunung memakai jaket. Harus bisa dijawab "kenapa orang ini memakai baju itu".
+4. **Dalam satu video** tidak ada dua tokoh dengan jenis atasan dan bawahan yang sama, atau potongan rambut yang sama. Mengganti warna saja tidak dihitung beda.
+5. **Antarvideo**: tokoh yang dipakai di 3 video terakhir tidak dipakai lagi. Buat orang baru dengan kombinasi lain.
+6. **Warna**: tiap tokoh punya satu warna utama yang berbeda dari tokoh lain di adegan itu dan tidak tenggelam di latarnya.
+7. **Periksa siluet**: hitamkan semua tokoh; tiap orang masih bisa dikenali. Periksa juga dari belakang dan saat melangkah.
+
+Mesinnya `src/sinema/lemari.ts`; tokoh ditulis di `pemeranBaru.ts` dengan isian `pakaian`. Isi `rupa` (nama di `pemeranBaru.ts`) pada tiap orang di `rencana.pemeran`, dan catat `pola.rupa` di `src/riwayat.json`; `node scripts/cek-naskah.mjs <cerita>` menolak tokoh tanpa `pakaian`, pakaian atau rambut kembar, dan tokoh yang baru saja dipakai. Lembar rupa: komposisi `LembarLemari`; contoh di dunia 3D: `ContohLemari`.

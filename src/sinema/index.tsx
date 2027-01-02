@@ -1,6 +1,7 @@
 import { ContohLatar } from "./ContohLatar";
 import { ContohHidup, totalHidup } from "./ContohHidup";
 import { KlipGerak } from "./KlipGerak";
+import { ContohLemari, totalLemari } from "./ContohLemari";
 import { totalCerita as totalGerak } from "./gerakCerita";
 import { ContohDermaga } from "./ContohDermaga";
 import { DuniaPetir } from "./KlipPetir";
@@ -83,7 +84,7 @@ import { totalCerita as totalAntrean } from "./antreanCerita";
 import { ContohDunia } from "./ContohDunia";
 import { KlipMangga } from "./KlipMangga";
 import { TOTAL_MANGGA } from "./mangga";
-import { LembarTokoh } from "./LembarTokoh";
+import { LembarLemari, LembarTokoh } from "./LembarTokoh";
 import { LembarTinta } from "../tokoh3d/LembarTinta";
 import { ContohTinta, SUDUT_TINTA } from "./ContohTinta";
 import { LembarPemeran } from "./stik3d/LembarPemeran";
@@ -161,6 +162,8 @@ registerRoot(() => (
     <Composition id="DuniaWajan" component={DuniaWajan} width={720} height={1280} fps={30} durationInFrames={totalWajan()} />
     <Composition id="WajanAkhir" component={WajanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalWajan()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
+    <Composition id="ContohLemari" component={ContohLemari} width={1080} height={1920} fps={30} durationInFrames={totalLemari()} />
+    <Composition id="LembarLemari" component={LembarLemari} width={2080} height={1200} fps={30} durationInFrames={3} />
     <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={17} />
     <Composition id="LembarBaju" component={LembarBaju} width={1080} height={1350} fps={30} durationInFrames={3} />
     <Composition id="LembarPemeran5" component={LembarPemeran5} width={1200} height={1800} fps={30} durationInFrames={3} />

@@ -14,6 +14,8 @@
 
 **Gerak kaki dan tubuh (bagian 26.12, permintaan pemilik repo 2 Jan 2027)**: lima belas teknik gerak, **tanpa mengubah gaya animasi atau gambar tokoh**. Video baru memakai `buatGerak(orang, { siapa, n, awal, kamera, tanah?, aksi, sikap })` di `src/sinema/stikGerak.ts`; `aksi`: `jalan`, `lari`, `lompat`, `senggol`, `raih`. Jangan memakai `jalan`/`lari` lama untuk cerita baru. Cerita mengekspor `RUPA` supaya `cek-adegan.mjs` memeriksa kaki meluncur, menembus, atau tidak sampai. Isi `rencana.gerak`. Contoh `gerakCerita.ts`. Belum ada: jatuh sampai ke tanah, berguling, merangkak, dan berjalan lurus menjauhi kamera dengan langkah yang terlihat maju.
 
+**Tokoh dan pakaian tidak boleh itu-itu saja (bagian 26.13, permintaan pemilik repo 2 Jan 2027)**: tokoh baru wajib punya `pakaian` di `pemeranBaru.ts`, digambar `src/sinema/lemari.ts` (potongan `pria`/`wanita`/`anak`, lengan, kerah, baju luar, bawahan, sepatu, hiasan, rambut baru). Kombinasi atasan+bawahan dan rambut tidak boleh kembar dalam satu video; tokoh 3 video terakhir tidak dipakai lagi. Isi `rupa` di `rencana.pemeran` dan `pola.rupa` di `src/riwayat.json`. Tokoh lama tanpa `pakaian` hanya untuk video lama, juga bagi orang lewat. Lembar: `LembarLemari`, `ContohLemari`. Belum ada: lengan dan celana yang ikut menggelap saat `basah`.
+
 Yang berubah dari aturan lama:
 
 1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.
