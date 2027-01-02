@@ -3,7 +3,7 @@
 import type { V3 } from "../AudioSystem";
 import type { Jari, Pose, Siapa, Titik } from "./TokohKampung";
 
-export type Orang = { siapa: Siapa; pos: V3; s: Pose; /** Tinggi tanah di bawah kaki kiri dan kanan (stikGerak.ts). Bila diisi, `pos[1]` boleh naik turun mengikuti tanah. */ alas?: [number, number] };
+export type Orang = { siapa: Siapa; pos: V3; s: Pose; /** Tinggi tanah di bawah kaki kiri dan kanan (stikGerak.ts). Bila diisi, `pos[1]` boleh naik turun mengikuti tanah. */ /** Berdiri di atas benda tetapi tetap menghadap kamera (bukan di balik pintu). */ putar?: boolean; alas?: [number, number] };
 export type KameraP = { dari: V3; ke: V3; fov: number; fokus: number; /** Kuat kabur di luar titik fokus; kosong = bawaan KlipStik. */ kabur?: number };
 /** Kamera yang ikut bercerita (docs/ATURAN-VIDEO.md 26.11). */
 export type Lensa = { /** Mendekat pelan saat tegang: [mulai, sampai, 0..1 dari jaraknya]. */ dorong?: [number, number, number]; /** Frame kejadian yang mengagetkan: kamera tersentak lalu reda. */ kaget?: number[]; /** Fokus berpindah: [frame, titik dunia, lama]. */ pindah?: [number, V3, number?][]; /** Kamera dipegang tangan, 0..1. */ genggam?: number; kabur?: number };
