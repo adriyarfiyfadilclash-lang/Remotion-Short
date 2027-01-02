@@ -9,7 +9,7 @@ import type { Jari as JariP, Pose as PoseP, Titik } from "./TokohPantai";
 
 export type { Titik } from "./TokohPantai";
 export type Jari = JariP | "dua";
-export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number; /** 0..1: mata merah karena pedih. */ merah?: number; /** 0..1: basah kuyup (baju menggelap, rambut meneteskan air). */ basah?: number; /** -1..1: baju dan rambut berkibar ke arah layar itu (angin kencang atau berlari). */ kibar?: number; /** Frame adegan, untuk tetes dan kibaran. */ waktu?: number; /** Putaran telapak (rad) mengikuti miring tanah dan ayunan langkah. */ telapak?: [number, number]; /** Arah tekuk lutut dan ujung kaki, -1..1; berubah mulus saat berbalik. */ lutut?: [number, number] };
+export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number; /** Kaki yang sepatunya lepas: [kiri, kanan]. */ nyeker?: [boolean, boolean]; /** 0..1: mata merah karena pedih. */ merah?: number; /** 0..1: basah kuyup (baju menggelap, rambut meneteskan air). */ basah?: number; /** -1..1: baju dan rambut berkibar ke arah layar itu (angin kencang atau berlari). */ kibar?: number; /** Frame adegan, untuk tetes dan kibaran. */ waktu?: number; /** Putaran telapak (rad) mengikuti miring tanah dan ayunan langkah. */ telapak?: [number, number]; /** Arah tekuk lutut dan ujung kaki, -1..1; berubah mulus saat berbalik. */ lutut?: [number, number] };
 /** Cahaya lampu terdekat di tepi badan: sisi layar (-1 kiri, 1 kanan). */
 export type SinarTokoh = { sisi: number; warna: string; kuat: number };
 export type Siapa = "jupri" | "karso" | "tito" | "ojek" | "pasar" | "ratna" | "broto" | "nisa" | "tamuA" | "tamuB" | "tamuC" | SiapaBaru;
@@ -49,7 +49,7 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
   s.kaki.forEach((t, i) => {
     const d = i ? 1 : -1, pinggul: Titik = [x * 0.55 + d * 0.085 * L, 0.55 + y], [lutut, tapak] = sendi(pinggul, [t[0], t[1] + 0.055], 0.265, s.lutut?.[i] ?? (kx > 0.2 ? 1 : kx < -0.2 ? -1 : d)), arah = s.lutut?.[i] ?? (Math.abs(kx) > 0.35 ? Math.sign(kx) : d), pt = s.telapak?.[i] ?? 0;
     anggota(pinggul, lutut, tapak); kakiKe.push(lengkung(pinggul, lutut, tapak));
-    if (PK) { kakiBaju(PK, { c, tinta: TINTA, isi, coret, bulat, alur, sisi, blk, a1, x, y, L }, pinggul, lutut, tapak, arah, pt); return; }
+    if (PK) { kakiBaju(s.nyeker?.[i] ? { ...PK, sepatu: ["nyeker", ""], bawah: { ...PK.bawah, kaus: undefined } } : PK, { c, tinta: TINTA, isi, coret, bulat, alur, sisi, blk, a1, x, y, L }, pinggul, lutut, tapak, arah, pt); return; }
     if (pt) { c.save(); c.translate(tapak[0], tapak[1] - 0.045); c.rotate(pt); c.translate(-tapak[0], 0.045 - tapak[1]); }
     bulat(tapak[0] + arah * 0.035, tapak[1] - 0.012, 0.082, 0.036); isi(R.alas, 0.022);
     if (siapa === "tito" || siapa === "ojek") coret("#fffaf0", 0.015, [tapak[0] - 0.03, tapak[1] - 0.034], [tapak[0] + arah * 0.1, tapak[1] - 0.034]); else coret("#fff3d8", 0.013, [tapak[0] - 0.01, tapak[1] + 0.02], [tapak[0] + arah * 0.05, tapak[1] - 0.004]);

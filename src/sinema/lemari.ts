@@ -10,7 +10,7 @@ export type Pakaian = {
   luar?: { jenis: "jas" | "blazer" | "jaket" | "kardigan"; kain: Kain; aksen?: string };
   /** terusan = gaun: memakai kain atasannya. */
   bawah: { jenis: "celana" | "kargo" | "jogger" | "kulot" | "pendek" | "rok" | "lipit" | "span" | "rokpanjang" | "kain" | "terusan"; kain: Kain; kaus?: string };
-  sepatu: ["sneaker" | "pantofel" | "hak" | "bot" | "sandal" | "flat", string];
+  sepatu: ["sneaker" | "pantofel" | "hak" | "bot" | "sandal" | "flat" | "nyeker", string];
   hiasan?: ("dasi" | "sabuk" | "bretel" | "selempang" | "kalung" | "anting" | "bros" | "saku" | "kartu" | "celemek" | "pashmina" | "headphone" | "pita" | "bando" | "selendang" | "jam")[]; aksen?: string; bibir?: string;
 };
 type Garis = Pick<Alat, "c" | "tinta" | "isi" | "coret" | "bulat" | "alur" | "sisi" | "blk" | "a1" | "x" | "y" | "L">;
@@ -62,6 +62,7 @@ export const kakiBaju = (p: Pakaian, g: Garis, pinggul: Titik, lutut: Titik, tap
   else if (sp === "pantofel") { c.beginPath(); c.moveTo(X - ds * 0.06, Y + 0.032); c.quadraticCurveTo(X + ds * 0.06, Y + 0.045, X + ar * 0.15, Y - 0.028); c.lineTo(X - ds * 0.068, Y - 0.046); c.closePath(); isi(ws, 0.022); coret("rgba(255,255,255,.6)", 0.011, [X + ar * 0.05, Y + 0.012], [X + ar * 0.1, Y - 0.008]); coret(tinta, 0.022, [X - ds * 0.068, Y - 0.048], [X + ar * 0.13, Y - 0.044]); }
   else if (sp === "hak") { c.beginPath(); c.moveTo(X - ds * 0.05, Y + 0.03); c.quadraticCurveTo(X + ds * 0.03, Y + 0.012, X + ar * 0.13, Y - 0.04); c.lineTo(X + ar * 0.06, Y - 0.046); c.quadraticCurveTo(X, Y - 0.018, X - ds * 0.05, Y - 0.006); c.closePath(); isi(ws, 0.018); coret(tinta, 0.026, [X - ds * 0.042, Y + 0.0], [X - ds * 0.05, Y - 0.048]); coret(ws, 0.011, [X - ds * 0.042, Y + 0.0], [X - ds * 0.05, Y - 0.044]); }
   else if (sp === "sandal") { bulat(X + ar * 0.035, Y - 0.032, 0.09, 0.018); isi(ws, 0.018); coret(ws, 0.026, [X - 0.02, Y - 0.02], [X + ar * 0.04, Y + 0.022], [X + ar * 0.085, Y - 0.022]); coret(tinta, 0.007, [X - 0.02, Y - 0.006], [X + ar * 0.04, Y + 0.037], [X + ar * 0.085, Y - 0.008]); }
+  else if (sp === "nyeker") { bulat(X + ar * 0.035, Y - 0.018, 0.088, 0.032); isi("#fffdf8", 0.02); for (const q of [0.06, 0.085, 0.108]) coret(tinta, 0.009, [X + ar * q, Y - 0.002], [X + ar * (q + 0.008), Y - 0.018]); }
   else if (sp === "flat") { bulat(X + ar * 0.035, Y - 0.018, 0.078, 0.028); isi(ws, 0.02); bulat(X + ar * 0.075, Y + 0.002, 0.016, 0.012); isi("#fff3d8", 0.008); }
   else { bulat(X + ar * 0.035, Y - 0.01, 0.092, 0.04); isi(ws, 0.022); coret(tinta, 0.024, [X - 0.06, Y - 0.046], [X + ar * 0.12, Y - 0.046]); }
   c.restore();
