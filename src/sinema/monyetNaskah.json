@@ -1,0 +1,442 @@
+{
+  "catatan": "Ditulis 2 Jan 2027 menurut bagian 24-26.13. Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Pisangnya Ditolak, HP-nya Tetap Disandera",
+    "tag": [
+      "monyet",
+      "hpdicuri",
+      "jagonawar",
+      "wisatabali"
+    ],
+    "hook": "gerak-aneh",
+    "gambarPertama": "Di pagar tebing tepi laut, seekor monyet mendorong pisang dengan punggung tangannya sambil mengempit HP",
+    "keinginan": "Gilang ingin HP-nya kembali dengan harga semurah mungkin",
+    "ketakutan": "Gilang takut kalah menawar, apalagi dari monyet",
+    "tekaTeki": "Kenapa monyet menolak pisang dan malah menahan HP?",
+    "salahSangka": "Gilang mengira monyet cuma suka barang mengilap",
+    "bukti": "Gantungan kunci yang paling mengilap langsung dibuang, sedangkan HP dipeluk makin erat",
+    "sebab": {
+      "baris": [
+        "w2",
+        "n3",
+        "n7",
+        "w3",
+        "n4",
+        "w4"
+      ],
+      "digambar": "Kamera masuk ke mata monyet: barang setiap pengunjung bersinar dengan ukuran makanan yang melayang di atasnya; jepit rambut sebutir kacang, topi sebatang pisang, kacamata dan HP setumpuk telur"
+    },
+    "tegang": "a5",
+    "bekal": "Simpan kacamata, topi, dan HP di tas tertutup sebelum masuk; kalau telanjur diambil, jangan ditarik, panggil petugas",
+    "tempat": [
+      "jalur wisata di tebing tepi laut dengan pagar batu dan pohon besar"
+    ],
+    "jam": 9.2,
+    "akhir": "gambar-lawan-ucapan",
+    "cta": "n6",
+    "tanam": [
+      "g2",
+      "w3"
+    ],
+    "hookPilihan": [
+      "Monyet ini baru saja menolak pisang. (gerak-aneh, DIPILIH: semua orang tahu monyet suka pisang)",
+      "Balikin HP saya! (tuduhan)",
+      "Sepuluh detik lagi HP-nya jatuh ke laut. (detik-genting)",
+      "Tenang, aku jago nawar. (janji-tokoh)",
+      "Mama menelepon, yang mengangkat berbulu. (akibat-dulu)"
+    ],
+    "akhirPilihan": [
+      "Gilang bilang tidak ada yang hilang, padahal sepatunya sudah dipakai monyet (DIPILIH)",
+      "Monyetnya memberi uang kembalian kacang",
+      "Mama lebih suka mengobrol dengan monyetnya",
+      "Gilang melamar jadi murid si monyet",
+      "Nadia menjual telur di pintu masuk"
+    ],
+    "judulPilihan": [
+      "Pisangnya Ditolak, HP-nya Tetap Disandera",
+      "Ditawar Kacang, Mintanya Telur",
+      "Mama Menelepon, yang Angkat Berbulu",
+      "Kalah Nawar Lawan Seekor Monyet",
+      "HP Ini Ditebus Pakai Telur",
+      "Jangan Panik di Depan Monyet",
+      "Monyet Itu Tahu Harga HP-mu",
+      "Kunci Motornya Masuk Laut",
+      "Pedagang Paling Licik di Tebing",
+      "Siapa yang Mengajari Monyet Memalak?"
+    ],
+    "fakta": [
+      {
+        "klaim": "Monyet ekor panjang di Uluwatu mengambil barang lalu menukarnya dengan makanan; kebiasaan ini dipelajari dan ditiru antarmonyet",
+        "sumber": "https://www.smithsonianmag.com/smart-news/monkeys-bali-swipe-tourists-belongings-and-barter-them-snacks-180963485"
+      },
+      {
+        "klaim": "Peneliti merekam lebih dari 273 hari; monyet memilih barang yang lebih berharga bagi manusia dan menuntut tebusan lebih besar untuk itu",
+        "sumber": "https://marginalrevolution.com/marginalrevolution/2021/01/money-maximizing-macaque-thieves-demand-ransoms.html"
+      },
+      {
+        "klaim": "Sebagian menolak makanan yang ditawarkan dengan gerakan tangan sampai mendapat yang diinginkan",
+        "sumber": "https://www.ulethbridge.ca/unews/node/8141"
+      },
+      {
+        "klaim": "Simpan kacamata, HP, topi; jangan menjangkau dengan tangan dan ikuti petunjuk petugas",
+        "sumber": "https://baliobserver.com/uluwatu-temple-monkeys-why-they-are-there-and-what-visitors-should-know"
+      },
+      {
+        "klaim": "Jangan menatap matanya dan jangan menarik barang yang diambil",
+        "sumber": "https://gorillaadventurebali.com/blog/why-ubud-monkeys-steal/4"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Gilang",
+        "rupa": "gilang",
+        "umur": "remaja",
+        "tubuh": "kurus",
+        "kepala": "bulat telur",
+        "rambut": "cokelat tebal dicukur di samping",
+        "baju": "hoodie ungu dan celana pendek",
+        "aksesoris": "headphone kuning dan sepatu baru",
+        "sifat": "Bangga bisa menawar apa saja sampai separuh harga",
+        "utama": true
+      },
+      {
+        "nama": "Nadia",
+        "rupa": "nadia",
+        "umur": "muda",
+        "tubuh": "sedang",
+        "kepala": "lancip ke dagu",
+        "rambut": "cokelat bergelombang dengan bando",
+        "baju": "blus lengan balon dan rok lipit merah",
+        "aksesoris": "tas kecil berisi bekal",
+        "sifat": "Menikmati setiap kekalahan adiknya"
+      },
+      {
+        "nama": "Pak Wira",
+        "rupa": "wira",
+        "umur": "dewasa",
+        "tubuh": "sedang",
+        "kepala": "lonjong agak kotak",
+        "rambut": "cepak di bawah topi rimba",
+        "baju": "kemeja lapangan hijau dan celana kargo",
+        "aksesoris": "kantong telur di pinggang",
+        "sifat": "Sangat tenang, membicarakan monyet seperti rekan kerja"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "g1",
+        "tebakan": "HP-nya dibanting",
+        "kejadian": "HP-nya dipakai menggaruk punggung"
+      },
+      {
+        "baris": "a3",
+        "tebakan": "Gantungan kuncinya diterima",
+        "kejadian": "Yang dilempar ke laut adalah kunci motor mereka"
+      },
+      {
+        "baris": "w4",
+        "tebakan": "Petugas marah pada monyetnya",
+        "kejadian": "Ia membelanya seperti karyawan teladan"
+      },
+      {
+        "baris": "a5",
+        "tebakan": "HP-nya jatuh ke laut",
+        "kejadian": "Mama menelepon dan monyetnya yang mengangkat"
+      },
+      {
+        "baris": "a6",
+        "tebakan": "Mama khawatir soal HP",
+        "kejadian": "Mama heran wajah anaknya berbulu"
+      },
+      {
+        "baris": "g8",
+        "tebakan": "Semua barang sudah kembali",
+        "kejadian": "Sebelah sepatunya sedang dicoba monyet di belakangnya"
+      }
+    ],
+    "kesal": {
+      "pelaku": "Si Bos, monyet penjaga tebing",
+      "ulah": "Menolak pisang, menggaruk punggung dengan HP, melempar kacang ke dahi Gilang, lalu membuang kunci motor",
+      "baris": [
+        "n1",
+        "g1",
+        "g3",
+        "a3"
+      ],
+      "korban": "Gilang dan Nadia",
+      "balasan": "w4",
+      "caraBalas": "ada-alasannya"
+    },
+    "latar3d": {
+      "depan": "akar dan daun pohon besar serta pagar batu yang terpotong tepi layar",
+      "tengah": "jalur batu di bibir tebing dengan bangku dan pos petugas",
+      "jauh": "laut biru berbuih di kaki tebing, tebing lain, dan awan pagi",
+      "kamera": "menyusuri pagar mengikuti monyet, menengok ke bawah tebing saat kuncinya jatuh",
+      "teknik": [
+        "air",
+        "displacement",
+        "daun",
+        "derau",
+        "langit",
+        "peta-bayangan",
+        "berkas"
+      ]
+    },
+    "hidup": {
+      "kamera-cerita": "Kamera tersentak saat HP digantung di atas laut dan fokus pindah ke monyet berkasut di belakang Gilang",
+      "latar-hidup": "Monyet lain duduk menonton seperti penonton pasar, camar terbang di bawah tebing",
+      "kain-gerak": "Rambut dan rok Nadia berkibar searah angin laut",
+      "reaksi-dunia": "Daun berguncang dan rontok saat monyetnya melompat ke dahan",
+      "suara-ruang": "Kunci terdengar makin jauh saat jatuh menuju laut"
+    },
+    "gerak": {
+      "g3": "Gilang menjangkau dengan kacang di telapak tangan lalu tersentak saat dahinya kena lempar",
+      "a3": "Nadia berlari ke pagar dan melongok ke bawah karena kuncinya dibuang",
+      "w5": "Pak Wira berjalan pelan, berjongkok, dan menaruh telur tanpa menatap"
+    },
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Monyet mendorong pisang dengan punggung tangan, sambil mengempit HP di ketiak"
+      },
+      {
+        "baris": "g1",
+        "baru": "Monyet menggaruk punggung memakai HP sambil merem keenakan"
+      },
+      {
+        "baris": "a1",
+        "baru": "Nadia duduk di bangku, membuka bekal seperti menonton pertunjukan"
+      },
+      {
+        "baris": "g2",
+        "baru": "Gilang memamerkan sepatu barunya; mata monyet turun ke sepatu itu"
+      },
+      {
+        "baris": "g3",
+        "baru": "Monyet menerima kacang, menimbangnya, lalu melemparnya tepat ke dahi Gilang"
+      },
+      {
+        "baris": "a2",
+        "baru": "Tiga monyet lain datang dan duduk berjajar menonton"
+      },
+      {
+        "baris": "g4",
+        "baru": "Gantungan perak berkilau tertimpa matahari dan berpindah tangan"
+      },
+      {
+        "baris": "a3",
+        "baru": "Monyet mengendusnya, membuangnya ke laut, lalu memeluk HP makin erat"
+      },
+      {
+        "baris": "g5",
+        "baru": "Gilang berlari ke pos; Pak Wira keluar tanpa terburu-buru"
+      },
+      {
+        "baris": "w2",
+        "baru": "Pak Wira mengangguk ke monyet, monyetnya membalas mengangguk"
+      },
+      {
+        "baris": "n3",
+        "baru": "Di balik semak, kamera peneliti menghadap monyet; monyetnya menatap balik lensanya"
+      },
+      {
+        "baris": "g7",
+        "baru": "Gilang duduk di tanah, dahinya masih bertempel kulit kacang"
+      },
+      {
+        "baris": "n7",
+        "baru": "Seekor monyet muda meniru yang tua: mengambil topi, menunggu, lalu mendapat pisang"
+      },
+      {
+        "baris": "g6",
+        "baru": "Gilang menunjuk; monyetnya tampak tersinggung"
+      },
+      {
+        "baris": "w3",
+        "baru": "Kamera masuk ke mata monyet: di atas tiap barang melayang tumpukan makanan dengan ukuran berbeda"
+      },
+      {
+        "baris": "n4",
+        "baru": "Di mata monyet, HP Gilang bersinar paling terang di antara semua barang"
+      },
+      {
+        "baris": "a4",
+        "baru": "Nadia pelan-pelan menurunkan pisang di tangannya"
+      },
+      {
+        "baris": "w4",
+        "baru": "Pak Wira menatap monyet itu seperti menatap karyawan teladan"
+      },
+      {
+        "baris": "a5",
+        "baru": "Musik berhenti; HP bergetar di atas jurang, monyet menekan layarnya, wajah Mama muncul berhadapan dengannya"
+      },
+      {
+        "baris": "w5",
+        "baru": "Pak Wira berjongkok, menaruh sebutir telur, memalingkan muka; HP diletakkan pelan di pagar"
+      },
+      {
+        "baris": "n5",
+        "baru": "Di mata monyet, cahaya barang padam satu per satu saat tas-tas ditutup"
+      },
+      {
+        "baris": "n6",
+        "baru": "Monyet menggelindingkan telur sambil melirik ke kamera"
+      },
+      {
+        "baris": "a6",
+        "baru": "Nadia membaca pesan sambil menahan tawa"
+      },
+      {
+        "baris": "g8",
+        "baru": "Gilang berpose dengan satu kaki telanjang; di belakangnya monyet mencoba sepatunya"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "heran",
+      "teks": "Monyet ini baru saja menolak pisang. Dia mau yang lebih mahal."
+    },
+    {
+      "id": "g1",
+      "siapa": "gilang",
+      "rasa": "panik",
+      "teks": "Eh! Itu HP, bukan garukan punggung!"
+    },
+    {
+      "id": "a1",
+      "siapa": "nadia",
+      "rasa": "mengejek",
+      "teks": "Katanya kamu jago nawar, Lang."
+    },
+    {
+      "id": "g2",
+      "siapa": "gilang",
+      "rasa": "sombong",
+      "teks": "Tenang. Sepatu ini aja aku tawar sampai separuh."
+    },
+    {
+      "id": "g3",
+      "siapa": "gilang",
+      "rasa": "membujuk",
+      "teks": "Oke, Bos. Satu kacang. Cocok?"
+    },
+    {
+      "id": "a2",
+      "siapa": "nadia",
+      "rasa": "datar",
+      "teks": "Katanya, kurang."
+    },
+    {
+      "id": "g4",
+      "siapa": "gilang",
+      "rasa": "yakin",
+      "teks": "Dia cuma suka yang mengilap. Nih, Bos, gantungan kunci!"
+    },
+    {
+      "id": "a3",
+      "siapa": "nadia",
+      "rasa": "terkejut",
+      "teks": "Lang, itu kunci motor kita!"
+    },
+    {
+      "id": "g5",
+      "siapa": "gilang",
+      "rasa": "putus asa",
+      "teks": "Pak! Monyetnya rusak! Masa pisang ditolak?"
+    },
+    {
+      "id": "w2",
+      "siapa": "wira",
+      "rasa": "tenang",
+      "teks": "Nggak rusak, Mas. Dia tahu harga."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Di Bali, peneliti merekam monyet seperti ini lebih dari dua ratus hari."
+    },
+    {
+      "id": "g7",
+      "siapa": "gilang",
+      "rasa": "heran",
+      "teks": "Hah? Hasilnya apa?"
+    },
+    {
+      "id": "n7",
+      "siapa": "narator",
+      "rasa": "jelas",
+      "teks": "Mereka belajar satu hal dari kita. Ambil barang, manusia panik, lalu keluarlah makanan."
+    },
+    {
+      "id": "g6",
+      "siapa": "gilang",
+      "rasa": "bingung",
+      "teks": "Jadi dia pencuri?"
+    },
+    {
+      "id": "w3",
+      "siapa": "wira",
+      "rasa": "serius",
+      "teks": "Pedagang. Jepit rambut, murah. Sepatu, lumayan. HP, paling mahal."
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "kagum",
+      "teks": "Makin berharga buat kita, makin tinggi tebusannya. Yang berpengalaman bahkan sanggup menolak camilan, demi menunggu telur."
+    },
+    {
+      "id": "a4",
+      "siapa": "nadia",
+      "rasa": "tersadar",
+      "teks": "Berarti yang ngajarin dia malak itu, kita?"
+    },
+    {
+      "id": "w4",
+      "siapa": "wira",
+      "rasa": "bangga",
+      "teks": "Tiap hari dibayar, Mbak. Masa dia pensiun?"
+    },
+    {
+      "id": "a5",
+      "siapa": "nadia",
+      "rasa": "berbisik",
+      "teks": "Lang. Mama video call."
+    },
+    {
+      "id": "w5",
+      "siapa": "wira",
+      "rasa": "pelan",
+      "teks": "Jangan ditarik. Jangan ditatap. Biar saya yang bayar."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegas",
+      "teks": "Cara paling murah, jangan buka toko. Sebelum masuk, kacamata, topi, dan HP disimpan di tas yang tertutup."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Kalau HP-mu yang dia pegang, kamu sanggup bayar berapa telur?"
+    },
+    {
+      "id": "a6",
+      "siapa": "nadia",
+      "rasa": "geli",
+      "teks": "Mama tanya, kenapa mukamu tadi berbulu."
+    },
+    {
+      "id": "g8",
+      "siapa": "gilang",
+      "rasa": "lega",
+      "teks": "Aman. Nggak ada yang hilang."
+    }
+  ]
+}

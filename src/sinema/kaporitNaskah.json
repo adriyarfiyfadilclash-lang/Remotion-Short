@@ -1,0 +1,443 @@
+{
+  "catatan": "Ditulis 2 Jan 2027 menurut bagian 24-26.13. Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Kolamnya Bau, Kaporitnya Justru Kurang",
+    "tag": [
+      "kolamrenang",
+      "matamerah",
+      "liburankeluarga",
+      "kaporit"
+    ],
+    "hook": "tuduhan",
+    "gambarPertama": "Om Bagas bermata merah menyembur keluar dari air, menunjuk-nunjuk penjaga kolam sambil menutup hidung",
+    "keinginan": "Om Bagas ingin dianggap paling paham soal kolam",
+    "ketakutan": "Om Bagas takut ketahuan di depan orang banyak",
+    "tekaTeki": "Kenapa satu kolam bau menyengat, padahal kolam sebelahnya tidak?",
+    "salahSangka": "Semua orang yakin bau menyengat artinya kaporitnya kebanyakan",
+    "bukti": "Kolam latihan di sebelah diberi takaran kaporit yang sama, tetapi belum dimasuki siapa pun dan tidak berbau",
+    "sebab": {
+      "baris": [
+        "s2",
+        "d3",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "digambar": "Kamera menyelam: butir kaporit putih berpatroli seperti penjaga kecil, mengerubungi keringat dan awan kuning, lalu berubah menjadi gelembung hijau yang naik, pecah di permukaan, dan melayang ke hidung orang-orang"
+    },
+    "tegang": "d4",
+    "bekal": "Sebelum berenang, ke toilet dulu lalu bilas satu menit; kolam yang baunya menyengat bukan tanda kolam bersih",
+    "tempat": [
+      "kolam renang umum beratap kanopi dengan seluncuran di kejauhan"
+    ],
+    "jam": 9.5,
+    "akhir": "diam-canggung",
+    "cta": "n6",
+    "tanam": [
+      "b2",
+      "d4",
+      "b6"
+    ],
+    "hookPilihan": [
+      "Mbak! Ini kolam apa pabrik pemutih? (tuduhan, DIPILIH: langsung di tengah omelan, dan yang mengomel ternyata biangnya)",
+      "Semua orang mendadak keluar dari kolam. (akibat-dulu)",
+      "Om ini berenang sambil menutup hidung. (gerak-aneh)",
+      "Dua kolam, kaporitnya sama, yang bau cuma satu. (benda-janggal)",
+      "Sebentar lagi satu kolam tahu rahasianya. (rahasia-penonton)"
+    ],
+    "akhirPilihan": [
+      "Om Bagas sudah bilas bersih, tetapi tidak ada yang mau turun (DIPILIH)",
+      "Om Bagas menyalahkan bebek karet",
+      "Mbak Sinta memasang papan nama Om Bagas di toilet",
+      "Bu Yuni membawa pulang nasi gorengnya ke laboratorium",
+      "Dito minta dijemput orang lain"
+    ],
+    "judulPilihan": [
+      "Kolamnya Bau, Kaporitnya Justru Kurang",
+      "Airnya Hangat di Dekat Om Bagas",
+      "Semua Keluar Kolam, Kecuali Satu Orang",
+      "Jangan Kurangi Kaporitnya, Mbak",
+      "Mata Merah Itu Bukan Salah Kaporit",
+      "Dua Kolam Kembar, Satu Menyengat",
+      "Es Teh Tiga Gelas Sebelum Berenang",
+      "Yang Kamu Cium Bukan Kaporit",
+      "Rahasia di Balik Bau Kolam",
+      "Bilas Satu Menit, Selamat Satu Kolam"
+    ],
+    "fakta": [
+      {
+        "klaim": "Bau 'kaporit' di kolam umumnya berasal dari kloramin: kaporit yang bercampur keringat, kotoran, dan air kencing; bisa jadi gas dan membuat mata merah",
+        "sumber": "https://www.cdc.gov/healthy-swimming/prevention/preventing-eye-irritation-from-pool-chemicals.html"
+      },
+      {
+        "klaim": "Kolam yang terawat tidak berbau menyengat; bau tajam itu bukan kaporitnya sendiri",
+        "sumber": "https://www.poison.org/articles/pool-chemical-safety-192"
+      },
+      {
+        "klaim": "Campuran itu mengurangi kaporit yang tersisa untuk membunuh kuman",
+        "sumber": "https://www.cdc.gov/healthy-swimming/prevention/preventing-eye-irritation-from-pool-chemicals.html"
+      },
+      {
+        "klaim": "Ke toilet dulu dan bilas satu menit sebelum masuk air",
+        "sumber": "https://www.cdc.gov/healthy-swimming/prevention/preventing-eye-irritation-from-pool-chemicals.html"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Om Bagas",
+        "rupa": "bagas",
+        "umur": "dewasa",
+        "tubuh": "bulat",
+        "kepala": "lebar membulat",
+        "rambut": "jambul hitam basah",
+        "baju": "kaus tanpa lengan bergaris jingga dan celana pantai bunga",
+        "aksesoris": "kacamata renang di dahi",
+        "sifat": "Sok ahli, suaranya paling keras, selalu menyalahkan orang lain",
+        "utama": true
+      },
+      {
+        "nama": "Dito",
+        "rupa": "dito",
+        "umur": "anak",
+        "tubuh": "sedang",
+        "kepala": "bulat besar",
+        "rambut": "jabrik",
+        "baju": "kaus dinosaurus kuning dan celana pendek biru",
+        "aksesoris": "ban renang bebek",
+        "sifat": "Terlalu jujur, tidak bisa menyimpan rahasia"
+      },
+      {
+        "nama": "Mbak Sinta",
+        "rupa": "sinta",
+        "umur": "muda",
+        "tubuh": "kurus",
+        "kepala": "lancip ke dagu",
+        "rambut": "ekor kuda tinggi",
+        "baju": "seragam penjaga merah lengan panjang dan celana jogger",
+        "aksesoris": "peluit dan kartu petugas",
+        "sifat": "Sabar, menjawab pendek dan tepat"
+      },
+      {
+        "nama": "Bu Yuni",
+        "rupa": "yuni",
+        "umur": "dewasa",
+        "tubuh": "sedang",
+        "kepala": "bulat telur",
+        "rambut": "bob cokelat di bawah topi jerami",
+        "baju": "blus lengan lonceng ungu dan rok panjang",
+        "aksesoris": "kotak bekal nasi goreng",
+        "sifat": "Gampang percaya omongan orang, gampang jijik"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "b2",
+        "tebakan": "Om Bagas menjawab mau ke toilet sebentar",
+        "kejadian": "Menurutnya kolamnya cukup luas"
+      },
+      {
+        "baris": "y1",
+        "tebakan": "Bu Yuni cuma kecipratan",
+        "kejadian": "Nasi gorengnya berubah jadi sup"
+      },
+      {
+        "baris": "s4",
+        "tebakan": "Alasan mataharinya masuk akal",
+        "kejadian": "Kolamnya beratap"
+      },
+      {
+        "baris": "y4",
+        "tebakan": "Bu Yuni lega karena bukan kaporit",
+        "kejadian": "Ia baru sadar apa yang dihirupnya dari tadi"
+      },
+      {
+        "baris": "d6",
+        "tebakan": "Semua kembali berenang",
+        "kejadian": "Seluruh kolam, termasuk bebek karet, memilih menonton dari tepi"
+      }
+    ],
+    "kesal": {
+      "pelaku": "Om Bagas",
+      "ulah": "Membentak penjaga, menolak bilas, meloncat sampai membasahi bekal orang, lalu menyuruh kaporitnya dikurangi",
+      "baris": [
+        "b1",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "korban": "Mbak Sinta dan Bu Yuni",
+      "balasan": "d4",
+      "caraBalas": "kena-batunya"
+    },
+    "latar3d": {
+      "depan": "ban renang, sandal berjajar, dan tiang tangga kolam yang terpotong tepi layar",
+      "tengah": "kolam berair bening dengan tangga, tali lintasan, dan kursi penjaga",
+      "jauh": "seluncuran berliku, pohon kelapa, dan awan di luar kanopi",
+      "kamera": "bergeser rendah di atas air, lalu menyelam ke bawah permukaan dan naik lagi mengikuti gelembung",
+      "teknik": [
+        "air",
+        "pantulan",
+        "berkas",
+        "pbr",
+        "partikel",
+        "bangunan"
+      ]
+    },
+    "hidup": {
+      "cuaca-tokoh": "Om Bagas dan Dito basah sejak keluar dari air, menetes di lantai kolam",
+      "reaksi-dunia": "Loncatan Om Bagas menyemburkan air dan meninggalkan jejak basah",
+      "latar-hidup": "Pengunjung lain lewat membawa pelampung dan burung gereja hinggap di kanopi",
+      "kamera-cerita": "Kamera mendekat pelan ke Om Bagas saat Dito bertanya soal air hangat",
+      "suara-ruang": "Suara bergema di bawah kanopi dan teredam saat kamera menyelam"
+    },
+    "gerak": {
+      "b3": "Om Bagas berlari dan melompat bom ke kolam karena menolak bilas",
+      "d3": "Dito berlari ke kolam sebelah lalu membungkuk mengendus airnya",
+      "s4": "Semua orang memanjat keluar dari kolam bersamaan karena sadar sebabnya"
+    },
+    "adegan": [
+      {
+        "baris": "b1",
+        "baru": "Om Bagas menyembur dari air dengan mata merah, menunjuk kursi penjaga"
+      },
+      {
+        "baris": "s1",
+        "baru": "Mbak Sinta menunjuk pancuran yang masih kering kerontang"
+      },
+      {
+        "baris": "b3",
+        "baru": "Om Bagas naik, berlari, lalu melompat bom; ombaknya melewati tepi kolam"
+      },
+      {
+        "baris": "y1",
+        "baru": "Bu Yuni mengangkat kotak bekal yang penuh air, sebutir telur mengapung"
+      },
+      {
+        "baris": "d1",
+        "baru": "Dito mengapung dengan ban bebek, menghitung tiga jari"
+      },
+      {
+        "baris": "b2",
+        "baru": "Om Bagas telentang mengapung dengan wajah sangat damai"
+      },
+      {
+        "baris": "b4",
+        "baru": "Ia merebut peluit Mbak Sinta dan meniupnya ke seluruh kolam"
+      },
+      {
+        "baris": "n1",
+        "baru": "Pengunjung serempak menutup hidung dan mengangguk"
+      },
+      {
+        "baris": "b5",
+        "baru": "Om Bagas memimpin orang-orang mengangkat pelampung seperti berdemo"
+      },
+      {
+        "baris": "s2",
+        "baru": "Mbak Sinta membuka tali kolam latihan yang airnya rata seperti kaca"
+      },
+      {
+        "baris": "d3",
+        "baru": "Dito berlari, mengendus sampai hidungnya tercelup"
+      },
+      {
+        "baris": "n2",
+        "baru": "Kamera menyelam: butir putih berpatroli berbaris di air bening"
+      },
+      {
+        "baris": "y3",
+        "baru": "Bu Yuni menengok kolam ramai, satu per satu wajah perenang"
+      },
+      {
+        "baris": "n3",
+        "baru": "Butir putih kewalahan dikepung awan kuning yang datang dari atas"
+      },
+      {
+        "baris": "n4",
+        "baru": "Gelembung hijau naik, pecah di permukaan, dan menyelinap ke hidung orang-orang"
+      },
+      {
+        "baris": "y4",
+        "baru": "Bu Yuni berhenti bernapas, pipinya menggembung"
+      },
+      {
+        "baris": "d4",
+        "baru": "Musik berhenti; Dito melayang di samping Om Bagas dan semua kepala menoleh"
+      },
+      {
+        "baris": "b6",
+        "baru": "Om Bagas menunjuk ke atas sambil tersenyum kaku"
+      },
+      {
+        "baris": "s4",
+        "baru": "Kamera mendongak ke kanopi; dalam satu detik semua orang memanjat keluar kolam"
+      },
+      {
+        "baris": "s5",
+        "baru": "Mbak Sinta menggiring Om Bagas ke pancuran; untuk pertama kalinya ia diam"
+      },
+      {
+        "baris": "n5",
+        "baru": "Butir putih terakhir duduk lemas di dasar kolam, lalu teman-temannya datang"
+      },
+      {
+        "baris": "n6",
+        "baru": "Seluruh pengunjung berdiri berjajar di tepi, airnya menetes"
+      },
+      {
+        "baris": "b7",
+        "baru": "Om Bagas sendirian di tengah kolam, membuka kedua tangan"
+      },
+      {
+        "baris": "d6",
+        "baru": "Tidak ada yang bergerak; bebek karetnya pun pelan-pelan menjauh"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "b1",
+      "siapa": "bagas",
+      "rasa": "marah",
+      "teks": "Mbak! Ini kolam apa pabrik pemutih?"
+    },
+    {
+      "id": "s1",
+      "siapa": "sinta",
+      "rasa": "sabar",
+      "teks": "Maaf, Pak. Tadi sudah bilas dulu?"
+    },
+    {
+      "id": "b3",
+      "siapa": "bagas",
+      "rasa": "sombong",
+      "teks": "Mandi sebelum berenang? Itu namanya mandi dua kali!"
+    },
+    {
+      "id": "y1",
+      "siapa": "yuni",
+      "rasa": "kesal",
+      "teks": "Pak! Nasi goreng saya jadi sup!"
+    },
+    {
+      "id": "d1",
+      "siapa": "dito",
+      "rasa": "polos",
+      "teks": "Om nggak ke toilet dulu? Tadi es tehnya tiga gelas."
+    },
+    {
+      "id": "b2",
+      "siapa": "bagas",
+      "rasa": "santai",
+      "teks": "Tenang, To. Kolamnya luas."
+    },
+    {
+      "id": "b4",
+      "siapa": "bagas",
+      "rasa": "menuntut",
+      "teks": "Kurangi kaporitnya! Mata saya merah begini!"
+    },
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "geli",
+      "teks": "Satu kolam langsung percaya. Baunya menyengat, berarti kaporitnya kebanyakan."
+    },
+    {
+      "id": "b5",
+      "siapa": "bagas",
+      "rasa": "memanasi",
+      "teks": "Betul, kan? Ayo, kita minta uang kembali!"
+    },
+    {
+      "id": "s2",
+      "siapa": "sinta",
+      "rasa": "tenang",
+      "teks": "Kolam sebelah kaporitnya sama, Pak. Coba dicium."
+    },
+    {
+      "id": "d3",
+      "siapa": "dito",
+      "rasa": "heran",
+      "teks": "Lho, nggak bau! Kok bisa?"
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Karena belum ada orangnya. Kolam yang sehat memang hampir tidak berbau. Kaporit cuma berjaga di dalam air, menunggu kuman."
+    },
+    {
+      "id": "y3",
+      "siapa": "yuni",
+      "rasa": "curiga",
+      "teks": "Terus, yang di sini dia ketemu siapa?"
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Ketemu keringat. Ketemu daki. Dan satu lagi, yang keluar diam-diam di dalam air."
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "jelas",
+      "teks": "Kaporitnya habis melawan itu semua. Sisanya jadi gas, naik, lalu menusuk hidung dan bikin mata merah."
+    },
+    {
+      "id": "y4",
+      "siapa": "yuni",
+      "rasa": "ngeri",
+      "teks": "Jadi dari tadi yang saya hirup itu..."
+    },
+    {
+      "id": "d4",
+      "siapa": "dito",
+      "rasa": "polos",
+      "teks": "Om. Kok air di dekat Om hangat?"
+    },
+    {
+      "id": "b6",
+      "siapa": "bagas",
+      "rasa": "gugup",
+      "teks": "Itu, kena matahari."
+    },
+    {
+      "id": "s4",
+      "siapa": "sinta",
+      "rasa": "datar",
+      "teks": "Kolam ini ada atapnya, Pak."
+    },
+    {
+      "id": "s5",
+      "siapa": "sinta",
+      "rasa": "ramah",
+      "teks": "Ke toilet dulu, lalu bilas satu menit. Cuma itu, Pak."
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "tegas",
+      "teks": "Jadi kalau kolamnya menyengat, jangan minta kaporitnya dikurangi. Bisa jadi dia sudah kehabisan tenaga."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Kalau kamu ada di kolam itu, kamu naik duluan, atau pura-pura tidak dengar?"
+    },
+    {
+      "id": "b7",
+      "siapa": "bagas",
+      "rasa": "ceria",
+      "teks": "Sudah bilas! Wangi! Ayo, turun semua!"
+    },
+    {
+      "id": "d6",
+      "siapa": "dito",
+      "rasa": "sopan",
+      "teks": "Kita lihat dari sini aja."
+    }
+  ]
+}

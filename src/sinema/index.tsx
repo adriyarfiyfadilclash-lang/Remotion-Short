@@ -163,7 +163,7 @@ registerRoot(() => (
     <Composition id="WajanAkhir" component={WajanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalWajan()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />
     <Composition id="ContohLemari" component={ContohLemari} width={1080} height={1920} fps={30} durationInFrames={totalLemari()} />
-    <Composition id="LembarLemari" component={LembarLemari} width={2080} height={1200} fps={30} durationInFrames={3} />
+    <Composition id="LembarLemari" component={LembarLemari} width={2080} height={1200} fps={30} durationInFrames={6} />
     <Composition id="LembarPemeran" component={LembarPemeran} width={1600} height={1120} fps={30} durationInFrames={17} />
     <Composition id="LembarBaju" component={LembarBaju} width={1080} height={1350} fps={30} durationInFrames={3} />
     <Composition id="LembarPemeran5" component={LembarPemeran5} width={1200} height={1800} fps={30} durationInFrames={3} />

@@ -175,7 +175,7 @@ const sinari = (c: C2, q: SinarTokoh) => { pulas ??= [0, 1].map(() => { const e 
 /** `pos` = titik di antara kedua telapak kaki; `arah` = putaran bidang gambar menghadap kamera. */
 export const TokohKampung: React.FC<{ siapa: Siapa; pos: V3; arah: number; s: Pose; sinar?: SinarTokoh }> = ({ siapa, pos, arah, s, sinar }) => {
   const k = useCahaya(), u = RUPA[siapa].u;
-  const a = useMemo(() => { const e = document.createElement("canvas"); e.width = e.height = PX; const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c: e.getContext("2d")!, t, b: bahanTokoh(t, 1) }; }, []);
+  const a = useMemo(() => { const e = document.createElement("canvas"); e.width = e.height = PX; const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c: e.getContext("2d", (BARU as Record<string, { pakaian?: unknown }>)[siapa]?.pakaian ? { willReadFrequently: true } : undefined)!, t, b: bahanTokoh(t, 1) }; }, []);
   const m = k.utama.arah, kanan = m[0] * Math.cos(arah) - m[2] * Math.sin(arah) > 0;
   useLayoutEffect(() => { lukis(a.c, siapa, s, kanan); if (sinar && sinar.kuat > 0.03) sinari(a.c, sinar); a.t.needsUpdate = true; });
   perbaruiTokoh(a.b, a.t, m, k);

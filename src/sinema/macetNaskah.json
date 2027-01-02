@@ -1,0 +1,463 @@
+{
+  "catatan": "Ditulis 2 Jan 2027 menurut bagian 24-26.13. Menunggu persetujuan pemilik repo.",
+  "rencana": {
+    "judul": "Macet Sejam, di Depan Tidak Ada Apa-Apa",
+    "tag": [
+      "macet",
+      "jalantol",
+      "pulangkampung",
+      "sopirngebut"
+    ],
+    "hook": "akibat-dulu",
+    "gambarPertama": "Ratusan mobil berhenti di jalan tol; kakek di jip kuning terbuka berdiri menekan klakson, padahal jalan di ujung sana kosong",
+    "keinginan": "Pak Hadi ingin sampai paling dulu",
+    "ketakutan": "Pak Hadi takut disalip orang",
+    "tekaTeki": "Kenapa bisa macet sejam kalau di depan tidak ada apa-apa?",
+    "salahSangka": "Pak Hadi yakin ada truk terguling di depan",
+    "bukti": "Rekaman drone dari atas: tidak ada truk, hanya lampu rem merah yang menjalar mundur",
+    "sebab": {
+      "baris": [
+        "r1",
+        "n3",
+        "k4",
+        "n4",
+        "k6"
+      ],
+      "digambar": "Kamera naik setinggi drone: lampu rem menyala satu per satu seperti domino merah yang menjalar ke belakang, sementara mobilnya sendiri bergerak maju; di satu mobil putih yang berjarak, warna merahnya padam"
+    },
+    "tegang": "e4",
+    "bekal": "Jaga jarak tiga detik dari mobil depan, sehingga tidak perlu mengerem mendadak dan macetnya tidak menular",
+    "tempat": [
+      "jalan tol empat lajur",
+      "jembatan istirahat tepat di atasnya"
+    ],
+    "jam": 16.4,
+    "akhir": "makin-parah",
+    "cta": "n6",
+    "tanam": [
+      "h2",
+      "r4",
+      "k7"
+    ],
+    "hookPilihan": [
+      "Semua mobil ini berhenti. Di depannya tidak ada apa-apa. (akibat-dulu, DIPILIH: semua orang pernah mengalaminya dan tidak pernah tahu sebabnya)",
+      "Woi! Jalan! (tuduhan)",
+      "Kakek ini mau mencium bumper orang. (gerak-aneh)",
+      "Ada konde di atas dasbor. (benda-janggal)",
+      "Aku jamin kita sampai paling dulu. (janji-tokoh)"
+    ],
+    "akhirPilihan": [
+      "Pak Hadi menjaga jarak tiga detik di antrean toilet sampai diserobot semua orang (DIPILIH)",
+      "Eyang yang menyetir pulang dan ternyata lebih galak",
+      "Keke menilang kakeknya dengan stiker",
+      "Pak Hadi pulang naik sepeda dan mendahului macetnya",
+      "Jip kuningnya jadi contoh di layar rest area"
+    ],
+    "judulPilihan": [
+      "Macet Sejam, di Depan Tidak Ada Apa-Apa",
+      "Mobilnya Maju, Macetnya Mundur",
+      "Truk Terguling yang Tidak Pernah Ada",
+      "Konde Eyang Ada di Dasbor",
+      "Siapa yang Memulai Macet Ini?",
+      "Satu Injakan Rem, Seribu Mobil Berhenti",
+      "Domino Merah di Jalan Tol",
+      "Jangan Terlalu Mepet, Kek",
+      "Tiga Detik Melawan Macet",
+      "Biang Macetnya Sudah Sampai Rumah"
+    ],
+    "fakta": [
+      {
+        "klaim": "22 mobil di jalur melingkar tanpa hambatan tetap macet sendiri; gumpalan macetnya merambat mundur sekitar 20 km/jam, sama dengan di jalan raya",
+        "sumber": "https://www.newscientist.com/article/1906335-shockwave-traffic-jam-recreated-for-first-time"
+      },
+      {
+        "klaim": "Macet tanpa sebab bisa muncul saat jalan padat; satu pengemudi mengerem terlalu keras atau terlalu mepet sudah cukup, lalu membesar ke belakang",
+        "sumber": "https://news.mit.edu/2009/traffic-0609"
+      },
+      {
+        "klaim": "Jaga jarak tiga detik dari kendaraan di depan",
+        "sumber": "https://korlantas.polri.go.id/2026-05-03-jaga-jarak-aman-berkendara-terapkan-rumus-3-detik"
+      },
+      {
+        "klaim": "Percobaan aslinya: kemacetan muncul tanpa penyempitan jalan",
+        "sumber": "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001"
+      }
+    ],
+    "pemeran": [
+      {
+        "nama": "Pak Hadi",
+        "rupa": "hadi",
+        "umur": "tua",
+        "tubuh": "kurus",
+        "kepala": "lonjong",
+        "rambut": "putih mengembang di kedua sisi",
+        "baju": "kemeja kotak biru dengan bretel merah",
+        "aksesoris": "kacamata bulat",
+        "sifat": "Tidak mau kalah, yakin semua orang lain yang salah",
+        "utama": true
+      },
+      {
+        "nama": "Eyang",
+        "rupa": "eyang",
+        "umur": "tua",
+        "tubuh": "sedang",
+        "kepala": "bulat telur",
+        "rambut": "sanggul putih berkonde",
+        "baju": "kebaya hijau dan kain batik",
+        "aksesoris": "selendang merah",
+        "sifat": "Tenang dan pedas, sudah empat puluh tahun menghadapi Pak Hadi"
+      },
+      {
+        "nama": "Keke",
+        "rupa": "keke",
+        "umur": "anak",
+        "tubuh": "sedang",
+        "kepala": "bulat besar",
+        "rambut": "kuncir dua hitam",
+        "baju": "gaun polkadot merah muda",
+        "aksesoris": "pita ungu",
+        "sifat": "Mengatakan apa pun yang ia lihat"
+      },
+      {
+        "nama": "Bang Reno",
+        "rupa": "reno",
+        "umur": "muda",
+        "tubuh": "sedang",
+        "kepala": "agak kotak",
+        "rambut": "belah tengah",
+        "baju": "jaket angin dua warna dan celana kargo",
+        "aksesoris": "kendali drone",
+        "sifat": "Ramah dan tidak enak menyampaikan kabar buruk"
+      }
+    ],
+    "lucu": [
+      {
+        "baris": "k1",
+        "tebakan": "Keke mengeluh kepanasan",
+        "kejadian": "Saking mepetnya, pelat mobil depan bisa dijilat"
+      },
+      {
+        "baris": "k2",
+        "tebakan": "Keke yang terbentur",
+        "kejadian": "Kondenya Eyang terbang ke dasbor"
+      },
+      {
+        "baris": "e3",
+        "tebakan": "Eyang menyalahkan Pak Hadi",
+        "kejadian": "Biang macetnya sudah mandi dan makan malam"
+      },
+      {
+        "baris": "e4",
+        "tebakan": "Jip kuning itu milik orang lain",
+        "kejadian": "Konde Eyang jadi barang buktinya"
+      },
+      {
+        "baris": "h9",
+        "tebakan": "Pak Hadi kembali menyerobot",
+        "kejadian": "Ia menerapkan jarak tiga detik di antrean toilet sambil kebelet"
+      }
+    ],
+    "kesal": {
+      "pelaku": "Pak Hadi",
+      "ulah": "Membunyikan klakson tanpa henti, menempel mobil depan, lalu mengegas dan mengerem mendadak",
+      "baris": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "korban": "Eyang, Keke, dan semua mobil di belakangnya",
+      "balasan": "e4",
+      "caraBalas": "ikut-melakukan"
+    },
+    "latar3d": {
+      "depan": "pagar pembatas dan kap jip kuning yang terpotong tepi layar",
+      "tengah": "empat lajur penuh mobil berbagai bentuk dengan lampu rem menyala",
+      "jauh": "jembatan istirahat, perbukitan hijau, kincir angin, dan awan sore",
+      "kamera": "menyusur rendah di sela mobil, lalu naik sampai setinggi drone dan melihat seluruh jalan",
+      "teknik": [
+        "instancing",
+        "pendar",
+        "pbr",
+        "langit",
+        "kabut",
+        "bangunan"
+      ]
+    },
+    "hidup": {
+      "kamera-cerita": "Kamera tersentak saat jip mengerem dan mendekat pelan ke Pak Hadi saat ia melihat jipnya sendiri",
+      "latar-hidup": "Penumpang mobil lain menguap, truk berganti lajur, burung melintas di atas tol",
+      "kain-gerak": "Selendang Eyang dan pita Keke terlempar ke depan setiap kali direm",
+      "suara-ruang": "Klakson terdengar jauh dan pelan dari atas jembatan",
+      "reaksi-dunia": "Setiap injakan rem menyalakan lampu merah di belakangnya sampai ke kejauhan"
+    },
+    "gerak": {
+      "h3": "Tiga orang di jip terhuyung ke depan karena rem mendadak",
+      "k3": "Keke berlari di jembatan ke pagar dan menjangkau layar drone",
+      "h9": "Pak Hadi melangkah maju mundur menahan kebelet sambil menjaga jarak"
+    },
+    "adegan": [
+      {
+        "baris": "n1",
+        "baru": "Kamera melayang di atas ratusan atap mobil sampai ujung jalan yang kosong"
+      },
+      {
+        "baris": "h1",
+        "baru": "Pak Hadi berdiri di jip kuning terbuka, menekan klakson dengan kedua tangan"
+      },
+      {
+        "baris": "k1",
+        "baru": "Jip menempel sampai bumper bersentuhan; Keke menjulurkan lidah"
+      },
+      {
+        "baris": "h2",
+        "baru": "Mobil di lajur sebelah menyalakan sein, Pak Hadi langsung maju sejengkal"
+      },
+      {
+        "baris": "h3",
+        "baru": "Jip melesat sepuluh meter lalu mengerem; ketiganya terlempar ke depan"
+      },
+      {
+        "baris": "k2",
+        "baru": "Konde emas tertancap di dasbor dan bergoyang; rambut Eyang miring"
+      },
+      {
+        "baris": "e1",
+        "baru": "Eyang menatap lurus ke kamera dengan rambut miring"
+      },
+      {
+        "baris": "h4",
+        "baru": "Pak Hadi memanjat kursi, memayungi mata dengan tangan"
+      },
+      {
+        "baris": "n2",
+        "baru": "Mobil-mobil melaju bebas; seekor burung berjalan santai di aspal kosong"
+      },
+      {
+        "baris": "h5",
+        "baru": "Di jembatan istirahat, Pak Hadi mencari ke semua arah dari balik pagar"
+      },
+      {
+        "baris": "r1",
+        "baru": "Bang Reno menurunkan drone dan memutar layar kendalinya ke arah mereka"
+      },
+      {
+        "baris": "n3",
+        "baru": "Kamera masuk menjadi pandangan drone: satu lampu merah menyala, lalu belakangnya, lalu belakangnya lagi"
+      },
+      {
+        "baris": "k4",
+        "baru": "Keke menjatuhkan deretan kotak jus di pagar, satu per satu"
+      },
+      {
+        "baris": "n4",
+        "baru": "Gelombang merah menjalar mundur di antara mobil yang bergerak maju"
+      },
+      {
+        "baris": "e3",
+        "baru": "Mobil pertama sudah keluar dari tol menuju rumahnya di kejauhan"
+      },
+      {
+        "baris": "h6",
+        "baru": "Pak Hadi menggulung lengan baju dan menunjuk layar"
+      },
+      {
+        "baris": "r2",
+        "baru": "Bang Reno memperbesar gambar pelan-pelan sambil menggigit bibir"
+      },
+      {
+        "baris": "e4",
+        "baru": "Musik berhenti; di layar tampak jip kuning dengan konde di dasbor, di belakangnya merah sampai ke ujung"
+      },
+      {
+        "baris": "k7",
+        "baru": "Keke memutar layar mencari ujung antreannya dan tidak ketemu"
+      },
+      {
+        "baris": "h7",
+        "baru": "Pak Hadi melepas kacamatanya, mengelapnya lama sekali"
+      },
+      {
+        "baris": "r4",
+        "baru": "Bang Reno menunjuk mobil putih yang berjarak lebar di jalan"
+      },
+      {
+        "baris": "k6",
+        "baru": "Gelombang merah datang, sampai di mobil putih, lalu padam"
+      },
+      {
+        "baris": "n5",
+        "baru": "Di belakang mobil putih, semua mobil tetap melaju pelan dan rapi"
+      },
+      {
+        "baris": "n6",
+        "baru": "Matahari sore di atas jalan tol yang kembali mengalir"
+      },
+      {
+        "baris": "e6",
+        "baru": "Antrean toilet: Pak Hadi bersilang kaki, orang-orang masuk ke celah di depannya"
+      },
+      {
+        "baris": "h9",
+        "baru": "Satu rombongan bus masuk ke celah itu; Pak Hadi mundur lagi selangkah"
+      }
+    ]
+  },
+  "baris": [
+    {
+      "id": "n1",
+      "siapa": "narator",
+      "rasa": "misteri",
+      "teks": "Semua mobil ini berhenti. Di depannya, tidak ada apa-apa."
+    },
+    {
+      "id": "h1",
+      "siapa": "hadi",
+      "rasa": "marah",
+      "teks": "Woi! Jalan! Yang di depan pasti ketiduran!"
+    },
+    {
+      "id": "k1",
+      "siapa": "keke",
+      "rasa": "polos",
+      "teks": "Kek, pelat mobil depan bisa aku jilat."
+    },
+    {
+      "id": "h2",
+      "siapa": "hadi",
+      "rasa": "yakin",
+      "teks": "Harus mepet! Ada celah sedikit, diserobot orang!"
+    },
+    {
+      "id": "h3",
+      "siapa": "hadi",
+      "rasa": "kesal",
+      "teks": "Tuh! Baru jalan, sudah ngerem lagi!"
+    },
+    {
+      "id": "k2",
+      "siapa": "keke",
+      "rasa": "takjub",
+      "teks": "Eyang, kondenya pindah ke dasbor."
+    },
+    {
+      "id": "e1",
+      "siapa": "eyang",
+      "rasa": "pedas",
+      "teks": "Sudah sejam begini. Memangnya di depan ada apa?"
+    },
+    {
+      "id": "h4",
+      "siapa": "hadi",
+      "rasa": "sok tahu",
+      "teks": "Truk terguling. Sebentar lagi kelihatan."
+    },
+    {
+      "id": "n2",
+      "siapa": "narator",
+      "rasa": "datar",
+      "teks": "Lalu jalannya kosong begitu saja. Tidak ada truk. Tidak ada siapa-siapa."
+    },
+    {
+      "id": "h5",
+      "siapa": "hadi",
+      "rasa": "bingung",
+      "teks": "Lho. Truknya mana?"
+    },
+    {
+      "id": "r1",
+      "siapa": "reno",
+      "rasa": "ramah",
+      "teks": "Memang tidak ada, Pak. Saya rekam dari atas."
+    },
+    {
+      "id": "n3",
+      "siapa": "narator",
+      "rasa": "penasaran",
+      "teks": "Lihat yang satu ini. Dia terlalu mepet, kaget, lalu mengerem. Yang di belakangnya telat sedikit, jadi ngeremnya lebih dalam."
+    },
+    {
+      "id": "k4",
+      "siapa": "keke",
+      "rasa": "senang",
+      "teks": "Kayak domino!"
+    },
+    {
+      "id": "n4",
+      "siapa": "narator",
+      "rasa": "kagum",
+      "teks": "Domino yang jatuhnya ke belakang. Mobilnya maju, macetnya mundur, secepat orang naik sepeda. Yang paling belakang berhenti total, dan tidak tahu kenapa."
+    },
+    {
+      "id": "e3",
+      "siapa": "eyang",
+      "rasa": "pedas",
+      "teks": "Jadi yang bikin macet sudah mandi, kita yang masih di sini?"
+    },
+    {
+      "id": "h6",
+      "siapa": "hadi",
+      "rasa": "berapi-api",
+      "teks": "Keterlaluan! Mana orangnya? Saya mau ketemu!"
+    },
+    {
+      "id": "r2",
+      "siapa": "reno",
+      "rasa": "serbasalah",
+      "teks": "Yang itu sudah jauh. Tapi ini ada yang baru, Pak. Jip kuning."
+    },
+    {
+      "id": "e4",
+      "siapa": "eyang",
+      "rasa": "pelan",
+      "teks": "Pak. Itu konde saya."
+    },
+    {
+      "id": "k7",
+      "siapa": "keke",
+      "rasa": "polos",
+      "teks": "Panjang banget, Kek. Sampai keluar layar."
+    },
+    {
+      "id": "h7",
+      "siapa": "hadi",
+      "rasa": "malu",
+      "teks": "Terus saya harus bagaimana? Terbang?"
+    },
+    {
+      "id": "r4",
+      "siapa": "reno",
+      "rasa": "ramah",
+      "teks": "Jaga jarak, Pak. Tiga detik dari mobil depan."
+    },
+    {
+      "id": "k6",
+      "siapa": "keke",
+      "rasa": "heboh",
+      "teks": "Mobil putih itu lampunya nggak nyala!"
+    },
+    {
+      "id": "n5",
+      "siapa": "narator",
+      "rasa": "hangat",
+      "teks": "Jarak itu bantalan. Yang di depan mengerem, kamu cukup angkat kaki dari gas. Dominonya bisa berhenti di kamu."
+    },
+    {
+      "id": "n6",
+      "siapa": "narator",
+      "rasa": "menggoda",
+      "teks": "Jadi besok di jalan, kamu mau jadi domino, atau jadi bantalan?"
+    },
+    {
+      "id": "e6",
+      "siapa": "eyang",
+      "rasa": "heran",
+      "teks": "Pak, katanya kebelet? Kok disalip terus?"
+    },
+    {
+      "id": "h9",
+      "siapa": "hadi",
+      "rasa": "gagah",
+      "teks": "Tiga detik, Bu. Ini prinsip."
+    }
+  ]
+}
