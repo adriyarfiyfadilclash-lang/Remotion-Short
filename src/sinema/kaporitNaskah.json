@@ -299,145 +299,193 @@
       "id": "b1",
       "siapa": "bagas",
       "rasa": "marah",
-      "teks": "Mbak! Ini kolam apa pabrik pemutih?"
+      "teks": "Mbak! Ini kolam apa pabrik pemutih?",
+      "detik": 2.66
     },
     {
       "id": "s1",
       "siapa": "sinta",
       "rasa": "sabar",
-      "teks": "Maaf, Pak. Tadi sudah bilas dulu?"
+      "teks": "Maaf, Pak. Tadi sudah bilas dulu?",
+      "detik": 2.61
     },
     {
       "id": "b3",
       "siapa": "bagas",
       "rasa": "sombong",
-      "teks": "Mandi sebelum berenang? Itu namanya mandi dua kali!"
+      "teks": "Mandi sebelum berenang? Itu namanya mandi dua kali!",
+      "detik": 3.72
     },
     {
       "id": "y1",
       "siapa": "yuni",
       "rasa": "kesal",
-      "teks": "Pak! Nasi goreng saya jadi sup!"
+      "teks": "Pak! Nasi goreng saya jadi sup!",
+      "detik": 2.54
     },
     {
       "id": "d1",
       "siapa": "dito",
       "rasa": "polos",
-      "teks": "Om nggak ke toilet dulu? Tadi es tehnya tiga gelas."
+      "teks": "Om nggak ke toilet dulu? Tadi es tehnya tiga gelas.",
+      "detik": 3.59
     },
     {
       "id": "b2",
       "siapa": "bagas",
       "rasa": "santai",
-      "teks": "Tenang, To. Kolamnya luas."
+      "teks": "Tenang, To. Kolamnya luas.",
+      "detik": 2.86
     },
     {
       "id": "b4",
       "siapa": "bagas",
       "rasa": "menuntut",
-      "teks": "Kurangi kaporitnya! Mata saya merah begini!"
+      "teks": "Kurangi kaporitnya! Mata saya merah begini!",
+      "detik": 2.8
     },
     {
       "id": "n1",
       "siapa": "narator",
       "rasa": "geli",
-      "teks": "Satu kolam langsung percaya. Baunya menyengat, berarti kaporitnya kebanyakan."
+      "teks": "Satu kolam langsung percaya. Baunya menyengat, berarti kaporitnya kebanyakan.",
+      "detik": 5.29
     },
     {
       "id": "b5",
       "siapa": "bagas",
       "rasa": "memanasi",
-      "teks": "Betul, kan? Ayo, kita minta uang kembali!"
+      "teks": "Betul, kan? Ayo, kita minta uang kembali!",
+      "detik": 2.56
     },
     {
       "id": "s2",
       "siapa": "sinta",
       "rasa": "tenang",
-      "teks": "Kolam sebelah kaporitnya sama, Pak. Coba dicium."
+      "teks": "Kolam sebelah kaporitnya sama, Pak. Coba dicium.",
+      "detik": 2.85
     },
     {
       "id": "d3",
       "siapa": "dito",
       "rasa": "heran",
-      "teks": "Lho, nggak bau! Kok bisa?"
+      "teks": "Lho, nggak bau! Kok bisa?",
+      "detik": 2.56
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Karena belum ada orangnya. Kolam yang sehat memang hampir tidak berbau. Kaporit cuma berjaga di dalam air, menunggu kuman."
+      "teks": "Karena belum ada orangnya. Kolam yang sehat memang hampir tidak berbau. Kaporit cuma berjaga di dalam air, menunggu kuman.",
+      "detik": 7.12
     },
     {
       "id": "y3",
       "siapa": "yuni",
       "rasa": "curiga",
-      "teks": "Terus, yang di sini dia ketemu siapa?"
+      "teks": "Terus, yang di sini dia ketemu siapa?",
+      "detik": 2.59
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Ketemu keringat. Ketemu daki. Dan satu lagi, yang keluar diam-diam di dalam air."
+      "teks": "Ketemu keringat. Ketemu daki. Dan satu lagi, yang keluar diam-diam di dalam air.",
+      "detik": 5.11
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "jelas",
-      "teks": "Kaporitnya habis melawan itu semua. Sisanya jadi gas, naik, lalu menusuk hidung dan bikin mata merah."
+      "teks": "Kaporitnya habis melawan itu semua. Sisanya jadi gas, naik, lalu menusuk hidung dan bikin mata merah.",
+      "detik": 6.11
     },
     {
       "id": "y4",
       "siapa": "yuni",
       "rasa": "ngeri",
-      "teks": "Jadi dari tadi yang saya hirup itu..."
+      "teks": "Jadi dari tadi yang saya hirup itu...",
+      "detik": 2.84
     },
     {
       "id": "d4",
       "siapa": "dito",
       "rasa": "polos",
-      "teks": "Om. Kok air di dekat Om hangat?"
+      "teks": "Om. Kok air di dekat Om hangat?",
+      "detik": 2.65
     },
     {
       "id": "b6",
       "siapa": "bagas",
       "rasa": "gugup",
-      "teks": "Itu, kena matahari."
+      "teks": "Itu, kena matahari.",
+      "detik": 1.88
     },
     {
       "id": "s4",
       "siapa": "sinta",
       "rasa": "datar",
-      "teks": "Kolam ini ada atapnya, Pak."
+      "teks": "Kolam ini ada atapnya, Pak.",
+      "detik": 2.11
     },
     {
       "id": "s5",
       "siapa": "sinta",
       "rasa": "ramah",
-      "teks": "Ke toilet dulu, lalu bilas satu menit. Cuma itu, Pak."
+      "teks": "Ke toilet dulu, lalu bilas satu menit. Cuma itu, Pak.",
+      "detik": 3.31
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegas",
-      "teks": "Jadi kalau kolamnya menyengat, jangan minta kaporitnya dikurangi. Bisa jadi dia sudah kehabisan tenaga."
+      "teks": "Jadi kalau kolamnya menyengat, jangan minta kaporitnya dikurangi. Bisa jadi dia sudah kehabisan tenaga.",
+      "detik": 5.68
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Kalau kamu ada di kolam itu, kamu naik duluan, atau pura-pura tidak dengar?"
+      "teks": "Kalau kamu ada di kolam itu, kamu naik duluan, atau pura-pura tidak dengar?",
+      "detik": 4.1
     },
     {
       "id": "b7",
       "siapa": "bagas",
       "rasa": "ceria",
-      "teks": "Sudah bilas! Wangi! Ayo, turun semua!"
+      "teks": "Sudah bilas! Wangi! Ayo, turun semua!",
+      "detik": 3.11
     },
     {
       "id": "d6",
       "siapa": "dito",
       "rasa": "sopan",
-      "teks": "Kita lihat dari sini aja."
+      "teks": "Kita lihat dari sini aja.",
+      "detik": 1.7
     }
-  ]
+  ],
+  "suara": {
+    "tokoh": {
+      "narator": [
+        "Senaditya",
+        "BaK0DnU7qd7JbmdDUdwV"
+      ],
+      "bagas": [
+        "Asep",
+        "P1r8V2JEuGaOLdQncRiD"
+      ],
+      "dito": [
+        "Cahaya",
+        "iWydkXKoiVtvdn4vLKp9"
+      ],
+      "sinta": [
+        "Gavrila",
+        "gjhfBUoH6DHh0DG1X4u0"
+      ],
+      "yuni": [
+        "Herna",
+        "Bxb9VuxtvHakalX8jJmI"
+      ]
+    }
+  }
 }

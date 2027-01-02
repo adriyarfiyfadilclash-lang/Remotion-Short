@@ -298,145 +298,189 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "heran",
-      "teks": "Monyet ini baru saja menolak pisang. Dia mau yang lebih mahal."
+      "teks": "Monyet ini baru saja menolak pisang. Dia mau yang lebih mahal.",
+      "detik": 3.72
     },
     {
       "id": "g1",
       "siapa": "gilang",
       "rasa": "panik",
-      "teks": "Eh! Itu HP, bukan garukan punggung!"
+      "teks": "Eh! Itu HP, bukan garukan punggung!",
+      "detik": 2.89
     },
     {
       "id": "a1",
       "siapa": "nadia",
       "rasa": "mengejek",
-      "teks": "Katanya kamu jago nawar, Lang."
+      "teks": "Katanya kamu jago nawar, Lang.",
+      "detik": 2.26
     },
     {
       "id": "g2",
       "siapa": "gilang",
       "rasa": "sombong",
-      "teks": "Tenang. Sepatu ini aja aku tawar sampai separuh."
+      "teks": "Tenang. Sepatu ini aja aku tawar sampai separuh.",
+      "detik": 3.45
     },
     {
       "id": "g3",
       "siapa": "gilang",
       "rasa": "membujuk",
-      "teks": "Oke, Bos. Satu kacang. Cocok?"
+      "teks": "Oke, Bos. Satu kacang. Cocok?",
+      "detik": 2.18
     },
     {
       "id": "a2",
       "siapa": "nadia",
       "rasa": "datar",
-      "teks": "Katanya, kurang."
+      "teks": "Katanya, kurang.",
+      "detik": 1.99
     },
     {
       "id": "g4",
       "siapa": "gilang",
       "rasa": "yakin",
-      "teks": "Dia cuma suka yang mengilap. Nih, Bos, gantungan kunci!"
+      "teks": "Dia cuma suka yang mengilap. Nih, Bos, gantungan kunci!",
+      "detik": 2.92
     },
     {
       "id": "a3",
       "siapa": "nadia",
       "rasa": "terkejut",
-      "teks": "Lang, itu kunci motor kita!"
+      "teks": "Lang, itu kunci motor kita!",
+      "detik": 2.13
     },
     {
       "id": "g5",
       "siapa": "gilang",
       "rasa": "putus asa",
-      "teks": "Pak! Monyetnya rusak! Masa pisang ditolak?"
+      "teks": "Pak! Monyetnya rusak! Masa pisang ditolak?",
+      "detik": 2.94
     },
     {
       "id": "w2",
       "siapa": "wira",
       "rasa": "tenang",
-      "teks": "Nggak rusak, Mas. Dia tahu harga."
+      "teks": "Nggak rusak, Mas. Dia tahu harga.",
+      "detik": 2.93
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Di Bali, peneliti merekam monyet seperti ini lebih dari dua ratus hari."
+      "teks": "Di Bali, peneliti merekam monyet seperti ini lebih dari dua ratus hari.",
+      "detik": 4.22
     },
     {
       "id": "g7",
       "siapa": "gilang",
       "rasa": "heran",
-      "teks": "Hah? Hasilnya apa?"
+      "teks": "Hah? Hasilnya apa?",
+      "detik": 1.47
     },
     {
       "id": "n7",
       "siapa": "narator",
       "rasa": "jelas",
-      "teks": "Mereka belajar satu hal dari kita. Ambil barang, manusia panik, lalu keluarlah makanan."
+      "teks": "Mereka belajar satu hal dari kita. Ambil barang, manusia panik, lalu keluarlah makanan.",
+      "detik": 5.43
     },
     {
       "id": "g6",
       "siapa": "gilang",
       "rasa": "bingung",
-      "teks": "Jadi dia pencuri?"
+      "teks": "Jadi dia pencuri?",
+      "detik": 1.51
     },
     {
       "id": "w3",
       "siapa": "wira",
       "rasa": "serius",
-      "teks": "Pedagang. Jepit rambut, murah. Sepatu, lumayan. HP, paling mahal."
+      "teks": "Pedagang. Jepit rambut, murah. Sepatu, lumayan. HP, paling mahal.",
+      "detik": 6.66
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "kagum",
-      "teks": "Makin berharga buat kita, makin tinggi tebusannya. Yang berpengalaman bahkan sanggup menolak camilan, demi menunggu telur."
+      "teks": "Makin berharga buat kita, makin tinggi tebusannya. Yang berpengalaman bahkan sanggup menolak camilan, demi menunggu telur.",
+      "detik": 6.86
     },
     {
       "id": "a4",
       "siapa": "nadia",
       "rasa": "tersadar",
-      "teks": "Berarti yang ngajarin dia malak itu, kita?"
+      "teks": "Berarti yang ngajarin dia malak itu, kita?",
+      "detik": 3.11
     },
     {
       "id": "w4",
       "siapa": "wira",
       "rasa": "bangga",
-      "teks": "Tiap hari dibayar, Mbak. Masa dia pensiun?"
+      "teks": "Tiap hari dibayar, Mbak. Masa dia pensiun?",
+      "detik": 3.12
     },
     {
       "id": "a5",
       "siapa": "nadia",
       "rasa": "berbisik",
-      "teks": "Lang. Mama video call."
+      "teks": "Lang. Mama video call.",
+      "detik": 1.93
     },
     {
       "id": "w5",
       "siapa": "wira",
       "rasa": "pelan",
-      "teks": "Jangan ditarik. Jangan ditatap. Biar saya yang bayar."
+      "teks": "Jangan ditarik. Jangan ditatap. Biar saya yang bayar.",
+      "detik": 3.79
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "tegas",
-      "teks": "Cara paling murah, jangan buka toko. Sebelum masuk, kacamata, topi, dan HP disimpan di tas yang tertutup."
+      "teks": "Cara paling murah, jangan buka toko. Sebelum masuk, kacamata, topi, dan HP disimpan di tas yang tertutup.",
+      "detik": 6.69
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Kalau HP-mu yang dia pegang, kamu sanggup bayar berapa telur?"
+      "teks": "Kalau HP-mu yang dia pegang, kamu sanggup bayar berapa telur?",
+      "detik": 3.49
     },
     {
       "id": "a6",
       "siapa": "nadia",
       "rasa": "geli",
-      "teks": "Mama tanya, kenapa mukamu tadi berbulu."
+      "teks": "Mama tanya, kenapa mukamu tadi berbulu.",
+      "detik": 3.8
     },
     {
       "id": "g8",
       "siapa": "gilang",
       "rasa": "lega",
-      "teks": "Aman. Nggak ada yang hilang."
+      "teks": "Aman. Nggak ada yang hilang.",
+      "detik": 1.98
     }
-  ]
+  ],
+  "suara": {
+    "tokoh": {
+      "narator": [
+        "Senaditya",
+        "BaK0DnU7qd7JbmdDUdwV"
+      ],
+      "gilang": [
+        "Dakocan",
+        "plgKUYgnlZ1DCNh54DwJ"
+      ],
+      "nadia": [
+        "Shofi",
+        "gIFgpRs0J1b5sQObnQX9"
+      ],
+      "wira": [
+        "Lek Tomo",
+        "tKZAVYgAT9yREPOvpnKA"
+      ]
+    }
+  }
 }

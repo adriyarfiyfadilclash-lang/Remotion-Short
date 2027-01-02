@@ -307,157 +307,207 @@
       "id": "n1",
       "siapa": "narator",
       "rasa": "misteri",
-      "teks": "Semua mobil ini berhenti. Di depannya, tidak ada apa-apa."
+      "teks": "Semua mobil ini berhenti. Di depannya, tidak ada apa-apa.",
+      "detik": 3.8
     },
     {
       "id": "h1",
       "siapa": "hadi",
       "rasa": "marah",
-      "teks": "Woi! Jalan! Yang di depan pasti ketiduran!"
+      "teks": "Woi! Jalan! Yang di depan pasti ketiduran!",
+      "detik": 3.2
     },
     {
       "id": "k1",
       "siapa": "keke",
       "rasa": "polos",
-      "teks": "Kek, pelat mobil depan bisa aku jilat."
+      "teks": "Kek, pelat mobil depan bisa aku jilat.",
+      "detik": 2.72
     },
     {
       "id": "h2",
       "siapa": "hadi",
       "rasa": "yakin",
-      "teks": "Harus mepet! Ada celah sedikit, diserobot orang!"
+      "teks": "Harus mepet! Ada celah sedikit, diserobot orang!",
+      "detik": 3.88
     },
     {
       "id": "h3",
       "siapa": "hadi",
       "rasa": "kesal",
-      "teks": "Tuh! Baru jalan, sudah ngerem lagi!"
+      "teks": "Tuh! Baru jalan, sudah ngerem lagi!",
+      "detik": 2.77
     },
     {
       "id": "k2",
       "siapa": "keke",
       "rasa": "takjub",
-      "teks": "Eyang, kondenya pindah ke dasbor."
+      "teks": "Eyang, kondenya pindah ke dasbor.",
+      "detik": 2.73
     },
     {
       "id": "e1",
       "siapa": "eyang",
       "rasa": "pedas",
-      "teks": "Sudah sejam begini. Memangnya di depan ada apa?"
+      "teks": "Sudah sejam begini. Memangnya di depan ada apa?",
+      "detik": 3.69
     },
     {
       "id": "h4",
       "siapa": "hadi",
       "rasa": "sok tahu",
-      "teks": "Truk terguling. Sebentar lagi kelihatan."
+      "teks": "Truk terguling. Sebentar lagi kelihatan.",
+      "detik": 2.62
     },
     {
       "id": "n2",
       "siapa": "narator",
       "rasa": "datar",
-      "teks": "Lalu jalannya kosong begitu saja. Tidak ada truk. Tidak ada siapa-siapa."
+      "teks": "Lalu jalannya kosong begitu saja. Tidak ada truk. Tidak ada siapa-siapa.",
+      "detik": 4.26
     },
     {
       "id": "h5",
       "siapa": "hadi",
       "rasa": "bingung",
-      "teks": "Lho. Truknya mana?"
+      "teks": "Lho. Truknya mana?",
+      "detik": 1.67
     },
     {
       "id": "r1",
       "siapa": "reno",
       "rasa": "ramah",
-      "teks": "Memang tidak ada, Pak. Saya rekam dari atas."
+      "teks": "Memang tidak ada, Pak. Saya rekam dari atas.",
+      "detik": 3.94
     },
     {
       "id": "n3",
       "siapa": "narator",
       "rasa": "penasaran",
-      "teks": "Lihat yang satu ini. Dia terlalu mepet, kaget, lalu mengerem. Yang di belakangnya telat sedikit, jadi ngeremnya lebih dalam."
+      "teks": "Lihat yang satu ini. Dia terlalu mepet, kaget, lalu mengerem. Yang di belakangnya telat sedikit, jadi ngeremnya lebih dalam.",
+      "detik": 6.76
     },
     {
       "id": "k4",
       "siapa": "keke",
       "rasa": "senang",
-      "teks": "Kayak domino!"
+      "teks": "Kayak domino!",
+      "detik": 1.49
     },
     {
       "id": "n4",
       "siapa": "narator",
       "rasa": "kagum",
-      "teks": "Domino yang jatuhnya ke belakang. Mobilnya maju, macetnya mundur, secepat orang naik sepeda. Yang paling belakang berhenti total, dan tidak tahu kenapa."
+      "teks": "Domino yang jatuhnya ke belakang. Mobilnya maju, macetnya mundur, secepat orang naik sepeda. Yang paling belakang berhenti total, dan tidak tahu kenapa.",
+      "detik": 8.58
     },
     {
       "id": "e3",
       "siapa": "eyang",
       "rasa": "pedas",
-      "teks": "Jadi yang bikin macet sudah mandi, kita yang masih di sini?"
+      "teks": "Jadi yang bikin macet sudah mandi, kita yang masih di sini?",
+      "detik": 3.74
     },
     {
       "id": "h6",
       "siapa": "hadi",
       "rasa": "berapi-api",
-      "teks": "Keterlaluan! Mana orangnya? Saya mau ketemu!"
+      "teks": "Keterlaluan! Mana orangnya? Saya mau ketemu!",
+      "detik": 3.01
     },
     {
       "id": "r2",
       "siapa": "reno",
       "rasa": "serbasalah",
-      "teks": "Yang itu sudah jauh. Tapi ini ada yang baru, Pak. Jip kuning."
+      "teks": "Yang itu sudah jauh. Tapi ini ada yang baru, Pak. Jip kuning.",
+      "detik": 5.02
     },
     {
       "id": "e4",
       "siapa": "eyang",
       "rasa": "pelan",
-      "teks": "Pak. Itu konde saya."
+      "teks": "Pak. Itu konde saya.",
+      "detik": 2.06
     },
     {
       "id": "k7",
       "siapa": "keke",
       "rasa": "polos",
-      "teks": "Panjang banget, Kek. Sampai keluar layar."
+      "teks": "Panjang banget, Kek. Sampai keluar layar.",
+      "detik": 3.01
     },
     {
       "id": "h7",
       "siapa": "hadi",
       "rasa": "malu",
-      "teks": "Terus saya harus bagaimana? Terbang?"
+      "teks": "Terus saya harus bagaimana? Terbang?",
+      "detik": 2.76
     },
     {
       "id": "r4",
       "siapa": "reno",
       "rasa": "ramah",
-      "teks": "Jaga jarak, Pak. Tiga detik dari mobil depan."
+      "teks": "Jaga jarak, Pak. Tiga detik dari mobil depan.",
+      "detik": 2.71
     },
     {
       "id": "k6",
       "siapa": "keke",
       "rasa": "heboh",
-      "teks": "Mobil putih itu lampunya nggak nyala!"
+      "teks": "Mobil putih itu lampunya nggak nyala!",
+      "detik": 2.3
     },
     {
       "id": "n5",
       "siapa": "narator",
       "rasa": "hangat",
-      "teks": "Jarak itu bantalan. Yang di depan mengerem, kamu cukup angkat kaki dari gas. Dominonya bisa berhenti di kamu."
+      "teks": "Jarak itu bantalan. Yang di depan mengerem, kamu cukup angkat kaki dari gas. Dominonya bisa berhenti di kamu.",
+      "detik": 6.42
     },
     {
       "id": "n6",
       "siapa": "narator",
       "rasa": "menggoda",
-      "teks": "Jadi besok di jalan, kamu mau jadi domino, atau jadi bantalan?"
+      "teks": "Jadi besok di jalan, kamu mau jadi domino, atau jadi bantalan?",
+      "detik": 4.22
     },
     {
       "id": "e6",
       "siapa": "eyang",
       "rasa": "heran",
-      "teks": "Pak, katanya kebelet? Kok disalip terus?"
+      "teks": "Pak, katanya kebelet? Kok disalip terus?",
+      "detik": 2.99
     },
     {
       "id": "h9",
       "siapa": "hadi",
       "rasa": "gagah",
-      "teks": "Tiga detik, Bu. Ini prinsip."
+      "teks": "Tiga detik, Bu. Ini prinsip.",
+      "detik": 2.22
     }
-  ]
+  ],
+  "suara": {
+    "tokoh": {
+      "narator": [
+        "Senaditya",
+        "BaK0DnU7qd7JbmdDUdwV"
+      ],
+      "hadi": [
+        "Bowo",
+        "LxiqOV1uxBCgYTeitAHf"
+      ],
+      "eyang": [
+        "Bu Ratna",
+        "GgTYuqxUd6ia05s49r3I"
+      ],
+      "keke": [
+        "Shamalia",
+        "oqYhZuLUylaRj6bAUBpK"
+      ],
+      "reno": [
+        "Hary",
+        "IrYd4UHXbHwNdmPDOwLF"
+      ]
+    }
+  }
 }

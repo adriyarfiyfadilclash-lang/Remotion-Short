@@ -148,5 +148,23 @@
       "kunci": "c9b9cfbcb59cd833",
       "kata": "Oke setuju, lanjut buat suara, sfx,musik no copyright menggunakan eleven labs dan render ketiganya"
     }
+  },
+  "kaporit": {
+    "suara": {
+      "kunci": "bf12e1ec818c360e",
+      "kata": "Oke render ketiganya"
+    }
+  },
+  "macet": {
+    "suara": {
+      "kunci": "8171ca81511a060b",
+      "kata": "Oke render ketiganya"
+    }
+  },
+  "monyet": {
+    "suara": {
+      "kunci": "114a093b93265738",
+      "kata": "Oke render ketiganya"
+    }
   }
 }
