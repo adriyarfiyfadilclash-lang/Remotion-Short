@@ -1000,4 +1000,6 @@ Enam hal yang membuat tokoh dan tempatnya terasa satu dunia. Bentuk tokoh tetap 
 5. **Suara mengikuti tempat** (`suara-ruang`): bergema di lorong dan aula, teredam di balik pintu, makin pelan dan kusam bila jauh (`ruang` dan `jarak` di `bunyi()`; `scripts/ruang_suara.py`). Narator tetap jernih. Ucapan harus tetap jelas di HP.
 6. **Baju dan rambut bergerak** (`kain-gerak`): berkibar searah angin, atau ke belakang saat berlari (`kibar` pada sikap tokoh). Arahnya sama untuk semua benda di adegan itu.
 
+Lama render klip uji itu sekitar 2,1 detik per gambar (720x1280, tiga sekaligus), jadi video 2,5 menit kira-kira 2,5 jam. Adegan terberat (hujan, air, dan banyak lampu sekaligus) dipakai seperlunya.
+
 Setiap video memakai minimal **empat** dari enam, dan `kamera-cerita` serta `latar-hidup` selalu termasuk. Isi `rencana.hidup`: `{ "nama": "di adegan mana dan karena kejadian apa" }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Contoh bergerak: `src/sinema/ContohHidup.tsx`.
