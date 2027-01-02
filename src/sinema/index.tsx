@@ -1,5 +1,7 @@
 import { ContohLatar } from "./ContohLatar";
 import { ContohHidup, totalHidup } from "./ContohHidup";
+import { KlipGerak } from "./KlipGerak";
+import { totalCerita as totalGerak } from "./gerakCerita";
 import { ContohDermaga } from "./ContohDermaga";
 import { DuniaPetir } from "./KlipPetir";
 import { PetirAkhir } from "./PetirAkhir";
@@ -155,6 +157,7 @@ registerRoot(() => (
     <Composition id="ContohLatar" component={ContohLatar} width={1080} height={1920} fps={30} durationInFrames={90} />
     <Composition id="ContohDermaga" component={ContohDermaga} width={1080} height={1920} fps={30} durationInFrames={90} />
     <Composition id="ContohHidup" component={ContohHidup} width={1080} height={1920} fps={30} durationInFrames={totalHidup()} />
+    <Composition id="ContohGerak" component={KlipGerak} width={1080} height={1920} fps={30} durationInFrames={totalGerak()} />
     <Composition id="DuniaWajan" component={DuniaWajan} width={720} height={1280} fps={30} durationInFrames={totalWajan()} />
     <Composition id="WajanAkhir" component={WajanAkhir} width={1080} height={1920} fps={30} durationInFrames={totalWajan()} />
     <Composition id="LembarTokoh" component={LembarTokoh} width={1840} height={1480} fps={30} durationInFrames={1} />

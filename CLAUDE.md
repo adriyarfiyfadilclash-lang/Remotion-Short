@@ -12,6 +12,8 @@
 
 **Dunia yang hidup (bagian 26.11, permintaan pemilik repo 2 Jan 2027)**: minimal empat dari enam per video, kamera bercerita dan latar hidup selalu ada. Alatnya: `basah` dan `kibar` pada `orang(...)`, `cahaya.lampu` di `KlipStik`, `lensa` di adegan `stikAlat.ts` (`dorong`, `kaget`, `pindah`, `genggam`), `stikHidup.tsx` (`Jejak`, `OrangLewat`, `Merpati`, `Kawanan`), `stikJejak.ts` (`tapakKaki`, `sentuhan`; aman dipakai di `<c>Cerita.ts`), dan `ruang`/`jarak` di `bunyi()` (`scripts/ruang_suara.py`). Semuanya mati bila tidak diisi, jadi video lama tidak berubah. Isi `rencana.hidup`. Contoh bergerak `ContohHidup.tsx`.
 
+**Gerak kaki dan tubuh (bagian 26.12, permintaan pemilik repo 2 Jan 2027)**: lima belas teknik gerak, **tanpa mengubah gaya animasi atau gambar tokoh**. Video baru memakai `buatGerak(orang, { siapa, n, awal, kamera, tanah?, aksi, sikap })` di `src/sinema/stikGerak.ts`; `aksi`: `jalan`, `lari`, `lompat`, `senggol`, `raih`. Jangan memakai `jalan`/`lari` lama untuk cerita baru. Cerita mengekspor `RUPA` supaya `cek-adegan.mjs` memeriksa kaki meluncur, menembus, atau tidak sampai. Isi `rencana.gerak`. Contoh `gerakCerita.ts`. Belum ada: jatuh sampai ke tanah, berguling, merangkak, dan berjalan lurus menjauhi kamera dengan langkah yang terlihat maju.
+
 Yang berubah dari aturan lama:
 
 1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.

@@ -5,6 +5,7 @@
 //   kesal: { pelaku, ulah, baris: ["id", "id", "id"], korban, balasan: "id", caraBalas },   (bagian 26.8)
 //   latar3d: { depan, tengah, jauh, kamera, teknik: [minimal 4] },   (bagian 26.9 dan 26.10)
 //   hidup: { "kamera-cerita": "...", "latar-hidup": "...", minimal 4 dari 6 },   (bagian 26.11)
+//   gerak: { "adegan": "aksi dan sebabnya", minimal 3 },   (bagian 26.12)
 //   pemeran: [{ nama, utama, umur, tubuh, kepala, rambut, baju, aksesoris, sifat }], adegan: [{ baris: "id", baru }], lucu: [{ baris: "id", tebakan, kejadian }] }
 import { readFileSync } from "node:fs";
 
@@ -94,6 +95,8 @@ if (!["rel", "lebah", "wajan", "salju", "pesawat", "petir"].includes(c)) {
   for (const [t, isi] of hidup) { if (!HIDUP.includes(t)) gagal.push(`rencana.hidup "${t}" tidak dikenal; pilih dari: ${HIDUP.join(", ")}`); if (`${isi ?? ""}`.trim().length < 15) gagal.push(`rencana.hidup.${t}: tulis di adegan mana dan karena kejadian apa (26.11)`); }
   if (hidup.filter(([t]) => HIDUP.includes(t)).length < 4) gagal.push("rencana.hidup: pilih minimal 4 dari 6 (26.11)");
   for (const t of ["kamera-cerita", "latar-hidup"]) if (!r.hidup?.[t]) gagal.push(`rencana.hidup.${t} wajib ada (26.11)`);
+  const gerak = Object.entries(r.gerak ?? {}); if (gerak.length < 3) gagal.push("rencana.gerak: tulis minimal 3 adegan dengan aksi tubuhnya (26.12)");
+  for (const [t, isi] of gerak) if (`${isi ?? ""}`.trim().length < 15) gagal.push(`rencana.gerak.${t}: tulis aksi apa dan karena kejadian apa (26.12)`);
   if (!k) gagal.push("rencana.kesal belum diisi; cerita harus dibuka dengan hal yang ngeselin (26.8)");
   else {
     const ulah = [...new Set((k.baris ?? []).filter(ada))].sort((a, b) => urut.get(a) - urut.get(b));

@@ -28,7 +28,7 @@ const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah", saring, Lapis
   const f = useCurrentFrame(), { width, height } = useVideoConfig(), selesai = useTungguDunia();
   if (cahaya?.lembut) lembutkanBayangan();
   const s = shotDi(f), g = f - s.mulai, kam = s.kamera(g), tengah = s.kamera(s.n / 2).dari, orang = s.orang(g), nanti = s.orang(s.n / 2), J = jam(s.id, g, s.n), malam = J < 5 || J > 19;
-  const arah = orang.map((o, i) => { const q = nanti[i]?.siapa === o.siapa ? nanti[i] : nanti.find((x) => x.siapa === o.siapa) ?? o, a = arahKe(tengah, q.pos); return q.pos[1] > 0.05 ? Math.max(-0.1, Math.min(0.1, a)) : a; }); // sopir di balik pintu tidak boleh berputar menembusnya
+  const arah = orang.map((o, i) => { const q = nanti[i]?.siapa === o.siapa ? nanti[i] : nanti.find((x) => x.siapa === o.siapa) ?? o, a = arahKe(tengah, q.pos); return q.pos[1] > 0.05 && !q.alas ? Math.max(-0.1, Math.min(0.1, a)) : a; }); // sopir di balik pintu tidak boleh berputar menembusnya
   const tangan: Tangan = (siapa, i) => { const n = typeof siapa === "number" ? siapa : orang.findIndex((o) => o.siapa === siapa), o = orang[n]; if (!o) throw new Error(`${s.id}: ${siapa} tidak ada`); const u = RUPA[o.siapa].u, [x, y] = o.s.tangan[i]; return [o.pos[0] + Math.cos(arah[n]) * x * u, o.pos[1] + y * u, o.pos[2] - Math.sin(arah[n]) * x * u]; };
   const kelabu = saring?.(s.id, g);
   return (
@@ -39,7 +39,7 @@ const Dalam = <E,>({ shotDi, jam, Isi, kabur = 6, cuaca = "cerah", saring, Lapis
           <Isi s={s} b={s.benda(g)} f={f} g={g} tangan={tangan} />
           {orang.map((o, n) => { const u = RUPA[o.siapa].u, kx = Math.cos(arah[n]), kz = -Math.sin(arah[n]); return <React.Fragment key={n}>
             <TokohKampung siapa={o.siapa} pos={o.pos} arah={arah[n]} s={o.s} sinar={cahaya?.lampu && sinarDari(cahaya.lampu(s.id, g), o.pos, arah[n])} />
-            {o.pos[1] < 0.05 && o.s.kaki.map(([x, y], j) => <BayanganSentuh key={j} pos={[o.pos[0] + kx * x * u, o.pos[1] + 0.022, o.pos[2] + kz * x * u]} uk={[0.32 * u + 0.05, 0.24 * u + 0.05]} kuat={0.7 * Math.max(0.15, 1 - y * 5)} />)}
+            {(o.pos[1] < 0.05 || o.alas) && o.s.kaki.map(([x, y0], j) => { const dasar = o.alas?.[j] ?? o.pos[1], y = o.alas ? y0 + (o.pos[1] - dasar) / u : y0; return <BayanganSentuh key={j} pos={[o.pos[0] + kx * x * u, dasar + 0.022, o.pos[2] + kz * x * u]} uk={[0.32 * u + 0.05, 0.24 * u + 0.05]} kuat={0.7 * Math.max(0.15, 1 - y * 5)} />; })}
           </React.Fragment>; })}
           <Suasana kuat={malam ? 0.8 : 0.55} />
           <Olah fokus={kam.fokus} kabur={kam.kabur ?? (kam.fokus < 9 ? kabur : 0)} ao={0.7} sinar={cahaya?.sinar} gradasi={cahaya?.gradasi ? gradasiWaktu(J, cuaca) : undefined} pendar={cahaya?.pendar ?? (malam ? 0.35 : 0.22)} warnaKuat={1.02} />

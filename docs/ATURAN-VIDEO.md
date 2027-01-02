@@ -1003,3 +1003,23 @@ Enam hal yang membuat tokoh dan tempatnya terasa satu dunia. Bentuk tokoh tetap 
 Lama render klip uji itu sekitar 2,1 detik per gambar (720x1280, tiga sekaligus), jadi video 2,5 menit kira-kira 2,5 jam. Adegan terberat (hujan, air, dan banyak lampu sekaligus) dipakai seperlunya.
 
 Setiap video memakai minimal **empat** dari enam, dan `kamera-cerita` serta `latar-hidup` selalu termasuk. Isi `rencana.hidup`: `{ "nama": "di adegan mana dan karena kejadian apa" }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Contoh bergerak: `src/sinema/ContohHidup.tsx`.
+
+### 26.12 Gerak kaki dan tubuh (permintaan pengguna, 2 Jan 2027; wajib untuk konten berikutnya)
+Yang berubah hanya **gerakannya**. Gaya animasi dan gambar tokoh tetap menurut 26.1: stickman 2D, kaki dan tangan garis hitam tipis, kepala putih besar. Gerak tetap kartun (jelas, sedikit dilebihkan), bukan gerak manusia nyata.
+1. **Gait**: jalan dan lari punya siklus langkah sendiri. Jalan selalu ada kaki yang menapak; lari punya saat kedua kaki di udara.
+2. **Foot locking**: telapak yang menapak diam di titiknya sampai diangkat; tidak boleh meluncur.
+3. **Counter rotation**: lengan dan kepala berlawanan dengan kaki.
+4. **Overlapping action**: kepala dan tangan sampai belakangan, lalu mereda.
+5. **Additive lean**: badan condong menurut laju, percepatan, dan rem, ditumpuk di atas sikap apa pun.
+6. **Stride warping**: panjang langkah menyesuaikan jarak; tidak ada langkah setengah di tujuan.
+7. **Anticipation**: ancang-ancang ke arah berlawanan sebelum berjalan, berlari, atau melompat.
+8. **Hang time**: di puncak lompatan badan tertahan sebentar.
+9. **Landing recovery**: mendarat dengan lutut menekuk, lalu berdiri pelan.
+10. **Motion warping**: langkah terakhir dan pendaratan tepat di titik yang diminta cerita.
+11. **Surface normal**: telapak mengikuti miring tanah; di tangga menapak rata di anak tangganya.
+12. **Hand IK**: telapak tangan menempel tepat di benda; badan ikut menjangkau bila lengannya kurang panjang.
+13. **Inertialization**: pergantian sikap meneruskan laju gerak sebelumnya, tidak patah atau meloncat.
+14. **Kinetic chain**: gerak menjalar dari pinggul ke badan, kepala, lalu tangan.
+15. **Active ragdoll**: saat terdorong, badan terhuyung dan kaki melangkah menahan. Baru untuk dorongan dari samping; jatuh sampai ke tanah belum ada.
+
+Semua tokoh yang berjalan, berlari, melompat, menjangkau, atau terdorong di video baru memakai `buatGerak` di `src/sinema/stikGerak.ts` (bukan `jalan` dan `lari` yang lama). Kelima belas teknik di atas menyala sendiri; cerita cukup menulis `aksi` dan `sikap`. Isi `rencana.gerak`: `{ "adegan": "aksi apa dan karena kejadian apa" }`, minimal tiga adegan. `node scripts/cek-adegan.mjs <cerita>` menolak kaki yang meluncur, menembus tanah, atau tidak sampai ke tanah; berkas cerita harus mengekspor `RUPA`. Contoh bergerak: `src/sinema/gerakCerita.ts` dan `KlipGerak.tsx`.

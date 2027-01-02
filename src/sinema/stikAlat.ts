@@ -3,7 +3,7 @@
 import type { V3 } from "../AudioSystem";
 import type { Jari, Pose, Siapa, Titik } from "./TokohKampung";
 
-export type Orang = { siapa: Siapa; pos: V3; s: Pose };
+export type Orang = { siapa: Siapa; pos: V3; s: Pose; /** Tinggi tanah di bawah kaki kiri dan kanan (stikGerak.ts). Bila diisi, `pos[1]` boleh naik turun mengikuti tanah. */ alas?: [number, number] };
 export type KameraP = { dari: V3; ke: V3; fov: number; fokus: number; /** Kuat kabur di luar titik fokus; kosong = bawaan KlipStik. */ kabur?: number };
 /** Kamera yang ikut bercerita (docs/ATURAN-VIDEO.md 26.11). */
 export type Lensa = { /** Mendekat pelan saat tegang: [mulai, sampai, 0..1 dari jaraknya]. */ dorong?: [number, number, number]; /** Frame kejadian yang mengagetkan: kamera tersentak lalu reda. */ kaget?: number[]; /** Fokus berpindah: [frame, titik dunia, lama]. */ pindah?: [number, V3, number?][]; /** Kamera dipegang tangan, 0..1. */ genggam?: number; kabur?: number };
@@ -20,7 +20,7 @@ export const campur = (a: number, b: number, p: number) => a + (b - a) * p;
 export const pegas = (g: number, g0: number, hz: number, redam: number) => { const t = (g - g0) / FPS; return t < 0 ? 0 : Math.exp(-redam * t) * Math.sin(2 * Math.PI * hz * t); };
 /** Kunci gerak: [frame tiba, nilai, lama berpindah]. */
 export const kunci = (g: number, k: [number, number, number?][]) => k.reduce((v, [f, x, l = 7]) => campur(v, x, halus(f - l, f, g)), k[0][1]);
-export type Ubah = Partial<Omit<Pose, "kaki" | "tangan" | "jari">> & { kaki?: [Titik, Titik]; tangan?: [Titik, Titik]; jari?: [Jari, Jari]; ucap?: [string, number][] };
+export type Ubah = Partial<Omit<Pose, "kaki" | "tangan" | "jari">> & { kaki?: [Titik, Titik]; tangan?: [Titik, Titik]; jari?: [Jari, Jari]; ucap?: [string, number][]; /** Napas tidak menggeser pinggul dan tangan; dipakai stikGerak.ts supaya kaki dan pegangan terkunci. */ padat?: boolean };
 const DIAM: [Titik, Titik] = [[-0.3, 0.66], [0.3, 0.66]];
 /** Berjalan dari a ke b: telapak yang menapak diam di tanah, badan yang melewatinya. `layar` = arah kanan layar di dunia. */
 export const jalan = (g: number, g0: number, g1: number, a: Titik, b: Titik, u: number, langkah: number, layar: Titik = [1, 0], lari = 0) => {
@@ -59,12 +59,12 @@ const pose = (siapa: Siapa, g: number, o: Ubah, benih = 0): Pose => {
     const b = (BENIH[siapa] ?? 11 + ([...siapa].reduce((a, h) => a * 7 + h.charCodeAt(0), 3) % 67)) + benih, napas = Math.sin((g + b * 5) / (siapa === "tito" || siapa === "nisa" ? 7 : siapa === "karso" ? 12 : 10)), jeda = 74 + b, r = (g + b * 7) % jeda, kedip = r < 4 ? [0.55, 0.05, 0.05, 0.6][Math.floor(r)] : 1;
   let m = o.mulut ?? 0, tekan = 0;
   for (const [id, f] of o.ucap ?? []) if (UCAP[id].siapa === siapa && g >= f && g < f + UCAP[id].n) { m = Math.max(m * 0.4, mulut(id, g - f)); const e = bicara[id]; for (let i = 0; i < 6; i++) tekan += (e[Math.floor(g - f) - i] ?? 0) / 6; }
-  const T = o.tangan ?? DIAM, goyang = 0.012 * napas;
+  const T = o.tangan ?? DIAM, hidup = o.padat ? 0 : 1, goyang = 0.012 * napas * hidup;
   return {
-    condong: (o.condong ?? 0) + 0.008 * napas, naik: (o.naik ?? 0) + 0.006 * napas + 0.012 * tekan, kaki: o.kaki ?? [[-0.13, 0], [0.13, 0]],
-    tangan: T.map(([x, y], i) => [x + (i ? 1 : -1) * goyang * 0.5, y + goyang + 0.03 * tekan]) as [Titik, Titik], jari: o.jari ?? ["genggam", "genggam"],
+    condong: (o.condong ?? 0) + 0.008 * napas * hidup, naik: (o.naik ?? 0) + 0.006 * napas * hidup + 0.012 * tekan * hidup, kaki: o.kaki ?? [[-0.13, 0], [0.13, 0]],
+    tangan: T.map(([x, y], i) => [x + (i ? 1 : -1) * goyang * 0.5, y + goyang + 0.03 * tekan * hidup]) as [Titik, Titik], jari: o.jari ?? ["genggam", "genggam"],
     kepala: [(o.kepala ?? [0, 0])[0], (o.kepala ?? [0, 0])[1] + 0.22 * tekan - 0.05], mata: o.mata ?? o.kepala ?? [0, 0], belakang: o.belakang ?? 0, miring: (o.miring ?? 0) + 0.02 * Math.sin(g / 19 + b) + 0.03 * tekan * Math.sin(g / 6),
-    buka: (o.buka ?? 1) * kedip, alis: (o.alis ?? 0) + 0.35 * tekan, alisMiring: o.alisMiring ?? 0, senyum: o.senyum ?? 0.25, mulut: m, kaget: o.kaget ?? 0, keringat: o.keringat ?? 0, angin: 0.035 * Math.sin(g / 8 + b) + 0.02 * Math.sin(g / 3.7 + b * 2) + (o.angin ?? 0.03), poni: o.poni, bengkak: o.bengkak, ...(o.basah || o.kibar ? { basah: o.basah, kibar: o.kibar, waktu: g } : {}),
+    buka: (o.buka ?? 1) * kedip, alis: (o.alis ?? 0) + 0.35 * tekan, alisMiring: o.alisMiring ?? 0, senyum: o.senyum ?? 0.25, mulut: m, kaget: o.kaget ?? 0, keringat: o.keringat ?? 0, angin: 0.035 * Math.sin(g / 8 + b) + 0.02 * Math.sin(g / 3.7 + b * 2) + (o.angin ?? 0.03), poni: o.poni, bengkak: o.bengkak, ...(o.basah || o.kibar ? { basah: o.basah, kibar: o.kibar, waktu: g } : {}), ...(o.telapak ? { telapak: o.telapak } : {}), ...(o.lutut ? { lutut: o.lutut } : {}),
   };
 };
 
