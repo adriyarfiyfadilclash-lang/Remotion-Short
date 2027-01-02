@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { useCurrentFrame } from "remotion";
+import type { Gradasi } from "./Gradasi";
 
 const V = `varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 const KEDALAMAN = `
@@ -36,7 +37,7 @@ const KABUR = `
 varying vec2 v; uniform sampler2D gambar; uniform vec2 arah;
 void main(){ vec3 c=vec3(0.); float s=0.; for(int i=-12;i<=12;i++){ float w=exp(-float(i*i)/58.); c+=texture2D(gambar,v+arah*float(i)).rgb*w; s+=w; } gl_FragColor=vec4(c/s,1.); }`;
 const AKHIR = `
-varying vec2 v; uniform sampler2D gambar,ao,pendar; uniform float kuatAO,kuatPendar,fokus,kabur,benih,garis,warnaKuat,garisLembut,kuatSinar; uniform vec3 warnaSinar; ${KEDALAMAN}
+varying vec2 v; uniform sampler2D gambar,ao,pendar; uniform float kuatAO,kuatPendar,fokus,kabur,benih,garis,warnaKuat,garisLembut,kuatSinar; uniform vec3 warnaSinar,gBayang,gTerang; uniform vec2 gAtur; uniform float kuatGradasi; ${KEDALAMAN}
 float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+benih)*43758.5453); }
 float w(vec2 u){ return 1./-posisi(u).z; }
 void main(){
@@ -58,6 +59,7 @@ void main(){
   if(kuatSinar>0.) c=1.-(1.-c)*(1.-clamp(warnaSinar*sn*kuatSinar*smoothstep(8.5,20.,z),0.,.95));
   vec3 p=texture2D(pendar,v).rgb*kuatPendar; c=1.-(1.-c)*(1.-p);
   float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,warnaKuat); c=mix(c,c*c*(3.-2.*c),.18);
+  if(kuatGradasi>0.){ float L=dot(c,vec3(.3,.59,.11)); vec3 w=c*mix(gBayang,gTerang,smoothstep(.08,.75,L)); w=mix(vec3(dot(w,vec3(.3,.59,.11))),w,gAtur.x); w=mix(w,w*w*(3.-2.*w),gAtur.y); c=mix(c,clamp(w,0.,1.),kuatGradasi*mix(.25,1.,smoothstep(8.5,20.,z))); }
   vec2 q=v-.5; c*=1.-dot(q,q)*mix(.34,.2,garis);
   c+=(h(gl_FragCoord.xy)-.5)*mix(.022,.006,garis);
   gl_FragColor=vec4(c,1.);
@@ -90,7 +92,7 @@ const pangkasBayangan = (scene: THREE.Scene, camera: THREE.Camera) => {
 };
 
 /** Pasang satu kali di dalam <Pencahayaan>. Mengambil alih penggambaran, jadi gambar akhir lewat sini. */
-export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; batas?: number; fokus?: number; kabur?: number; garis?: number; /** Garis tepi ikut memudar di tempat yang kabur. */ garisLembut?: boolean; warnaKuat?: number; /** Kabut bervolume: berkas matahari di sela benda, 0 = mati. */ sinar?: number }> = ({ ao = 0.85, radius = 0.55, pendar = 0.35, batas = 0.86, fokus = 8, kabur = 0, garis = 0, garisLembut = false, warnaKuat = 0.94, sinar = 0 }) => {
+export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; batas?: number; fokus?: number; kabur?: number; garis?: number; /** Garis tepi ikut memudar di tempat yang kabur. */ garisLembut?: boolean; warnaKuat?: number; /** Kabut bervolume: berkas matahari di sela benda, 0 = mati. */ sinar?: number; /** Warna diselaraskan menurut jam dan cuaca; tokoh di dekat kamera hampir tidak tersentuh. */ gradasi?: Gradasi }> = ({ ao = 0.85, radius = 0.55, pendar = 0.35, batas = 0.86, fokus = 8, kabur = 0, garis = 0, garisLembut = false, warnaKuat = 0.94, sinar = 0, gradasi }) => {
   const frame = useCurrentFrame();
   const a = useMemo(() => {
     const segi = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
@@ -98,7 +100,7 @@ export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; bat
     const s = new THREE.Scene();
     s.add(segi);
     const m = (f: string, u: string[]) => new THREE.ShaderMaterial({ vertexShader: V, fragmentShader: f, depthTest: false, depthWrite: false, toneMapped: false, uniforms: Object.fromEntries(u.map((n) => [n, { value: null as unknown }])) });
-    return { segi, s, kam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), ao: m(AO, ["dalam", "balik", "px", "proy", "radius", "bayang", "keBayang", "keDunia", "kuatSinar", "arahSinar"]), terang: m(TERANG, ["gambar", "px", "batas"]), kabur: m(KABUR, ["gambar", "arah"]), akhir: m(AKHIR, ["gambar", "ao", "pendar", "dalam", "balik", "px", "kuatAO", "kuatPendar", "fokus", "kabur", "benih", "garis", "warnaKuat", "garisLembut", "kuatSinar", "warnaSinar"]), rt: null as null | Record<"utama" | "ao" | "p1" | "p2", THREE.WebGLRenderTarget> };
+    return { segi, s, kam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), ao: m(AO, ["dalam", "balik", "px", "proy", "radius", "bayang", "keBayang", "keDunia", "kuatSinar", "arahSinar"]), terang: m(TERANG, ["gambar", "px", "batas"]), kabur: m(KABUR, ["gambar", "arah"]), akhir: m(AKHIR, ["gambar", "ao", "pendar", "dalam", "balik", "px", "kuatAO", "kuatPendar", "fokus", "kabur", "benih", "garis", "warnaKuat", "garisLembut", "kuatSinar", "warnaSinar", "gBayang", "gTerang", "gAtur", "kuatGradasi"]), rt: null as null | Record<"utama" | "ao" | "p1" | "p2", THREE.WebGLRenderTarget> };
   }, []);
   useFrame(({ gl, scene, camera }) => {
     const u = gl.getDrawingBufferSize(new THREE.Vector2());
@@ -131,7 +133,7 @@ export const Olah: React.FC<{ ao?: number; radius?: number; pendar?: number; bat
       lukis(a.kabur, { gambar: p1.texture, arah: new THREE.Vector2((4 * g) / u.x, 0) }, p2);
       lukis(a.kabur, { gambar: p2.texture, arah: new THREE.Vector2(0, (4 * g) / u.y) }, p1);
     }
-    lukis(a.akhir, { ...dasar, gambar: utama.texture, ao: rao.texture, pendar: p1.texture, kuatAO: ao, kuatPendar: pendar, fokus, kabur, garis, garisLembut: garisLembut ? 1 : 0, warnaKuat, kuatSinar, warnaSinar: l ? new THREE.Vector3(l.color.r, l.color.g, l.color.b).lerp(new THREE.Vector3(1, 1, 1), 0.35) : new THREE.Vector3(1, 1, 1), benih: (frame % 97) * 0.13 }, null);
+    lukis(a.akhir, { ...dasar, gambar: utama.texture, ao: rao.texture, pendar: p1.texture, kuatAO: ao, kuatPendar: pendar, fokus, kabur, garis, garisLembut: garisLembut ? 1 : 0, warnaKuat, kuatGradasi: gradasi ? 1 : 0, gBayang: new THREE.Vector3(...(gradasi?.bayang ?? [1, 1, 1])), gTerang: new THREE.Vector3(...(gradasi?.terang ?? [1, 1, 1])), gAtur: new THREE.Vector2(gradasi?.jenuh ?? 1, gradasi?.kontras ?? 0), kuatSinar, warnaSinar: l ? new THREE.Vector3(l.color.r, l.color.g, l.color.b).lerp(new THREE.Vector3(1, 1, 1), 0.35) : new THREE.Vector3(1, 1, 1), benih: (frame % 97) * 0.13 }, null);
   }, 1);
   return null;
 };

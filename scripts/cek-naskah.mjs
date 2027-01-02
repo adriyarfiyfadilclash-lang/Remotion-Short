@@ -86,7 +86,7 @@ for (let i = 1; i < titik.length; i++) if (titik[i] - titik[i - 1] > 10) gagal.p
 const BALAS = ["ada-alasannya", "kena-batunya", "ikut-melakukan"], k = r.kesal;
 if (!["rel", "lebah", "wajan", "salju", "pesawat", "petir"].includes(c)) {
   for (const n of ["depan", "tengah", "jauh", "kamera"]) if ((r.latar3d?.[n] ?? "").trim().length < 10) gagal.push(`rencana.latar3d.${n} belum jelas; tulis benda depan, tempat kejadian, kejauhan, dan gerak kameranya (26.9)`);
-  const TEKNIK = ["displacement", "prosedural", "daun", "instancing", "bayangan", "tembus", "pantulan", "riak", "kabut", "pendar"], teknik = new Set(r.latar3d?.teknik ?? []);
+  const TEKNIK = ["displacement", "prosedural", "daun", "instancing", "bayangan", "tembus", "pantulan", "riak", "kabut", "pendar", "derau", "bangunan", "tumbuhan", "pbr", "peta-bayangan", "air", "berkas", "langit", "partikel", "warna"], teknik = new Set(r.latar3d?.teknik ?? []);
   for (const t of teknik) if (!TEKNIK.includes(t)) gagal.push(`rencana.latar3d.teknik "${t}" tidak dikenal; pilih dari: ${TEKNIK.join(", ")}`);
   if (teknik.size < 4) gagal.push("rencana.latar3d.teknik: pilih minimal 4 teknik latar yang cocok dengan tempatnya (26.10)");
   if (!k) gagal.push("rencana.kesal belum diisi; cerita harus dibuka dengan hal yang ngeselin (26.8)");
