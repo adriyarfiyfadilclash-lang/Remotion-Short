@@ -572,5 +572,53 @@
   "rasa": {
    "v7": "penuh-harap"
   }
+ },
+ "kaporit": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "bagas": "Om Bagas",
+   "dito": "Dito",
+   "sinta": "Mbak Sinta",
+   "yuni": "Bu Yuni"
+  },
+  "rasa": {
+   "b1": "marah",
+   "y1": "kesal",
+   "d4": "polos",
+   "b6": "gugup",
+   "b7": "senang"
+  }
+ },
+ "macet": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "hadi": "Pak Hadi",
+   "eyang": "Eyang",
+   "keke": "Keke",
+   "reno": "Bang Reno"
+  },
+  "rasa": {
+   "h1": "marah",
+   "e4": "datar",
+   "r2": "gugup",
+   "h7": "pasrah"
+  }
+ },
+ "monyet": {
+  "mesin": "ElevenLabs eleven_v4",
+  "tokoh": {
+   "narator": "Narator",
+   "gilang": "Gilang",
+   "nadia": "Nadia",
+   "wira": "Pak Wira"
+  },
+  "rasa": {
+   "g1": "panik",
+   "g5": "panik",
+   "w4": "datar",
+   "a6": "geli"
+  }
  }
 }
