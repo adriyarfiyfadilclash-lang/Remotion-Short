@@ -9,7 +9,7 @@ import type { Jari as JariP, Pose as PoseP, Titik } from "./TokohPantai";
 
 export type { Titik } from "./TokohPantai";
 export type Jari = JariP | "dua";
-export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number; /** 0..1: basah kuyup (baju menggelap, rambut meneteskan air). */ basah?: number; /** -1..1: baju dan rambut berkibar ke arah layar itu (angin kencang atau berlari). */ kibar?: number; /** Frame adegan, untuk tetes dan kibaran. */ waktu?: number; /** Putaran telapak (rad) mengikuti miring tanah dan ayunan langkah. */ telapak?: [number, number]; /** Arah tekuk lutut dan ujung kaki, -1..1; berubah mulus saat berbalik. */ lutut?: [number, number] };
+export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number; /** 0..1: mata merah karena pedih. */ merah?: number; /** 0..1: basah kuyup (baju menggelap, rambut meneteskan air). */ basah?: number; /** -1..1: baju dan rambut berkibar ke arah layar itu (angin kencang atau berlari). */ kibar?: number; /** Frame adegan, untuk tetes dan kibaran. */ waktu?: number; /** Putaran telapak (rad) mengikuti miring tanah dan ayunan langkah. */ telapak?: [number, number]; /** Arah tekuk lutut dan ujung kaki, -1..1; berubah mulus saat berbalik. */ lutut?: [number, number] };
 /** Cahaya lampu terdekat di tepi badan: sisi layar (-1 kiri, 1 kanan). */
 export type SinarTokoh = { sisi: number; warna: string; kuat: number };
 export type Siapa = "jupri" | "karso" | "tito" | "ojek" | "pasar" | "ratna" | "broto" | "nisa" | "tamuA" | "tamuB" | "tamuC" | SiapaBaru;
@@ -122,7 +122,7 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
       const jarak = jx * 0.34;
       for (const d of [-1, 1]) {
         const dekat = d * kx > 0 ? jauh * 0.86 : 1, ex = fx + d * jarak * jauh, ey = fy + 0.03, t = R.mata[1] * Math.min(1.25, s.buka), lb = R.mata[0] * dekat;
-        bulat(ex, ey, lb, Math.max(0.006, t)); isi("#fff", 0.016);
+        bulat(ex, ey, lb, Math.max(0.006, t)); isi(s.merah ? "#ffb3a6" : "#fff", 0.016); if (s.merah && s.buka > 0.22) for (let v = 0; v < 5; v++) { const q = v * 1.257 + 0.5; coret("#d8342c", 0.009 * s.merah, [ex + Math.cos(q) * lb * 0.95, ey + Math.sin(q) * t * 0.95], [ex + Math.cos(q + 0.25) * lb * 0.78, ey + Math.sin(q + 0.25) * t * 0.78], [ex + Math.cos(q - 0.1) * lb * 0.56, ey + Math.sin(q - 0.1) * t * 0.56]); }
         if (s.buka > 0.22) { c.save(); c.clip(); const px = ex + s.mata[0] * lb * 0.5, py = ey + s.mata[1] * 0.036; bulat(px, py, lb * 0.52, lb * 0.54); c.fillStyle = TINTA; c.fill(); bulat(px + 0.01 * sisi, py + 0.011, 0.009, 0.009); c.fillStyle = "#fff"; c.fill(); c.restore(); }
         if (R.gamis || PK?.sosok === "wanita") for (const q of [0, 1]) coret(TINTA, 0.013, [ex + d * lb * (0.8 - q * 0.3), ey + t * (0.6 + q * 0.3)], [ex + d * (lb + 0.024 - q * 0.02), ey + t + 0.022 + q * 0.006]);
         if (siapa === "karso") { coret("rgba(60,45,40,.55)", 0.01, [ex - 0.04, ey - t - 0.022], [ex, ey - t - 0.034], [ex + 0.04, ey - t - 0.02]); coret("rgba(60,45,40,.5)", 0.009, [ex + d * 0.07, ey + 0.02], [ex + d * 0.105, ey + 0.035]); }
