@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from ruang_suara import jauhkan, menurut_ruang
+
 SR, F = 48000, 1600
 C = os.environ.get("CERITA", "sandal")
 AKAR = Path(__file__).resolve().parent.parent
@@ -464,7 +466,11 @@ if C != "sandal" and C not in MUSIK:
 musik = musik[:n]
 musik *= .1 / np.sqrt((musik[musik.any(1)] ** 2).mean())
 
-ucap = np.zeros((n, 2))
+ucap, narasi = np.zeros((n, 2)), np.zeros((n, 2))
+jarak = j.get("bunyi", {}).get("jarak", {})
+siapa = {}
+if "ruang" in j.get("bunyi", {}):  # narator tetap kering
+    siapa = {b["id"]: b["siapa"] for b in json.loads((AKAR / f"src/sinema/{C}Naskah.json").read_text())["baris"]}
 turun = np.zeros(n)
 for d in j["dialog"]:
     v = baca(AKAR / f"public/uji/{C}/{d['id']}.wav", 1)[:, 0]
@@ -472,7 +478,11 @@ for d in j["dialog"]:
     v *= .13 / np.sqrt((keras ** 2).mean())
     i = d["f"] * F
     e = min(len(v), n - i)
-    ucap[i:i + e] += v[:e, None]
+    w = v[:e, None]
+    if d["id"] in jarak:
+        q = jarak[d["id"]]
+        w = jauhkan(np.repeat(w, 2, 1), np.interp(np.arange(e) / F, *zip(*q)) if isinstance(q, list) else q, SR)
+    (narasi if siapa.get(d["id"]) == "narator" else ucap)[i:i + e] += w
     turun = np.maximum(turun, np.interp(np.arange(n), [i - .15 * SR, i, i + e, i + e + .4 * SR], [0, 1, 1, 0]))
 sfx = baca(AKAR / f"public/audio/{C}.wav", 2)
 sfx = np.pad(sfx, ((0, max(0, n - len(sfx))), (0, 0)))[:n]
@@ -508,6 +518,9 @@ for nama, a, z, keras, lirih in TAMBAHAN.get(C, lambda: [])():
     i = int(a * SR)
     e = min(len(v), n - i)
     sfx[i:i + e] += v[:e] * db(keras + (lirih - keras) * turun[i:i + e])[:, None]
+if "ruang" in j.get("bunyi", {}):
+    ucap, sfx = (menurut_ruang(v, j["bunyi"]["ruang"], SR) for v in (ucap, sfx))
+ucap += narasi
 latar = sfx * .8 + musik * (db(-13 - 7 * turun))[:, None]
 if "redam" in j.get("bunyi", {}):
     # Telinga tersumbat: bunyi sekitar tinggal dengung rendah, ucapan tokoh sedikit redup, lalu kembali seketika

@@ -4,11 +4,13 @@ import type { V3 } from "../AudioSystem";
 import type { Jari, Pose, Siapa, Titik } from "./TokohKampung";
 
 export type Orang = { siapa: Siapa; pos: V3; s: Pose };
-export type KameraP = { dari: V3; ke: V3; fov: number; fokus: number };
+export type KameraP = { dari: V3; ke: V3; fov: number; fokus: number; /** Kuat kabur di luar titik fokus; kosong = bawaan KlipStik. */ kabur?: number };
+/** Kamera yang ikut bercerita (docs/ATURAN-VIDEO.md 26.11). */
+export type Lensa = { /** Mendekat pelan saat tegang: [mulai, sampai, 0..1 dari jaraknya]. */ dorong?: [number, number, number]; /** Frame kejadian yang mengagetkan: kamera tersentak lalu reda. */ kaget?: number[]; /** Fokus berpindah: [frame, titik dunia, lama]. */ pindah?: [number, V3, number?][]; /** Kamera dipegang tangan, 0..1. */ genggam?: number; kabur?: number };
 /** `t(id)` = frame ucapan itu mulai, dihitung dari awal adegan (negatif bila sudah mulai di adegan sebelumnya). */
 export type T = (id: string, kata?: number) => number;
 export type Shot<E> = { id: string; /** [id ucapan, jeda sebelumnya]. */ ucap?: [string, number][]; sisa?: number; /** 0 = lanjutan kalimat adegan sebelumnya. */ min?: number; /** Berakhir tepat saat kata ke-n ucapan itu mulai; sisanya terdengar di adegan berikutnya. */ potong?: [string, number];
-  kamera: [V3, V3, V3, V3, number]; /** Pengali jarak kamera dari titik yang dilihat. */ jauh?: number; orang?: (g: number, n: number, t: T) => Orang[]; benda?: (g: number, n: number, t: T) => E; guncang?: (g: number) => number };
+  kamera: [V3, V3, V3, V3, number]; /** Pengali jarak kamera dari titik yang dilihat. */ jauh?: number; orang?: (g: number, n: number, t: T) => Orang[]; benda?: (g: number, n: number, t: T) => E; guncang?: (g: number) => number; lensa?: Lensa | ((t: T, n: number) => Lensa) };
 export type Jadi<E> = { id: string; mulai: number; n: number; orang: (g: number) => Orang[]; benda: (g: number) => E | undefined; kamera: (g: number) => KameraP; t: T };
 export const FPS = 30;
 export const arahKe = (dari: V3, p: V3) => Math.atan2(dari[0] - p[0], dari[2] - p[2]);
@@ -29,6 +31,15 @@ export const jalan = (g: number, g0: number, g1: number, a: Titik, b: Titik, u: 
   return { x: a[0] + dx * p, z: a[1] + dz * p, kaki, naik: -0.02 * jarak * (1 + lari) * Math.abs(Math.cos((0.25 + p * n) * 2 * Math.PI)), ayun: ayun * sx, bergerak: jarak * Math.min(1, 6 * t * (1 - t)), arah: Math.sign(sx) };
 };
 
+/** Terapkan gerak kamera bercerita di atas kamera dasar. Murni dari frame adegan. */
+export const lensakan = (k: KameraP, L: Lensa, g: number): KameraP => {
+  let dari = [...k.dari] as V3, ke = [...k.ke] as V3, fov = k.fov; const jauh = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  if (L.dorong) { const q = halus(L.dorong[0], L.dorong[1], g) * L.dorong[2]; dari = dari.map((v, i) => campur(v, ke[i], q)) as V3; }
+  if (L.genggam) { const h = L.genggam; dari = [dari[0] + h * (0.035 * Math.sin(g / 11) + 0.018 * Math.sin(g / 4.7 + 1)), dari[1] + h * (0.03 * Math.sin(g / 8.3 + 2) + 0.014 * Math.sin(g / 3.9)), dari[2]]; }
+  for (const f of L.kaget ?? []) { const a = pegas(g, f, 7.5, 6.5), b = pegas(g, f, 5.3, 6), t = (g - f) / FPS; dari = [dari[0] + 0.07 * b, dari[1] + 0.1 * a, dari[2]]; ke = [ke[0] + 0.05 * b, ke[1] + 0.12 * a, ke[2]]; if (t >= 0) fov *= 1 - 0.075 * Math.min(1, t * 9) * Math.exp(-1.6 * t); }
+  let fokus = jauh(dari, ke); if (L.pindah?.length) fokus = L.pindah.reduce((v, [f, p, l = 12], i) => i ? campur(v, jauh(dari, p), halus(f, f + l, g)) : jauh(dari, p), fokus);
+  return { dari, ke, fov, fokus, kabur: L.kabur ?? (L.pindah ? 34 : undefined) };
+};
 type Naskah = { baris: { id: string; siapa: string; teks: string; detik: number }[] };
 export const buatAlat = (naskah: Naskah, bicara: Record<string, number[]>, kata: Record<string, [string, number][]>) => {
 const UCAP = Object.fromEntries(naskah.baris.map((b) => [b.id, { siapa: b.siapa as Siapa | "narator", n: Math.ceil(b.detik * FPS) }]));
@@ -53,7 +64,7 @@ const pose = (siapa: Siapa, g: number, o: Ubah, benih = 0): Pose => {
     condong: (o.condong ?? 0) + 0.008 * napas, naik: (o.naik ?? 0) + 0.006 * napas + 0.012 * tekan, kaki: o.kaki ?? [[-0.13, 0], [0.13, 0]],
     tangan: T.map(([x, y], i) => [x + (i ? 1 : -1) * goyang * 0.5, y + goyang + 0.03 * tekan]) as [Titik, Titik], jari: o.jari ?? ["genggam", "genggam"],
     kepala: [(o.kepala ?? [0, 0])[0], (o.kepala ?? [0, 0])[1] + 0.22 * tekan - 0.05], mata: o.mata ?? o.kepala ?? [0, 0], belakang: o.belakang ?? 0, miring: (o.miring ?? 0) + 0.02 * Math.sin(g / 19 + b) + 0.03 * tekan * Math.sin(g / 6),
-    buka: (o.buka ?? 1) * kedip, alis: (o.alis ?? 0) + 0.35 * tekan, alisMiring: o.alisMiring ?? 0, senyum: o.senyum ?? 0.25, mulut: m, kaget: o.kaget ?? 0, keringat: o.keringat ?? 0, angin: 0.035 * Math.sin(g / 8 + b) + 0.02 * Math.sin(g / 3.7 + b * 2) + (o.angin ?? 0.03), poni: o.poni, bengkak: o.bengkak,
+    buka: (o.buka ?? 1) * kedip, alis: (o.alis ?? 0) + 0.35 * tekan, alisMiring: o.alisMiring ?? 0, senyum: o.senyum ?? 0.25, mulut: m, kaget: o.kaget ?? 0, keringat: o.keringat ?? 0, angin: 0.035 * Math.sin(g / 8 + b) + 0.02 * Math.sin(g / 3.7 + b * 2) + (o.angin ?? 0.03), poni: o.poni, bengkak: o.bengkak, ...(o.basah || o.kibar ? { basah: o.basah, kibar: o.kibar, waktu: g } : {}),
   };
 };
 
@@ -68,8 +79,9 @@ const susun = <E,>(NASKAH: Shot<E>[]) => {
     if (n < 12) throw new Error(`Adegan ${s.id} terlalu pendek: ${n}`);
     mulai += n;
     const t: T = (id, i = 0) => abs[id] - awal + (i ? kataKe(id, i) : 0), [a0, b0, c, d, fov] = s.kamera, J = s.jauh ?? 1, mundur = (p: V3, q: V3) => p.map((v, i) => q[i] + (v - q[i]) * J) as V3, a = mundur(a0, c), b = mundur(b0, d), lerp = (p: V3, q: V3, x: number) => p.map((v, i) => campur(v, q[i], x)) as V3;
+    const lensa = typeof s.lensa === "function" ? s.lensa(t, n) : s.lensa;
     return { id: s.id, mulai: awal, n, t, orang: (x) => s.orang?.(x, n, t) ?? [], benda: (x) => s.benda?.(x, n, t),
-      kamera: (x) => { const q = campur(x / n, halus(0, n, x), 0.6), dari = lerp(a, b, q), ke = lerp(c, d, q), k = s.guncang?.(x) ?? 0; return { dari: [dari[0] + 0.01 * Math.sin((awal + x) / 23), dari[1] + 0.008 * Math.sin((awal + x) / 17) + k, dari[2]], ke: [ke[0], ke[1] + k * 0.6, ke[2]], fov, fokus: Math.hypot(...dari.map((v, i) => v - ke[i])) }; } };
+      kamera: (x) => { const q = campur(x / n, halus(0, n, x), 0.6), dari = lerp(a, b, q), ke = lerp(c, d, q), k = s.guncang?.(x) ?? 0; const dasar: KameraP = { dari: [dari[0] + 0.01 * Math.sin((awal + x) / 23), dari[1] + 0.008 * Math.sin((awal + x) / 17) + k, dari[2]], ke: [ke[0], ke[1] + k * 0.6, ke[2]], fov, fokus: Math.hypot(...dari.map((v, i) => v - ke[i])) }; return lensa ? lensakan(dasar, lensa, x) : dasar; } };
   });
   const total = mulai;
   return { cerita: () => JADI, totalCerita: () => total, shotDi: (f: number) => JADI.reduce((a, s) => (s.mulai <= f ? s : a), JADI[0]),

@@ -8,7 +8,9 @@ import type { Jari as JariP, Pose as PoseP, Titik } from "./TokohPantai";
 
 export type { Titik } from "./TokohPantai";
 export type Jari = JariP | "dua";
-export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number };
+export type Pose = Omit<PoseP, "jari"> & { jari: [Jari, Jari]; /** 0..1: poni berdiri (menik). */ poni?: number; /** 0..1: pipi bengkak tersengat. */ bengkak?: number; /** 0..1: basah kuyup (baju menggelap, rambut meneteskan air). */ basah?: number; /** -1..1: baju dan rambut berkibar ke arah layar itu (angin kencang atau berlari). */ kibar?: number; /** Frame adegan, untuk tetes dan kibaran. */ waktu?: number };
+/** Cahaya lampu terdekat di tepi badan: sisi layar (-1 kiri, 1 kanan). */
+export type SinarTokoh = { sisi: number; warna: string; kuat: number };
 export type Siapa = "jupri" | "karso" | "tito" | "ojek" | "pasar" | "ratna" | "broto" | "nisa" | "tamuA" | "tamuB" | "tamuC" | SiapaBaru;
 type C2 = CanvasRenderingContext2D;
 /** u = ukuran di dunia; kepala [setengah lebar, setengah tinggi, kotak 0..1, dagu 0..1]; L = lebar badan. */
@@ -35,7 +37,7 @@ const sendi = (a: Titik, b: Titik, l: number, sisi: number): [Titik, Titik] => {
 
 export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, PX, PX); c.setTransform(S, 0, 0, -S, PX / 2, PX + BAWAH * S); c.lineCap = c.lineJoin = "round";
-  const R = RUPA[siapa], N = siapa in BARU ? BARU[siapa as SiapaBaru] : undefined, [jx, jy, kotak, dagu] = R.kepala, L = R.L, sisi = kananTerang ? 1 : -1, y = s.naik, x = s.condong, blk = s.belakang > 0.5, kx = s.kepala[0], ky = s.kepala[1], a1 = s.angin;
+  const R = RUPA[siapa], N = siapa in BARU ? BARU[siapa as SiapaBaru] : undefined, [jx, jy, kotak, dagu] = R.kepala, L = R.L, sisi = kananTerang ? 1 : -1, y = s.naik, x = s.condong, blk = s.belakang > 0.5, kx = s.kepala[0], ky = s.kepala[1], wk = s.waktu ?? 0, kb = s.kibar ? s.kibar * (0.72 + 0.2 * Math.sin(wk / 2.6) + 0.12 * Math.sin(wk / 1.5 + 1)) : 0, a1 = s.angin + kb * 0.13, bs = s.basah ?? 0;
   const isi = (w: string, garis = 0.03) => { c.fillStyle = w; c.fill(); if (garis) { c.lineWidth = garis; c.strokeStyle = TINTA; c.stroke(); } };
   const coret = (w: string, t: number, ...p: Titik[]) => { c.beginPath(); c.moveTo(...p[0]); if (p.length === 3) c.quadraticCurveTo(...p[1], ...p[2]); else p.slice(1).forEach((q) => c.lineTo(...q)); c.lineWidth = t; c.strokeStyle = w; c.stroke(); };
   const bulat = (a: number, b: number, rx: number, ry: number, r = 0) => { c.beginPath(); c.ellipse(a, b, rx, ry, r, 0, 7); };
@@ -66,7 +68,10 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
   /** Kerudung: membingkai muka dan menutup bahu. */
   const kerudung = (w: string, tua: string) => { c.beginPath(); c.ellipse(0, 0.01, jx + 0.055, jy + 0.05, 0, -0.35, Math.PI + 0.35); c.bezierCurveTo(-jx - 0.1, -0.24, -jx - 0.04 + a1, -jy - 0.17, -0.02 + a1, -jy - 0.2); c.bezierCurveTo(jx + 0.04 + a1, -jy - 0.17, jx + 0.1, -0.24, jx + 0.05, -0.1); c.closePath(); if (!blk) { const mx = kx * 0.045; c.ellipse(mx, -0.015, jx * 0.87, jy * 0.87, 0, 0, 7, true); } c.fillStyle = w; c.fill("evenodd"); c.lineWidth = 0.028; c.strokeStyle = TINTA; c.stroke(); coret(tua, 0.016, [-0.14 + kx * 0.05, -jy * 0.98], [-0.02, -jy - 0.09], [0.16 + a1, -jy - 0.1]); coret(tua, 0.014, [0.16, -jy * 0.95], [0.1, -jy - 0.05], [0.0, -jy - 0.06]); coret("rgba(255,255,255,.4)", 0.015, [sisi * 0.12, jy + 0.015], [sisi * 0.22, jy - 0.02], [sisi * (jx - 0.01), jy * 0.62]); };
   const alat: Alat = { c, tinta: TINTA, isi, coret, bulat, alur, petak, kerudung, x, y, bx, a1, blk, kx, jx, jy, sisi, fx: kx * jx * 0.46, fy: ky * 0.06 - 0.02 + (R.u < 0.72 ? -0.03 : 0), L, poni: s.poni };
-  if (N) { if (!blk) belakangBadan(N, alat); kepala(() => rambutBelakang(N, alat)); }
+  const lepas = !!N && !N.topi && N.rambut[0] !== "kerudung" && N.rambut[0] !== "botak";
+  if (N) { if (!blk) belakangBadan(N, alat); kepala(() => { if (kb && lepas) c.transform(1, 0, -kb * 0.5, 1, kb * 0.05, 0); rambutBelakang(N, alat); }); }
+  // Ujung baju yang berkibar di sisi bawah angin
+  if (kb && N && !R.gamis) { const d = Math.sign(kb), K = Math.abs(kb), e = 0.05 * Math.sin(wk / 2.1), X = x * 0.6 + d * 0.15 * L, Y = 0.63 + y; c.beginPath(); c.moveTo(X, Y + 0.2); c.bezierCurveTo(X + d * 0.16 * K, Y + 0.17 + e, X + d * 0.24 * K, Y + 0.05 - e, X + d * (0.14 + 0.3 * K), Y + 0.04 + e * 1.6); c.lineTo(X + d * (0.1 + 0.26 * K), Y - 0.07 + e); c.bezierCurveTo(X + d * 0.2 * K, Y - 0.05 - e, X + d * 0.1 * K, Y - 0.02 + e, X, Y - 0.05); c.closePath(); isi(N.baju[0], 0.026); coret("rgba(20,14,30,.35)", 0.012, [X + d * 0.06, Y + 0.08], [X + d * 0.18 * K, Y + 0.06 + e], [X + d * 0.3 * K, Y + 0.0 + e]); }
   badan(); c.save(); c.clip();
   if (N) busana(N, alat);
   switch (siapa) {
@@ -85,6 +90,7 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
   if (["tamuA", "tamuC"].includes(siapa) && !blk) coret(TINTA, 0.014, [bx, 1.17 + y], [bx, 0.63 + y]);
   c.fillStyle = UNGU; bulat(x * 0.7 - sisi * 0.25 * L, 0.76 + y, 0.17, 0.52); c.fill();
   coret("rgba(255,255,255,.55)", 0.015, [x + sisi * 0.165 * L, 1.02 + y], [x + sisi * 0.13 * L, 0.9 + y], [x + sisi * 0.17 * L, 0.78 + y]); c.restore();
+  if (bs) { badan(); c.save(); c.clip(); c.fillStyle = `rgba(16,24,58,${0.36 * bs})`; c.fillRect(-2, -1, 4, 4); for (let i = 0; i < 9; i++) { const X = x * 0.7 + (-0.24 + i * 0.06) * L, p = (wk / 34 + i * 0.37) % 1; coret(`rgba(225,240,255,${0.5 * bs})`, 0.011, [X, 1.08 - p * 0.55 + y], [X + 0.006, 1.02 - p * 0.55 + y]); } coret(`rgba(235,245,255,${0.55 * bs})`, 0.02, [x + sisi * 0.13 * L, 1.06 + y], [x + sisi * 0.09 * L, 0.9 + y], [x + sisi * 0.14 * L, 0.72 + y]); c.restore(); }
   badan(); c.lineWidth = 0.03; c.strokeStyle = TINTA; c.stroke();
   if (siapa === "jupri") { coret(TINTA, 0.085, [x - 0.16, 1.1 + y], [x, 1.0 + y], [x + 0.16, 1.1 + y]); coret("#7fb0c0", 0.06, [x - 0.16, 1.1 + y], [x, 1.0 + y], [x + 0.16, 1.1 + y]); }
   if (N) depanBadan(N, alat);
@@ -133,7 +139,11 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
       if (s.keringat > 0.05) { const kr = jx * 0.8, q = 0.13 - 0.09 * s.keringat; c.beginPath(); c.moveTo(kr, q + 0.075); c.quadraticCurveTo(kr + 0.045, q, kr, q - 0.02); c.quadraticCurveTo(kr - 0.045, q, kr, q + 0.075); isi("#9fd6ec", 0.014); }
     }
     const topRambut = (w: string, p: Titik[], b0 = 0.1) => { c.beginPath(); c.moveTo(-jx - 0.015, b0); p.forEach((q) => c.lineTo(...q)); c.lineTo(jx + 0.015, b0); if (blk) c.quadraticCurveTo(0, -jy * 0.9, -jx - 0.015, b0); else c.quadraticCurveTo(kx * 0.1, jy * 1.12, -jx - 0.015, b0); c.closePath(); isi(w, 0.024); };
-    if (N) kepalaAtas(N, alat);
+    if (N) { c.save(); if (kb && lepas) c.transform(1, 0, kb * 0.34, 1, -kb * 0.045, 0); kepalaAtas(N, alat); c.restore(); }
+    if (kb && lepas && N) for (let i = 0; i < 3; i++) { const d = Math.sign(kb), Y = jy * (0.92 - i * 0.26), X = d * jx * (0.5 + i * 0.17), e = 0.03 * Math.sin(wk / 1.9 + i * 1.3), q = Math.abs(kb) * (0.2 + 0.04 * (i % 2)); coret(TINTA, 0.021, [X, Y], [X + d * q * 0.6, Y + 0.05 + e], [X + d * q, Y + 0.01 - e]); coret(N.rambut[1], 0.011, [X, Y], [X + d * q * 0.6, Y + 0.05 + e], [X + d * q, Y + 0.01 - e]); }
+    // Basah: helai rambut menempel di dahi, air mengalir di pipi
+    if (bs) { if (lepas && N && !blk) for (let i = 0; i < 4; i++) { const X = kx * 0.06 + (-0.5 + i * 0.34) * jx, Y = jy * 0.86; coret(N.rambut[1], 0.026 * bs, [X, Y], [X + 0.02, Y - 0.06], [X - 0.008 + 0.012 * (i % 2), Y - 0.15 - 0.03 * (i % 2)]); }
+      for (let i = 0; i < 6; i++) { const q = (wk / (26 + i * 3) + i * 0.29) % 1, d = i % 2 ? 1 : -1, a = 1.15 - q * 2.3, X = d * Math.cos(a) * jx * (0.97 - 0.1 * (i % 3)), Y = Math.sin(a) * jy, r = 0.02 * bs * (q > 0.92 ? (1 - q) * 12 : 1); c.beginPath(); c.moveTo(X, Y + r * 2.4); c.quadraticCurveTo(X + r * 1.3, Y, X, Y - r); c.quadraticCurveTo(X - r * 1.3, Y, X, Y + r * 2.4); c.closePath(); isi("#bfe3f5", 0.009); } }
     switch (siapa) {
       case "jupri": { for (let i = 0; i < 11; i++) { const a = 0.12 + (i / 10) * (Math.PI - 0.24), r = 0.062 + 0.012 * Math.sin(i * 2.7); bulat(Math.cos(a) * (jx + 0.005), Math.sin(a) * (jy + 0.0) + 0.02, r, r); isi("#231a17", 0.02); } c.beginPath(); c.moveTo(-jx - 0.01, 0.07); c.quadraticCurveTo(-jx * 0.9, jy + 0.03, 0, jy + 0.035); c.quadraticCurveTo(jx * 0.9, jy + 0.03, jx + 0.01, 0.07); if (blk) c.quadraticCurveTo(0, -0.3, -jx - 0.01, 0.07); else for (let i = 0; i < 6; i++) { const X = jx - 0.02 - (i + 1) * ((2 * jx - 0.04) / 6); c.quadraticCurveTo(X + jx / 6 + kx * 0.03, 0.095 + 0.02 * (i % 2), X + kx * 0.02, 0.165); } c.closePath(); c.fillStyle = "#231a17"; c.fill(); for (const [a, b] of [[-0.12, 0.23], [0.02, 0.26], [0.14, 0.22]]) { c.beginPath(); c.arc(a, b, 0.03, 0.5, 4); c.lineWidth = 0.01; c.strokeStyle = "rgba(255,255,255,.3)"; c.stroke(); } break; }
       case "karso": { for (const d of [-1, 1]) { c.beginPath(); c.moveTo(d * (jx - 0.02), 0.17); c.bezierCurveTo(d * (jx + 0.12), 0.16, d * (jx + 0.13), -0.02, d * (jx + 0.0), -0.08); c.quadraticCurveTo(d * (jx - 0.02), 0.05, d * (jx - 0.02), 0.17); isi("#f1eee6", 0.022); } if (blk) { bulat(0, -0.1, jx * 0.94, jy * 0.42); isi("#f1eee6", 0.022); } coret("rgba(255,255,255,.95)", 0.03, [sisi * 0.06, jy - 0.04], [sisi * 0.14, jy - 0.06], [sisi * 0.18, jy - 0.13]); coret("rgba(60,45,40,.4)", 0.009, [fx - 0.07, 0.19], [fx, 0.2], [fx + 0.07, 0.19]); coret(TINTA, 0.012, [0.0, jy + 0.005], [0.03 + a1, jy + 0.06], [0.07 + a1, jy + 0.05]); break; }
@@ -149,14 +159,19 @@ export const lukis = (c: C2, siapa: Siapa, s: Pose, kananTerang: boolean) => {
     }
   });
   if (!blk) lengan();
+  if (bs) { const jatuh: Titik[] = [[hx - jx * 0.9, hy + jy * 0.3], [hx + jx * 0.9, hy + jy * 0.3], [x - 0.22 * L, 0.6 + y], [x + 0.2 * L, 0.58 + y], [x * 0.6, 0.5 + y], [s.tangan[0][0], s.tangan[0][1]], [s.tangan[1][0], s.tangan[1][1]]]; jatuh.forEach(([X, Y], i) => { const u = (wk / 21 + i * 0.381) % 1, t = u * 0.7, yy = Y - 0.04 - 4.2 * t * t; if (yy < 0.02) return; bulat(X, yy, 0.011, 0.022); isi("#cfeaf7", 0.007); }); }
   if (s.kaget > 0.05) for (const a of [0.45, 0.85, 2.3, 2.7]) { const r1 = 0.53, r2 = r1 + 0.13 * s.kaget; coret(TINTA, 0.024, [hx + Math.cos(a) * r1, 1.4 + y + Math.sin(a) * r1], [hx + Math.cos(a) * r2, 1.4 + y + Math.sin(a) * r2]); }
 };
+/** Cahaya lampu di tepi badan: sisi yang menghadap lampu menghangat, sisi seberangnya mendingin. Garis tinta tetap hitam karena dikalikan. */
+let pulas: [C2, C2] | undefined;
+const sinari = (c: C2, q: SinarTokoh) => { pulas ??= [0, 1].map(() => { const e = document.createElement("canvas"); e.width = e.height = PX; return e.getContext("2d")!; }) as [C2, C2]; const asli = c.canvas, tepi = (d: C2, w: string, sisi: number, lebar: number) => { d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = "source-over"; d.filter = "none"; d.clearRect(0, 0, PX, PX); d.drawImage(asli, 0, 0); d.globalCompositeOperation = "source-in"; d.fillStyle = w; d.fillRect(0, 0, PX, PX); d.globalCompositeOperation = "destination-out"; d.filter = "blur(7px)"; d.drawImage(asli, -sisi * lebar, lebar * 0.35); d.filter = "none"; d.globalCompositeOperation = "destination-in"; d.drawImage(asli, 0, 0); return d.canvas; };
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const d = q.sisi < 0 ? -1 : 1, k = Math.min(1, q.kuat), a = tepi(pulas[0], q.warna, d, 46), b = tepi(pulas[1], "#8f97cf", -d, 34); c.globalCompositeOperation = "multiply"; c.globalAlpha = 0.9 * k; c.drawImage(a, 0, 0); c.globalAlpha = 0.5 * k; c.drawImage(b, 0, 0); c.globalCompositeOperation = "color-dodge"; c.globalAlpha = 0.34 * k; c.drawImage(a, 0, 0); c.restore(); };
 /** `pos` = titik di antara kedua telapak kaki; `arah` = putaran bidang gambar menghadap kamera. */
-export const TokohKampung: React.FC<{ siapa: Siapa; pos: V3; arah: number; s: Pose }> = ({ siapa, pos, arah, s }) => {
+export const TokohKampung: React.FC<{ siapa: Siapa; pos: V3; arah: number; s: Pose; sinar?: SinarTokoh }> = ({ siapa, pos, arah, s, sinar }) => {
   const k = useCahaya(), u = RUPA[siapa].u;
   const a = useMemo(() => { const e = document.createElement("canvas"); e.width = e.height = PX; const t = new THREE.CanvasTexture(e); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c: e.getContext("2d")!, t, b: bahanTokoh(t, 1) }; }, []);
   const m = k.utama.arah, kanan = m[0] * Math.cos(arah) - m[2] * Math.sin(arah) > 0;
-  useLayoutEffect(() => { lukis(a.c, siapa, s, kanan); a.t.needsUpdate = true; });
+  useLayoutEffect(() => { lukis(a.c, siapa, s, kanan); if (sinar && sinar.kuat > 0.03) sinari(a.c, sinar); a.t.needsUpdate = true; });
   perbaruiTokoh(a.b, a.t, m, k);
   return <mesh position={[pos[0], pos[1] + (BAWAH + LUAS / 2) * u, pos[2]]} rotation={[0, arah, 0]} scale={u} material={a.b} castShadow receiveShadow><planeGeometry args={[LUAS, LUAS]} /></mesh>;
 };

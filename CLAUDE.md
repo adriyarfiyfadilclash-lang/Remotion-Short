@@ -10,6 +10,8 @@
 
 **Dua puluh teknik latar (bagian 26.10, permintaan pemilik repo 1-2 Jan 2027)**: minimal empat per adegan, **hanya untuk latar**. Pakai `src/sinema/latarKaya.tsx` (batu timbul, daun berlubang, genangan, kain tembus), `src/sinema/latarAlam.tsx` (`Tanah`, `Bebatuan`, `pbr`, `DindingPapan`, `AtapSeng`, `Perahu`, `Air`, `BerkasLampu`, `BerkasJendela`, `Partikel`, `Sambaran`), dan prop `cahaya` di `KlipStik`; contoh `ContohLatar.tsx` dan `ContohDermaga.tsx`. Isi `rencana.latar3d.teknik`. `cahaya` tidak diisi = tampilan video lama, jangan diubah. Setel `hadap` supaya matahari di belakang-samping tokoh.
 
+**Dunia yang hidup (bagian 26.11, permintaan pemilik repo 2 Jan 2027)**: minimal empat dari enam per video, kamera bercerita dan latar hidup selalu ada. Alatnya: `basah` dan `kibar` pada `orang(...)`, `cahaya.lampu` di `KlipStik`, `lensa` di adegan `stikAlat.ts` (`dorong`, `kaget`, `pindah`, `genggam`), `stikHidup.tsx` (`Jejak`, `OrangLewat`, `Merpati`, `Kawanan`), `stikJejak.ts` (`tapakKaki`, `sentuhan`; aman dipakai di `<c>Cerita.ts`), dan `ruang`/`jarak` di `bunyi()` (`scripts/ruang_suara.py`). Semuanya mati bila tidak diisi, jadi video lama tidak berubah. Isi `rencana.hidup`. Contoh bergerak `ContohHidup.tsx`.
+
 Yang berubah dari aturan lama:
 
 1. **Rasio tetap 9:16** (1080x1920). Dokumen baru tidak mengubahnya.

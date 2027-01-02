@@ -990,3 +990,14 @@ Hanya untuk latar dan benda, bukan tokoh. Nama di dalam kurung dipakai untuk men
 
 Kode: 1-10 di `src/sinema/latarKaya.tsx` (contoh `ContohLatar.tsx`), 11-19 di `src/sinema/latarAlam.tsx` (contoh `ContohDermaga.tsx`), langit, warna, dan peta bayangan lewat prop `cahaya` di `KlipStik` (`sinar`, `pendar`, `lembut`, `gradasi`, `luas`, `petaBayang`, `kilat`). Satu permukaan pantul per gambar (`Genangan` atau `Air`), karena dunianya digambar dua kali.
 Lama render yang terukur (720x1280, satu per satu): pertokoan 3,8 detik per gambar, dermaga 2,4, contoh sebelum teknik ini 2,1. Bila terlalu lama, kurangi pantulan dan jumlah daun lebih dulu.
+
+### 26.11 Dunia yang hidup (permintaan pengguna, 2 Jan 2027; wajib untuk konten berikutnya)
+Enam hal yang membuat tokoh dan tempatnya terasa satu dunia. Bentuk tokoh tetap 2D menurut 26.1; yang bertambah hanya keadaannya.
+1. **Tokoh ikut terkena cuaca** (`cuaca-tokoh`): kehujanan berarti baju menggelap, rambut menempel, air mengalir dan menetes (`basah` pada sikap tokoh). Lampu terdekat menghangatkan sisi badan yang menghadapnya (`cahaya.lampu` di `KlipStik`). Garis tinta tetap hitam dan muka tetap terbaca. Yang basah tetap basah di adegan berikutnya.
+2. **Dunia bereaksi pada tokoh** (`reaksi-dunia`): jejak telapak, cipratan dan riak (`Jejak`), daun menyibak saat tersenggol (`senggol` di `Dedaunan`), burung terbang saat didekati (`Merpati`). Gambar dan bunyi memakai telapak yang sama (`tapakKaki`).
+3. **Ada kehidupan di latar** (`latar-hidup`): orang lewat, hewan, burung, atau kendaraan, minimal satu di adegan tempat umum (`OrangLewat`, `Merpati`, `Kawanan`). Tidak menutupi muka, tidak merebut perhatian, dan bukan pemeran utama. Tempat yang memang harus sepi boleh kosong.
+4. **Kamera ikut bercerita** (`kamera-cerita`): mendekat saat tegang, tersentak saat kaget, fokus berpindah antarorang, atau dipegang tangan saat kacau (`lensa` di adegan: `dorong`, `kaget`, `pindah`, `genggam`). Dipakai hanya bila ada alasan di cerita; adegan biasa tetap tenang.
+5. **Suara mengikuti tempat** (`suara-ruang`): bergema di lorong dan aula, teredam di balik pintu, makin pelan dan kusam bila jauh (`ruang` dan `jarak` di `bunyi()`; `scripts/ruang_suara.py`). Narator tetap jernih. Ucapan harus tetap jelas di HP.
+6. **Baju dan rambut bergerak** (`kain-gerak`): berkibar searah angin, atau ke belakang saat berlari (`kibar` pada sikap tokoh). Arahnya sama untuk semua benda di adegan itu.
+
+Setiap video memakai minimal **empat** dari enam, dan `kamera-cerita` serta `latar-hidup` selalu termasuk. Isi `rencana.hidup`: `{ "nama": "di adegan mana dan karena kejadian apa" }`; diperiksa `node scripts/cek-naskah.mjs <cerita>`. Contoh bergerak: `src/sinema/ContohHidup.tsx`.
